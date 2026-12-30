@@ -1,0 +1,107 @@
+{
+  "schema_version": "deplume.corpus_sources.v1",
+  "description": "Standalone historical ornamental penmanship reference images (bit-exact copies of source specimens).",
+  "count": 4,
+  "specimens": [
+    {
+      "specimen_id": "eagle_e_pluribus_unum",
+      "filename": "eagle_e_pluribus_unum_img7873.jpeg",
+      "original_filename": "IMG_7873.jpeg",
+      "width": 736,
+      "height": 499,
+      "mode": "RGB",
+      "bytes": 116030,
+      "sha256": "4acb709d50f474f6a912f8df63eb3108034243a78f948479374bd3269c920852",
+      "luma_p05_p50_p95": [
+        109.0,
+        255.0,
+        255.0
+      ],
+      "attribution": "Unknown American master penman (19th c. off-hand flourishing tradition)",
+      "description": "Off-hand flourishing eagle carrying \"E PLURIBUS UNUM\" ribbon. Features double-tier wing loop trains, upper-wing cascading loop train with bold sweep, central nested breast whorl, radiating feather-plume tail fan, and ornate ribbon scroll.",
+      "present_motifs": [
+        "loop_train",
+        "nested_whorl",
+        "feather_fan",
+        "sweep",
+        "terminal",
+        "interconnection"
+      ]
+    },
+    {
+      "specimen_id": "dennis_bird_plume_fan",
+      "filename": "dennis_bird_plume_fan_img7874.jpeg",
+      "original_filename": "IMG_7874.jpeg",
+      "width": 1083,
+      "height": 849,
+      "mode": "RGB",
+      "bytes": 162383,
+      "sha256": "4a72a7cb5b51f59fa0c04ee7ff579094ed5e4ef1bebe238ae4503085a9e8696b",
+      "luma_p05_p50_p95": [
+        107.0,
+        255.0,
+        255.0
+      ],
+      "attribution": "W. E. Dennis (signed \"Dennis\")",
+      "description": "Off-hand flourishing bird signed \"Dennis\" (W. E. Dennis). Features prominent curved lower feather-plume fan with return hairlines, sweeping shaded body and wing arcs, upper layered plume fans, and delicate stippled/scroll terminals.",
+      "present_motifs": [
+        "feather_fan",
+        "sweep",
+        "nested_whorl",
+        "terminal",
+        "interconnection"
+      ]
+    },
+    {
+      "specimen_id": "dennis_1896_swan_flourish",
+      "filename": "dennis_1896_swan_flourish_img7876.jpeg",
+      "original_filename": "IMG_7876.jpeg",
+      "width": 2000,
+      "height": 1379,
+      "mode": "RGB",
+      "bytes": 418996,
+      "sha256": "a9891d8cdd6a47f86d1383996ed0be2fa6b47baccbd6def336c0c7e9b584e4b1",
+      "luma_p05_p50_p95": [
+        155.0,
+        216.0,
+        221.0
+      ],
+      "attribution": "W. E. Dennis (signed \"Dennis Scr\", dated 1896)",
+      "description": "High-resolution off-hand flourishing bird/swan dated \"1896\" and signed \"Dennis Scr\" on aged cream paper with mild print bleed-through. Features central nested oval breast whorl, angled multi-row wing loop train, bold sweeping upper wing arcs, horizontal tail feather fan, and left foliate spray.",
+      "present_motifs": [
+        "nested_whorl",
+        "loop_train",
+        "feather_fan",
+        "sweep",
+        "terminal",
+        "interconnection"
+      ]
+    },
+    {
+      "specimen_id": "swan_lattice_whorl",
+      "filename": "swan_lattice_whorl_img7877.jpeg",
+      "original_filename": "IMG_7877.jpeg",
+      "width": 736,
+      "height": 503,
+      "mode": "RGB",
+      "bytes": 110527,
+      "sha256": "2b34da5af4583af3cfa1fc9bd4d5147020aa07878a88d7a95b243b4fb4eb04e4",
+      "luma_p05_p50_p95": [
+        78.0,
+        213.0,
+        226.0
+      ],
+      "attribution": "19th c. off-hand flourishing specimen (cream ruled paper)",
+      "description": "Off-hand flourishing swan/bird on cream ruled paper. Features swept neck and head, central nested breast whorl, curved cross-hatched body lattice framed by a scalloped loop train, swept right wing feather fan with concentric outer sweeps, and left radiating plume fan.",
+      "present_motifs": [
+        "nested_whorl",
+        "loop_train",
+        "feather_fan",
+        "cross_hatch",
+        "sweep",
+        "terminal",
+        "interconnection"
+      ]
+    }
+  ]
+}
