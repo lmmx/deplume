@@ -1,0 +1,6964 @@
+{
+  "schema_version": "deplume.v1",
+  "name": "eagle_sweep_left_spine_isolated",
+  "description": "Primary tapered left-wing sweeps.",
+  "canvas": {
+    "width": 230.0,
+    "height": 250.0,
+    "units": "px",
+    "background": "#faf8f4",
+    "ink_color": "#161519"
+  },
+  "pens": [
+    {
+      "id": "recovered_var",
+      "kind": "variable_width",
+      "hairline_width": 1.4,
+      "max_width": 15.0,
+      "nib_angle_deg": -55.0,
+      "directional_strength": 0.55,
+      "asymmetry": 0.0,
+      "vertical_width": 12.0,
+      "contrast": 0.25
+    }
+  ],
+  "strokes": [
+    {
+      "id": "s003",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 136.97,
+          "y": 249.435,
+          "pressure": 0.803,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 135.875,
+          "y": 247.45,
+          "pressure": 2.938,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 120.47,
+          "y": 220.945,
+          "pressure": 6.088,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 117.34,
+          "y": 214.485,
+          "pressure": 6.209,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 114.85,
+          "y": 209.055,
+          "pressure": 7.108,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 101.195,
+          "y": 174.915,
+          "pressure": 10.026,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 98.71,
+          "y": 168.37,
+          "pressure": 11.316,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 80.84,
+          "y": 122.025,
+          "pressure": 13.433,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 64.72,
+          "y": 89.95,
+          "pressure": 13.41,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 41.735,
+          "y": 53.72,
+          "pressure": 10.173,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 24.15,
+          "y": 32.675,
+          "pressure": 6.689,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 6.975,
+          "y": 15.755,
+          "pressure": 4.988,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.686,
+          "wr": 0.291
+        },
+        {
+          "u": 0.036,
+          "wl": 0.3965,
+          "wr": 1.1225
+        },
+        {
+          "u": 0.0719,
+          "wl": 0.855,
+          "wr": 1.375
+        },
+        {
+          "u": 0.1079,
+          "wl": 1.1645,
+          "wr": 1.164
+        },
+        {
+          "u": 0.1511,
+          "wl": 1.574,
+          "wr": 1.5745
+        },
+        {
+          "u": 0.1871,
+          "wl": 1.6965,
+          "wr": 1.5915
+        },
+        {
+          "u": 0.223,
+          "wl": 1.8635,
+          "wr": 2.0105
+        },
+        {
+          "u": 0.259,
+          "wl": 1.954,
+          "wr": 2.287
+        },
+        {
+          "u": 0.295,
+          "wl": 2.166,
+          "wr": 2.484
+        },
+        {
+          "u": 0.3309,
+          "wl": 2.839,
+          "wr": 2.818
+        },
+        {
+          "u": 0.3669,
+          "wl": 2.823,
+          "wr": 2.6905
+        },
+        {
+          "u": 0.4101,
+          "wl": 2.82,
+          "wr": 2.8315
+        },
+        {
+          "u": 0.446,
+          "wl": 3.103,
+          "wr": 3.166
+        },
+        {
+          "u": 0.482,
+          "wl": 3.4055,
+          "wr": 3.5575
+        },
+        {
+          "u": 0.518,
+          "wl": 3.301,
+          "wr": 3.3165
+        },
+        {
+          "u": 0.554,
+          "wl": 3.207,
+          "wr": 3.4665
+        },
+        {
+          "u": 0.5899,
+          "wl": 3.3145,
+          "wr": 3.6195
+        },
+        {
+          "u": 0.6331,
+          "wl": 3.3675,
+          "wr": 3.337
+        },
+        {
+          "u": 0.6691,
+          "wl": 3.324,
+          "wr": 3.6565
+        },
+        {
+          "u": 0.705,
+          "wl": 2.9755,
+          "wr": 3.2265
+        },
+        {
+          "u": 0.741,
+          "wl": 2.873,
+          "wr": 2.797
+        },
+        {
+          "u": 0.777,
+          "wl": 2.624,
+          "wr": 2.6345
+        },
+        {
+          "u": 0.8129,
+          "wl": 2.4805,
+          "wr": 2.511
+        },
+        {
+          "u": 0.8489,
+          "wl": 2.053,
+          "wr": 2.2475
+        },
+        {
+          "u": 0.8921,
+          "wl": 1.748,
+          "wr": 1.832
+        },
+        {
+          "u": 0.9281,
+          "wl": 1.588,
+          "wr": 1.6805
+        },
+        {
+          "u": 0.964,
+          "wl": 1.622,
+          "wr": 1.4525
+        },
+        {
+          "u": 1.0,
+          "wl": 1.222,
+          "wr": 1.221
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.144,
+        "taper_fraction": 0.022,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "round",
+        "tip_radius": 0.175,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "recovery_method": "hybrid",
+        "primary_regime": "opposed_boundary",
+        "mean_boundary_weight": 1.0,
+        "regime_switch_count": 0,
+        "regime_segments": [
+          {
+            "u_start": 0.0,
+            "u_end": 1.0,
+            "regime": "opposed_boundary",
+            "mean_boundary_weight": 1.0,
+            "mean_pos_std": 0.244,
+            "mean_width_std": 0.253
+          }
+        ],
+        "evidence_profile": [
+          {
+            "u": 0.0,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.269,
+            "width_std": 0.278
+          },
+          {
+            "u": 0.0144,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.234,
+            "width_std": 0.245
+          },
+          {
+            "u": 0.0288,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.228,
+            "width_std": 0.24
+          },
+          {
+            "u": 0.0432,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.235,
+            "width_std": 0.246
+          },
+          {
+            "u": 0.0576,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.22,
+            "width_std": 0.233
+          },
+          {
+            "u": 0.0719,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.227,
+            "width_std": 0.239
+          },
+          {
+            "u": 0.0863,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.232,
+            "width_std": 0.244
+          },
+          {
+            "u": 0.1007,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.55,
+            "width_std": 0.5
+          },
+          {
+            "u": 0.1151,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.235,
+            "width_std": 0.246
+          },
+          {
+            "u": 0.1295,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.229,
+            "width_std": 0.241
+          },
+          {
+            "u": 0.1439,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.237,
+            "width_std": 0.248
+          },
+          {
+            "u": 0.1583,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.55,
+            "width_std": 0.5
+          },
+          {
+            "u": 0.1727,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.244,
+            "width_std": 0.255
+          },
+          {
+            "u": 0.1871,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.238,
+            "width_std": 0.249
+          },
+          {
+            "u": 0.2014,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.219,
+            "width_std": 0.231
+          },
+          {
+            "u": 0.2158,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.234,
+            "width_std": 0.245
+          },
+          {
+            "u": 0.2302,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.225,
+            "width_std": 0.237
+          },
+          {
+            "u": 0.2446,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.222,
+            "width_std": 0.235
+          },
+          {
+            "u": 0.259,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.239,
+            "width_std": 0.25
+          },
+          {
+            "u": 0.2734,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.238,
+            "width_std": 0.249
+          },
+          {
+            "u": 0.2878,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.219,
+            "width_std": 0.232
+          },
+          {
+            "u": 0.3022,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.255,
+            "width_std": 0.264
+          },
+          {
+            "u": 0.3165,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.55,
+            "width_std": 0.5
+          },
+          {
+            "u": 0.3309,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.244,
+            "width_std": 0.254
+          },
+          {
+            "u": 0.3453,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.246,
+            "width_std": 0.257
+          },
+          {
+            "u": 0.3597,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.242,
+            "width_std": 0.253
+          },
+          {
+            "u": 0.3741,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.237,
+            "width_std": 0.248
+          },
+          {
+            "u": 0.3885,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.219,
+            "width_std": 0.232
+          },
+          {
+            "u": 0.4029,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.243,
+            "width_std": 0.254
+          },
+          {
+            "u": 0.4173,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.246,
+            "width_std": 0.256
+          },
+          {
+            "u": 0.4317,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.246,
+            "width_std": 0.256
+          },
+          {
+            "u": 0.446,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.223,
+            "width_std": 0.235
+          },
+          {
+            "u": 0.4604,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.243,
+            "width_std": 0.254
+          },
+          {
+            "u": 0.4748,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.226,
+            "width_std": 0.238
+          },
+          {
+            "u": 0.4892,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.23,
+            "width_std": 0.241
+          },
+          {
+            "u": 0.5036,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.237,
+            "width_std": 0.248
+          },
+          {
+            "u": 0.518,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.222,
+            "width_std": 0.235
+          },
+          {
+            "u": 0.5324,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.214,
+            "width_std": 0.227
+          },
+          {
+            "u": 0.5468,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.236,
+            "width_std": 0.248
+          },
+          {
+            "u": 0.5612,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.216,
+            "width_std": 0.229
+          },
+          {
+            "u": 0.5755,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.221,
+            "width_std": 0.234
+          },
+          {
+            "u": 0.5899,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.228,
+            "width_std": 0.24
+          },
+          {
+            "u": 0.6043,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.241,
+            "width_std": 0.252
+          },
+          {
+            "u": 0.6187,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.216,
+            "width_std": 0.229
+          },
+          {
+            "u": 0.6331,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.215,
+            "width_std": 0.229
+          },
+          {
+            "u": 0.6475,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.219,
+            "width_std": 0.231
+          },
+          {
+            "u": 0.6619,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.247,
+            "width_std": 0.257
+          },
+          {
+            "u": 0.6763,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.216,
+            "width_std": 0.229
+          },
+          {
+            "u": 0.6906,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.229,
+            "width_std": 0.241
+          },
+          {
+            "u": 0.705,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.234,
+            "width_std": 0.245
+          },
+          {
+            "u": 0.7194,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.221,
+            "width_std": 0.233
+          },
+          {
+            "u": 0.7338,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.22,
+            "width_std": 0.232
+          },
+          {
+            "u": 0.7482,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.227,
+            "width_std": 0.239
+          },
+          {
+            "u": 0.7626,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.219,
+            "width_std": 0.232
+          },
+          {
+            "u": 0.777,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.214,
+            "width_std": 0.228
+          },
+          {
+            "u": 0.7914,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.221,
+            "width_std": 0.234
+          },
+          {
+            "u": 0.8058,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.224,
+            "width_std": 0.236
+          },
+          {
+            "u": 0.8201,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.225,
+            "width_std": 0.237
+          },
+          {
+            "u": 0.8345,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.228,
+            "width_std": 0.24
+          },
+          {
+            "u": 0.8489,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.227,
+            "width_std": 0.239
+          },
+          {
+            "u": 0.8633,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.232,
+            "width_std": 0.244
+          },
+          {
+            "u": 0.8777,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.226,
+            "width_std": 0.238
+          },
+          {
+            "u": 0.8921,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.214,
+            "width_std": 0.228
+          },
+          {
+            "u": 0.9065,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.237,
+            "width_std": 0.248
+          },
+          {
+            "u": 0.9209,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.235,
+            "width_std": 0.247
+          },
+          {
+            "u": 0.9353,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.242,
+            "width_std": 0.252
+          },
+          {
+            "u": 0.9496,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.221,
+            "width_std": 0.234
+          },
+          {
+            "u": 0.964,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.215,
+            "width_std": 0.228
+          },
+          {
+            "u": 0.9784,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.227,
+            "width_std": 0.239
+          },
+          {
+            "u": 0.9928,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.299,
+            "width_std": 0.304
+          },
+          {
+            "u": 1.0,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.316,
+            "width_std": 0.32
+          }
+        ],
+        "mean_pos_std_px": 0.24,
+        "mean_width_std_px": 0.25,
+        "span_ids": [
+          "r0017",
+          "r0010",
+          "r0006",
+          "r0020"
+        ],
+        "crossing_ids": [
+          "x004",
+          "x005",
+          "x006"
+        ],
+        "inferred_bridge_count": 3,
+        "cusp_count": 0,
+        "mean_confidence": 0.592,
+        "arc_length_px": 544.37,
+        "left_contour": [
+          [
+            275.9,
+            499.69
+          ],
+          [
+            274.31,
+            496.5
+          ],
+          [
+            272.3,
+            493.16
+          ],
+          [
+            270.05,
+            489.94
+          ],
+          [
+            268.05,
+            486.58
+          ],
+          [
+            266.13,
+            483.23
+          ],
+          [
+            264.11,
+            479.94
+          ],
+          [
+            262.25,
+            476.47
+          ],
+          [
+            260.2,
+            473.06
+          ],
+          [
+            258.19,
+            469.66
+          ],
+          [
+            256.36,
+            466.11
+          ],
+          [
+            254.72,
+            462.5
+          ],
+          [
+            252.93,
+            458.97
+          ],
+          [
+            250.83,
+            455.67
+          ],
+          [
+            246.5,
+            452.56
+          ],
+          [
+            247.08,
+            448.19
+          ],
+          [
+            245.45,
+            444.58
+          ],
+          [
+            243.84,
+            440.93
+          ],
+          [
+            242.11,
+            437.34
+          ],
+          [
+            240.35,
+            433.79
+          ],
+          [
+            238.49,
+            430.3
+          ],
+          [
+            234.11,
+            427.75
+          ],
+          [
+            231.69,
+            422.38
+          ],
+          [
+            232.52,
+            415.69
+          ],
+          [
+            231.08,
+            412.01
+          ],
+          [
+            229.35,
+            408.45
+          ],
+          [
+            227.94,
+            404.77
+          ],
+          [
+            226.24,
+            401.2
+          ],
+          [
+            224.82,
+            397.5
+          ],
+          [
+            223.51,
+            393.74
+          ],
+          [
+            222.08,
+            390.04
+          ],
+          [
+            220.38,
+            386.46
+          ],
+          [
+            218.83,
+            382.81
+          ],
+          [
+            217.81,
+            378.96
+          ],
+          [
+            216.26,
+            375.3
+          ],
+          [
+            214.75,
+            371.63
+          ],
+          [
+            213.63,
+            367.8
+          ],
+          [
+            212.26,
+            364.08
+          ],
+          [
+            210.78,
+            360.4
+          ],
+          [
+            209.67,
+            356.57
+          ],
+          [
+            208.21,
+            352.86
+          ],
+          [
+            207.33,
+            348.97
+          ],
+          [
+            201.49,
+            347.47
+          ],
+          [
+            199.56,
+            342.26
+          ],
+          [
+            202.6,
+            334.25
+          ],
+          [
+            202.16,
+            333.36
+          ],
+          [
+            200.36,
+            328.74
+          ],
+          [
+            198.9,
+            325.03
+          ],
+          [
+            198.31,
+            323.13
+          ],
+          [
+            196.34,
+            317.57
+          ],
+          [
+            194.5,
+            312.94
+          ],
+          [
+            193.19,
+            309.2
+          ],
+          [
+            192.41,
+            307.37
+          ],
+          [
+            190.41,
+            301.77
+          ],
+          [
+            189.14,
+            298.01
+          ],
+          [
+            188.38,
+            296.18
+          ],
+          [
+            186.6,
+            290.49
+          ],
+          [
+            186.32,
+            289.53
+          ],
+          [
+            184.62,
+            284.93
+          ],
+          [
+            182.98,
+            280.26
+          ],
+          [
+            182.13,
+            277.4
+          ],
+          [
+            180.59,
+            273.72
+          ],
+          [
+            178.75,
+            268.05
+          ],
+          [
+            177.13,
+            263.33
+          ],
+          [
+            176.37,
+            261.49
+          ],
+          [
+            174.9,
+            257.79
+          ],
+          [
+            173.13,
+            253.18
+          ],
+          [
+            172.44,
+            251.32
+          ],
+          [
+            170.63,
+            246.69
+          ],
+          [
+            168.37,
+            242.29
+          ],
+          [
+            166.43,
+            238.82
+          ],
+          [
+            164.91,
+            235.14
+          ],
+          [
+            162.62,
+            230.77
+          ],
+          [
+            161.17,
+            227.07
+          ],
+          [
+            160.22,
+            225.33
+          ],
+          [
+            158.12,
+            220.86
+          ],
+          [
+            156.43,
+            217.26
+          ],
+          [
+            154.41,
+            212.76
+          ],
+          [
+            152.86,
+            209.11
+          ],
+          [
+            150.31,
+            204.91
+          ],
+          [
+            148.45,
+            201.42
+          ],
+          [
+            148.17,
+            200.47
+          ],
+          [
+            144.93,
+            194.34
+          ],
+          [
+            144.4,
+            193.49
+          ],
+          [
+            142.17,
+            189.07
+          ],
+          [
+            140.28,
+            185.59
+          ],
+          [
+            138.28,
+            182.16
+          ],
+          [
+            136.38,
+            178.66
+          ],
+          [
+            132.99,
+            172.58
+          ],
+          [
+            132.48,
+            171.72
+          ],
+          [
+            130.08,
+            167.38
+          ],
+          [
+            128.47,
+            164.87
+          ],
+          [
+            126.38,
+            161.5
+          ],
+          [
+            122.63,
+            155.64
+          ],
+          [
+            120.51,
+            152.29
+          ],
+          [
+            118.84,
+            149.81
+          ],
+          [
+            116.75,
+            146.42
+          ],
+          [
+            114.61,
+            143.08
+          ],
+          [
+            112.52,
+            139.7
+          ],
+          [
+            110.35,
+            136.38
+          ],
+          [
+            108.71,
+            133.89
+          ],
+          [
+            106.15,
+            129.64
+          ],
+          [
+            104.25,
+            127.36
+          ],
+          [
+            100.91,
+            122.42
+          ],
+          [
+            98.38,
+            119.36
+          ],
+          [
+            96.78,
+            116.84
+          ],
+          [
+            94.45,
+            113.64
+          ],
+          [
+            91.67,
+            109.54
+          ],
+          [
+            89.21,
+            106.38
+          ],
+          [
+            86.62,
+            103.36
+          ],
+          [
+            84.1,
+            100.29
+          ],
+          [
+            82.15,
+            98.02
+          ],
+          [
+            79.03,
+            94.15
+          ],
+          [
+            76.38,
+            91.21
+          ],
+          [
+            73.1,
+            87.53
+          ],
+          [
+            71.19,
+            85.25
+          ],
+          [
+            67.79,
+            81.58
+          ],
+          [
+            65.79,
+            79.36
+          ],
+          [
+            63.13,
+            76.38
+          ],
+          [
+            60.39,
+            73.55
+          ],
+          [
+            57.15,
+            69.84
+          ],
+          [
+            54.46,
+            66.93
+          ],
+          [
+            52.32,
+            64.88
+          ],
+          [
+            48.91,
+            61.27
+          ],
+          [
+            46.15,
+            58.4
+          ],
+          [
+            43.48,
+            55.44
+          ],
+          [
+            41.26,
+            53.44
+          ],
+          [
+            38.46,
+            50.59
+          ],
+          [
+            35.0,
+            47.01
+          ],
+          [
+            32.17,
+            44.18
+          ],
+          [
+            29.3,
+            41.4
+          ],
+          [
+            27.05,
+            39.44
+          ],
+          [
+            24.14,
+            36.88
+          ],
+          [
+            20.38,
+            33.78
+          ],
+          [
+            17.43,
+            31.46
+          ]
+        ],
+        "right_contour": [
+          [
+            271.97,
+            498.06
+          ],
+          [
+            271.58,
+            497.14
+          ],
+          [
+            269.81,
+            494.81
+          ],
+          [
+            267.75,
+            491.43
+          ],
+          [
+            265.57,
+            488.25
+          ],
+          [
+            263.56,
+            484.84
+          ],
+          [
+            261.34,
+            481.54
+          ],
+          [
+            259.26,
+            478.15
+          ],
+          [
+            257.15,
+            474.79
+          ],
+          [
+            254.82,
+            471.6
+          ],
+          [
+            252.69,
+            468.24
+          ],
+          [
+            250.45,
+            464.97
+          ],
+          [
+            249.04,
+            462.35
+          ],
+          [
+            246.93,
+            458.99
+          ],
+          [
+            246.5,
+            452.56
+          ],
+          [
+            241.88,
+            449.04
+          ],
+          [
+            241.57,
+            448.11
+          ],
+          [
+            239.37,
+            444.82
+          ],
+          [
+            235.71,
+            439.03
+          ],
+          [
+            234.77,
+            436.22
+          ],
+          [
+            233.15,
+            432.6
+          ],
+          [
+            234.11,
+            427.75
+          ],
+          [
+            231.69,
+            422.38
+          ],
+          [
+            225.76,
+            418.04
+          ],
+          [
+            224.5,
+            415.34
+          ],
+          [
+            223.44,
+            411.49
+          ],
+          [
+            221.61,
+            407.97
+          ],
+          [
+            219.42,
+            403.55
+          ],
+          [
+            217.64,
+            400.03
+          ],
+          [
+            216.88,
+            398.22
+          ],
+          [
+            214.83,
+            393.72
+          ],
+          [
+            213.55,
+            389.97
+          ],
+          [
+            211.57,
+            385.44
+          ],
+          [
+            209.51,
+            380.95
+          ],
+          [
+            208.24,
+            378.24
+          ],
+          [
+            207.16,
+            375.45
+          ],
+          [
+            205.61,
+            370.72
+          ],
+          [
+            203.77,
+            366.1
+          ],
+          [
+            203.0,
+            364.26
+          ],
+          [
+            201.43,
+            360.6
+          ],
+          [
+            199.39,
+            356.05
+          ],
+          [
+            198.06,
+            353.36
+          ],
+          [
+            201.49,
+            347.47
+          ],
+          [
+            199.56,
+            342.26
+          ],
+          [
+            192.63,
+            340.13
+          ],
+          [
+            191.55,
+            336.32
+          ],
+          [
+            190.11,
+            332.59
+          ],
+          [
+            188.6,
+            328.94
+          ],
+          [
+            187.45,
+            325.13
+          ],
+          [
+            185.87,
+            321.51
+          ],
+          [
+            184.32,
+            317.87
+          ],
+          [
+            182.97,
+            314.14
+          ],
+          [
+            181.57,
+            310.44
+          ],
+          [
+            180.12,
+            306.72
+          ],
+          [
+            178.97,
+            302.91
+          ],
+          [
+            177.56,
+            299.21
+          ],
+          [
+            175.76,
+            295.65
+          ],
+          [
+            174.19,
+            291.98
+          ],
+          [
+            172.89,
+            288.22
+          ],
+          [
+            171.55,
+            284.47
+          ],
+          [
+            169.85,
+            280.87
+          ],
+          [
+            168.12,
+            277.31
+          ],
+          [
+            166.53,
+            273.67
+          ],
+          [
+            165.14,
+            269.97
+          ],
+          [
+            163.52,
+            266.35
+          ],
+          [
+            161.85,
+            262.74
+          ],
+          [
+            160.15,
+            259.13
+          ],
+          [
+            158.4,
+            255.55
+          ],
+          [
+            156.91,
+            251.84
+          ],
+          [
+            155.87,
+            248.0
+          ],
+          [
+            154.36,
+            244.36
+          ],
+          [
+            152.71,
+            240.75
+          ],
+          [
+            151.22,
+            237.08
+          ],
+          [
+            149.39,
+            233.59
+          ],
+          [
+            147.61,
+            230.05
+          ],
+          [
+            145.89,
+            226.46
+          ],
+          [
+            144.27,
+            222.82
+          ],
+          [
+            142.57,
+            219.26
+          ],
+          [
+            140.51,
+            215.85
+          ],
+          [
+            138.56,
+            212.38
+          ],
+          [
+            136.64,
+            208.9
+          ],
+          [
+            135.14,
+            205.23
+          ],
+          [
+            133.6,
+            201.55
+          ],
+          [
+            131.75,
+            198.03
+          ],
+          [
+            129.87,
+            194.52
+          ],
+          [
+            127.94,
+            191.03
+          ],
+          [
+            125.96,
+            187.61
+          ],
+          [
+            124.09,
+            184.12
+          ],
+          [
+            121.89,
+            180.83
+          ],
+          [
+            119.6,
+            177.56
+          ],
+          [
+            117.7,
+            174.09
+          ],
+          [
+            115.87,
+            170.55
+          ],
+          [
+            113.95,
+            167.07
+          ],
+          [
+            112.06,
+            163.57
+          ],
+          [
+            110.15,
+            160.09
+          ],
+          [
+            108.31,
+            156.61
+          ],
+          [
+            106.36,
+            153.15
+          ],
+          [
+            104.3,
+            149.74
+          ],
+          [
+            102.84,
+            146.08
+          ],
+          [
+            100.93,
+            142.61
+          ],
+          [
+            98.56,
+            139.46
+          ],
+          [
+            96.4,
+            136.14
+          ],
+          [
+            94.4,
+            132.73
+          ],
+          [
+            92.23,
+            129.41
+          ],
+          [
+            90.19,
+            126.01
+          ],
+          [
+            87.91,
+            122.77
+          ],
+          [
+            85.73,
+            119.45
+          ],
+          [
+            83.49,
+            116.18
+          ],
+          [
+            81.17,
+            112.98
+          ],
+          [
+            78.87,
+            109.75
+          ],
+          [
+            76.47,
+            106.56
+          ],
+          [
+            74.16,
+            103.34
+          ],
+          [
+            71.79,
+            100.15
+          ],
+          [
+            69.49,
+            96.89
+          ],
+          [
+            67.04,
+            93.74
+          ],
+          [
+            64.8,
+            90.46
+          ],
+          [
+            62.45,
+            87.28
+          ],
+          [
+            59.89,
+            84.21
+          ],
+          [
+            57.44,
+            81.07
+          ],
+          [
+            54.74,
+            78.17
+          ],
+          [
+            52.09,
+            75.25
+          ],
+          [
+            49.64,
+            72.14
+          ],
+          [
+            47.12,
+            69.05
+          ],
+          [
+            44.42,
+            66.15
+          ],
+          [
+            41.74,
+            63.22
+          ],
+          [
+            38.93,
+            60.43
+          ],
+          [
+            36.2,
+            57.55
+          ],
+          [
+            33.73,
+            54.52
+          ],
+          [
+            30.8,
+            51.83
+          ],
+          [
+            28.1,
+            48.95
+          ],
+          [
+            25.35,
+            46.06
+          ],
+          [
+            22.42,
+            43.41
+          ],
+          [
+            19.82,
+            40.4
+          ],
+          [
+            16.9,
+            37.71
+          ],
+          [
+            14.02,
+            35.0
+          ]
+        ],
+        "direction_ambiguous": false,
+        "direction_asymmetry_score": 0.3122,
+        "length_px": 269.941,
+        "asymmetry_abs_mean": 0.0479
+      }
+    },
+    {
+      "id": "s032",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 165.625,
+          "y": 231.69,
+          "pressure": 1.478,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 164.695,
+          "y": 236.935,
+          "pressure": 1.987,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 159.845,
+          "y": 244.6,
+          "pressure": 2.227,
+          "wl": null,
+          "wr": null,
+          "point_type": "corner",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 157.915,
+          "y": 244.195,
+          "pressure": 1.856,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 152.745,
+          "y": 237.22,
+          "pressure": 2.413,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 142.555,
+          "y": 220.315,
+          "pressure": 4.731,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 141.2,
+          "y": 217.95,
+          "pressure": 4.873,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 124.865,
+          "y": 179.795,
+          "pressure": 8.836,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 102.935,
+          "y": 128.155,
+          "pressure": 8.573,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 97.245,
+          "y": 115.62,
+          "pressure": 6.324,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 96.17,
+          "y": 113.45,
+          "pressure": 6.185,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 92.49,
+          "y": 106.62,
+          "pressure": 5.054,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 65.16,
+          "y": 61.54,
+          "pressure": 2.452,
+          "wl": null,
+          "wr": null,
+          "point_type": "corner",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 66.655,
+          "y": 61.745,
+          "pressure": 3.044,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 72.805,
+          "y": 68.11,
+          "pressure": 2.408,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 81.675,
+          "y": 76.935,
+          "pressure": 4.118,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 87.665,
+          "y": 83.16,
+          "pressure": 2.453,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 91.91,
+          "y": 87.4,
+          "pressure": 2.446,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 96.1,
+          "y": 91.895,
+          "pressure": 2.357,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 115.17,
+          "y": 116.055,
+          "pressure": 2.143,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.3395,
+          "wr": 0.347
+        },
+        {
+          "u": 0.036,
+          "wl": 0.6155,
+          "wr": 0.6065
+        },
+        {
+          "u": 0.0719,
+          "wl": 1.185,
+          "wr": 0.5355
+        },
+        {
+          "u": 0.1079,
+          "wl": 0.333,
+          "wr": 1.131
+        },
+        {
+          "u": 0.1511,
+          "wl": 1.1345,
+          "wr": 1.141
+        },
+        {
+          "u": 0.1871,
+          "wl": 1.5655,
+          "wr": 1.2455
+        },
+        {
+          "u": 0.223,
+          "wl": 0.528,
+          "wr": 0.4715
+        },
+        {
+          "u": 0.259,
+          "wl": 1.8615,
+          "wr": 2.159
+        },
+        {
+          "u": 0.295,
+          "wl": 2.1475,
+          "wr": 2.156
+        },
+        {
+          "u": 0.3309,
+          "wl": 2.225,
+          "wr": 2.0155
+        },
+        {
+          "u": 0.3669,
+          "wl": 0.4645,
+          "wr": 0.4425
+        },
+        {
+          "u": 0.4101,
+          "wl": 2.6125,
+          "wr": 2.26
+        },
+        {
+          "u": 0.446,
+          "wl": 2.3685,
+          "wr": 2.5105
+        },
+        {
+          "u": 0.482,
+          "wl": 2.264,
+          "wr": 2.136
+        },
+        {
+          "u": 0.518,
+          "wl": 1.419,
+          "wr": 1.7305
+        },
+        {
+          "u": 0.554,
+          "wl": 1.413,
+          "wr": 1.4135
+        },
+        {
+          "u": 0.5899,
+          "wl": 1.445,
+          "wr": 0.992
+        },
+        {
+          "u": 0.6331,
+          "wl": 1.0735,
+          "wr": 0.638
+        },
+        {
+          "u": 0.6691,
+          "wl": 1.074,
+          "wr": 0.6415
+        },
+        {
+          "u": 0.705,
+          "wl": 0.7955,
+          "wr": 0.5865
+        },
+        {
+          "u": 0.741,
+          "wl": 0.371,
+          "wr": 0.9765
+        },
+        {
+          "u": 0.777,
+          "wl": 0.8585,
+          "wr": 0.4235
+        },
+        {
+          "u": 0.8129,
+          "wl": 0.5035,
+          "wr": 0.4345
+        },
+        {
+          "u": 0.8489,
+          "wl": 0.664,
+          "wr": 0.6175
+        },
+        {
+          "u": 0.8921,
+          "wl": 0.592,
+          "wr": 0.607
+        },
+        {
+          "u": 0.9281,
+          "wl": 0.565,
+          "wr": 0.5665
+        },
+        {
+          "u": 0.964,
+          "wl": 0.595,
+          "wr": 0.578
+        },
+        {
+          "u": 1.0,
+          "wl": 0.491,
+          "wr": 0.6055
+        }
+      ],
+      "start_terminal": {
+        "kind": "round",
+        "tip_radius": 0.175,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "round",
+        "tip_radius": 0.175,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "recovery_method": "hybrid",
+        "primary_regime": "opposed_boundary",
+        "mean_boundary_weight": 0.794,
+        "regime_switch_count": 4,
+        "regime_segments": [
+          {
+            "u_start": 0.0,
+            "u_end": 0.0144,
+            "regime": "opposed_boundary",
+            "mean_boundary_weight": 0.87,
+            "mean_pos_std": 0.392,
+            "mean_width_std": 0.378
+          },
+          {
+            "u_start": 0.0144,
+            "u_end": 0.0216,
+            "regime": "transition",
+            "mean_boundary_weight": 0.4,
+            "mean_pos_std": 0.55,
+            "mean_width_std": 0.5
+          },
+          {
+            "u_start": 0.0216,
+            "u_end": 0.0576,
+            "regime": "subpixel_ridge",
+            "mean_boundary_weight": 0.198,
+            "mean_pos_std": 0.361,
+            "mean_width_std": 0.435
+          },
+          {
+            "u_start": 0.0576,
+            "u_end": 0.8201,
+            "regime": "opposed_boundary",
+            "mean_boundary_weight": 0.989,
+            "mean_pos_std": 0.265,
+            "mean_width_std": 0.271
+          },
+          {
+            "u_start": 0.8201,
+            "u_end": 1.0,
+            "regime": "subpixel_ridge",
+            "mean_boundary_weight": 0.002,
+            "mean_pos_std": 0.397,
+            "mean_width_std": 0.53
+          }
+        ],
+        "evidence_profile": [
+          {
+            "u": 0.0,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.316,
+            "width_std": 0.32
+          },
+          {
+            "u": 0.0144,
+            "regime": "transition",
+            "boundary_weight": 0.611,
+            "pos_std": 0.55,
+            "width_std": 0.5
+          },
+          {
+            "u": 0.0288,
+            "regime": "subpixel_ridge",
+            "boundary_weight": 0.0,
+            "pos_std": 0.37,
+            "width_std": 0.519
+          },
+          {
+            "u": 0.0432,
+            "regime": "subpixel_ridge",
+            "boundary_weight": 0.0,
+            "pos_std": 0.37,
+            "width_std": 0.518
+          },
+          {
+            "u": 0.0576,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.263,
+            "width_std": 0.272
+          },
+          {
+            "u": 0.0719,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.258,
+            "width_std": 0.268
+          },
+          {
+            "u": 0.0863,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.234,
+            "width_std": 0.245
+          },
+          {
+            "u": 0.1007,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.214,
+            "width_std": 0.227
+          },
+          {
+            "u": 0.1151,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.23,
+            "width_std": 0.242
+          },
+          {
+            "u": 0.1295,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.226,
+            "width_std": 0.238
+          },
+          {
+            "u": 0.1439,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.224,
+            "width_std": 0.237
+          },
+          {
+            "u": 0.1583,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.55,
+            "width_std": 0.5
+          },
+          {
+            "u": 0.1727,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.232,
+            "width_std": 0.243
+          },
+          {
+            "u": 0.1871,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.238,
+            "width_std": 0.249
+          },
+          {
+            "u": 0.2014,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.224,
+            "width_std": 0.237
+          },
+          {
+            "u": 0.2158,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.231,
+            "width_std": 0.242
+          },
+          {
+            "u": 0.2302,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.55,
+            "width_std": 0.5
+          },
+          {
+            "u": 0.2446,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.246,
+            "width_std": 0.256
+          },
+          {
+            "u": 0.259,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.231,
+            "width_std": 0.242
+          },
+          {
+            "u": 0.2734,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.245,
+            "width_std": 0.255
+          },
+          {
+            "u": 0.2878,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.238,
+            "width_std": 0.249
+          },
+          {
+            "u": 0.3022,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.212,
+            "width_std": 0.225
+          },
+          {
+            "u": 0.3165,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.226,
+            "width_std": 0.238
+          },
+          {
+            "u": 0.3309,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.232,
+            "width_std": 0.244
+          },
+          {
+            "u": 0.3453,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.227,
+            "width_std": 0.239
+          },
+          {
+            "u": 0.3597,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.55,
+            "width_std": 0.5
+          },
+          {
+            "u": 0.3741,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.248,
+            "width_std": 0.258
+          },
+          {
+            "u": 0.3885,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.211,
+            "width_std": 0.224
+          },
+          {
+            "u": 0.4029,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.233,
+            "width_std": 0.245
+          },
+          {
+            "u": 0.4173,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.226,
+            "width_std": 0.238
+          },
+          {
+            "u": 0.4317,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.229,
+            "width_std": 0.241
+          },
+          {
+            "u": 0.446,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.216,
+            "width_std": 0.229
+          },
+          {
+            "u": 0.4604,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.252,
+            "width_std": 0.261
+          },
+          {
+            "u": 0.4748,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.212,
+            "width_std": 0.225
+          },
+          {
+            "u": 0.4892,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.246,
+            "width_std": 0.256
+          },
+          {
+            "u": 0.5036,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.55,
+            "width_std": 0.5
+          },
+          {
+            "u": 0.518,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.298,
+            "width_std": 0.304
+          },
+          {
+            "u": 0.5324,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.233,
+            "width_std": 0.244
+          },
+          {
+            "u": 0.5468,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.55,
+            "width_std": 0.5
+          },
+          {
+            "u": 0.5612,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.55,
+            "width_std": 0.5
+          },
+          {
+            "u": 0.5755,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.247,
+            "width_std": 0.257
+          },
+          {
+            "u": 0.5899,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.215,
+            "width_std": 0.229
+          },
+          {
+            "u": 0.6043,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.231,
+            "width_std": 0.243
+          },
+          {
+            "u": 0.6187,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.233,
+            "width_std": 0.245
+          },
+          {
+            "u": 0.6331,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.218,
+            "width_std": 0.231
+          },
+          {
+            "u": 0.6475,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.216,
+            "width_std": 0.229
+          },
+          {
+            "u": 0.6619,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.233,
+            "width_std": 0.245
+          },
+          {
+            "u": 0.6763,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.215,
+            "width_std": 0.229
+          },
+          {
+            "u": 0.6906,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.213,
+            "width_std": 0.226
+          },
+          {
+            "u": 0.705,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.238,
+            "width_std": 0.249
+          },
+          {
+            "u": 0.7194,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.223,
+            "width_std": 0.235
+          },
+          {
+            "u": 0.7338,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.245,
+            "width_std": 0.256
+          },
+          {
+            "u": 0.7482,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.25,
+            "width_std": 0.3
+          },
+          {
+            "u": 0.7626,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.221,
+            "width_std": 0.234
+          },
+          {
+            "u": 0.777,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.236,
+            "width_std": 0.248
+          },
+          {
+            "u": 0.7914,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.226,
+            "width_std": 0.239
+          },
+          {
+            "u": 0.8058,
+            "regime": "opposed_boundary",
+            "boundary_weight": 1.0,
+            "pos_std": 0.236,
+            "width_std": 0.247
+          },
+          {
+            "u": 0.8201,
+            "regime": "subpixel_ridge",
+            "boundary_weight": 0.05,
+            "pos_std": 0.55,
+            "width_std": 0.5
+          },
+          {
+            "u": 0.8345,
+            "regime": "subpixel_ridge",
+            "boundary_weight": 0.0,
+            "pos_std": 0.4,
+            "width_std": 0.588
+          },
+          {
+            "u": 0.8489,
+            "regime": "subpixel_ridge",
+            "boundary_weight": 0.0,
+            "pos_std": 0.38,
+            "width_std": 0.542
+          },
+          {
+            "u": 0.8633,
+            "regime": "subpixel_ridge",
+            "boundary_weight": 0.0,
+            "pos_std": 0.55,
+            "width_std": 0.5
+          },
+          {
+            "u": 0.8777,
+            "regime": "subpixel_ridge",
+            "boundary_weight": 0.0,
+            "pos_std": 0.371,
+            "width_std": 0.521
+          },
+          {
+            "u": 0.8921,
+            "regime": "subpixel_ridge",
+            "boundary_weight": 0.0,
+            "pos_std": 0.369,
+            "width_std": 0.516
+          },
+          {
+            "u": 0.9065,
+            "regime": "subpixel_ridge",
+            "boundary_weight": 0.0,
+            "pos_std": 0.356,
+            "width_std": 0.486
+          },
+          {
+            "u": 0.9209,
+            "regime": "subpixel_ridge",
+            "boundary_weight": 0.0,
+            "pos_std": 0.389,
+            "width_std": 0.563
+          },
+          {
+            "u": 0.9353,
+            "regime": "subpixel_ridge",
+            "boundary_weight": 0.0,
+            "pos_std": 0.376,
+            "width_std": 0.532
+          },
+          {
+            "u": 0.9496,
+            "regime": "subpixel_ridge",
+            "boundary_weight": 0.0,
+            "pos_std": 0.373,
+            "width_std": 0.525
+          },
+          {
+            "u": 0.964,
+            "regime": "subpixel_ridge",
+            "boundary_weight": 0.0,
+            "pos_std": 0.373,
+            "width_std": 0.525
+          },
+          {
+            "u": 0.9784,
+            "regime": "subpixel_ridge",
+            "boundary_weight": 0.0,
+            "pos_std": 0.375,
+            "width_std": 0.53
+          },
+          {
+            "u": 0.9928,
+            "regime": "subpixel_ridge",
+            "boundary_weight": 0.0,
+            "pos_std": 0.37,
+            "width_std": 0.519
+          },
+          {
+            "u": 1.0,
+            "regime": "subpixel_ridge",
+            "boundary_weight": 0.0,
+            "pos_std": 0.401,
+            "width_std": 0.591
+          }
+        ],
+        "mean_pos_std_px": 0.287,
+        "mean_width_std_px": 0.32,
+        "span_ids": [
+          "r0134",
+          "ridge_012",
+          "r0001",
+          "r0003",
+          "r0004",
+          "r0023",
+          "r0025",
+          "r0027",
+          "r0031",
+          "ridge_018",
+          "ridge_004"
+        ],
+        "crossing_ids": [
+          "x000",
+          "x002",
+          "x003",
+          "x009",
+          "x010",
+          "x011",
+          "x039"
+        ],
+        "inferred_bridge_count": 8,
+        "cusp_count": 2,
+        "mean_confidence": 0.516,
+        "arc_length_px": 599.97,
+        "left_contour": [
+          [
+            330.57,
+            463.28
+          ],
+          [
+            330.34,
+            466.33
+          ],
+          [
+            330.93,
+            469.57
+          ],
+          [
+            318.05,
+            489.84
+          ],
+          [
+            316.26,
+            487.67
+          ],
+          [
+            314.64,
+            485.28
+          ],
+          [
+            312.41,
+            482.03
+          ],
+          [
+            310.74,
+            479.63
+          ],
+          [
+            308.85,
+            477.4
+          ],
+          [
+            307.91,
+            475.66
+          ],
+          [
+            306.22,
+            473.25
+          ],
+          [
+            304.46,
+            470.94
+          ],
+          [
+            302.63,
+            467.47
+          ],
+          [
+            301.17,
+            464.88
+          ],
+          [
+            300.19,
+            463.17
+          ],
+          [
+            298.64,
+            460.64
+          ],
+          [
+            296.76,
+            457.17
+          ],
+          [
+            295.3,
+            454.57
+          ],
+          [
+            294.28,
+            452.87
+          ],
+          [
+            292.72,
+            450.32
+          ],
+          [
+            290.83,
+            446.85
+          ],
+          [
+            290.06,
+            445.02
+          ],
+          [
+            288.61,
+            442.42
+          ],
+          [
+            286.82,
+            438.87
+          ],
+          [
+            284.02,
+            438.78
+          ],
+          [
+            283.12,
+            437.21
+          ],
+          [
+            284.3,
+            434.41
+          ],
+          [
+            283.24,
+            431.61
+          ],
+          [
+            282.17,
+            428.81
+          ],
+          [
+            280.69,
+            426.21
+          ],
+          [
+            279.11,
+            422.57
+          ],
+          [
+            278.22,
+            420.8
+          ],
+          [
+            277.1,
+            418.03
+          ],
+          [
+            276.25,
+            416.23
+          ],
+          [
+            274.47,
+            412.68
+          ],
+          [
+            273.52,
+            409.84
+          ],
+          [
+            272.18,
+            407.18
+          ],
+          [
+            270.63,
+            403.57
+          ],
+          [
+            270.3,
+            402.63
+          ],
+          [
+            266.29,
+            401.29
+          ],
+          [
+            265.51,
+            399.42
+          ],
+          [
+            268.08,
+            396.12
+          ],
+          [
+            266.45,
+            392.51
+          ],
+          [
+            265.55,
+            389.66
+          ],
+          [
+            264.56,
+            387.92
+          ],
+          [
+            262.9,
+            383.33
+          ],
+          [
+            262.44,
+            382.44
+          ],
+          [
+            262.13,
+            380.47
+          ],
+          [
+            260.56,
+            376.82
+          ],
+          [
+            259.33,
+            373.03
+          ],
+          [
+            258.54,
+            371.19
+          ],
+          [
+            257.33,
+            367.39
+          ],
+          [
+            256.42,
+            365.62
+          ],
+          [
+            255.34,
+            361.79
+          ],
+          [
+            254.44,
+            360.01
+          ],
+          [
+            253.33,
+            356.19
+          ],
+          [
+            252.46,
+            354.4
+          ],
+          [
+            250.7,
+            349.75
+          ],
+          [
+            250.37,
+            348.81
+          ],
+          [
+            248.87,
+            345.16
+          ],
+          [
+            248.18,
+            343.3
+          ],
+          [
+            246.66,
+            339.62
+          ],
+          [
+            246.36,
+            338.68
+          ],
+          [
+            244.75,
+            333.97
+          ],
+          [
+            244.07,
+            332.09
+          ],
+          [
+            243.84,
+            331.13
+          ],
+          [
+            237.77,
+            328.92
+          ],
+          [
+            236.6,
+            326.22
+          ],
+          [
+            239.22,
+            319.67
+          ],
+          [
+            238.64,
+            318.85
+          ],
+          [
+            238.09,
+            316.94
+          ],
+          [
+            236.42,
+            313.35
+          ],
+          [
+            234.93,
+            309.73
+          ],
+          [
+            234.41,
+            308.89
+          ],
+          [
+            232.88,
+            305.23
+          ],
+          [
+            231.19,
+            301.64
+          ],
+          [
+            230.72,
+            300.76
+          ],
+          [
+            228.85,
+            296.19
+          ],
+          [
+            228.05,
+            294.38
+          ],
+          [
+            226.67,
+            291.73
+          ],
+          [
+            225.13,
+            288.08
+          ],
+          [
+            224.59,
+            287.24
+          ],
+          [
+            222.74,
+            282.63
+          ],
+          [
+            222.31,
+            281.73
+          ],
+          [
+            220.61,
+            278.16
+          ],
+          [
+            220.22,
+            277.25
+          ],
+          [
+            218.39,
+            272.84
+          ],
+          [
+            216.84,
+            269.22
+          ],
+          [
+            216.41,
+            268.32
+          ],
+          [
+            214.64,
+            264.8
+          ],
+          [
+            213.01,
+            261.18
+          ],
+          [
+            212.18,
+            259.37
+          ],
+          [
+            210.66,
+            256.81
+          ],
+          [
+            210.33,
+            255.88
+          ],
+          [
+            204.04,
+            252.72
+          ],
+          [
+            202.1,
+            248.91
+          ],
+          [
+            204.34,
+            244.84
+          ],
+          [
+            203.06,
+            242.14
+          ],
+          [
+            201.99,
+            240.46
+          ],
+          [
+            200.65,
+            236.72
+          ],
+          [
+            199.32,
+            234.04
+          ],
+          [
+            198.4,
+            232.27
+          ],
+          [
+            196.66,
+            228.74
+          ],
+          [
+            195.79,
+            226.96
+          ],
+          [
+            190.61,
+            223.37
+          ],
+          [
+            187.4,
+            217.61
+          ],
+          [
+            186.39,
+            210.54
+          ],
+          [
+            186.39,
+            210.54
+          ],
+          [
+            184.91,
+            207.95
+          ],
+          [
+            184.1,
+            206.15
+          ],
+          [
+            182.79,
+            203.47
+          ],
+          [
+            180.16,
+            199.29
+          ],
+          [
+            179.06,
+            197.64
+          ],
+          [
+            177.36,
+            195.17
+          ],
+          [
+            175.89,
+            192.58
+          ],
+          [
+            174.37,
+            190.0
+          ],
+          [
+            172.9,
+            187.41
+          ],
+          [
+            171.45,
+            184.8
+          ],
+          [
+            169.9,
+            182.26
+          ],
+          [
+            168.25,
+            179.78
+          ],
+          [
+            166.8,
+            177.16
+          ],
+          [
+            165.24,
+            174.62
+          ],
+          [
+            163.75,
+            172.06
+          ],
+          [
+            162.09,
+            169.61
+          ],
+          [
+            160.43,
+            167.13
+          ],
+          [
+            158.99,
+            164.53
+          ],
+          [
+            157.64,
+            161.88
+          ],
+          [
+            156.02,
+            159.39
+          ],
+          [
+            154.31,
+            156.97
+          ],
+          [
+            152.67,
+            154.48
+          ],
+          [
+            150.36,
+            151.35
+          ],
+          [
+            149.59,
+            149.51
+          ],
+          [
+            147.88,
+            147.06
+          ],
+          [
+            146.2,
+            144.62
+          ],
+          [
+            144.39,
+            142.27
+          ],
+          [
+            142.78,
+            139.83
+          ],
+          [
+            140.94,
+            137.54
+          ],
+          [
+            138.65,
+            134.33
+          ],
+          [
+            136.81,
+            132.05
+          ],
+          [
+            134.9,
+            129.91
+          ],
+          [
+            133.06,
+            127.79
+          ],
+          [
+            131.31,
+            125.57
+          ],
+          [
+            129.99,
+            124.14
+          ],
+          [
+            130.7,
+            123.33
+          ],
+          [
+            133.07,
+            125.14
+          ],
+          [
+            135.34,
+            127.09
+          ],
+          [
+            137.38,
+            129.27
+          ],
+          [
+            139.63,
+            131.2
+          ],
+          [
+            141.54,
+            133.5
+          ],
+          [
+            143.55,
+            135.72
+          ],
+          [
+            145.59,
+            137.92
+          ],
+          [
+            147.54,
+            140.19
+          ],
+          [
+            149.58,
+            142.35
+          ],
+          [
+            151.57,
+            144.5
+          ],
+          [
+            153.56,
+            146.61
+          ],
+          [
+            155.77,
+            148.46
+          ],
+          [
+            157.47,
+            149.16
+          ]
+        ],
+        "right_contour": [
+          [
+            331.92,
+            463.48
+          ],
+          [
+            331.88,
+            466.54
+          ],
+          [
+            330.93,
+            469.57
+          ],
+          [
+            316.11,
+            490.65
+          ],
+          [
+            314.43,
+            488.28
+          ],
+          [
+            312.51,
+            486.09
+          ],
+          [
+            310.72,
+            483.79
+          ],
+          [
+            308.99,
+            481.39
+          ],
+          [
+            307.49,
+            478.82
+          ],
+          [
+            305.72,
+            476.52
+          ],
+          [
+            303.89,
+            474.23
+          ],
+          [
+            302.2,
+            471.83
+          ],
+          [
+            300.42,
+            469.49
+          ],
+          [
+            298.96,
+            466.9
+          ],
+          [
+            297.52,
+            464.32
+          ],
+          [
+            295.82,
+            461.89
+          ],
+          [
+            294.1,
+            459.52
+          ],
+          [
+            292.57,
+            456.98
+          ],
+          [
+            290.99,
+            454.44
+          ],
+          [
+            289.48,
+            451.87
+          ],
+          [
+            287.88,
+            449.33
+          ],
+          [
+            286.3,
+            446.81
+          ],
+          [
+            284.82,
+            444.24
+          ],
+          [
+            283.06,
+            441.93
+          ],
+          [
+            284.02,
+            438.78
+          ],
+          [
+            283.12,
+            437.21
+          ],
+          [
+            279.9,
+            436.3
+          ],
+          [
+            278.34,
+            433.79
+          ],
+          [
+            277.13,
+            431.08
+          ],
+          [
+            275.72,
+            428.47
+          ],
+          [
+            274.13,
+            425.96
+          ],
+          [
+            272.89,
+            423.25
+          ],
+          [
+            271.78,
+            420.49
+          ],
+          [
+            270.36,
+            417.87
+          ],
+          [
+            269.4,
+            415.04
+          ],
+          [
+            268.07,
+            412.36
+          ],
+          [
+            266.76,
+            409.71
+          ],
+          [
+            265.3,
+            407.1
+          ],
+          [
+            263.85,
+            404.51
+          ],
+          [
+            266.29,
+            401.29
+          ],
+          [
+            265.51,
+            399.42
+          ],
+          [
+            261.25,
+            398.26
+          ],
+          [
+            259.8,
+            395.72
+          ],
+          [
+            258.46,
+            393.06
+          ],
+          [
+            257.47,
+            390.24
+          ],
+          [
+            256.02,
+            387.62
+          ],
+          [
+            254.56,
+            385.03
+          ],
+          [
+            253.56,
+            382.23
+          ],
+          [
+            252.34,
+            379.49
+          ],
+          [
+            251.53,
+            376.61
+          ],
+          [
+            250.34,
+            373.86
+          ],
+          [
+            249.6,
+            370.96
+          ],
+          [
+            248.32,
+            368.25
+          ],
+          [
+            247.37,
+            365.42
+          ],
+          [
+            246.04,
+            362.74
+          ],
+          [
+            245.22,
+            359.86
+          ],
+          [
+            244.03,
+            357.11
+          ],
+          [
+            242.98,
+            354.32
+          ],
+          [
+            241.65,
+            351.66
+          ],
+          [
+            240.7,
+            348.82
+          ],
+          [
+            239.84,
+            345.97
+          ],
+          [
+            238.74,
+            343.22
+          ],
+          [
+            237.73,
+            340.42
+          ],
+          [
+            236.7,
+            337.64
+          ],
+          [
+            235.36,
+            334.96
+          ],
+          [
+            233.95,
+            332.32
+          ],
+          [
+            237.77,
+            328.92
+          ],
+          [
+            236.6,
+            326.22
+          ],
+          [
+            230.58,
+            325.79
+          ],
+          [
+            229.4,
+            323.12
+          ],
+          [
+            228.33,
+            320.33
+          ],
+          [
+            227.48,
+            317.49
+          ],
+          [
+            226.18,
+            314.79
+          ],
+          [
+            225.23,
+            311.97
+          ],
+          [
+            223.94,
+            309.27
+          ],
+          [
+            222.74,
+            306.54
+          ],
+          [
+            221.68,
+            303.75
+          ],
+          [
+            220.51,
+            301.0
+          ],
+          [
+            219.2,
+            298.31
+          ],
+          [
+            217.74,
+            295.7
+          ],
+          [
+            216.41,
+            293.02
+          ],
+          [
+            215.66,
+            290.13
+          ],
+          [
+            214.15,
+            287.55
+          ],
+          [
+            213.06,
+            284.77
+          ],
+          [
+            211.7,
+            282.12
+          ],
+          [
+            210.13,
+            279.58
+          ],
+          [
+            209.3,
+            276.71
+          ],
+          [
+            208.28,
+            273.89
+          ],
+          [
+            207.81,
+            270.94
+          ],
+          [
+            206.44,
+            268.32
+          ],
+          [
+            205.37,
+            265.54
+          ],
+          [
+            203.94,
+            262.92
+          ],
+          [
+            202.78,
+            260.18
+          ],
+          [
+            201.87,
+            257.37
+          ],
+          [
+            204.04,
+            252.72
+          ],
+          [
+            202.1,
+            248.91
+          ],
+          [
+            197.92,
+            248.32
+          ],
+          [
+            196.86,
+            245.54
+          ],
+          [
+            195.88,
+            242.71
+          ],
+          [
+            194.82,
+            239.91
+          ],
+          [
+            193.72,
+            237.13
+          ],
+          [
+            192.29,
+            234.51
+          ],
+          [
+            191.35,
+            231.67
+          ],
+          [
+            189.89,
+            229.06
+          ],
+          [
+            190.61,
+            223.37
+          ],
+          [
+            187.4,
+            217.61
+          ],
+          [
+            183.46,
+            215.62
+          ],
+          [
+            181.91,
+            213.07
+          ],
+          [
+            180.71,
+            210.34
+          ],
+          [
+            179.56,
+            207.63
+          ],
+          [
+            177.94,
+            205.15
+          ],
+          [
+            176.49,
+            202.56
+          ],
+          [
+            175.26,
+            199.84
+          ],
+          [
+            173.75,
+            197.26
+          ],
+          [
+            172.22,
+            194.7
+          ],
+          [
+            170.93,
+            192.0
+          ],
+          [
+            169.7,
+            189.3
+          ],
+          [
+            168.01,
+            186.89
+          ],
+          [
+            166.63,
+            184.27
+          ],
+          [
+            165.31,
+            181.61
+          ],
+          [
+            163.73,
+            179.08
+          ],
+          [
+            162.26,
+            176.5
+          ],
+          [
+            160.79,
+            173.92
+          ],
+          [
+            159.4,
+            171.3
+          ],
+          [
+            157.72,
+            168.86
+          ],
+          [
+            156.08,
+            166.37
+          ],
+          [
+            154.6,
+            163.8
+          ],
+          [
+            153.09,
+            161.23
+          ],
+          [
+            151.57,
+            158.67
+          ],
+          [
+            149.92,
+            156.19
+          ],
+          [
+            148.29,
+            153.71
+          ],
+          [
+            146.69,
+            151.2
+          ],
+          [
+            145.39,
+            148.52
+          ],
+          [
+            143.71,
+            146.14
+          ],
+          [
+            142.0,
+            143.71
+          ],
+          [
+            140.29,
+            141.34
+          ],
+          [
+            138.65,
+            138.87
+          ],
+          [
+            137.03,
+            136.37
+          ],
+          [
+            135.32,
+            133.95
+          ],
+          [
+            133.56,
+            131.55
+          ],
+          [
+            131.73,
+            129.22
+          ],
+          [
+            130.04,
+            126.89
+          ],
+          [
+            128.34,
+            124.56
+          ],
+          [
+            132.91,
+            121.03
+          ],
+          [
+            135.09,
+            123.07
+          ],
+          [
+            137.05,
+            125.34
+          ],
+          [
+            139.05,
+            127.52
+          ],
+          [
+            141.07,
+            129.66
+          ],
+          [
+            143.07,
+            131.78
+          ],
+          [
+            145.07,
+            133.86
+          ],
+          [
+            147.07,
+            135.94
+          ],
+          [
+            149.16,
+            137.88
+          ],
+          [
+            151.32,
+            139.87
+          ],
+          [
+            153.41,
+            141.96
+          ],
+          [
+            155.4,
+            144.16
+          ],
+          [
+            157.06,
+            146.6
+          ],
+          [
+            157.47,
+            149.16
+          ]
+        ],
+        "direction_ambiguous": false,
+        "direction_asymmetry_score": 0.1178,
+        "length_px": 296.886,
+        "asymmetry_abs_mean": 0.1248
+      }
+    }
+  ],
+  "rules": [],
+  "crossings": [
+    {
+      "id": "x000",
+      "center": [
+        141.925,
+        219.25
+      ],
+      "radius": 2.415,
+      "kind": "X_crossing",
+      "arms": [
+        {
+          "arm_id": "r0001:end",
+          "fragment_id": "r0001",
+          "end": "end",
+          "entry_point": [
+            142.47,
+            220.2
+          ],
+          "tangent_deg": 61.13,
+          "curvature": 0.0049,
+          "width_px": 1.8125,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0002:start",
+          "fragment_id": "r0002",
+          "end": "start",
+          "entry_point": [
+            140.695,
+            220.375
+          ],
+          "tangent_deg": 139.7,
+          "curvature": -0.0915,
+          "width_px": 0.9725,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0003:start",
+          "fragment_id": "r0003",
+          "end": "start",
+          "entry_point": [
+            141.405,
+            218.32
+          ],
+          "tangent_deg": -117.89,
+          "curvature": -0.00674,
+          "width_px": 2.839,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0043:end",
+          "fragment_id": "r0043",
+          "end": "end",
+          "entry_point": [
+            143.12,
+            218.11
+          ],
+          "tangent_deg": -48.15,
+          "curvature": 0.06022,
+          "width_px": 0.933,
+          "width_slope": 0.0
+        }
+      ],
+      "hypotheses": [
+        {
+          "label": "pass_through",
+          "pairs": [
+            [
+              "r0001:end",
+              "r0003:start"
+            ],
+            [
+              "r0002:start",
+              "r0043:end"
+            ]
+          ],
+          "unpaired": [],
+          "total_cost": 0.5566,
+          "tangent_cost": 0.0496,
+          "collinearity_cost": 0.0527,
+          "curvature_cost": 0.0265,
+          "width_cost": 0.4279,
+          "probability": 0.9968
+        },
+        {
+          "label": "partial_match_1",
+          "pairs": [
+            [
+              "r0002:start",
+              "r0043:end"
+            ]
+          ],
+          "unpaired": [
+            "r0001:end",
+            "r0003:start"
+          ],
+          "total_cost": 6.5268,
+          "tangent_cost": 0.0488,
+          "collinearity_cost": 0.0487,
+          "curvature_cost": 0.0264,
+          "width_cost": 0.0029,
+          "probability": 0.0019
+        },
+        {
+          "label": "partial_match_2",
+          "pairs": [
+            [
+              "r0001:end",
+              "r0003:start"
+            ]
+          ],
+          "unpaired": [
+            "r0002:start",
+            "r0043:end"
+          ],
+          "total_cost": 6.8298,
+          "tangent_cost": 0.0008,
+          "collinearity_cost": 0.004,
+          "curvature_cost": 0.0001,
+          "width_cost": 0.425,
+          "probability": 0.0014
+        },
+        {
+          "label": "all_terminate",
+          "pairs": [],
+          "unpaired": [
+            "r0001:end",
+            "r0002:start",
+            "r0003:start",
+            "r0043:end"
+          ],
+          "total_cost": 12.8,
+          "tangent_cost": 0.0,
+          "collinearity_cost": 0.0,
+          "curvature_cost": 0.0,
+          "width_cost": 0.0,
+          "probability": 0.0
+        }
+      ],
+      "selected_hypothesis": 0,
+      "entropy": 0.0148,
+      "ambiguous": false,
+      "stroke_ids": [
+        "s000",
+        "s032"
+      ]
+    },
+    {
+      "id": "x002",
+      "center": [
+        129.12,
+        202.43
+      ],
+      "radius": 7.28,
+      "kind": "grazing_contact",
+      "arms": [
+        {
+          "arm_id": "r0003:end",
+          "fragment_id": "r0003",
+          "end": "end",
+          "entry_point": [
+            133.43,
+            201.3
+          ],
+          "tangent_deg": 65.48,
+          "curvature": 0.00012,
+          "width_px": 2.944,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0004:start",
+          "fragment_id": "r0004",
+          "end": "start",
+          "entry_point": [
+            132.465,
+            199.06
+          ],
+          "tangent_deg": -115.05,
+          "curvature": -0.00838,
+          "width_px": 3.992,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0007:end",
+          "fragment_id": "r0007",
+          "end": "end",
+          "entry_point": [
+            123.715,
+            204.16
+          ],
+          "tangent_deg": 146.02,
+          "curvature": 0.0388,
+          "width_px": 1.556,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0008:start",
+          "fragment_id": "r0008",
+          "end": "start",
+          "entry_point": [
+            123.855,
+            202.845
+          ],
+          "tangent_deg": -106.84,
+          "curvature": 0.00582,
+          "width_px": 1.7155,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0013:end",
+          "fragment_id": "r0013",
+          "end": "end",
+          "entry_point": [
+            126.205,
+            207.525
+          ],
+          "tangent_deg": 71.81,
+          "curvature": 0.04622,
+          "width_px": 1.2835,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0043:start",
+          "fragment_id": "r0043",
+          "end": "start",
+          "entry_point": [
+            135.04,
+            199.675
+          ],
+          "tangent_deg": -6.42,
+          "curvature": -0.0641,
+          "width_px": 1.087,
+          "width_slope": 0.0
+        }
+      ],
+      "hypotheses": [
+        {
+          "label": "pass_through",
+          "pairs": [
+            [
+              "r0003:end",
+              "r0004:start"
+            ],
+            [
+              "r0007:end",
+              "r0043:start"
+            ],
+            [
+              "r0008:start",
+              "r0013:end"
+            ]
+          ],
+          "unpaired": [],
+          "total_cost": 1.8517,
+          "tangent_cost": 0.6032,
+          "collinearity_cost": 0.5097,
+          "curvature_cost": 0.127,
+          "width_cost": 0.6118,
+          "probability": 0.9926
+        },
+        {
+          "label": "partial_match_1",
+          "pairs": [
+            [
+              "r0003:end",
+              "r0004:start"
+            ],
+            [
+              "r0008:start",
+              "r0013:end"
+            ]
+          ],
+          "unpaired": [
+            "r0007:end",
+            "r0043:start"
+          ],
+          "total_cost": 7.1239,
+          "tangent_cost": 0.0017,
+          "collinearity_cost": 0.2773,
+          "curvature_cost": 0.0748,
+          "width_cost": 0.3702,
+          "probability": 0.0039
+        },
+        {
+          "label": "partial_match_2",
+          "pairs": [
+            [
+              "r0003:end",
+              "r0004:start"
+            ],
+            [
+              "r0007:end",
+              "r0043:start"
+            ]
+          ],
+          "unpaired": [
+            "r0008:start",
+            "r0013:end"
+          ],
+          "total_cost": 7.745,
+          "tangent_cost": 0.6018,
+          "collinearity_cost": 0.2406,
+          "curvature_cost": 0.054,
+          "width_cost": 0.4485,
+          "probability": 0.002
+        },
+        {
+          "label": "partial_match_3",
+          "pairs": [
+            [
+              "r0007:end",
+              "r0043:start"
+            ],
+            [
+              "r0008:start",
+              "r0013:end"
+            ]
+          ],
+          "unpaired": [
+            "r0003:end",
+            "r0004:start"
+          ],
+          "total_cost": 8.0344,
+          "tangent_cost": 0.603,
+          "collinearity_cost": 0.5015,
+          "curvature_cost": 0.1251,
+          "width_cost": 0.4048,
+          "probability": 0.0015
+        }
+      ],
+      "selected_hypothesis": 0,
+      "entropy": 0.0286,
+      "ambiguous": false,
+      "stroke_ids": [
+        "s000",
+        "s001",
+        "s032"
+      ]
+    },
+    {
+      "id": "x003",
+      "center": [
+        118.885,
+        164.27
+      ],
+      "radius": 3.8,
+      "kind": "X_crossing",
+      "arms": [
+        {
+          "arm_id": "r0004:end",
+          "fragment_id": "r0004",
+          "end": "end",
+          "entry_point": [
+            119.45,
+            165.86
+          ],
+          "tangent_deg": 70.47,
+          "curvature": 0.0037,
+          "width_px": 4.4265,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0005:start",
+          "fragment_id": "r0005",
+          "end": "start",
+          "entry_point": [
+            116.07,
+            164.66
+          ],
+          "tangent_deg": 164.36,
+          "curvature": 0.02504,
+          "width_px": 1.45,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0023:start",
+          "fragment_id": "r0023",
+          "end": "start",
+          "entry_point": [
+            118.1,
+            162.625
+          ],
+          "tangent_deg": -111.38,
+          "curvature": 0.00392,
+          "width_px": 4.928,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0039:start",
+          "fragment_id": "r0039",
+          "end": "start",
+          "entry_point": [
+            121.915,
+            163.925
+          ],
+          "tangent_deg": -7.04,
+          "curvature": -0.04706,
+          "width_px": 1.7505,
+          "width_slope": 0.0
+        }
+      ],
+      "hypotheses": [
+        {
+          "label": "pass_through",
+          "pairs": [
+            [
+              "r0004:end",
+              "r0023:start"
+            ],
+            [
+              "r0005:start",
+              "r0039:start"
+            ]
+          ],
+          "unpaired": [],
+          "total_cost": 0.2445,
+          "tangent_cost": 0.0613,
+          "collinearity_cost": 0.072,
+          "curvature_cost": 0.0146,
+          "width_cost": 0.0966,
+          "probability": 0.9973
+        },
+        {
+          "label": "partial_match_1",
+          "pairs": [
+            [
+              "r0004:end",
+              "r0023:start"
+            ]
+          ],
+          "unpaired": [
+            "r0005:start",
+            "r0039:start"
+          ],
+          "total_cost": 6.4477,
+          "tangent_cost": 0.0027,
+          "collinearity_cost": 0.0169,
+          "curvature_cost": 0.0016,
+          "width_cost": 0.0265,
+          "probability": 0.0015
+        },
+        {
+          "label": "partial_match_2",
+          "pairs": [
+            [
+              "r0005:start",
+              "r0039:start"
+            ]
+          ],
+          "unpaired": [
+            "r0004:end",
+            "r0023:start"
+          ],
+          "total_cost": 6.5968,
+          "tangent_cost": 0.0586,
+          "collinearity_cost": 0.0551,
+          "curvature_cost": 0.0131,
+          "width_cost": 0.0701,
+          "probability": 0.0012
+        },
+        {
+          "label": "all_terminate",
+          "pairs": [],
+          "unpaired": [
+            "r0004:end",
+            "r0005:start",
+            "r0023:start",
+            "r0039:start"
+          ],
+          "total_cost": 12.8,
+          "tangent_cost": 0.0,
+          "collinearity_cost": 0.0,
+          "curvature_cost": 0.0,
+          "width_cost": 0.0,
+          "probability": 0.0
+        }
+      ],
+      "selected_hypothesis": 0,
+      "entropy": 0.0148,
+      "ambiguous": false,
+      "stroke_ids": [
+        "s004",
+        "s032"
+      ]
+    },
+    {
+      "id": "x004",
+      "center": [
+        100.395,
+        173.025
+      ],
+      "radius": 4.545,
+      "kind": "X_crossing",
+      "arms": [
+        {
+          "arm_id": "r0005:end",
+          "fragment_id": "r0005",
+          "end": "end",
+          "entry_point": [
+            102.855,
+            170.68
+          ],
+          "tangent_deg": -33.33,
+          "curvature": -0.02428,
+          "width_px": 1.45,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0006:start",
+          "fragment_id": "r0006",
+          "end": "start",
+          "entry_point": [
+            101.285,
+            175.09
+          ],
+          "tangent_deg": 67.75,
+          "curvature": -0.00428,
+          "width_px": 4.3555,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0019:start",
+          "fragment_id": "r0019",
+          "end": "start",
+          "entry_point": [
+            97.91,
+            175.89
+          ],
+          "tangent_deg": 122.19,
+          "curvature": 0.0251,
+          "width_px": 1.062,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0020:start",
+          "fragment_id": "r0020",
+          "end": "start",
+          "entry_point": [
+            99.525,
+            170.43
+          ],
+          "tangent_deg": -109.97,
+          "curvature": 0.00146,
+          "width_px": 5.515,
+          "width_slope": 0.0
+        }
+      ],
+      "hypotheses": [
+        {
+          "label": "pass_through",
+          "pairs": [
+            [
+              "r0005:end",
+              "r0019:start"
+            ],
+            [
+              "r0006:start",
+              "r0020:start"
+            ]
+          ],
+          "unpaired": [],
+          "total_cost": 0.8647,
+          "tangent_cost": 0.4788,
+          "collinearity_cost": 0.0776,
+          "curvature_cost": 0.0002,
+          "width_cost": 0.308,
+          "probability": 0.9961
+        },
+        {
+          "label": "partial_match_1",
+          "pairs": [
+            [
+              "r0006:start",
+              "r0020:start"
+            ]
+          ],
+          "unpaired": [
+            "r0005:end",
+            "r0019:start"
+          ],
+          "total_cost": 6.5382,
+          "tangent_cost": 0.0041,
+          "collinearity_cost": 0.0053,
+          "curvature_cost": 0.0002,
+          "width_cost": 0.1286,
+          "probability": 0.0025
+        },
+        {
+          "label": "partial_match_2",
+          "pairs": [
+            [
+              "r0005:end",
+              "r0019:start"
+            ]
+          ],
+          "unpaired": [
+            "r0006:start",
+            "r0020:start"
+          ],
+          "total_cost": 7.1265,
+          "tangent_cost": 0.4747,
+          "collinearity_cost": 0.0723,
+          "curvature_cost": 0.0,
+          "width_cost": 0.1795,
+          "probability": 0.0014
+        },
+        {
+          "label": "all_terminate",
+          "pairs": [],
+          "unpaired": [
+            "r0005:end",
+            "r0006:start",
+            "r0019:start",
+            "r0020:start"
+          ],
+          "total_cost": 12.8,
+          "tangent_cost": 0.0,
+          "collinearity_cost": 0.0,
+          "curvature_cost": 0.0,
+          "width_cost": 0.0,
+          "probability": 0.0
+        }
+      ],
+      "selected_hypothesis": 0,
+      "entropy": 0.0203,
+      "ambiguous": false,
+      "stroke_ids": [
+        "s003",
+        "s004"
+      ]
+    },
+    {
+      "id": "x005",
+      "center": [
+        116.725,
+        211.215
+      ],
+      "radius": 4.2,
+      "kind": "T_junction",
+      "arms": [
+        {
+          "arm_id": "r0006:end",
+          "fragment_id": "r0006",
+          "end": "end",
+          "entry_point": [
+            115.21,
+            209.775
+          ],
+          "tangent_deg": -113.94,
+          "curvature": -0.00076,
+          "width_px": 3.609,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0007:start",
+          "fragment_id": "r0007",
+          "end": "start",
+          "entry_point": [
+            117.58,
+            209.27
+          ],
+          "tangent_deg": -45.86,
+          "curvature": -0.0369,
+          "width_px": 1.556,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0010:start",
+          "fragment_id": "r0010",
+          "end": "start",
+          "entry_point": [
+            117.375,
+            214.6
+          ],
+          "tangent_deg": 66.12,
+          "curvature": 0.01074,
+          "width_px": 2.937,
+          "width_slope": 0.0
+        }
+      ],
+      "hypotheses": [
+        {
+          "label": "t_abutment",
+          "pairs": [
+            [
+              "r0006:end",
+              "r0010:start"
+            ]
+          ],
+          "unpaired": [
+            "r0007:start"
+          ],
+          "total_cost": 3.2975,
+          "tangent_cost": 0.0,
+          "collinearity_cost": 0.0007,
+          "curvature_cost": 0.0027,
+          "width_cost": 0.0941,
+          "probability": 0.9943
+        },
+        {
+          "label": "t_abutment",
+          "pairs": [
+            [
+              "r0007:start",
+              "r0010:start"
+            ]
+          ],
+          "unpaired": [
+            "r0006:end"
+          ],
+          "total_cost": 8.4497,
+          "tangent_cost": 3.6647,
+          "collinearity_cost": 0.725,
+          "curvature_cost": 0.0184,
+          "width_cost": 0.8416,
+          "probability": 0.0044
+        },
+        {
+          "label": "all_terminate",
+          "pairs": [],
+          "unpaired": [
+            "r0006:end",
+            "r0007:start",
+            "r0010:start"
+          ],
+          "total_cost": 9.6,
+          "tangent_cost": 0.0,
+          "collinearity_cost": 0.0,
+          "curvature_cost": 0.0,
+          "width_cost": 0.0,
+          "probability": 0.0013
+        }
+      ],
+      "selected_hypothesis": 0,
+      "entropy": 0.0347,
+      "ambiguous": false,
+      "stroke_ids": [
+        "s003"
+      ]
+    },
+    {
+      "id": "x006",
+      "center": [
+        123.07,
+        225.94
+      ],
+      "radius": 3.01,
+      "kind": "X_crossing",
+      "arms": [
+        {
+          "arm_id": "r0010:end",
+          "fragment_id": "r0010",
+          "end": "end",
+          "entry_point": [
+            122.24,
+            224.305
+          ],
+          "tangent_deg": -119.84,
+          "curvature": -0.01244,
+          "width_px": 3.037,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0011:start",
+          "fragment_id": "r0011",
+          "end": "start",
+          "entry_point": [
+            125.23,
+            225.955
+          ],
+          "tangent_deg": 0.85,
+          "curvature": 0.05946,
+          "width_px": 1.22,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0017:start",
+          "fragment_id": "r0017",
+          "end": "start",
+          "entry_point": [
+            123.99,
+            227.785
+          ],
+          "tangent_deg": 62.32,
+          "curvature": 0.00702,
+          "width_px": 2.0465,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0018:start",
+          "fragment_id": "r0018",
+          "end": "start",
+          "entry_point": [
+            120.82,
+            225.71
+          ],
+          "tangent_deg": -177.48,
+          "curvature": -0.04938,
+          "width_px": 0.9415,
+          "width_slope": 0.0
+        }
+      ],
+      "hypotheses": [
+        {
+          "label": "pass_through",
+          "pairs": [
+            [
+              "r0010:end",
+              "r0017:start"
+            ],
+            [
+              "r0011:start",
+              "r0018:start"
+            ]
+          ],
+          "unpaired": [],
+          "total_cost": 0.4838,
+          "tangent_cost": 0.0059,
+          "collinearity_cost": 0.0217,
+          "curvature_cost": 0.0035,
+          "width_cost": 0.4527,
+          "probability": 0.9968
+        },
+        {
+          "label": "partial_match_1",
+          "pairs": [
+            [
+              "r0011:start",
+              "r0018:start"
+            ]
+          ],
+          "unpaired": [
+            "r0010:end",
+            "r0017:start"
+          ],
+          "total_cost": 6.532,
+          "tangent_cost": 0.0022,
+          "collinearity_cost": 0.008,
+          "curvature_cost": 0.0027,
+          "width_cost": 0.119,
+          "probability": 0.0017
+        },
+        {
+          "label": "partial_match_2",
+          "pairs": [
+            [
+              "r0010:end",
+              "r0017:start"
+            ]
+          ],
+          "unpaired": [
+            "r0011:start",
+            "r0018:start"
+          ],
+          "total_cost": 6.7518,
+          "tangent_cost": 0.0037,
+          "collinearity_cost": 0.0136,
+          "curvature_cost": 0.0008,
+          "width_cost": 0.3337,
+          "probability": 0.0014
+        },
+        {
+          "label": "alt_crossing_3",
+          "pairs": [
+            [
+              "r0010:end",
+              "r0011:start"
+            ],
+            [
+              "r0017:start",
+              "r0018:start"
+            ]
+          ],
+          "unpaired": [],
+          "total_cost": 9.5143,
+          "tangent_cost": 5.6175,
+          "collinearity_cost": 0.9465,
+          "curvature_cost": 0.1079,
+          "width_cost": 2.8425,
+          "probability": 0.0001
+        }
+      ],
+      "selected_hypothesis": 0,
+      "entropy": 0.0134,
+      "ambiguous": false,
+      "stroke_ids": [
+        "s000",
+        "s003"
+      ]
+    },
+    {
+      "id": "x009",
+      "center": [
+        104.46,
+        125.09
+      ],
+      "radius": 6.855,
+      "kind": "X_crossing",
+      "arms": [
+        {
+          "arm_id": "r0023:end",
+          "fragment_id": "r0023",
+          "end": "end",
+          "entry_point": [
+            103.05,
+            128.31
+          ],
+          "tangent_deg": 64.42,
+          "curvature": -0.00786,
+          "width_px": 4.6325,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0025:start",
+          "fragment_id": "r0025",
+          "end": "start",
+          "entry_point": [
+            100.755,
+            123.745
+          ],
+          "tangent_deg": -111.01,
+          "curvature": 0.01046,
+          "width_px": 3.246,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0036:start",
+          "fragment_id": "r0036",
+          "end": "start",
+          "entry_point": [
+            103.75,
+            121.405
+          ],
+          "tangent_deg": -105.58,
+          "curvature": -0.11632,
+          "width_px": 1.3195,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "ridge_008:end",
+          "fragment_id": "ridge_008",
+          "end": "end",
+          "entry_point": [
+            110.29,
+            126.9
+          ],
+          "tangent_deg": -90.88,
+          "curvature": 0.03864,
+          "width_px": 1.326,
+          "width_slope": 0.0
+        }
+      ],
+      "hypotheses": [
+        {
+          "label": "partial_match_0",
+          "pairs": [
+            [
+              "r0023:end",
+              "r0025:start"
+            ]
+          ],
+          "unpaired": [
+            "r0036:start",
+            "ridge_008:end"
+          ],
+          "total_cost": 6.74,
+          "tangent_cost": 0.0165,
+          "collinearity_cost": 0.0374,
+          "curvature_cost": 0.0002,
+          "width_cost": 0.2859,
+          "probability": 0.9959
+        },
+        {
+          "label": "partial_match_1",
+          "pairs": [
+            [
+              "r0023:end",
+              "r0036:start"
+            ]
+          ],
+          "unpaired": [
+            "r0025:start",
+            "ridge_008:end"
+          ],
+          "total_cost": 12.4686,
+          "tangent_cost": 0.0791,
+          "collinearity_cost": 2.2264,
+          "curvature_cost": 0.4156,
+          "width_cost": 3.3475,
+          "probability": 0.0024
+        },
+        {
+          "label": "all_terminate",
+          "pairs": [],
+          "unpaired": [
+            "r0023:end",
+            "r0025:start",
+            "r0036:start",
+            "ridge_008:end"
+          ],
+          "total_cost": 12.8,
+          "tangent_cost": 0.0,
+          "collinearity_cost": 0.0,
+          "curvature_cost": 0.0,
+          "width_cost": 0.0,
+          "probability": 0.0017
+        }
+      ],
+      "selected_hypothesis": 0,
+      "entropy": 0.0267,
+      "ambiguous": false,
+      "stroke_ids": [
+        "s032"
+      ]
+    },
+    {
+      "id": "x010",
+      "center": [
+        95.65,
+        108.675
+      ],
+      "radius": 5.89,
+      "kind": "X_crossing",
+      "arms": [
+        {
+          "arm_id": "r0025:end",
+          "fragment_id": "r0025",
+          "end": "end",
+          "entry_point": [
+            96.33,
+            113.77
+          ],
+          "tangent_deg": 65.51,
+          "curvature": -0.00446,
+          "width_px": 3.2995,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0027:start",
+          "fragment_id": "r0027",
+          "end": "start",
+          "entry_point": [
+            92.565,
+            106.765
+          ],
+          "tangent_deg": -118.24,
+          "curvature": 0.00378,
+          "width_px": 2.344,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0032:start",
+          "fragment_id": "r0032",
+          "end": "start",
+          "entry_point": [
+            94.455,
+            105.0
+          ],
+          "tangent_deg": -103.28,
+          "curvature": -0.17272,
+          "width_px": 1.127,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0035:start",
+          "fragment_id": "r0035",
+          "end": "start",
+          "entry_point": [
+            99.25,
+            109.165
+          ],
+          "tangent_deg": -104.47,
+          "curvature": 0.0291,
+          "width_px": 0.897,
+          "width_slope": 0.0
+        }
+      ],
+      "hypotheses": [
+        {
+          "label": "partial_match_0",
+          "pairs": [
+            [
+              "r0025:end",
+              "r0027:start"
+            ]
+          ],
+          "unpaired": [
+            "r0032:start",
+            "r0035:start"
+          ],
+          "total_cost": 6.6779,
+          "tangent_cost": 0.0112,
+          "collinearity_cost": 0.0125,
+          "curvature_cost": 0.0,
+          "width_cost": 0.2543,
+          "probability": 0.9788
+        },
+        {
+          "label": "partial_match_1",
+          "pairs": [
+            [
+              "r0025:end",
+              "r0032:start"
+            ]
+          ],
+          "unpaired": [
+            "r0027:start",
+            "r0035:start"
+          ],
+          "total_cost": 10.3895,
+          "tangent_cost": 0.0994,
+          "collinearity_cost": 0.1507,
+          "curvature_cost": 1.3888,
+          "width_cost": 2.3506,
+          "probability": 0.0197
+        },
+        {
+          "label": "all_terminate",
+          "pairs": [],
+          "unpaired": [
+            "r0025:end",
+            "r0027:start",
+            "r0032:start",
+            "r0035:start"
+          ],
+          "total_cost": 12.8,
+          "tangent_cost": 0.0,
+          "collinearity_cost": 0.0,
+          "curvature_cost": 0.0,
+          "width_cost": 0.0,
+          "probability": 0.0016
+        }
+      ],
+      "selected_hypothesis": 0,
+      "entropy": 0.0986,
+      "ambiguous": false,
+      "stroke_ids": [
+        "s032"
+      ]
+    },
+    {
+      "id": "x011",
+      "center": [
+        85.33,
+        81.81
+      ],
+      "radius": 11.49,
+      "kind": "grazing_contact",
+      "arms": [
+        {
+          "arm_id": "r0031:end",
+          "fragment_id": "r0031",
+          "end": "end",
+          "entry_point": [
+            78.06,
+            73.905
+          ],
+          "tangent_deg": -133.98,
+          "curvature": -0.00158,
+          "width_px": 1.27,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0033:end",
+          "fragment_id": "r0033",
+          "end": "end",
+          "entry_point": [
+            88.175,
+            87.965
+          ],
+          "tangent_deg": 55.47,
+          "curvature": -0.00874,
+          "width_px": 1.0345,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "ridge_004:end",
+          "fragment_id": "ridge_004",
+          "end": "end",
+          "entry_point": [
+            92.02,
+            87.485
+          ],
+          "tangent_deg": 46.18,
+          "curvature": -0.00582,
+          "width_px": 1.1905,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "ridge_018:start",
+          "fragment_id": "ridge_018",
+          "end": "start",
+          "entry_point": [
+            80.385,
+            76.195
+          ],
+          "tangent_deg": 46.32,
+          "curvature": -0.0006,
+          "width_px": 1.289,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "ridge_018:end",
+          "fragment_id": "ridge_018",
+          "end": "end",
+          "entry_point": [
+            88.005,
+            83.495
+          ],
+          "tangent_deg": -129.5,
+          "curvature": 0.01768,
+          "width_px": 1.5,
+          "width_slope": 0.0
+        }
+      ],
+      "hypotheses": [
+        {
+          "label": "partial_match_0",
+          "pairs": [
+            [
+              "r0031:end",
+              "ridge_018:start"
+            ],
+            [
+              "ridge_004:end",
+              "ridge_018:end"
+            ]
+          ],
+          "unpaired": [
+            "r0033:end"
+          ],
+          "total_cost": 3.3875,
+          "tangent_cost": 0.0148,
+          "collinearity_cost": 0.0506,
+          "curvature_cost": 0.0039,
+          "width_cost": 0.1182,
+          "probability": 0.5475
+        },
+        {
+          "label": "partial_match_1",
+          "pairs": [
+            [
+              "r0031:end",
+              "r0033:end"
+            ],
+            [
+              "ridge_004:end",
+              "ridge_018:end"
+            ]
+          ],
+          "unpaired": [
+            "ridge_018:start"
+          ],
+          "total_cost": 3.5848,
+          "tangent_cost": 0.0856,
+          "collinearity_cost": 0.0844,
+          "curvature_cost": 0.0213,
+          "width_cost": 0.1935,
+          "probability": 0.4448
+        },
+        {
+          "label": "partial_match_2",
+          "pairs": [
+            [
+              "r0031:end",
+              "ridge_018:start"
+            ],
+            [
+              "r0033:end",
+              "ridge_018:end"
+            ]
+          ],
+          "unpaired": [
+            "ridge_004:end"
+          ],
+          "total_cost": 8.3065,
+          "tangent_cost": 0.0197,
+          "collinearity_cost": 3.8649,
+          "curvature_cost": 0.0023,
+          "width_cost": 0.2716,
+          "probability": 0.0031
+        },
+        {
+          "label": "partial_match_3",
+          "pairs": [
+            [
+              "r0031:end",
+              "ridge_004:end"
+            ],
+            [
+              "r0033:end",
+              "ridge_018:end"
+            ]
+          ],
+          "unpaired": [
+            "ridge_018:start"
+          ],
+          "total_cost": 8.3288,
+          "tangent_cost": 0.0196,
+          "collinearity_cost": 3.869,
+          "curvature_cost": 0.0136,
+          "width_cost": 0.2787,
+          "probability": 0.003
+        }
+      ],
+      "selected_hypothesis": 0,
+      "entropy": 0.4111,
+      "ambiguous": true,
+      "stroke_ids": [
+        "s032"
+      ]
+    },
+    {
+      "id": "x039",
+      "center": [
+        164.885,
+        235.775
+      ],
+      "radius": 4.9,
+      "kind": "multi_crossing",
+      "arms": [
+        {
+          "arm_id": "r0134:start",
+          "fragment_id": "r0134",
+          "end": "start",
+          "entry_point": [
+            165.55,
+            233.98
+          ],
+          "tangent_deg": -87.46,
+          "curvature": 0.0,
+          "width_px": 0.8135,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0134:end",
+          "fragment_id": "r0134",
+          "end": "end",
+          "entry_point": [
+            165.625,
+            231.69
+          ],
+          "tangent_deg": 94.63,
+          "curvature": 0.04362,
+          "width_px": 0.7775,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0138:start",
+          "fragment_id": "r0138",
+          "end": "start",
+          "entry_point": [
+            164.385,
+            238.49
+          ],
+          "tangent_deg": -80.52,
+          "curvature": -0.11978,
+          "width_px": 0.4535,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "r0138:end",
+          "fragment_id": "r0138",
+          "end": "end",
+          "entry_point": [
+            165.265,
+            235.66
+          ],
+          "tangent_deg": 114.48,
+          "curvature": 0.12068,
+          "width_px": 0.4725,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "ridge_012:start",
+          "fragment_id": "ridge_012",
+          "end": "start",
+          "entry_point": [
+            163.59,
+            239.045
+          ],
+          "tangent_deg": 117.98,
+          "curvature": 0.00164,
+          "width_px": 1.256,
+          "width_slope": 0.0
+        }
+      ],
+      "hypotheses": [
+        {
+          "label": "partial_match_0",
+          "pairs": [
+            [
+              "r0134:start",
+              "ridge_012:start"
+            ]
+          ],
+          "unpaired": [
+            "r0134:end",
+            "r0138:start",
+            "r0138:end"
+          ],
+          "total_cost": 10.6094,
+          "tangent_cost": 0.5125,
+          "collinearity_cost": 0.1688,
+          "curvature_cost": 0.0001,
+          "width_cost": 0.328,
+          "probability": 0.4056
+        },
+        {
+          "label": "partial_match_1",
+          "pairs": [
+            [
+              "r0134:start",
+              "r0138:end"
+            ]
+          ],
+          "unpaired": [
+            "r0134:end",
+            "r0138:start",
+            "ridge_012:start"
+          ],
+          "total_cost": 10.8892,
+          "tangent_cost": 0.3811,
+          "collinearity_cost": 0.0945,
+          "curvature_cost": 0.3925,
+          "width_cost": 0.4211,
+          "probability": 0.3022
+        },
+        {
+          "label": "partial_match_2",
+          "pairs": [
+            [
+              "r0134:start",
+              "r0138:end"
+            ],
+            [
+              "r0138:start",
+              "ridge_012:start"
+            ]
+          ],
+          "unpaired": [
+            "r0134:end"
+          ],
+          "total_cost": 10.9299,
+          "tangent_cost": 0.6523,
+          "collinearity_cost": 4.2833,
+          "curvature_cost": 0.7687,
+          "width_cost": 2.0257,
+          "probability": 0.2895
+        },
+        {
+          "label": "all_terminate",
+          "pairs": [],
+          "unpaired": [
+            "r0134:start",
+            "r0134:end",
+            "r0138:start",
+            "r0138:end",
+            "ridge_012:start"
+          ],
+          "total_cost": 16.0,
+          "tangent_cost": 0.0,
+          "collinearity_cost": 0.0,
+          "curvature_cost": 0.0,
+          "width_cost": 0.0,
+          "probability": 0.0014
+        }
+      ],
+      "selected_hypothesis": 0,
+      "entropy": 0.6863,
+      "ambiguous": true,
+      "stroke_ids": [
+        "s032"
+      ]
+    }
+  ],
+  "missing_regions": [],
+  "boundary_stubs": [],
+  "completion_hypotheses": [],
+  "selected_completion": null,
+  "protected_groups": [],
+  "metadata": {
+    "recovery_method": "hybrid_2x",
+    "contour_frontend": "isocontour",
+    "regime_stats": {
+      "boundary_ribbon_count": 141,
+      "ridge_span_count": 27,
+      "unified_span_count": 165,
+      "recovered_stroke_count": 36,
+      "multi_regime_stroke_count": 14,
+      "regime_switch_count": 43,
+      "opposed_boundary_fraction": 0.822,
+      "transition_fraction": 0.0113,
+      "subpixel_ridge_fraction": 0.1667
+    },
+    "crossing_count": 40,
+    "ambiguous_crossing_count": 6,
+    "ambiguous_zones": [
+      {
+        "zone_id": "z000",
+        "kind": "cusp",
+        "center": [
+          319.69,
+          489.2
+        ],
+        "radius": 4.31,
+        "ribbon_ends": [
+          "r0001:start",
+          "ridge_012:end"
+        ],
+        "confidence": 0.437,
+        "region_id": null,
+        "notes": "Legitimate sharp cusp retained as corner knot (turn=110.2deg)."
+      },
+      {
+        "zone_id": "z001",
+        "kind": "crossing",
+        "center": [
+          283.85,
+          438.5
+        ],
+        "radius": 4.83,
+        "ribbon_ends": [
+          "r0001:end",
+          "r0002:start",
+          "r0003:start",
+          "r0043:end"
+        ],
+        "confidence": 0.378,
+        "region_id": null,
+        "notes": "Hybrid X_crossing (H=0.01, p0=1.00, ambiguous=False)."
+      },
+      {
+        "zone_id": "z002",
+        "kind": "crossing",
+        "center": [
+          268.12,
+          446.8
+        ],
+        "radius": 6.06,
+        "ribbon_ends": [
+          "r0002:end",
+          "r0011:end",
+          "r0012:start"
+        ],
+        "confidence": 0.33,
+        "region_id": null,
+        "notes": "Hybrid T_junction (H=0.02, p0=1.00, ambiguous=False)."
+      },
+      {
+        "zone_id": "z003",
+        "kind": "grazing_contact",
+        "center": [
+          258.24,
+          404.86
+        ],
+        "radius": 14.56,
+        "ribbon_ends": [
+          "r0003:end",
+          "r0004:start",
+          "r0007:end",
+          "r0008:start",
+          "r0013:end",
+          "r0043:start"
+        ],
+        "confidence": 0.374,
+        "region_id": null,
+        "notes": "Hybrid grazing_contact (H=0.03, p0=0.99, ambiguous=False)."
+      },
+      {
+        "zone_id": "z004",
+        "kind": "crossing",
+        "center": [
+          237.77,
+          328.54
+        ],
+        "radius": 7.6,
+        "ribbon_ends": [
+          "r0004:end",
+          "r0005:start",
+          "r0023:start",
+          "r0039:start"
+        ],
+        "confidence": 0.411,
+        "region_id": null,
+        "notes": "Hybrid X_crossing (H=0.01, p0=1.00, ambiguous=False)."
+      },
+      {
+        "zone_id": "z005",
+        "kind": "crossing",
+        "center": [
+          200.79,
+          346.05
+        ],
+        "radius": 9.09,
+        "ribbon_ends": [
+          "r0005:end",
+          "r0006:start",
+          "r0019:start",
+          "r0020:start"
+        ],
+        "confidence": 0.45,
+        "region_id": null,
+        "notes": "Hybrid X_crossing (H=0.02, p0=1.00, ambiguous=False)."
+      },
+      {
+        "zone_id": "z006",
+        "kind": "crossing",
+        "center": [
+          233.45,
+          422.43
+        ],
+        "radius": 8.4,
+        "ribbon_ends": [
+          "r0006:end",
+          "r0007:start",
+          "r0010:start"
+        ],
+        "confidence": 0.488,
+        "region_id": null,
+        "notes": "Hybrid T_junction (H=0.03, p0=0.99, ambiguous=False)."
+      },
+      {
+        "zone_id": "z007",
+        "kind": "crossing",
+        "center": [
+          246.14,
+          451.88
+        ],
+        "radius": 6.02,
+        "ribbon_ends": [
+          "r0010:end",
+          "r0011:start",
+          "r0017:start",
+          "r0018:start"
+        ],
+        "confidence": 0.342,
+        "region_id": null,
+        "notes": "Hybrid X_crossing (H=0.01, p0=1.00, ambiguous=False)."
+      },
+      {
+        "zone_id": "z008",
+        "kind": "faded_ink",
+        "center": [
+          259.74,
+          430.96
+        ],
+        "radius": 4.02,
+        "ribbon_ends": [
+          "r0012:end",
+          "r0013:start"
+        ],
+        "confidence": 0.423,
+        "region_id": null,
+        "notes": "Faded-ink bridge (cost=0.27)."
+      },
+      {
+        "zone_id": "z009",
+        "kind": "faded_ink",
+        "center": [
+          272.13,
+          455.92
+        ],
+        "radius": 4.5,
+        "ribbon_ends": [
+          "r0015:start"
+        ],
+        "confidence": 0.442,
+        "region_id": null,
+        "notes": "Low-confidence faded stroke end."
+      },
+      {
+        "zone_id": "z010",
+        "kind": "faded_ink",
+        "center": [
+          280.83,
+          471.66
+        ],
+        "radius": 5.16,
+        "ribbon_ends": [
+          "r0015:end",
+          "r0016:start"
+        ],
+        "confidence": 0.324,
+        "region_id": null,
+        "notes": "Faded-ink bridge (cost=0.94)."
+      },
+      {
+        "zone_id": "z011",
+        "kind": "crossing",
+        "center": [
+          296.23,
+          492.46
+        ],
+        "radius": 6.14,
+        "ribbon_ends": [
+          "r0016:end",
+          "r0140:start",
+          "r0140:end"
+        ],
+        "confidence": 0.22,
+        "region_id": null,
+        "notes": "Hybrid T_junction (H=0.00, p0=1.00, ambiguous=False)."
+      },
+      {
+        "zone_id": "z012",
+        "kind": "faded_ink",
+        "center": [
+          225.35,
+          448.52
+        ],
+        "radius": 4.5,
+        "ribbon_ends": [
+          "r0018:end"
+        ],
+        "confidence": 0.249,
+        "region_id": null,
+        "notes": "Low-confidence faded stroke end."
+      },
+      {
+        "zone_id": "z013",
+        "kind": "crossing",
+        "center": [
+          16.45,
+          30.61
+        ],
+        "radius": 9.18,
+        "ribbon_ends": [
+          "r0020:end",
+          "r0021:start",
+          "r0030:end"
+        ],
+        "confidence": 0.239,
+        "region_id": null,
+        "notes": "Hybrid T_junction (H=0.60, p0=0.66, ambiguous=True)."
+      },
+      {
+        "zone_id": "z014",
+        "kind": "crossing",
+        "center": [
+          208.92,
+          250.18
+        ],
+        "radius": 13.71,
+        "ribbon_ends": [
+          "r0023:end",
+          "r0025:start",
+          "r0036:start",
+          "ridge_008:end"
+        ],
+        "confidence": 0.406,
+        "region_id": null,
+        "notes": "Hybrid X_crossing (H=0.03, p0=1.00, ambiguous=False)."
+      },
+      {
+        "zone_id": "z015",
+        "kind": "crossing",
+        "center": [
+          191.3,
+          217.35
+        ],
+        "radius": 11.78,
+        "ribbon_ends": [
+          "r0025:end",
+          "r0027:start",
+          "r0032:start",
+          "r0035:start"
+        ],
+        "confidence": 0.297,
+        "region_id": null,
+        "notes": "Hybrid X_crossing (H=0.10, p0=0.98, ambiguous=False)."
+      },
+      {
+        "zone_id": "z016",
+        "kind": "cusp",
+        "center": [
+          130.32,
+          123.08
+        ],
+        "radius": 4.0,
+        "ribbon_ends": [
+          "r0027:end",
+          "r0031:start"
+        ],
+        "confidence": 0.22,
+        "region_id": null,
+        "notes": "Legitimate sharp cusp retained as corner knot (turn=176.4deg)."
+      },
+      {
+        "zone_id": "z017",
+        "kind": "grazing_contact",
+        "center": [
+          170.66,
+          163.62
+        ],
+        "radius": 22.98,
+        "ribbon_ends": [
+          "r0031:end",
+          "r0033:end",
+          "ridge_004:end",
+          "ridge_018:start",
+          "ridge_018:end"
+        ],
+        "confidence": 0.291,
+        "region_id": null,
+        "notes": "Hybrid grazing_contact (H=0.41, p0=0.55, ambiguous=True)."
+      },
+      {
+        "zone_id": "z018",
+        "kind": "crossing",
+        "center": [
+          192.0,
+          200.61
+        ],
+        "radius": 4.66,
+        "ribbon_ends": [
+          "r0032:end",
+          "r0033:start",
+          "hyb_000:start",
+          "r0035:end"
+        ],
+        "confidence": 0.251,
+        "region_id": null,
+        "notes": "Hybrid X_crossing (H=0.27, p0=0.89, ambiguous=False)."
+      },
+      {
+        "zone_id": "z019",
+        "kind": "crossing",
+        "center": [
+          261.45,
+          327.15
+        ],
+        "radius": 7.42,
+        "ribbon_ends": [
+          "r0039:end",
+          "r0040:start",
+          "r0041:start",
+          "r0061:end"
+        ],
+        "confidence": 0.293,
+        "region_id": null,
+        "notes": "Hybrid X_crossing (H=0.03, p0=0.99, ambiguous=False)."
+      },
+      {
+        "zone_id": "z020",
+        "kind": "faded_ink",
+        "center": [
+          259.54,
+          290.08
+        ],
+        "radius": 4.5,
+        "ribbon_ends": [
+          "r0040:end"
+        ],
+        "confidence": 0.359,
+        "region_id": null,
+        "notes": "Low-confidence faded stroke end."
+      },
+      {
+        "zone_id": "z021",
+        "kind": "crossing",
+        "center": [
+          276.36,
+          341.47
+        ],
+        "radius": 5.67,
+        "ribbon_ends": [
+          "r0041:end",
+          "r0042:start",
+          "r0042:end"
+        ],
+        "confidence": 0.282,
+        "region_id": null,
+        "notes": "Hybrid T_junction (H=1.00, p0=0.54, ambiguous=True)."
+      },
+      {
+        "zone_id": "z022",
+        "kind": "crossing",
+        "center": [
+          242.49,
+          246.16
+        ],
+        "radius": 7.15,
+        "ribbon_ends": [
+          "r0047:start",
+          "r0047:end",
+          "ridge_015:start"
+        ],
+        "confidence": 0.208,
+        "region_id": null,
+        "notes": "Hybrid T_junction (H=0.03, p0=1.00, ambiguous=False)."
+      },
+      {
+        "zone_id": "z023",
+        "kind": "cusp",
+        "center": [
+          236.1,
+          261.0
+        ],
+        "radius": 4.17,
+        "ribbon_ends": [
+          "r0048:start",
+          "hyb_001:end"
+        ],
+        "confidence": 0.291,
+        "region_id": null,
+        "notes": "Legitimate sharp cusp retained as corner knot (turn=132.3deg)."
+      },
+      {
+        "zone_id": "z024",
+        "kind": "cusp",
+        "center": [
+          243.34,
+          306.11
+        ],
+        "radius": 4.0,
+        "ribbon_ends": [
+          "r0048:end",
+          "hyb_001:start"
+        ],
+        "confidence": 0.395,
+        "region_id": null,
+        "notes": "Legitimate sharp cusp retained as corner knot (turn=130.8deg)."
+      },
+      {
+        "zone_id": "z025",
+        "kind": "crossing",
+        "center": [
+          271.55,
+          284.13
+        ],
+        "radius": 6.89,
+        "ribbon_ends": [
+          "ridge_007:end",
+          "ridge_015:end",
+          "ridge_022:end"
+        ],
+        "confidence": 0.491,
+        "region_id": null,
+        "notes": "Hybrid T_junction (H=0.11, p0=0.97, ambiguous=False)."
+      },
+      {
+        "zone_id": "z026",
+        "kind": "faded_ink",
+        "center": [
+          293.57,
+          299.96
+        ],
+        "radius": 4.5,
+        "ribbon_ends": [
+          "r0051:start"
+        ],
+        "confidence": 0.442,
+        "region_id": null,
+        "notes": "Low-confidence faded stroke end."
+      },
+      {
+        "zone_id": "z027",
+        "kind": "faded_ink",
+        "center": [
+          287.86,
+          292.95
+        ],
+        "radius": 4.0,
+        "ribbon_ends": [
+          "r0051:end",
+          "ridge_022:start"
+        ],
+        "confidence": 0.271,
+        "region_id": null,
+        "notes": "Faded-ink bridge (cost=0.46)."
+      },
+      {
+        "zone_id": "z028",
+        "kind": "cusp",
+        "center": [
+          298.27,
+          306.91
+        ],
+        "radius": 4.0,
+        "ribbon_ends": [
+          "r0052:start",
+          "ridge_014:end"
+        ],
+        "confidence": 0.314,
+        "region_id": null,
+        "notes": "Legitimate sharp cusp retained as corner knot (turn=135.0deg)."
+      },
+      {
+        "zone_id": "z029",
+        "kind": "crossing",
+        "center": [
+          324.1,
+          325.35
+        ],
+        "radius": 10.99,
+        "ribbon_ends": [
+          "r0052:end",
+          "hyb_002:start",
+          "ridge_002:end",
+          "ridge_019:end"
+        ],
+        "confidence": 0.327,
+        "region_id": null,
+        "notes": "Hybrid X_crossing (H=0.05, p0=0.99, ambiguous=False)."
+      },
+      {
+        "zone_id": "z030",
+        "kind": "faded_ink",
+        "center": [
+          285.36,
+          335.4
+        ],
+        "radius": 8.07,
+        "ribbon_ends": [
+          "r0053:start",
+          "r0059:end"
+        ],
+        "confidence": 0.205,
+        "region_id": null,
+        "notes": "Faded-ink bridge (cost=0.38)."
+      },
+      {
+        "zone_id": "z031",
+        "kind": "crossing",
+        "center": [
+          277.86,
+          307.27
+        ],
+        "radius": 5.94,
+        "ribbon_ends": [
+          "r0056:end",
+          "ridge_003:end",
+          "ridge_007:start"
+        ],
+        "confidence": 0.206,
+        "region_id": null,
+        "notes": "Hybrid T_junction (H=0.06, p0=0.99, ambiguous=False)."
+      },
+      {
+        "zone_id": "z032",
+        "kind": "crossing",
+        "center": [
+          308.23,
+          347.37
+        ],
+        "radius": 20.68,
+        "ribbon_ends": [
+          "r0059:start",
+          "r0065:end",
+          "ridge_002:start",
+          "ridge_014:start"
+        ],
+        "confidence": 0.383,
+        "region_id": null,
+        "notes": "Hybrid X_crossing (H=0.06, p0=0.99, ambiguous=False)."
+      },
+      {
+        "zone_id": "z033",
+        "kind": "faded_ink",
+        "center": [
+          277.52,
+          329.5
+        ],
+        "radius": 4.5,
+        "ribbon_ends": [
+          "r0061:start"
+        ],
+        "confidence": 0.204,
+        "region_id": null,
+        "notes": "Low-confidence faded stroke end."
+      },
+      {
+        "zone_id": "z034",
+        "kind": "crossing",
+        "center": [
+          324.67,
+          393.98
+        ],
+        "radius": 4.72,
+        "ribbon_ends": [
+          "r0064:start",
+          "r0109:start",
+          "r0109:end"
+        ],
+        "confidence": 0.287,
+        "region_id": null,
+        "notes": "Hybrid T_junction (H=0.07, p0=0.99, ambiguous=False)."
+      },
+      {
+        "zone_id": "z035",
+        "kind": "faded_ink",
+        "center": [
+          370.85,
+          340.85
+        ],
+        "radius": 4.5,
+        "ribbon_ends": [
+          "r0071:start"
+        ],
+        "confidence": 0.327,
+        "region_id": null,
+        "notes": "Low-confidence faded stroke end."
+      },
+      {
+        "zone_id": "z036",
+        "kind": "faded_ink",
+        "center": [
+          385.45,
+          351.51
+        ],
+        "radius": 4.5,
+        "ribbon_ends": [
+          "r0071:end"
+        ],
+        "confidence": 0.354,
+        "region_id": null,
+        "notes": "Low-confidence faded stroke end."
+      },
+      {
+        "zone_id": "z037",
+        "kind": "crossing",
+        "center": [
+          348.62,
+          359.17
+        ],
+        "radius": 5.11,
+        "ribbon_ends": [
+          "r0072:start",
+          "r0073:start",
+          "r0074:start"
+        ],
+        "confidence": 0.328,
+        "region_id": null,
+        "notes": "Hybrid T_junction (H=0.10, p0=0.98, ambiguous=False)."
+      },
+      {
+        "zone_id": "z038",
+        "kind": "faded_ink",
+        "center": [
+          358.2,
+          365.98
+        ],
+        "radius": 4.0,
+        "ribbon_ends": [
+          "r0073:end",
+          "r0095:end"
+        ],
+        "confidence": 0.274,
+        "region_id": null,
+        "notes": "Faded-ink bridge (cost=0.40)."
+      },
+      {
+        "zone_id": "z039",
+        "kind": "crossing",
+        "center": [
+          361.84,
+          409.19
+        ],
+        "radius": 12.75,
+        "ribbon_ends": [
+          "r0074:end",
+          "r0075:start",
+          "r0111:end",
+          "r0120:end",
+          "r0122:start",
+          "ridge_011:end"
+        ],
+        "confidence": 0.277,
+        "region_id": null,
+        "notes": "Hybrid multi_crossing (H=0.50, p0=0.65, ambiguous=True)."
+      },
+      {
+        "zone_id": "z040",
+        "kind": "faded_ink",
+        "center": [
+          373.12,
+          392.89
+        ],
+        "radius": 4.0,
+        "ribbon_ends": [
+          "r0075:end",
+          "ridge_024:end"
+        ],
+        "confidence": 0.258,
+        "region_id": null,
+        "notes": "Faded-ink bridge (cost=2.00)."
+      },
+      {
+        "zone_id": "z041",
+        "kind": "crossing",
+        "center": [
+          334.1,
+          350.42
+        ],
+        "radius": 7.76,
+        "ribbon_ends": [
+          "ridge_016:end",
+          "ridge_019:start",
+          "ridge_021:end"
+        ],
+        "confidence": 0.496,
+        "region_id": null,
+        "notes": "Hybrid T_junction (H=0.34, p0=0.88, ambiguous=False)."
+      },
+      {
+        "zone_id": "z042",
+        "kind": "crossing",
+        "center": [
+          362.88,
+          352.76
+        ],
+        "radius": 5.84,
+        "ribbon_ends": [
+          "r0077:start",
+          "r0077:end",
+          "ridge_009:end"
+        ],
+        "confidence": 0.249,
+        "region_id": null,
+        "notes": "Hybrid T_junction (H=0.04, p0=1.00, ambiguous=False)."
+      },
+      {
+        "zone_id": "z043",
+        "kind": "crossing",
+        "center": [
+          392.88,
+          362.56
+        ],
+        "radius": 6.68,
+        "ribbon_ends": [
+          "r0087:end",
+          "ridge_001:end",
+          "ridge_013:start"
+        ],
+        "confidence": 0.348,
+        "region_id": null,
+        "notes": "Hybrid T_junction (H=0.39, p0=0.92, ambiguous=False)."
+      },
+      {
+        "zone_id": "z044",
+        "kind": "crossing",
+        "center": [
+          430.11,
+          474.94
+        ],
+        "radius": 6.11,
+        "ribbon_ends": [
+          "r0079:end",
+          "r0080:start",
+          "r0135:start"
+        ],
+        "confidence": 0.41,
+        "region_id": null,
+        "notes": "Hybrid T_junction (H=0.05, p0=0.99, ambiguous=False)."
+      },
+      {
+        "zone_id": "z045",
+        "kind": "grazing_contact",
+        "center": [
+          404.07,
+          453.43
+        ],
+        "radius": 20.37,
+        "ribbon_ends": [
+          "r0080:end",
+          "r0084:start",
+          "r0090:start",
+          "r0122:end",
+          "r0123:end",
+          "r0137:end"
+        ],
+        "confidence": 0.279,
+        "region_id": null,
+        "notes": "Hybrid grazing_contact (H=0.35, p0=0.72, ambiguous=True)."
+      },
+      {
+        "zone_id": "z046",
+        "kind": "crossing",
+        "center": [
+          392.62,
+          411.11
+        ],
+        "radius": 7.51,
+        "ribbon_ends": [
+          "r0084:end",
+          "r0085:start",
+          "r0085:end",
+          "r0089:start",
+          "r0089:end"
+        ],
+        "confidence": 0.249,
+        "region_id": null,
+        "notes": "Hybrid multi_crossing (H=0.04, p0=1.00, ambiguous=False)."
+      },
+      {
+        "zone_id": "z047",
+        "kind": "crossing",
+        "center": [
+          381.17,
+          386.11
+        ],
+        "radius": 4.0,
+        "ribbon_ends": [
+          "r0086:end",
+          "r0087:start",
+          "r0088:start"
+        ],
+        "confidence": 0.361,
+        "region_id": null,
+        "notes": "Hybrid T_junction (H=0.02, p0=1.00, ambiguous=False)."
+      },
+      {
+        "zone_id": "z048",
+        "kind": "faded_ink",
+        "center": [
+          399.48,
+          401.7
+        ],
+        "radius": 4.5,
+        "ribbon_ends": [
+          "r0088:end"
+        ],
+        "confidence": 0.368,
+        "region_id": null,
+        "notes": "Low-confidence faded stroke end."
+      },
+      {
+        "zone_id": "z049",
+        "kind": "crossing",
+        "center": [
+          427.12,
+          427.15
+        ],
+        "radius": 19.71,
+        "ribbon_ends": [
+          "r0090:end",
+          "r0097:start",
+          "r0116:start",
+          "r0127:start",
+          "ridge_026:start"
+        ],
+        "confidence": 0.282,
+        "region_id": null,
+        "notes": "Hybrid multi_crossing (H=0.03, p0=0.99, ambiguous=False)."
+      },
+      {
+        "zone_id": "z050",
+        "kind": "faded_ink",
+        "center": [
+          409.35,
+          365.8
+        ],
+        "radius": 5.87,
+        "ribbon_ends": [
+          "r0101:end",
+          "ridge_013:end"
+        ],
+        "confidence": 0.41,
+        "region_id": null,
+        "notes": "Faded-ink bridge (cost=1.29)."
+      },
+      {
+        "zone_id": "z051",
+        "kind": "crossing",
+        "center": [
+          436.67,
+          382.38
+        ],
+        "radius": 4.98,
+        "ribbon_ends": [
+          "r0097:end",
+          "r0098:start",
+          "r0099:start",
+          "ridge_025:start"
+        ],
+        "confidence": 0.275,
+        "region_id": null,
+        "notes": "Hybrid X_crossing (H=0.04, p0=0.99, ambiguous=False)."
+      },
+      {
+        "zone_id": "z052",
+        "kind": "faded_ink",
+        "center": [
+          458.92,
+          366.97
+        ],
+        "radius": 4.5,
+        "ribbon_ends": [
+          "r0098:end"
+        ],
+        "confidence": 0.257,
+        "region_id": null,
+        "notes": "Low-confidence faded stroke end."
+      },
+      {
+        "zone_id": "z053",
+        "kind": "faded_ink",
+        "center": [
+          459.14,
+          400.86
+        ],
+        "radius": 4.5,
+        "ribbon_ends": [
+          "r0099:end"
+        ],
+        "confidence": 0.281,
+        "region_id": null,
+        "notes": "Low-confidence faded stroke end."
+      },
+      {
+        "zone_id": "z054",
+        "kind": "crossing",
+        "center": [
+          420.44,
+          378.89
+        ],
+        "radius": 7.6,
+        "ribbon_ends": [
+          "r0101:start",
+          "r0106:end",
+          "ridge_005:end",
+          "ridge_025:end"
+        ],
+        "confidence": 0.307,
+        "region_id": null,
+        "notes": "Hybrid X_crossing (H=0.04, p0=0.99, ambiguous=False)."
+      },
+      {
+        "zone_id": "z055",
+        "kind": "crossing",
+        "center": [
+          401.98,
+          382.27
+        ],
+        "radius": 12.8,
+        "ribbon_ends": [
+          "r0107:end",
+          "ridge_001:start",
+          "ridge_005:start"
+        ],
+        "confidence": 0.205,
+        "region_id": null,
+        "notes": "Hybrid T_junction (H=0.05, p0=0.99, ambiguous=False)."
+      },
+      {
+        "zone_id": "z056",
+        "kind": "crossing",
+        "center": [
+          340.02,
+          381.28
+        ],
+        "radius": 5.76,
+        "ribbon_ends": [
+          "r0103:start",
+          "r0103:end",
+          "ridge_016:start"
+        ],
+        "confidence": 0.239,
+        "region_id": null,
+        "notes": "Hybrid T_junction (H=0.19, p0=0.97, ambiguous=False)."
+      },
+      {
+        "zone_id": "z057",
+        "kind": "faded_ink",
+        "center": [
+          426.69,
+          399.59
+        ],
+        "radius": 11.01,
+        "ribbon_ends": [
+          "r0106:start",
+          "ridge_026:end"
+        ],
+        "confidence": 0.303,
+        "region_id": null,
+        "notes": "Faded-ink bridge (cost=2.21)."
+      },
+      {
+        "zone_id": "z058",
+        "kind": "faded_ink",
+        "center": [
+          405.05,
+          401.7
+        ],
+        "radius": 4.5,
+        "ribbon_ends": [
+          "r0107:start"
+        ],
+        "confidence": 0.209,
+        "region_id": null,
+        "notes": "Low-confidence faded stroke end."
+      },
+      {
+        "zone_id": "z059",
+        "kind": "cusp",
+        "center": [
+          304.5,
+          418.59
+        ],
+        "radius": 4.0,
+        "ribbon_ends": [
+          "r0110:start",
+          "r0118:end"
+        ],
+        "confidence": 0.321,
+        "region_id": null,
+        "notes": "Legitimate sharp cusp retained as corner knot (turn=58.8deg)."
+      },
+      {
+        "zone_id": "z060",
+        "kind": "crossing",
+        "center": [
+          329.69,
+          411.9
+        ],
+        "radius": 15.97,
+        "ribbon_ends": [
+          "r0110:end",
+          "r0111:start",
+          "r0119:end"
+        ],
+        "confidence": 0.262,
+        "region_id": null,
+        "notes": "Hybrid T_junction (H=0.02, p0=1.00, ambiguous=False)."
+      },
+      {
+        "zone_id": "z061",
+        "kind": "crossing",
+        "center": [
+          348.19,
+          458.84
+        ],
+        "radius": 6.68,
+        "ribbon_ends": [
+          "r0117:start",
+          "r0120:start",
+          "r0123:start",
+          "r0124:start"
+        ],
+        "confidence": 0.301,
+        "region_id": null,
+        "notes": "Hybrid X_crossing (H=0.02, p0=0.99, ambiguous=False)."
+      },
+      {
+        "zone_id": "z062",
+        "kind": "crossing",
+        "center": [
+          332.93,
+          450.6
+        ],
+        "radius": 5.23,
+        "ribbon_ends": [
+          "r0117:end",
+          "r0118:start",
+          "r0119:start"
+        ],
+        "confidence": 0.404,
+        "region_id": null,
+        "notes": "Hybrid T_junction (H=0.10, p0=0.98, ambiguous=False)."
+      },
+      {
+        "zone_id": "z063",
+        "kind": "faded_ink",
+        "center": [
+          431.33,
+          439.39
+        ],
+        "radius": 4.5,
+        "ribbon_ends": [
+          "r0127:end"
+        ],
+        "confidence": 0.334,
+        "region_id": null,
+        "notes": "Low-confidence faded stroke end."
+      },
+      {
+        "zone_id": "z064",
+        "kind": "crossing",
+        "center": [
+          219.2,
+          460.44
+        ],
+        "radius": 6.87,
+        "ribbon_ends": [
+          "r0133:start",
+          "r0133:end",
+          "r0136:end"
+        ],
+        "confidence": 0.25,
+        "region_id": null,
+        "notes": "Hybrid T_junction (H=0.02, p0=1.00, ambiguous=False)."
+      },
+      {
+        "zone_id": "z065",
+        "kind": "crossing",
+        "center": [
+          329.77,
+          471.55
+        ],
+        "radius": 9.8,
+        "ribbon_ends": [
+          "r0134:start",
+          "r0134:end",
+          "r0138:start",
+          "r0138:end",
+          "ridge_012:start"
+        ],
+        "confidence": 0.2,
+        "region_id": null,
+        "notes": "Hybrid multi_crossing (H=0.69, p0=0.41, ambiguous=True)."
+      },
+      {
+        "zone_id": "z066",
+        "kind": "faded_ink",
+        "center": [
+          437.53,
+          461.44
+        ],
+        "radius": 4.5,
+        "ribbon_ends": [
+          "r0135:end"
+        ],
+        "confidence": 0.304,
+        "region_id": null,
+        "notes": "Low-confidence faded stroke end."
+      },
+      {
+        "zone_id": "z067",
+        "kind": "faded_ink",
+        "center": [
+          227.94,
+          499.03
+        ],
+        "radius": 4.5,
+        "ribbon_ends": [
+          "r0136:start"
+        ],
+        "confidence": 0.279,
+        "region_id": null,
+        "notes": "Low-confidence faded stroke end."
+      },
+      {
+        "zone_id": "z068",
+        "kind": "faded_ink",
+        "center": [
+          421.12,
+          498.86
+        ],
+        "radius": 4.5,
+        "ribbon_ends": [
+          "r0137:start"
+        ],
+        "confidence": 0.325,
+        "region_id": null,
+        "notes": "Low-confidence faded stroke end."
+      },
+      {
+        "zone_id": "z069",
+        "kind": "faded_ink",
+        "center": [
+          459.43,
+          486.47
+        ],
+        "radius": 4.5,
+        "ribbon_ends": [
+          "r0139:start"
+        ],
+        "confidence": 0.308,
+        "region_id": null,
+        "notes": "Low-confidence faded stroke end."
+      },
+      {
+        "zone_id": "z070",
+        "kind": "cusp",
+        "center": [
+          219.4,
+          233.04
+        ],
+        "radius": 4.0,
+        "ribbon_ends": [
+          "ridge_003:start",
+          "ridge_008:start"
+        ],
+        "confidence": 0.464,
+        "region_id": null,
+        "notes": "Legitimate sharp cusp retained as corner knot (turn=165.8deg)."
+      }
+    ],
+    "corpus_motif_id": "eagle_sweep_left_spine",
+    "specimen_id": "eagle_e_pluribus_unum",
+    "motif_kind": "sweep",
+    "split": "train",
+    "bbox_xyxy": [
+      5,
+      25,
+      235,
+      275
+    ],
+    "upsample_factor": 2,
+    "raster_fidelity": {
+      "iou_05": 0.6802,
+      "soft_iou": 0.665,
+      "norm_xor": 0.4195,
+      "bd_mean_px": 0.677,
+      "bd_p95_px": 2.87
+    },
+    "direction_uncertainty": {
+      "measured_strokes": 36,
+      "direction_ambiguous_strokes": 1,
+      "direction_ambiguous_fraction": 0.0278
+    },
+    "ambiguous_crossings": 6,
+    "total_crossings": 40,
+    "isolated_stroke_ids": [
+      "s003",
+      "s032"
+    ],
+    "isolated_from_total_strokes": 36,
+    "motif_id": "eagle_sweep_left_spine"
+  }
+}
