@@ -1125,3 +1125,39 @@ def measure_document_constraints(
         "feather_fans": feather_fans,
         "crossings_and_transitions": crossings,
     }
+
+
+def isolate_strokes_by_ids(
+    doc: DeplumeDocument,
+    stroke_ids: Sequence[str],
+    *,
+    name: str | None = None,
+    description: str | None = None,
+) -> DeplumeDocument:
+    """Extract a sub-document containing only the selected intact stroke IDs in the exact same coordinate frame.
+
+    Preserves asymmetric width profiles, terminals, pens, and all crossing records whose
+    participating strokes overlap the selected set.
+    """
+    keep = set(stroke_ids)
+    kept_strokes = [st.model_copy(deep=True) for st in doc.strokes if st.id in keep]
+    kept_crossings = [
+        x.model_copy(deep=True)
+        for x in doc.crossings
+        if any(sid in keep for sid in x.stroke_ids)
+        or sum(1 for a in x.arms if a.fragment_id in keep) >= 2
+    ]
+    meta = dict(doc.metadata)
+    meta["isolated_stroke_ids"] = list(stroke_ids)
+    meta["isolated_from_total_strokes"] = len(doc.strokes)
+    return DeplumeDocument(
+        name=name or f"{doc.name}_isolated",
+        description=description or f"Isolated intact motif strokes from {doc.name}",
+        canvas=doc.canvas.model_copy(deep=True),
+        pens=[p.model_copy(deep=True) for p in doc.pens],
+        strokes=kept_strokes,
+        rules=[],
+        crossings=kept_crossings,
+        metadata=meta,
+    )
+

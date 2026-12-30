@@ -92,9 +92,10 @@ def document_to_svg(
         else:
             fill = ink
             opacity = "1.0"
+        fill_rule = "evenodd" if exp.closed else "nonzero"
         lines.append(
             f'  <path id="{exp.stroke_id}" data-group="{exp.group}" d="{d}" '
-            f'fill="{fill}" fill-opacity="{opacity}" fill-rule="evenodd"/>'
+            f'fill="{fill}" fill-opacity="{opacity}" fill-rule="{fill_rule}"/>'
         )
         if show_spines and exp.spine_segs:
             d_sp = cubics_to_svg_d([exp.spine_segs], closed=exp.closed)
