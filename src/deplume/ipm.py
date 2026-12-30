@@ -177,7 +177,7 @@ def _infer_loop_trains(
             mean_r = 0.5 * (a.rx + b.rx)
             size_ratio = max(a.rx, b.rx) / max(min(a.rx, b.rx), 1e-4)
             ang_d = _angle_diff_pi(a.angle_deg, b.angle_deg)
-            if 0.35 * mean_r <= d <= 3.4 * mean_r and size_ratio <= 2.1 and ang_d <= 45.0:
+            if 0.35 * mean_r <= d <= 6.2 * mean_r and size_ratio <= 2.2 and ang_d <= 48.0:
                 score = d / max(mean_r, 1.0) + 0.02 * ang_d + 0.6 * abs(math.log(size_ratio))
                 adj[i].append((score, j))
                 adj[j].append((score, i))

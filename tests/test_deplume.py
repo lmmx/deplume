@@ -137,15 +137,18 @@ def test_elliptical_loop_train_recovery_and_ipm() -> None:
     alpha = render_document_alpha(gt)
     rec = recover_from_alpha(alpha, name="rec_loops").document
     rep = evaluate_recovery_against_gt(gt, rec, ref_alpha=alpha)
-    assert rep["loops"]["loop_survival_rate"] >= 0.75
+    assert rep["loops"]["loop_survival_rate"] == 1.0
 
     ipm_doc = extract_procedural_rules(rec)
-    assert any(r.kind == "loop_train" for r in ipm_doc.rules)
+    lt_rules = [r for r in ipm_doc.rules if r.kind == "loop_train"]
+    assert len(lt_rules) == 1
+    assert lt_rules[0].loop_count == 8
+    assert len(ipm_doc.strokes) == 0
 
     # Controlled variation on recovered IPM document changes loop count coherently
     var_doc = apply_variation(ipm_doc, loop_count=11, pressure_scale=1.35, rotation_deg=8.0)
-    lt_rules = [r for r in var_doc.rules if r.kind == "loop_train"]
-    assert lt_rules and lt_rules[0].loop_count == 11
+    lt_var = [r for r in var_doc.rules if r.kind == "loop_train"]
+    assert lt_var and lt_var[0].loop_count == 11
 
 
 def test_feather_fan_recovery_and_ipm() -> None:
@@ -154,6 +157,24 @@ def test_feather_fan_recovery_and_ipm() -> None:
     rec = recover_from_alpha(alpha, name="rec_fan").document
     ipm_doc = extract_procedural_rules(rec)
     assert any(r.kind == "feather_fan" for r in ipm_doc.rules)
+
+
+def test_ornamental_bird_coherent_variation_and_recovery() -> None:
+    gt = build_specimen("ornamental_bird_flourish")
+    rot_doc = apply_variation(gt, rotation_deg=10.0, pressure_scale=1.2, loop_count=10)
+    lt_rules = [r for r in rot_doc.rules if r.kind == "loop_train"]
+    assert lt_rules and lt_rules[0].loop_count == 10
+    # Verify rule carrier rotated around shared canvas center (not disconnected)
+    orig_k0 = gt.rules[1].carrier_knots[0]
+    rot_k0 = rot_doc.rules[1].carrier_knots[0]
+    assert math.hypot(rot_k0.x - orig_k0.x, rot_k0.y - orig_k0.y) > 5.0
+
+    alpha = render_document_alpha(gt)
+    rec = recover_from_alpha(alpha, name="rec_bird").document
+    rep = evaluate_recovery_against_gt(gt, rec, ref_alpha=alpha)
+    assert rep["silhouette"]["iou_05"] >= 0.88
+    assert rep["loops"]["loop_survival_rate"] == 1.0
+    assert rep["crossings"]["pairing_accuracy_top1"] >= 0.85
 
 
 def test_cli_end_to_end(tmp_path: Path) -> None:

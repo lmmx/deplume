@@ -124,9 +124,9 @@ def _raycast_asymmetric_widths(
         max_d = max(2.2, min(r0 * 1.45 + 1.2, r0 + 5.0))
         steps = np.linspace(0.0, max_d, max(8, int(math.ceil(max_d * 3.0))))
         for sign, arr in ((1.0, wl), (-1.0, wr)):
-            qx = pts_xy[i, 0] + sign * nx[i] * steps
-            qy = pts_xy[i, 1] + sign * ny[i] * steps
-            # map_coordinates expects (row=y, col=x)
+            qx = pts_xy[i, 0] + sign * nx[i] * steps - 0.5
+            qy = pts_xy[i, 1] + sign * ny[i] * steps - 0.5
+            # map_coordinates expects (row=y, col=x) in 0-indexed array coordinates
             vals = map_coordinates(alpha, [qy, qx], order=1, mode="constant", cval=0.0)
             below = np.where(vals < 0.45)[0]
             if len(below) > 0:
@@ -164,6 +164,9 @@ def _extract_skeleton_graph(
     nodes: dict[int, tuple[float, float, float]] = {}
     next_nid = 0
 
+    def to_svg_xy(x_idx: float, y_idx: float) -> tuple[float, float]:
+        return ((x_idx + 0.5) / supersample, (y_idx + 0.5) / supersample)
+
     # 1. Connected components of junction pixels (deg >= 3) -> single node each
     from scipy.ndimage import label as cc_label
 
@@ -172,8 +175,9 @@ def _extract_skeleton_graph(
         ys, xs = np.where(junc_lbl == lbl)
         rs = edt_ss[ys, xs]
         weights = np.maximum(rs, 0.5)
-        cx = float(np.sum(xs * weights) / np.sum(weights)) / supersample
-        cy = float(np.sum(ys * weights) / np.sum(weights)) / supersample
+        cx_i = float(np.sum(xs * weights) / np.sum(weights))
+        cy_i = float(np.sum(ys * weights) / np.sum(weights))
+        cx, cy = to_svg_xy(cx_i, cy_i)
         r_px = float(np.max(rs)) / supersample
         node_map[ys, xs] = next_nid
         nodes[next_nid] = (cx, cy, r_px)
@@ -184,8 +188,9 @@ def _extract_skeleton_graph(
     for y, x in zip(ep_ys, ep_xs):
         if node_map[y, x] >= 0:
             continue
+        cx, cy = to_svg_xy(float(x), float(y))
         node_map[y, x] = next_nid
-        nodes[next_nid] = (float(x) / supersample, float(y) / supersample, float(edt_ss[y, x]) / supersample)
+        nodes[next_nid] = (cx, cy, float(edt_ss[y, x]) / supersample)
         next_nid += 1
 
     # Helper to get 8-neighbors in skeleton
@@ -210,7 +215,7 @@ def _extract_skeleton_graph(
         closed: bool = False,
     ) -> None:
         nonlocal frag_counter
-        pts = np.array([[x / supersample, y / supersample] for y, x in pix_chain], dtype=np.float64)
+        pts = np.array([to_svg_xy(float(x), float(y)) for y, x in pix_chain], dtype=np.float64)
         rs = np.array([max(0.35, float(edt_ss[y, x]) / supersample) for y, x in pix_chain], dtype=np.float64)
         if not closed:
             # Snap exact endpoints to node centroids for clean topology
@@ -259,11 +264,8 @@ def _extract_skeleton_graph(
                 if not nbrs:
                     # Dead end (rare degenerate case)
                     end_nid = next_nid
-                    nodes[end_nid] = (
-                        float(curr[1]) / supersample,
-                        float(curr[0]) / supersample,
-                        float(edt_ss[curr[0], curr[1]]) / supersample,
-                    )
+                    cx_e, cy_e = to_svg_xy(float(curr[1]), float(curr[0]))
+                    nodes[end_nid] = (cx_e, cy_e, float(edt_ss[curr[0], curr[1]]) / supersample)
                     next_nid += 1
                     break
                 # Prefer hitting a node pixel if one is adjacent

@@ -413,7 +413,27 @@ def apply_variation(
     out = copy.deepcopy(doc)
     out.name = f"{doc.name}_{name_suffix}"
 
-    # 1. Transform procedural rules cleanly
+    cx_all = out.canvas.width * 0.5
+    cy_all = out.canvas.height * 0.5
+    th = math.radians(rotation_deg)
+    ct, st_sin = math.cos(th), math.sin(th)
+
+    def _xform_pt(x: float, y: float) -> tuple[float, float]:
+        dx = (x - cx_all) * sweep_scale
+        dy = (y - cy_all) * sweep_scale
+        return cx_all + dx * ct - dy * st_sin, cy_all + dx * st_sin + dy * ct
+
+    def _xform_knots(knots: list[KnotSpec]) -> None:
+        if abs(rotation_deg) < 1e-6 and abs(sweep_scale - 1.0) < 1e-6:
+            return
+        for k in knots:
+            k.x, k.y = _xform_pt(k.x, k.y)
+            if k.in_angle_deg is not None:
+                k.in_angle_deg += rotation_deg
+            if k.out_angle_deg is not None:
+                k.out_angle_deg += rotation_deg
+
+    # 1. Transform procedural rules coherently around the shared composition pivot
     for rule in out.rules:
         if isinstance(rule, LoopTrainRule):
             if loop_count is not None:
@@ -422,9 +442,16 @@ def apply_variation(
                 rule.loop_count = max(2, rule.loop_count + loop_count_delta)
             if spacing is not None:
                 rule.spacing = max(0.25, rule.spacing * spacing)
-            rule.rotation_deg += rotation_deg
+            _xform_knots(rule.carrier_knots)
+            if not rule.follow_tangent:
+                rule.tilt_deg += rotation_deg
+                if rule.tilt_end_deg is not None:
+                    rule.tilt_end_deg += rotation_deg
+            rule.rx_start *= sweep_scale
+            rule.rx_end *= sweep_scale
+            rule.ry_start *= sweep_scale
+            rule.ry_end *= sweep_scale
             rule.pressure = max(0.02, rule.pressure * pressure_scale)
-            rule.sweep_scale = max(0.35, rule.sweep_scale * sweep_scale)
             if continuous_coil is not None:
                 rule.continuous_coil = continuous_coil
         elif isinstance(rule, FeatherFanRule):
@@ -432,6 +459,7 @@ def apply_variation(
                 rule.count = max(2, rule.count + loop_count_delta)
             if spacing is not None:
                 rule.spacing = max(0.3, rule.spacing * spacing)
+            _xform_knots(rule.anchor_knots)
             rule.rotation_deg += rotation_deg
             rule.pressure = max(0.02, rule.pressure * pressure_scale)
             rule.sweep_scale = max(0.4, rule.sweep_scale * sweep_scale)
@@ -440,34 +468,25 @@ def apply_variation(
                 rule.count = max(2, rule.count + (1 if loop_count_delta > 0 else -1))
             if spacing is not None:
                 rule.scale_step = float(np.clip(rule.scale_step ** (1.0 / max(spacing, 0.3)), 0.52, 0.90))
+            rule.cx, rule.cy = _xform_pt(rule.cx, rule.cy)
+            dx_d = rule.drift_x * sweep_scale
+            dy_d = rule.drift_y * sweep_scale
+            rule.drift_x = dx_d * ct - dy_d * st_sin
+            rule.drift_y = dx_d * st_sin + dy_d * ct
             rule.rotation_deg += rotation_deg
             rule.pressure = max(0.02, rule.pressure * pressure_scale)
             rule.sweep_scale = max(0.4, rule.sweep_scale * sweep_scale)
         elif isinstance(rule, CrossHatchRule):
             if spacing is not None:
                 rule.spacing = max(0.3, rule.spacing * spacing)
-            rule.rotation_deg += rotation_deg
+            _xform_knots(rule.carrier_knots)
             rule.pressure = max(0.02, rule.pressure * pressure_scale)
             rule.sweep_scale = max(0.4, rule.sweep_scale * sweep_scale)
 
-    # 2. Apply coherent global modulation to explicit strokes (preserving anchor center)
-    if out.strokes:
-        cx_all = out.canvas.width * 0.5
-        cy_all = out.canvas.height * 0.5
-        th = math.radians(rotation_deg)
-        ct, st = math.cos(th), math.sin(th)
-        for st_obj in out.strokes:
-            st_obj.width_scale = max(0.15, st_obj.width_scale * pressure_scale)
-            if abs(rotation_deg) > 1e-6 or abs(sweep_scale - 1.0) > 1e-6:
-                for k in st_obj.knots:
-                    dx = (k.x - cx_all) * sweep_scale
-                    dy = (k.y - cy_all) * sweep_scale
-                    k.x = cx_all + dx * ct - dy * st
-                    k.y = cy_all + dx * st + dy * ct
-                    if k.in_angle_deg is not None:
-                        k.in_angle_deg += rotation_deg
-                    if k.out_angle_deg is not None:
-                        k.out_angle_deg += rotation_deg
+    # 2. Apply matching global transform & pressure scaling to explicit strokes
+    for st_obj in out.strokes:
+        st_obj.width_scale = max(0.15, st_obj.width_scale * pressure_scale)
+        _xform_knots(st_obj.knots)
 
     return out
 
