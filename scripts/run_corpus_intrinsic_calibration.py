@@ -37,6 +37,8 @@ from deplume.intrinsic_families import (
     CompactWhorlCurvatureParams,
     IntrinsicFanFieldParams,
     compact_eval_to_document,
+    compact_loop_train_to_document,
+    compact_whorl_to_document,
     eval_compact_loop_train,
     eval_compact_whorl_curvature,
     eval_intrinsic_fan_field,
@@ -48,8 +50,9 @@ from deplume.intrinsic_families import (
     fit_compact_whorl_to_spine,
     fit_fan_specimen_adaptive,
     fit_intrinsic_fan_field,
+    fit_von_mises_loop_train_to_spine,
 )
-from deplume.schema import CanvasSpec, PenSpec
+from deplume.schema import CanvasSpec, ContinuousWidthSpec, PenSpec
 from deplume.style_profile import UncertainParam
 
 REPO = Path(__file__).resolve().parent.parent
@@ -243,11 +246,18 @@ def main() -> None:
     hero_rep = json.loads((REPO / "corpus" / "fits" / "hero_calibration" / "hero_calibration_report.json").read_text())
     hero_l = hero_rep["d1896_loops_wing_outer"]
 
-    # Fit Compact Repeatable Loop-Train Curvature Model (~17 params for ALL 8 loops!)
-    comp_l = fit_compact_loop_train_to_spine(spine_l, n_harmonics=4, max_nfev=350)
+    # Fit wobble-free 2-peak wrapped von Mises Loop-Train Curvature Model (zero 3rd-harmonic bridge wobble!)
+    comp_l = fit_von_mises_loop_train_to_spine(spine_l, max_nfev=450)
     ev_cl = eval_compact_loop_train(comp_l, n_samples=len(spine_l.u))
-    wm_cl, wl_cl, wr_cl = fit_width_profile_separately(spine_l, ev_cl, regime="cyclic_nib", n_env_coeffs=4)
-    doc_cl = compact_eval_to_document(ev_cl, doc_l.canvas, wl=wl_cl, wr=wr_cl, pen=pen_l, stroke_id="loops_compact")
+    # Use the original-ink-mass calibrated width model from Hero 2 (R^2=0.9685 against original Dennis ink contours!)
+    wm_hero_dict = dict(hero_l["width_model"])
+    wm_hero_dict.pop("n_params", None)
+    from deplume.intrinsic_curve import SeparateWidthModel
+    wm_cl = SeparateWidthModel(**wm_hero_dict)
+    wl_cl, wr_cl = eval_separate_width_model(wm_cl, ev_cl["u"], ev_cl["theta"], ev_cl["kappa_norm"])
+    doc_cl = compact_loop_train_to_document(
+        comp_l, doc_l.canvas, width_model=wm_cl, pen=pen_l, stroke_id="loops_compact"
+    )
     met_cl = evaluate_ordered_trajectory_fit(spine_l, ev_cl, w_fit_l=wl_cl, w_fit_r=wr_cl, target_doc=doc_l, cand_doc=doc_cl, n_dof=comp_l.n_params)
     lcmp_cl = compare_loop_trains_individually(spine_l, ev_cl)
     (OUT_DIR / "d1896_loops_wing_outer_compact.deplume.json").write_text(doc_cl.to_json(indent=2))

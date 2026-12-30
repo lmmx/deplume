@@ -19,7 +19,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image
 
-from deplume import DeplumeDocument, materialize_strokes, render_document_alpha, render_document_rgb
+from deplume import (
+    DeplumeDocument,
+    materialize_strokes,
+    measure_opposed_ink_widths_along_spine,
+    render_document_alpha,
+    render_document_rgb,
+    verify_stroke_export_bounds,
+)
 from deplume.intrinsic_curve import (
     OrderedSpine,
     assemble_continuous_spine_from_doc,
@@ -50,6 +57,13 @@ def _crop_reference_image(motif_id: str) -> np.ndarray | None:
             x0, y0, x1, y1 = m["bbox_xyxy"]
             return np.asarray(Image.open(img_path).convert("RGB").crop((x0, y0, x1, y1)))
     return None
+
+
+def _crop_ink_alpha(crop_rgb: np.ndarray) -> np.ndarray:
+    gray = 0.299 * crop_rgb[..., 0] + 0.587 * crop_rgb[..., 1] + 0.114 * crop_rgb[..., 2]
+    bg = float(np.percentile(gray, 90))
+    fg = float(np.percentile(gray, 3))
+    return np.clip((bg - gray) / max(bg - fg, 1.0), 0.0, 1.0)
 
 
 def _make_overlay_rgb(target_alpha: np.ndarray, fit_alpha: np.ndarray) -> np.ndarray:
@@ -313,19 +327,19 @@ def main() -> None:
     fit_doc_w = intrinsic_curve_to_document(
         curve_w,
         doc_w.canvas,
-        wl=wl_w,
-        wr=wr_w,
+        width_model=wmod_w,
         pen=pen_w,
         stroke_id="s_whorl_fit",
-        metadata={"source_motif": "d1896_whorl_breast", "representation": "adaptive_kappa_bspline"},
+        metadata={"source_motif": "d1896_whorl_breast", "representation": "first_class_intrinsic_bspline_kappa"},
     )
+    export_bounds_w = verify_stroke_export_bounds(fit_doc_w.strokes[0], pen_w)
     metrics_w = evaluate_ordered_trajectory_fit(
         spine_w, ev_w, w_fit_l=wl_w, w_fit_r=wr_w, target_doc=doc_w, cand_doc=fit_doc_w, n_dof=curve_w.n_coeffs
     )
     (OUT_DIR / "d1896_whorl_breast_intrinsic_fit.deplume.json").write_text(fit_doc_w.to_json(indent=2))
     _render_hero_figure(
         "d1896_whorl_breast",
-        "Hero Gesture 1: Dennis 1896 Breast Whorl — Adaptive Signed Curvature κ(s) Reconstruction",
+        "Hero Gesture 1: Dennis 1896 Breast Whorl — First-Class Intrinsic κ(s) Reconstruction",
         _crop_reference_image("d1896_whorl_breast"),
         spine_w,
         curve_w,
@@ -346,10 +360,11 @@ def main() -> None:
             f"| dT_err={h['total_turn_err_deg']:4.2f}° | kR2={h['kappa_norm_r2']:6.3f} | xings={h['crossing_count_fit']}/{h['crossing_count_ref']}"
         )
     print(f"  FINAL + WIDTH: wMAE={metrics_w['width_mae_px']}px, wR2={metrics_w['width_r2']}, asymMAE={metrics_w['asymmetry_mae']}, sIoU={metrics_w['soft_iou']}, BD={metrics_w['bd_mean_px']}px")
-    print(f"  Width model: {wmod_w.to_dict()}")
+    print(f"  Export bounds (spine): {export_bounds_w['spine']}")
     report["d1896_whorl_breast"] = {
         "curve": curve_w.to_dict(),
         "width_model": wmod_w.to_dict(),
+        "export_bounds": export_bounds_w,
         "metrics": metrics_w,
         "dof_progression": hist_w,
     }
@@ -363,54 +378,95 @@ def main() -> None:
     print(f"\n=== HERO 2: d1896_loops_wing_outer (verified chain: {len(chain_l)} segs, max bridge={max(spine_l.bridge_gaps_px):.1f}px) ===")
     print("  Chain:", " -> ".join(f"{'rev(' + sid + ')' if r else sid}" for sid, r in chain_l))
 
-    # Seed initial interior knots at genuine turning events (detected curvature extrema + loop crossings)
     seg_ref_l = compare_loop_trains_individually(
         spine_l,
         {"u": spine_l.u, "s": spine_l.s, "xy": spine_l.xy, "theta": spine_l.theta, "kappa_norm": spine_l.kappa_norm},
     )["ref_segmentation"]
     print(f"  Detected genuine loops in recovered spine: {seg_ref_l['n_loops']} (total self-crossings: {seg_ref_l['n_total_crossings']})")
 
-    # Seed initial knots cleanly at genuine turning events (2 bends per loop + bridges)
     ext_l = detect_turning_extrema(spine_l.u, spine_l.kappa_norm, prominence_frac=0.10, min_u_sep=0.018)
     init_knots_l = [e["u"] for e in ext_l]
     print(f"  Detected genuine turning extrema for knot seeding: {len(init_knots_l)}")
-    # Use signed-log curvature (k0=25.0) to compress 40:1 bend-to-arch ratio cleanly with ZERO Gibbs dents!
+    # Tight signed-log curvature fit (k0=25.0) eliminates L1 overshoot and D-belly while keeping smooth C^2 curvature!
     curve_l, hist_l = fit_adaptive_curvature_curve(
         spine_l,
         init_interior_knots=init_knots_l,
-        max_coeffs=68,
+        max_coeffs=80,
         knots_per_step=4,
-        target_pos_rms_px=0.95,
-        target_pos_max_px=2.8,
-        target_tan_mae_deg=2.8,
-        target_end_err_px=1.5,
-        min_knot_sep=0.007,
+        target_pos_rms_px=0.55,
+        target_pos_max_px=1.6,
+        target_tan_mae_deg=1.8,
+        target_end_err_px=1.2,
+        min_knot_sep=0.006,
         curvature_scale=25.0,
         allow_pose_micro_adjust=True,
-        reg_lambda1=0.035,
-        reg_lambda2=0.018,
+        reg_lambda1=0.030,
+        reg_lambda2=0.015,
         require_exact_crossings=True,
     )
     ev_l = integrate_intrinsic_curve(curve_l, n_samples=len(spine_l.u))
-    wmod_l, wl_l, wr_l = fit_width_profile_separately(spine_l, ev_l, regime="cyclic_nib", n_env_coeffs=6, use_kappa_release=True)
+
+    # Measure true opposed ink-mass contours directly on the original Dennis 1896 grayscale crop!
+    crop_l_rgb = _crop_reference_image("d1896_loops_wing_outer")
+    assert crop_l_rgb is not None
+    ink_l = _crop_ink_alpha(crop_l_rgb)
+    meas_l = measure_opposed_ink_widths_along_spine(
+        ev_l["xy"], ev_l["theta"], ink_l, u=ev_l["u"],
+        max_half_width=10.0, ridge_search_px=2.2, crossing_exclusion_px=8.0, min_ink=0.18,
+    )
+    valid_l = meas_l["valid"]
+    wl_ink_l = meas_l["wl_from_spine"]
+    wr_ink_l = meas_l["wr_from_spine"]
+    w_ink_l = meas_l["w_total"]
+
+    wmod_l, wl_l, wr_l = fit_width_profile_separately(
+        spine_l,
+        ev_l,
+        regime="cyclic_nib",
+        n_env_coeffs=6,
+        use_kappa_release=True,
+        wl_target=wl_ink_l,
+        wr_target=wr_ink_l,
+        valid_mask=valid_l,
+        min_nib_exponent=1.8,
+        kappa_release_pow=2.0,
+        fit_asym_swell_bias=True,
+    )
+    w_fit_l = wl_l + wr_l
+    orig_ink_width_r2 = float(
+        1.0 - float(np.mean((w_fit_l[valid_l] - w_ink_l[valid_l]) ** 2)) / max(float(np.var(w_ink_l[valid_l])), 1e-6)
+    )
+    orig_ink_width_mae = float(np.mean(np.abs(w_fit_l[valid_l] - w_ink_l[valid_l])))
+    orig_ink_wl_mae = float(np.mean(np.abs(wl_l[valid_l] - wl_ink_l[valid_l])))
+    orig_ink_wr_mae = float(np.mean(np.abs(wr_l[valid_l] - wr_ink_l[valid_l])))
+
     fit_doc_l = intrinsic_curve_to_document(
         curve_l,
         doc_l.canvas,
-        wl=wl_l,
-        wr=wr_l,
+        width_model=wmod_l,
         pen=pen_l,
         stroke_id="s_loops_fit",
-        metadata={"source_motif": "d1896_loops_wing_outer", "representation": "adaptive_sinh_kappa_bspline"},
+        metadata={
+            "source_motif": "d1896_loops_wing_outer",
+            "representation": "first_class_intrinsic_sinh_kappa_bspline",
+            "width_calibration": "original_opposed_ink_mass_contours",
+        },
     )
+    export_bounds_l = verify_stroke_export_bounds(fit_doc_l.strokes[0], pen_l)
     metrics_l = evaluate_ordered_trajectory_fit(
         spine_l, ev_l, w_fit_l=wl_l, w_fit_r=wr_l, target_doc=doc_l, cand_doc=fit_doc_l, n_dof=curve_l.n_coeffs
     )
+    metrics_l["orig_ink_width_r2"] = round(orig_ink_width_r2, 4)
+    metrics_l["orig_ink_width_mae_px"] = round(orig_ink_width_mae, 3)
+    metrics_l["orig_ink_wl_mae_px"] = round(orig_ink_wl_mae, 3)
+    metrics_l["orig_ink_wr_mae_px"] = round(orig_ink_wr_mae, 3)
+    metrics_l["orig_ink_valid_samples"] = int(valid_l.sum())
+
     loop_cmp_l = compare_loop_trains_individually(spine_l, ev_l)
     (OUT_DIR / "d1896_loops_wing_outer_intrinsic_fit.deplume.json").write_text(fit_doc_l.to_json(indent=2))
-    crop_l_rgb = _crop_reference_image("d1896_loops_wing_outer")
     _render_hero_figure(
         "d1896_loops_wing_outer",
-        "Hero Gesture 2: Dennis 1896 Outer-Wing 8-Loop Train — Signed-Log Curvature & Analytic-Offset Reconstruction",
+        "Hero Gesture 2: Dennis 1896 Outer-Wing 8-Loop Train — First-Class Intrinsic κ(s) & Original-Ink Contours",
         crop_l_rgb,
         spine_l,
         curve_l,
@@ -425,19 +481,24 @@ def main() -> None:
     )
     _render_loop_breakdown_figure(spine_l, ev_l, loop_cmp_l, OUT_DIR / "hero_02b_loop_by_loop_breakdown.png")
 
-    # 3x Zoom quality inspection of Loops 1-5 (Original | Isolated Recovery | New Smooth Fit)
-    fig_z, ax_z = plt.subplots(1, 3, figsize=(18, 6.2), dpi=160)
-    sl = (slice(95, 275), slice(35, 250))
-    if crop_l_rgb is not None:
-        ax_z[0].imshow(crop_l_rgb[sl])
-    ax_z[0].set_title("Original Dennis 1896 (3x zoom, Loops 1-5)", fontsize=11, fontweight="bold")
-    ax_z[1].imshow(render_document_rgb(doc_l)[sl])
-    ax_z[1].set_title("Isolated Recovery (12 segments, 3x zoom)", fontsize=11, fontweight="bold")
-    ax_z[2].imshow(render_document_rgb(fit_doc_l)[sl])
-    ax_z[2].set_title(
-        f"Signed-Log κ(s) + Analytic Offset + Crescent Release (K={curve_l.n_coeffs}, sIoU={metrics_l['soft_iou']:.3f})",
-        fontsize=10.5,
-        fontweight="bold",
+    # 3.5x Zoom quality inspection of Loops 1-4 (Original | Constant-Width Spine | Recovery | First-Class Original-Ink Silhouette)
+    fig_z, ax_z = plt.subplots(1, 4, figsize=(21, 5.8), dpi=160)
+    sl = (slice(115, 285), slice(30, 230))
+    ax_z[0].imshow(crop_l_rgb[sl])
+    ax_z[0].set_title("1. Original Dennis 1896\n(3.5x zoom, Loops 1–4)", fontsize=10.5, fontweight="bold")
+    ax_z[1].imshow(crop_l_rgb[sl], alpha=0.60)
+    ax_z[1].plot(ev_l["xy"][:, 0] - 30, ev_l["xy"][:, 1] - 115, color="#DC2626", lw=1.1)
+    ax_z[1].set_xlim(0, 200); ax_z[1].set_ylim(170, 0)
+    ax_z[1].set_title(
+        f"2. Constant-Width Spine on Original\n(K={curve_l.n_coeffs}, RMS={metrics_l['ordered_pos_rms_px']:.2f}px, max={metrics_l['ordered_pos_max_px']:.2f}px)",
+        fontsize=10, fontweight="bold",
+    )
+    ax_z[2].imshow(render_document_rgb(doc_l)[sl])
+    ax_z[2].set_title("3. Isolated Recovery (Thickened)\n(12 segments, 3.5x zoom)", fontsize=10.5, fontweight="bold")
+    ax_z[3].imshow(render_document_rgb(fit_doc_l)[sl])
+    ax_z[3].set_title(
+        f"4. First-Class Original-Ink Silhouette\n(w_hair={wmod_l.w_hair:.2f}px, γ={wmod_l.nib_exponent:.2f}, orig ink R²={orig_ink_width_r2:.3f})",
+        fontsize=10, fontweight="bold",
     )
     for ax in ax_z:
         ax.axis("off")
@@ -451,7 +512,10 @@ def main() -> None:
             f"| end={h['end_err_px']:4.2f}px | Tan={h['ordered_tangent_mae_deg']:4.2f}° "
             f"| dT_err={h['total_turn_err_deg']:4.2f}° | kR2={h['kappa_norm_r2']:6.3f} | xings={h['crossing_count_fit']}/{h['crossing_count_ref']}"
         )
-    print(f"  FINAL + WIDTH: wMAE={metrics_l['width_mae_px']}px, wR2={metrics_l['width_r2']}, asymMAE={metrics_l['asymmetry_mae']}, sIoU={metrics_l['soft_iou']}, BD={metrics_l['bd_mean_px']}px")
+    print(f"  ORIGINAL-INK WIDTHS: R2={orig_ink_width_r2:.4f}, wMAE={orig_ink_width_mae:.3f}px, wlMAE={orig_ink_wl_mae:.3f}px, wrMAE={orig_ink_wr_mae:.3f}px (n={int(valid_l.sum())})")
+    print(f"  Export bounds (spine): {export_bounds_l['spine']}")
+    print(f"  Export bounds (left):  {export_bounds_l['left_edge']}")
+    print(f"  Export bounds (right): {export_bounds_l['right_edge']}")
     print(f"  Width model: {wmod_l.to_dict()}")
     print(f"  Loop-by-loop summary: {loop_cmp_l['summary']}")
     for p in loop_cmp_l["per_loop"]:
@@ -466,6 +530,7 @@ def main() -> None:
         "bridge_gaps_px": [round(g, 3) for g in spine_l.bridge_gaps_px],
         "curve": curve_l.to_dict(),
         "width_model": wmod_l.to_dict(),
+        "export_bounds": export_bounds_l,
         "metrics": metrics_l,
         "loop_by_loop": loop_cmp_l,
         "dof_progression": hist_l,
