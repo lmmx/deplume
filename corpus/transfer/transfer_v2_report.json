@@ -1,0 +1,41 @@
+{
+  "profile_id": "offhand_ornamental_intrinsic_v2",
+  "shapes": [
+    {
+      "id": "arched_botanical_loops_10",
+      "n_strokes": 1,
+      "editable": true,
+      "n_knots": 100
+    },
+    {
+      "id": "s_curved_ribbon_loops_12",
+      "n_strokes": 1,
+      "editable": true,
+      "n_knots": 102
+    },
+    {
+      "id": "double_cartouche_whorls",
+      "n_strokes": 3,
+      "editable": true,
+      "n_knots": 78
+    },
+    {
+      "id": "radial_heraldic_crest_fan",
+      "n_strokes": 11,
+      "editable": true,
+      "n_knots": 40
+    },
+    {
+      "id": "ornamental_flourish_divider",
+      "n_strokes": 3,
+      "editable": true,
+      "n_knots": 110
+    },
+    {
+      "id": "kidney_inflected_medallion_4t",
+      "n_strokes": 1,
+      "editable": true,
+      "n_knots": 49
+    }
+  ]
+}
