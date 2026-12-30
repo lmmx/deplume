@@ -1,0 +1,1556 @@
+{
+  "synthetic_benchmarks": {
+    "thick_crosses_hairline": {
+      "silhouette": {
+        "iou_05": 0.9433,
+        "soft_iou": 0.9405,
+        "norm_xor": 0.0595,
+        "bd_mean_px": 0.328,
+        "bd_p95_px": 0.588
+      },
+      "trajectory": {
+        "gt_strokes": 2,
+        "recovered_strokes": 2,
+        "fragmentation_ratio": 1.0,
+        "intact_stroke_recall": 1.0,
+        "spine_chamfer_mean_px": 1.116,
+        "spine_chamfer_p95_px": 2.75,
+        "matched_stroke_mean_px": 1.111,
+        "gt_coverage_3px": 0.969
+      },
+      "width_recovery": {
+        "overall_mae_px": 0.273,
+        "overall_rel_err": 0.0632,
+        "unoccluded_mae_px": 0.273,
+        "crossing_occluded_mae_px": 0.282,
+        "crossing_occluded_rel_err": 0.044
+      },
+      "crossings": {
+        "gt_crossings": 2,
+        "detected_crossings": 2,
+        "ambiguous_crossings": 0,
+        "mean_entropy": 0.0384,
+        "pairing_accuracy_top1": 1.0
+      },
+      "loops": {
+        "gt_loops": 0,
+        "recovered_loops": 0,
+        "loop_survival_rate": 1.0,
+        "loop_center_mae_px": NaN,
+        "loop_radius_mae_px": NaN
+      },
+      "ipm_summary": {
+        "detected_loops": 0,
+        "inferred_whorls": 0,
+        "inferred_loop_trains": 0,
+        "inferred_feather_fans": 0,
+        "claimed_stroke_count": 0,
+        "remaining_explicit_strokes": 2,
+        "detected_loop_records": []
+      },
+      "crossing_details": [
+        {
+          "id": "x000",
+          "kind": "X_crossing",
+          "arms": 4,
+          "entropy": 0.0491,
+          "ambiguous": false,
+          "top2_probs": [
+            0.9855,
+            0.0098
+          ]
+        },
+        {
+          "id": "x001",
+          "kind": "X_crossing",
+          "arms": 4,
+          "entropy": 0.0278,
+          "ambiguous": false,
+          "top2_probs": [
+            0.9924,
+            0.004
+          ]
+        }
+      ]
+    },
+    "thick_crosses_hairline__img2bez_frontend": {
+      "silhouette": {
+        "iou_05": 0.9056,
+        "soft_iou": 0.9043,
+        "norm_xor": 0.1004,
+        "bd_mean_px": 0.652,
+        "bd_p95_px": 0.853
+      },
+      "trajectory": {
+        "gt_strokes": 2,
+        "recovered_strokes": 2,
+        "fragmentation_ratio": 1.0,
+        "intact_stroke_recall": 1.0,
+        "spine_chamfer_mean_px": 1.402,
+        "spine_chamfer_p95_px": 2.866,
+        "matched_stroke_mean_px": 1.395,
+        "gt_coverage_3px": 0.9204
+      },
+      "width_recovery": {
+        "overall_mae_px": 0.359,
+        "overall_rel_err": 0.0887,
+        "unoccluded_mae_px": 0.371,
+        "crossing_occluded_mae_px": 0.219,
+        "crossing_occluded_rel_err": 0.0523
+      },
+      "crossings": {
+        "gt_crossings": 2,
+        "detected_crossings": 2,
+        "ambiguous_crossings": 0,
+        "mean_entropy": 0.0383,
+        "pairing_accuracy_top1": 1.0
+      },
+      "loops": {
+        "gt_loops": 0,
+        "recovered_loops": 0,
+        "loop_survival_rate": 1.0,
+        "loop_center_mae_px": NaN,
+        "loop_radius_mae_px": NaN
+      },
+      "img2bez_stats": {
+        "contours": 2,
+        "segments": 20,
+        "on_curve": 20,
+        "off_curve": 26,
+        "smooth_points": 8
+      }
+    },
+    "symmetric_ambiguous_crossing": {
+      "silhouette": {
+        "iou_05": 0.8506,
+        "soft_iou": 0.8451,
+        "norm_xor": 0.1691,
+        "bd_mean_px": 0.342,
+        "bd_p95_px": 0.715
+      },
+      "trajectory": {
+        "gt_strokes": 2,
+        "recovered_strokes": 3,
+        "fragmentation_ratio": 1.5,
+        "intact_stroke_recall": 0.5,
+        "spine_chamfer_mean_px": 1.207,
+        "spine_chamfer_p95_px": 3.438,
+        "matched_stroke_mean_px": 1.219,
+        "gt_coverage_3px": 1.0
+      },
+      "width_recovery": {
+        "overall_mae_px": 0.269,
+        "overall_rel_err": 0.1076,
+        "unoccluded_mae_px": 0.235,
+        "crossing_occluded_mae_px": 0.879,
+        "crossing_occluded_rel_err": 0.3515
+      },
+      "crossings": {
+        "gt_crossings": 1,
+        "detected_crossings": 2,
+        "ambiguous_crossings": 2,
+        "mean_entropy": 0.5,
+        "pairing_accuracy_top1": 0.0
+      },
+      "loops": {
+        "gt_loops": 0,
+        "recovered_loops": 0,
+        "loop_survival_rate": 1.0,
+        "loop_center_mae_px": NaN,
+        "loop_radius_mae_px": NaN
+      },
+      "ipm_summary": {
+        "detected_loops": 0,
+        "inferred_whorls": 0,
+        "inferred_loop_trains": 0,
+        "inferred_feather_fans": 0,
+        "claimed_stroke_count": 0,
+        "remaining_explicit_strokes": 3,
+        "detected_loop_records": []
+      },
+      "crossing_details": [
+        {
+          "id": "x000",
+          "kind": "T_junction",
+          "arms": 3,
+          "entropy": 0.4959,
+          "ambiguous": true,
+          "top2_probs": [
+            0.6139,
+            0.3825
+          ]
+        },
+        {
+          "id": "x001",
+          "kind": "T_junction",
+          "arms": 3,
+          "entropy": 0.504,
+          "ambiguous": true,
+          "top2_probs": [
+            0.5848,
+            0.4118
+          ]
+        }
+      ]
+    },
+    "elliptical_loop_train": {
+      "silhouette": {
+        "iou_05": 0.6924,
+        "soft_iou": 0.6918,
+        "norm_xor": 0.3733,
+        "bd_mean_px": 0.574,
+        "bd_p95_px": 1.356
+      },
+      "trajectory": {
+        "gt_strokes": 8,
+        "recovered_strokes": 8,
+        "fragmentation_ratio": 1.0,
+        "intact_stroke_recall": 1.0,
+        "spine_chamfer_mean_px": 0.594,
+        "spine_chamfer_p95_px": 1.564,
+        "matched_stroke_mean_px": 0.593,
+        "gt_coverage_3px": 1.0
+      },
+      "width_recovery": {
+        "overall_mae_px": 0.267,
+        "overall_rel_err": 0.1096,
+        "unoccluded_mae_px": 0.267,
+        "crossing_occluded_mae_px": NaN,
+        "crossing_occluded_rel_err": NaN
+      },
+      "crossings": {
+        "gt_crossings": 0,
+        "detected_crossings": 0,
+        "ambiguous_crossings": 0,
+        "mean_entropy": 0.0,
+        "pairing_accuracy_top1": 1.0
+      },
+      "loops": {
+        "gt_loops": 8,
+        "recovered_loops": 8,
+        "loop_survival_rate": 1.0,
+        "loop_center_mae_px": 0.183,
+        "loop_radius_mae_px": 0.518
+      },
+      "ipm_summary": {
+        "detected_loops": 8,
+        "inferred_whorls": 0,
+        "inferred_loop_trains": 1,
+        "inferred_feather_fans": 0,
+        "claimed_stroke_count": 8,
+        "remaining_explicit_strokes": 0,
+        "detected_loop_records": [
+          {
+            "stroke_id": "s000",
+            "cx": 565.21,
+            "cy": 116.42,
+            "rx": 17.16,
+            "ry": 10.3,
+            "angle_deg": 152.4,
+            "residual": 0.021
+          },
+          {
+            "stroke_id": "s001",
+            "cx": 644.19,
+            "cy": 113.95,
+            "rx": 14.91,
+            "ry": 8.54,
+            "angle_deg": 155.9,
+            "residual": 0.009
+          },
+          {
+            "stroke_id": "s002",
+            "cx": 486.82,
+            "cy": 126.28,
+            "rx": 19.83,
+            "ry": 11.84,
+            "angle_deg": 144.2,
+            "residual": 0.024
+          },
+          {
+            "stroke_id": "s003",
+            "cx": 409.6,
+            "cy": 143.14,
+            "rx": 22.09,
+            "ry": 13.6,
+            "angle_deg": 134.4,
+            "residual": 0.025
+          },
+          {
+            "stroke_id": "s004",
+            "cx": 334.3,
+            "cy": 166.17,
+            "rx": 25.04,
+            "ry": 15.07,
+            "angle_deg": 125.8,
+            "residual": 0.024
+          },
+          {
+            "stroke_id": "s005",
+            "cx": 260.72,
+            "cy": 195.09,
+            "rx": 27.53,
+            "ry": 16.64,
+            "angle_deg": 120.2,
+            "residual": 0.025
+          },
+          {
+            "stroke_id": "s006",
+            "cx": 189.48,
+            "cy": 229.3,
+            "rx": 30.56,
+            "ry": 17.87,
+            "angle_deg": 112.2,
+            "residual": 0.02
+          },
+          {
+            "stroke_id": "s007",
+            "cx": 120.55,
+            "cy": 268.22,
+            "rx": 33.72,
+            "ry": 19.26,
+            "angle_deg": 110.5,
+            "residual": 0.024
+          }
+        ]
+      },
+      "crossing_details": []
+    },
+    "elliptical_loop_train__img2bez_frontend": {
+      "silhouette": {
+        "iou_05": 0.6946,
+        "soft_iou": 0.6907,
+        "norm_xor": 0.3712,
+        "bd_mean_px": 0.555,
+        "bd_p95_px": 1.389
+      },
+      "trajectory": {
+        "gt_strokes": 8,
+        "recovered_strokes": 8,
+        "fragmentation_ratio": 1.0,
+        "intact_stroke_recall": 1.0,
+        "spine_chamfer_mean_px": 0.608,
+        "spine_chamfer_p95_px": 1.578,
+        "matched_stroke_mean_px": 0.607,
+        "gt_coverage_3px": 1.0
+      },
+      "width_recovery": {
+        "overall_mae_px": 0.388,
+        "overall_rel_err": 0.1746,
+        "unoccluded_mae_px": 0.388,
+        "crossing_occluded_mae_px": NaN,
+        "crossing_occluded_rel_err": NaN
+      },
+      "crossings": {
+        "gt_crossings": 0,
+        "detected_crossings": 0,
+        "ambiguous_crossings": 0,
+        "mean_entropy": 0.0,
+        "pairing_accuracy_top1": 1.0
+      },
+      "loops": {
+        "gt_loops": 8,
+        "recovered_loops": 8,
+        "loop_survival_rate": 1.0,
+        "loop_center_mae_px": 0.179,
+        "loop_radius_mae_px": 0.447
+      },
+      "img2bez_stats": {
+        "contours": 16,
+        "segments": 64,
+        "on_curve": 64,
+        "off_curve": 124,
+        "smooth_points": 60
+      }
+    },
+    "feather_plume_fan": {
+      "silhouette": {
+        "iou_05": 0.9264,
+        "soft_iou": 0.923,
+        "norm_xor": 0.0781,
+        "bd_mean_px": 0.312,
+        "bd_p95_px": 0.588
+      },
+      "trajectory": {
+        "gt_strokes": 7,
+        "recovered_strokes": 7,
+        "fragmentation_ratio": 1.0,
+        "intact_stroke_recall": 1.0,
+        "spine_chamfer_mean_px": 0.827,
+        "spine_chamfer_p95_px": 2.166,
+        "matched_stroke_mean_px": 0.798,
+        "gt_coverage_3px": 1.0
+      },
+      "width_recovery": {
+        "overall_mae_px": 0.252,
+        "overall_rel_err": 0.0668,
+        "unoccluded_mae_px": 0.253,
+        "crossing_occluded_mae_px": 0.233,
+        "crossing_occluded_rel_err": 0.0974
+      },
+      "crossings": {
+        "gt_crossings": 4,
+        "detected_crossings": 4,
+        "ambiguous_crossings": 0,
+        "mean_entropy": 0.0338,
+        "pairing_accuracy_top1": 1.0
+      },
+      "loops": {
+        "gt_loops": 0,
+        "recovered_loops": 0,
+        "loop_survival_rate": 1.0,
+        "loop_center_mae_px": NaN,
+        "loop_radius_mae_px": NaN
+      },
+      "ipm_summary": {
+        "detected_loops": 0,
+        "inferred_whorls": 0,
+        "inferred_loop_trains": 0,
+        "inferred_feather_fans": 2,
+        "claimed_stroke_count": 6,
+        "remaining_explicit_strokes": 1,
+        "detected_loop_records": []
+      },
+      "crossing_details": [
+        {
+          "id": "x000",
+          "kind": "X_crossing",
+          "arms": 4,
+          "entropy": 0.0488,
+          "ambiguous": false,
+          "top2_probs": [
+            0.9855,
+            0.0093
+          ]
+        },
+        {
+          "id": "x001",
+          "kind": "X_crossing",
+          "arms": 4,
+          "entropy": 0.0311,
+          "ambiguous": false,
+          "top2_probs": [
+            0.9914,
+            0.0048
+          ]
+        },
+        {
+          "id": "x002",
+          "kind": "X_crossing",
+          "arms": 4,
+          "entropy": 0.0284,
+          "ambiguous": false,
+          "top2_probs": [
+            0.9922,
+            0.004
+          ]
+        },
+        {
+          "id": "x003",
+          "kind": "X_crossing",
+          "arms": 4,
+          "entropy": 0.027,
+          "ambiguous": false,
+          "top2_probs": [
+            0.9927,
+            0.0037
+          ]
+        }
+      ]
+    },
+    "ornamental_bird_flourish": {
+      "silhouette": {
+        "iou_05": 0.9119,
+        "soft_iou": 0.9114,
+        "norm_xor": 0.094,
+        "bd_mean_px": 0.34,
+        "bd_p95_px": 0.734
+      },
+      "trajectory": {
+        "gt_strokes": 32,
+        "recovered_strokes": 32,
+        "fragmentation_ratio": 1.0,
+        "intact_stroke_recall": 0.9688,
+        "spine_chamfer_mean_px": 0.68,
+        "spine_chamfer_p95_px": 2.027,
+        "matched_stroke_mean_px": 1.245,
+        "gt_coverage_3px": 0.9993
+      },
+      "width_recovery": {
+        "overall_mae_px": 0.315,
+        "overall_rel_err": 0.1283,
+        "unoccluded_mae_px": 0.314,
+        "crossing_occluded_mae_px": 0.318,
+        "crossing_occluded_rel_err": 0.1532
+      },
+      "crossings": {
+        "gt_crossings": 15,
+        "detected_crossings": 23,
+        "ambiguous_crossings": 2,
+        "mean_entropy": 0.1233,
+        "pairing_accuracy_top1": 0.9333
+      },
+      "loops": {
+        "gt_loops": 1,
+        "recovered_loops": 13,
+        "loop_survival_rate": 1.0,
+        "loop_center_mae_px": 0.107,
+        "loop_radius_mae_px": 0.301
+      },
+      "ipm_summary": {
+        "detected_loops": 13,
+        "inferred_whorls": 1,
+        "inferred_loop_trains": 1,
+        "inferred_feather_fans": 2,
+        "claimed_stroke_count": 22,
+        "remaining_explicit_strokes": 10,
+        "detected_loop_records": [
+          {
+            "stroke_id": "s000",
+            "cx": 825.56,
+            "cy": 194.12,
+            "rx": 12.39,
+            "ry": 7.8,
+            "angle_deg": 124.7,
+            "residual": 0.022
+          },
+          {
+            "stroke_id": "s001",
+            "cx": 785.44,
+            "cy": 214.58,
+            "rx": 14.99,
+            "ry": 9.13,
+            "angle_deg": 122.0,
+            "residual": 0.025
+          },
+          {
+            "stroke_id": "s002",
+            "cx": 745.69,
+            "cy": 234.94,
+            "rx": 17.44,
+            "ry": 10.58,
+            "angle_deg": 119.6,
+            "residual": 0.024
+          },
+          {
+            "stroke_id": "s003",
+            "cx": 705.84,
+            "cy": 255.64,
+            "rx": 19.92,
+            "ry": 11.83,
+            "angle_deg": 114.9,
+            "residual": 0.022
+          },
+          {
+            "stroke_id": "s004",
+            "cx": 361.99,
+            "cy": 255.89,
+            "rx": 7.74,
+            "ry": 4.16,
+            "angle_deg": -179.2,
+            "residual": 0.038
+          },
+          {
+            "stroke_id": "s005",
+            "cx": 666.34,
+            "cy": 277.11,
+            "rx": 23.06,
+            "ry": 13.18,
+            "angle_deg": 113.0,
+            "residual": 0.018
+          },
+          {
+            "stroke_id": "s006",
+            "cx": 627.31,
+            "cy": 299.33,
+            "rx": 25.52,
+            "ry": 14.57,
+            "angle_deg": 108.9,
+            "residual": 0.02
+          },
+          {
+            "stroke_id": "s016",
+            "cx": 550.93,
+            "cy": 347.39,
+            "rx": 31.04,
+            "ry": 17.23,
+            "angle_deg": 104.9,
+            "residual": 0.017
+          },
+          {
+            "stroke_id": "s027",
+            "cx": 444.98,
+            "cy": 381.79,
+            "rx": 117.98,
+            "ry": 66.09,
+            "angle_deg": 170.0,
+            "residual": 0.002
+          },
+          {
+            "stroke_id": "s028",
+            "cx": 454.86,
+            "cy": 377.87,
+            "rx": 89.72,
+            "ry": 50.02,
+            "angle_deg": 170.1,
+            "residual": 0.002
+          },
+          {
+            "stroke_id": "s029",
+            "cx": 588.98,
+            "cy": 322.84,
+            "rx": 28.05,
+            "ry": 15.84,
+            "angle_deg": 104.3,
+            "residual": 0.019
+          },
+          {
+            "stroke_id": "s030",
+            "cx": 465.14,
+            "cy": 373.76,
+            "rx": 68.26,
+            "ry": 38.11,
+            "angle_deg": 170.2,
+            "residual": 0.003
+          },
+          {
+            "stroke_id": "s031",
+            "cx": 474.82,
+            "cy": 369.78,
+            "rx": 51.63,
+            "ry": 28.95,
+            "angle_deg": 170.6,
+            "residual": 0.008
+          }
+        ]
+      },
+      "crossing_details": [
+        {
+          "id": "x000",
+          "kind": "X_crossing",
+          "arms": 4,
+          "entropy": 0.0441,
+          "ambiguous": false,
+          "top2_probs": [
+            0.9866,
+            0.0097
+          ]
+        },
+        {
+          "id": "x001",
+          "kind": "T_junction",
+          "arms": 3,
+          "entropy": 0.526,
+          "ambiguous": true,
+          "top2_probs": [
+            0.5117,
+            0.4814
+          ]
+        },
+        {
+          "id": "x002",
+          "kind": "X_crossing",
+          "arms": 4,
+          "entropy": 0.0524,
+          "ambiguous": false,
+          "top2_probs": [
+            0.9846,
+            0.0095
+          ]
+        },
+        {
+          "id": "x003",
+          "kind": "X_crossing",
+          "arms": 4,
+          "entropy": 0.0816,
+          "ambiguous": false,
+          "top2_probs": [
+            0.9734,
+            0.0192
+          ]
+        },
+        {
+          "id": "x004",
+          "kind": "X_crossing",
+          "arms": 4,
+          "entropy": 0.0272,
+          "ambiguous": false,
+          "top2_probs": [
+            0.9926,
+            0.0037
+          ]
+        },
+        {
+          "id": "x005",
+          "kind": "X_crossing",
+          "arms": 4,
+          "entropy": 0.0498,
+          "ambiguous": false,
+          "top2_probs": [
+            0.9849,
+            0.011
+          ]
+        },
+        {
+          "id": "x006",
+          "kind": "T_junction",
+          "arms": 3,
+          "entropy": 0.0261,
+          "ambiguous": false,
+          "top2_probs": [
+            0.9947,
+            0.0036
+          ]
+        },
+        {
+          "id": "x007",
+          "kind": "X_crossing",
+          "arms": 4,
+          "entropy": 0.0295,
+          "ambiguous": false,
+          "top2_probs": [
+            0.9919,
+            0.0045
+          ]
+        }
+      ]
+    },
+    "ornamental_bird_flourish__img2bez_frontend": {
+      "silhouette": {
+        "iou_05": 0.8785,
+        "soft_iou": 0.8757,
+        "norm_xor": 0.1314,
+        "bd_mean_px": 0.639,
+        "bd_p95_px": 1.232
+      },
+      "trajectory": {
+        "gt_strokes": 32,
+        "recovered_strokes": 32,
+        "fragmentation_ratio": 1.0,
+        "intact_stroke_recall": 0.8125,
+        "spine_chamfer_mean_px": 0.864,
+        "spine_chamfer_p95_px": 2.551,
+        "matched_stroke_mean_px": 2.945,
+        "gt_coverage_3px": 0.9505
+      },
+      "width_recovery": {
+        "overall_mae_px": 0.724,
+        "overall_rel_err": 0.3319,
+        "unoccluded_mae_px": 0.704,
+        "crossing_occluded_mae_px": 1.039,
+        "crossing_occluded_rel_err": 0.5467
+      },
+      "crossings": {
+        "gt_crossings": 15,
+        "detected_crossings": 21,
+        "ambiguous_crossings": 3,
+        "mean_entropy": 0.1682,
+        "pairing_accuracy_top1": 0.4667
+      },
+      "loops": {
+        "gt_loops": 1,
+        "recovered_loops": 10,
+        "loop_survival_rate": 0.0,
+        "loop_center_mae_px": NaN,
+        "loop_radius_mae_px": NaN
+      },
+      "img2bez_stats": {
+        "contours": 33,
+        "segments": 274,
+        "on_curve": 274,
+        "off_curve": 384,
+        "smooth_points": 164
+      }
+    },
+    "dense_crosshatch_negative": {
+      "silhouette": {
+        "iou_05": 0.8688,
+        "soft_iou": 0.8651,
+        "norm_xor": 0.1451,
+        "bd_mean_px": 0.273,
+        "bd_p95_px": 0.523
+      },
+      "trajectory": {
+        "gt_strokes": 24,
+        "recovered_strokes": 24,
+        "fragmentation_ratio": 1.0,
+        "intact_stroke_recall": 0.875,
+        "spine_chamfer_mean_px": 0.456,
+        "spine_chamfer_p95_px": 1.089,
+        "matched_stroke_mean_px": 4.595,
+        "gt_coverage_3px": 1.0
+      },
+      "width_recovery": {
+        "overall_mae_px": 0.144,
+        "overall_rel_err": 0.0859,
+        "unoccluded_mae_px": 0.106,
+        "crossing_occluded_mae_px": 0.155,
+        "crossing_occluded_rel_err": 0.0923
+      },
+      "crossings": {
+        "gt_crossings": 54,
+        "detected_crossings": 54,
+        "ambiguous_crossings": 9,
+        "mean_entropy": 0.1183,
+        "pairing_accuracy_top1": 0.8333
+      },
+      "loops": {
+        "gt_loops": 0,
+        "recovered_loops": 0,
+        "loop_survival_rate": 1.0,
+        "loop_center_mae_px": NaN,
+        "loop_radius_mae_px": NaN
+      },
+      "ipm_summary": {
+        "detected_loops": 0,
+        "inferred_whorls": 0,
+        "inferred_loop_trains": 0,
+        "inferred_feather_fans": 2,
+        "claimed_stroke_count": 8,
+        "remaining_explicit_strokes": 16,
+        "detected_loop_records": []
+      },
+      "crossing_details": [
+        {
+          "id": "x000",
+          "kind": "X_crossing",
+          "arms": 4,
+          "entropy": 0.131,
+          "ambiguous": false,
+          "top2_probs": [
+            0.9568,
+            0.0162
+          ]
+        },
+        {
+          "id": "x001",
+          "kind": "X_crossing",
+          "arms": 4,
+          "entropy": 0.1303,
+          "ambiguous": false,
+          "top2_probs": [
+            0.9572,
+            0.0157
+          ]
+        },
+        {
+          "id": "x002",
+          "kind": "X_crossing",
+          "arms": 4,
+          "entropy": 0.1295,
+          "ambiguous": false,
+          "top2_probs": [
+            0.9572,
+            0.0181
+          ]
+        },
+        {
+          "id": "x003",
+          "kind": "X_crossing",
+          "arms": 4,
+          "entropy": 0.1643,
+          "ambiguous": false,
+          "top2_probs": [
+            0.9405,
+            0.0345
+          ]
+        },
+        {
+          "id": "x004",
+          "kind": "X_crossing",
+          "arms": 4,
+          "entropy": 0.0812,
+          "ambiguous": false,
+          "top2_probs": [
+            0.9756,
+            0.0088
+          ]
+        },
+        {
+          "id": "x005",
+          "kind": "X_crossing",
+          "arms": 4,
+          "entropy": 0.0782,
+          "ambiguous": false,
+          "top2_probs": [
+            0.9763,
+            0.0128
+          ]
+        },
+        {
+          "id": "x006",
+          "kind": "X_crossing",
+          "arms": 4,
+          "entropy": 0.0935,
+          "ambiguous": false,
+          "top2_probs": [
+            0.9709,
+            0.0128
+          ]
+        },
+        {
+          "id": "x007",
+          "kind": "X_crossing",
+          "arms": 4,
+          "entropy": 0.1032,
+          "ambiguous": false,
+          "top2_probs": [
+            0.9678,
+            0.0112
+          ]
+        }
+      ]
+    }
+  },
+  "ablations_thick_crosses_hairline": {
+    "deplume_full": {
+      "silhouette": {
+        "iou_05": 0.9433,
+        "soft_iou": 0.9405,
+        "norm_xor": 0.0595,
+        "bd_mean_px": 0.328,
+        "bd_p95_px": 0.588
+      },
+      "trajectory": {
+        "gt_strokes": 2,
+        "recovered_strokes": 2,
+        "fragmentation_ratio": 1.0,
+        "intact_stroke_recall": 1.0,
+        "spine_chamfer_mean_px": 1.116,
+        "spine_chamfer_p95_px": 2.75,
+        "matched_stroke_mean_px": 1.111,
+        "gt_coverage_3px": 0.969
+      },
+      "width_recovery": {
+        "overall_mae_px": 0.273,
+        "overall_rel_err": 0.0632,
+        "unoccluded_mae_px": 0.273,
+        "crossing_occluded_mae_px": 0.282,
+        "crossing_occluded_rel_err": 0.044
+      },
+      "crossings": {
+        "gt_crossings": 2,
+        "detected_crossings": 2,
+        "ambiguous_crossings": 0,
+        "mean_entropy": 0.0384,
+        "pairing_accuracy_top1": 1.0
+      },
+      "loops": {
+        "gt_loops": 0,
+        "recovered_loops": 0,
+        "loop_survival_rate": 1.0,
+        "loop_center_mae_px": NaN,
+        "loop_radius_mae_px": NaN
+      }
+    },
+    "rejected_A_no_clustering": {
+      "silhouette": {
+        "iou_05": 0.9124,
+        "soft_iou": 0.9112,
+        "norm_xor": 0.0947,
+        "bd_mean_px": 0.373,
+        "bd_p95_px": 0.858
+      },
+      "trajectory": {
+        "gt_strokes": 2,
+        "recovered_strokes": 4,
+        "fragmentation_ratio": 2.0,
+        "intact_stroke_recall": 0.5,
+        "spine_chamfer_mean_px": 1.108,
+        "spine_chamfer_p95_px": 2.92,
+        "matched_stroke_mean_px": 8.284,
+        "gt_coverage_3px": 0.969
+      },
+      "width_recovery": {
+        "overall_mae_px": 0.651,
+        "overall_rel_err": 0.214,
+        "unoccluded_mae_px": 0.407,
+        "crossing_occluded_mae_px": 3.444,
+        "crossing_occluded_rel_err": 1.4748
+      },
+      "crossings": {
+        "gt_crossings": 2,
+        "detected_crossings": 4,
+        "ambiguous_crossings": 0,
+        "mean_entropy": 0.1562,
+        "pairing_accuracy_top1": 0.5
+      },
+      "loops": {
+        "gt_loops": 0,
+        "recovered_loops": 0,
+        "loop_survival_rate": 1.0,
+        "loop_center_mae_px": NaN,
+        "loop_radius_mae_px": NaN
+      }
+    },
+    "rejected_B_no_width_cost": {
+      "silhouette": {
+        "iou_05": 0.9433,
+        "soft_iou": 0.9405,
+        "norm_xor": 0.0595,
+        "bd_mean_px": 0.328,
+        "bd_p95_px": 0.588
+      },
+      "trajectory": {
+        "gt_strokes": 2,
+        "recovered_strokes": 2,
+        "fragmentation_ratio": 1.0,
+        "intact_stroke_recall": 1.0,
+        "spine_chamfer_mean_px": 1.116,
+        "spine_chamfer_p95_px": 2.75,
+        "matched_stroke_mean_px": 1.111,
+        "gt_coverage_3px": 0.969
+      },
+      "width_recovery": {
+        "overall_mae_px": 0.273,
+        "overall_rel_err": 0.0632,
+        "unoccluded_mae_px": 0.273,
+        "crossing_occluded_mae_px": 0.282,
+        "crossing_occluded_rel_err": 0.044
+      },
+      "crossings": {
+        "gt_crossings": 2,
+        "detected_crossings": 2,
+        "ambiguous_crossings": 0,
+        "mean_entropy": 0.1278,
+        "pairing_accuracy_top1": 1.0
+      },
+      "loops": {
+        "gt_loops": 0,
+        "recovered_loops": 0,
+        "loop_survival_rate": 1.0,
+        "loop_center_mae_px": NaN,
+        "loop_radius_mae_px": NaN
+      }
+    },
+    "rejected_C_no_width_bridge": {
+      "silhouette": {
+        "iou_05": 0.8971,
+        "soft_iou": 0.8932,
+        "norm_xor": 0.1133,
+        "bd_mean_px": 0.477,
+        "bd_p95_px": 1.28
+      },
+      "trajectory": {
+        "gt_strokes": 2,
+        "recovered_strokes": 2,
+        "fragmentation_ratio": 1.0,
+        "intact_stroke_recall": 1.0,
+        "spine_chamfer_mean_px": 1.116,
+        "spine_chamfer_p95_px": 2.75,
+        "matched_stroke_mean_px": 1.111,
+        "gt_coverage_3px": 0.969
+      },
+      "width_recovery": {
+        "overall_mae_px": 0.765,
+        "overall_rel_err": 0.1561,
+        "unoccluded_mae_px": 0.518,
+        "crossing_occluded_mae_px": 3.624,
+        "crossing_occluded_rel_err": 0.5335
+      },
+      "crossings": {
+        "gt_crossings": 2,
+        "detected_crossings": 2,
+        "ambiguous_crossings": 0,
+        "mean_entropy": 0.0384,
+        "pairing_accuracy_top1": 1.0
+      },
+      "loops": {
+        "gt_loops": 0,
+        "recovered_loops": 0,
+        "loop_survival_rate": 1.0,
+        "loop_center_mae_px": NaN,
+        "loop_radius_mae_px": NaN
+      }
+    }
+  },
+  "external_comparators": {
+    "thick_crosses_hairline": {
+      "img2bez_clean": {
+        "tool": "img2bez 0.1.0 (clean, acc=0.5, grid=0)",
+        "kind": "outline_only",
+        "silhouette": {
+          "iou_05": 0.9322,
+          "soft_iou": 0.9317,
+          "norm_xor": 0.0698,
+          "bd_mean_px": 0.592,
+          "bd_p95_px": 0.763
+        },
+        "contours": 2,
+        "segments": 20,
+        "on_curve": 20,
+        "off_curve": 26,
+        "crossing_separation": false,
+        "independent_stroke_edit": false
+      },
+      "img2bez_photo_negative": {
+        "tool": "img2bez 0.1.0 (photo, acc=0.5, grid=0)",
+        "kind": "outline_only",
+        "silhouette": {
+          "iou_05": 0.5262,
+          "soft_iou": 0.5298,
+          "norm_xor": 0.474,
+          "bd_mean_px": 44.552,
+          "bd_p95_px": 124.996
+        },
+        "contours": 1,
+        "segments": 17,
+        "on_curve": 17,
+        "off_curve": 32,
+        "crossing_separation": false,
+        "independent_stroke_edit": false
+      },
+      "potrace": {
+        "tool": "potrace 1.16 (-O 0.2)",
+        "kind": "outline_only",
+        "silhouette": {
+          "iou_05": 0.9589,
+          "soft_iou": 0.956,
+          "norm_xor": 0.0422,
+          "bd_mean_px": 0.292,
+          "bd_p95_px": 0.427
+        },
+        "approx_cubic_cmds": 12,
+        "crossing_separation": false,
+        "independent_stroke_edit": false
+      },
+      "vtracer": {
+        "tool": "vtracer 1.1.0 (binary spline)",
+        "kind": "outline_only",
+        "silhouette": {
+          "iou_05": 0.8508,
+          "soft_iou": 0.8533,
+          "norm_xor": 0.1655,
+          "bd_mean_px": 1.035,
+          "bd_p95_px": 1.717
+        },
+        "crossing_separation": false,
+        "independent_stroke_edit": false
+      }
+    },
+    "elliptical_loop_train": {
+      "img2bez_clean": {
+        "tool": "img2bez 0.1.0 (clean, acc=0.5, grid=0)",
+        "kind": "outline_only",
+        "silhouette": {
+          "iou_05": 0.8568,
+          "soft_iou": 0.8508,
+          "norm_xor": 0.1558,
+          "bd_mean_px": 0.328,
+          "bd_p95_px": 0.636
+        },
+        "contours": 16,
+        "segments": 64,
+        "on_curve": 64,
+        "off_curve": 124,
+        "crossing_separation": false,
+        "independent_stroke_edit": false
+      },
+      "img2bez_photo_negative": {
+        "tool": "img2bez (photo)",
+        "error": "img2bez --profile photo failed (exit 1): pre-blur dissolved all hairline loops into empty mask"
+      },
+      "potrace": {
+        "tool": "potrace 1.16 (-O 0.2)",
+        "kind": "outline_only",
+        "silhouette": {
+          "iou_05": 0.8845,
+          "soft_iou": 0.8529,
+          "norm_xor": 0.124,
+          "bd_mean_px": 0.303,
+          "bd_p95_px": 0.505
+        },
+        "approx_cubic_cmds": 24,
+        "crossing_separation": false,
+        "independent_stroke_edit": false
+      },
+      "vtracer": {
+        "tool": "vtracer 1.1.0 (binary spline)",
+        "kind": "outline_only",
+        "silhouette": {
+          "iou_05": 0.8088,
+          "soft_iou": 0.8034,
+          "norm_xor": 0.2102,
+          "bd_mean_px": 0.387,
+          "bd_p95_px": 0.646
+        },
+        "crossing_separation": false,
+        "independent_stroke_edit": false
+      }
+    },
+    "ornamental_bird_flourish": {
+      "img2bez_clean": {
+        "tool": "img2bez 0.1.0 (clean, acc=0.5, grid=0)",
+        "kind": "outline_only",
+        "silhouette": {
+          "iou_05": 0.9179,
+          "soft_iou": 0.9151,
+          "norm_xor": 0.0852,
+          "bd_mean_px": 0.512,
+          "bd_p95_px": 0.728
+        },
+        "contours": 33,
+        "segments": 274,
+        "on_curve": 274,
+        "off_curve": 384,
+        "crossing_separation": false,
+        "independent_stroke_edit": false
+      },
+      "img2bez_photo_negative": {
+        "tool": "img2bez 0.1.0 (photo, acc=0.5, grid=0)",
+        "kind": "outline_only",
+        "silhouette": {
+          "iou_05": 0.0753,
+          "soft_iou": 0.0757,
+          "norm_xor": 0.961,
+          "bd_mean_px": 172.572,
+          "bd_p95_px": 356.805
+        },
+        "contours": 1,
+        "segments": 4,
+        "on_curve": 4,
+        "off_curve": 6,
+        "crossing_separation": false,
+        "independent_stroke_edit": false
+      },
+      "potrace": {
+        "tool": "potrace 1.16 (-O 0.2)",
+        "kind": "outline_only",
+        "silhouette": {
+          "iou_05": 0.9341,
+          "soft_iou": 0.9285,
+          "norm_xor": 0.0686,
+          "bd_mean_px": 0.323,
+          "bd_p95_px": 0.54
+        },
+        "approx_cubic_cmds": 72,
+        "crossing_separation": false,
+        "independent_stroke_edit": false
+      },
+      "vtracer": {
+        "tool": "vtracer 1.1.0 (binary spline)",
+        "kind": "outline_only",
+        "silhouette": {
+          "iou_05": 0.8309,
+          "soft_iou": 0.8261,
+          "norm_xor": 0.1917,
+          "bd_mean_px": 0.814,
+          "bd_p95_px": 1.519
+        },
+        "crossing_separation": false,
+        "independent_stroke_edit": false
+      }
+    }
+  },
+  "independent_editability": {
+    "hairline_spine_drift_px": 0.0,
+    "hairline_width_drift_px": 0.0,
+    "thick_mean_displacement_px": 26.077,
+    "independent_edit_passed": true
+  },
+  "real_crop_experiments": {
+    "dennis1896_wing_loops": {
+      "description": "W.E. Dennis 1896: wing elliptical loop train + bold sweeps",
+      "crop_size": [
+        640,
+        463
+      ],
+      "preprocess_method": "adaptive_illumination",
+      "recovered_strokes": 54,
+      "detected_crossings": 61,
+      "ambiguous_crossings": 6,
+      "ipm_summary": {
+        "detected_loops": 1,
+        "inferred_whorls": 0,
+        "inferred_loop_trains": 0,
+        "inferred_feather_fans": 1,
+        "claimed_stroke_count": 3,
+        "remaining_explicit_strokes": 51,
+        "detected_loop_records": [
+          {
+            "stroke_id": "s031",
+            "cx": 309.94,
+            "cy": 290.69,
+            "rx": 24.5,
+            "ry": 6.42,
+            "angle_deg": 172.4,
+            "residual": 0.049
+          }
+        ]
+      },
+      "silhouette_vs_extracted_ink": {
+        "iou_05": 0.819,
+        "soft_iou": 0.8075,
+        "norm_xor": 0.2034,
+        "bd_mean_px": 0.434,
+        "bd_p95_px": 1.052
+      },
+      "img2bez_clean_comparator": {
+        "tool": "img2bez 0.1.0 (clean, acc=0.5, grid=0)",
+        "kind": "outline_only",
+        "silhouette": {
+          "iou_05": 0.7989,
+          "soft_iou": 0.7855,
+          "norm_xor": 0.2162,
+          "bd_mean_px": 2.183,
+          "bd_p95_px": 11.11
+        },
+        "contours": 37,
+        "segments": 468,
+        "on_curve": 468,
+        "off_curve": 598,
+        "crossing_separation": false,
+        "independent_stroke_edit": false
+      }
+    },
+    "dennis_plume_fan": {
+      "description": "W.E. Dennis: graded bold feather plume fan + hairline curls",
+      "crop_size": [
+        563,
+        221
+      ],
+      "preprocess_method": "clean_direct",
+      "recovered_strokes": 56,
+      "detected_crossings": 11,
+      "ambiguous_crossings": 3,
+      "ipm_summary": {
+        "detected_loops": 0,
+        "inferred_whorls": 0,
+        "inferred_loop_trains": 0,
+        "inferred_feather_fans": 2,
+        "claimed_stroke_count": 9,
+        "remaining_explicit_strokes": 47,
+        "detected_loop_records": []
+      },
+      "silhouette_vs_extracted_ink": {
+        "iou_05": 0.8128,
+        "soft_iou": 0.6725,
+        "norm_xor": 0.2093,
+        "bd_mean_px": 0.507,
+        "bd_p95_px": 1.22
+      },
+      "img2bez_clean_comparator": {
+        "tool": "img2bez 0.1.0 (clean, acc=0.5, grid=0)",
+        "kind": "outline_only",
+        "silhouette": {
+          "iou_05": 0.7757,
+          "soft_iou": 0.622,
+          "norm_xor": 0.2404,
+          "bd_mean_px": 4.646,
+          "bd_p95_px": 32.804
+        },
+        "contours": 22,
+        "segments": 140,
+        "on_curve": 140,
+        "off_curve": 186,
+        "crossing_separation": false,
+        "independent_stroke_edit": false
+      }
+    },
+    "eagle_breast_whorl": {
+      "description": "Eagle flourish: nested oval breast whorl + crossing coils",
+      "crop_size": [
+        279,
+        160
+      ],
+      "preprocess_method": "clean_direct",
+      "recovered_strokes": 97,
+      "detected_crossings": 57,
+      "ambiguous_crossings": 14,
+      "ipm_summary": {
+        "detected_loops": 2,
+        "inferred_whorls": 0,
+        "inferred_loop_trains": 0,
+        "inferred_feather_fans": 0,
+        "claimed_stroke_count": 0,
+        "remaining_explicit_strokes": 97,
+        "detected_loop_records": [
+          {
+            "stroke_id": "s000",
+            "cx": 18.89,
+            "cy": 90.36,
+            "rx": 5.48,
+            "ry": 3.97,
+            "angle_deg": 119.8,
+            "residual": 0.099
+          },
+          {
+            "stroke_id": "s047",
+            "cx": 65.38,
+            "cy": 107.41,
+            "rx": 32.97,
+            "ry": 28.94,
+            "angle_deg": -144.1,
+            "residual": 0.048
+          }
+        ]
+      },
+      "silhouette_vs_extracted_ink": {
+        "iou_05": 0.598,
+        "soft_iou": 0.5685,
+        "norm_xor": 0.5203,
+        "bd_mean_px": 0.519,
+        "bd_p95_px": 1.53
+      },
+      "img2bez_clean_comparator": {
+        "tool": "img2bez 0.1.0 (clean, acc=0.5, grid=0)",
+        "kind": "outline_only",
+        "silhouette": {
+          "iou_05": 0.2415,
+          "soft_iou": 0.2162,
+          "norm_xor": 0.7865,
+          "bd_mean_px": 20.294,
+          "bd_p95_px": 52.586
+        },
+        "contours": 4,
+        "segments": 49,
+        "on_curve": 49,
+        "off_curve": 50,
+        "crossing_separation": false,
+        "independent_stroke_edit": false
+      }
+    },
+    "swan_scroll_sweep": {
+      "description": "Swan flourish: sweeping S-scroll + radiating hairline tendrils",
+      "crop_size": [
+        390,
+        253
+      ],
+      "preprocess_method": "adaptive_illumination",
+      "recovered_strokes": 58,
+      "detected_crossings": 21,
+      "ambiguous_crossings": 2,
+      "ipm_summary": {
+        "detected_loops": 0,
+        "inferred_whorls": 0,
+        "inferred_loop_trains": 0,
+        "inferred_feather_fans": 1,
+        "claimed_stroke_count": 4,
+        "remaining_explicit_strokes": 54,
+        "detected_loop_records": []
+      },
+      "silhouette_vs_extracted_ink": {
+        "iou_05": 0.6873,
+        "soft_iou": 0.5901,
+        "norm_xor": 0.3707,
+        "bd_mean_px": 0.866,
+        "bd_p95_px": 3.305
+      },
+      "img2bez_clean_comparator": {
+        "tool": "img2bez 0.1.0 (clean, acc=0.5, grid=0)",
+        "kind": "outline_only",
+        "silhouette": {
+          "iou_05": 0.5162,
+          "soft_iou": 0.4198,
+          "norm_xor": 0.5181,
+          "bd_mean_px": 12.906,
+          "bd_p95_px": 51.226
+        },
+        "contours": 8,
+        "segments": 62,
+        "on_curve": 62,
+        "off_curve": 74,
+        "crossing_separation": false,
+        "independent_stroke_edit": false
+      }
+    },
+    "velde_spiral_initial": {
+      "description": "Van de Velde: intersecting spiral initial loops",
+      "crop_size": [
+        379,
+        284
+      ],
+      "preprocess_method": "adaptive_illumination",
+      "recovered_strokes": 25,
+      "detected_crossings": 49,
+      "ambiguous_crossings": 2,
+      "ipm_summary": {
+        "detected_loops": 0,
+        "inferred_whorls": 0,
+        "inferred_loop_trains": 0,
+        "inferred_feather_fans": 0,
+        "claimed_stroke_count": 0,
+        "remaining_explicit_strokes": 25,
+        "detected_loop_records": []
+      },
+      "silhouette_vs_extracted_ink": {
+        "iou_05": 0.7546,
+        "soft_iou": 0.7491,
+        "norm_xor": 0.2994,
+        "bd_mean_px": 0.402,
+        "bd_p95_px": 0.996
+      },
+      "img2bez_clean_comparator": {
+        "tool": "img2bez 0.1.0 (clean, acc=0.5, grid=0)",
+        "kind": "outline_only",
+        "silhouette": {
+          "iou_05": 0.7332,
+          "soft_iou": 0.723,
+          "norm_xor": 0.3086,
+          "bd_mean_px": 0.918,
+          "bd_p95_px": 4.619
+        },
+        "contours": 26,
+        "segments": 289,
+        "on_curve": 289,
+        "off_curve": 258,
+        "crossing_separation": false,
+        "independent_stroke_edit": false
+      }
+    },
+    "crosshatch_swan_negative": {
+      "description": "Negative case: dense cross-hatched body lattice",
+      "crop_size": [
+        294,
+        211
+      ],
+      "preprocess_method": "adaptive_illumination",
+      "recovered_strokes": 172,
+      "detected_crossings": 144,
+      "ambiguous_crossings": 33,
+      "ipm_summary": {
+        "detected_loops": 1,
+        "inferred_whorls": 0,
+        "inferred_loop_trains": 0,
+        "inferred_feather_fans": 5,
+        "claimed_stroke_count": 24,
+        "remaining_explicit_strokes": 148,
+        "detected_loop_records": [
+          {
+            "stroke_id": "s037",
+            "cx": 214.7,
+            "cy": 58.63,
+            "rx": 45.55,
+            "ry": 25.72,
+            "angle_deg": 179.1,
+            "residual": 0.028
+          }
+        ]
+      },
+      "silhouette_vs_extracted_ink": {
+        "iou_05": 0.5973,
+        "soft_iou": 0.5777,
+        "norm_xor": 0.4855,
+        "bd_mean_px": 0.629,
+        "bd_p95_px": 1.953
+      },
+      "img2bez_clean_comparator": {
+        "tool": "img2bez 0.1.0 (clean, acc=0.5, grid=0)",
+        "kind": "outline_only",
+        "silhouette": {
+          "iou_05": 0.4827,
+          "soft_iou": 0.4763,
+          "norm_xor": 0.7252,
+          "bd_mean_px": 2.392,
+          "bd_p95_px": 9.534
+        },
+        "contours": 26,
+        "segments": 443,
+        "on_curve": 443,
+        "off_curve": 460,
+        "crossing_separation": false,
+        "independent_stroke_edit": false
+      }
+    }
+  }
+}
