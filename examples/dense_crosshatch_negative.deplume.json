@@ -1,0 +1,85 @@
+{
+  "schema_version": "deplume.v1",
+  "name": "dense_crosshatch_negative",
+  "description": "Negative stress-test case: dense 10x10 curved cross-hatch lattice where crossing density exceeds clean monocular separation.",
+  "canvas": {
+    "width": 600.0,
+    "height": 340.0,
+    "units": "px",
+    "background": "#faf8f4",
+    "ink_color": "#161519"
+  },
+  "pens": [
+    {
+      "id": "fine",
+      "kind": "pointed_flex",
+      "hairline_width": 1.6,
+      "max_width": 4.2,
+      "nib_angle_deg": -45.0,
+      "directional_strength": 0.2,
+      "asymmetry": 0.0,
+      "vertical_width": 12.0,
+      "contrast": 0.25
+    }
+  ],
+  "strokes": [],
+  "rules": [
+    {
+      "id": "dense_lattice",
+      "kind": "cross_hatch",
+      "group": "hatch",
+      "pen_id": "fine",
+      "carrier_knots": [
+        {
+          "x": 85.0,
+          "y": 220.0,
+          "pressure": 0.35,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 300.0,
+          "y": 150.0,
+          "pressure": 0.35,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 515.0,
+          "y": 195.0,
+          "pressure": 0.35,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "count_a": 12,
+      "count_b": 12,
+      "angle_a_deg": 44.0,
+      "angle_b_deg": -44.0,
+      "length": 125.0,
+      "arch": 14.0,
+      "pressure": 0.35,
+      "spacing": 1.0,
+      "rotation_deg": 0.0,
+      "sweep_scale": 1.0,
+      "z_order": 0
+    }
+  ],
+  "crossings": [],
+  "metadata": {}
+}

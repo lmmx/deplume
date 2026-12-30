@@ -1,0 +1,193 @@
+{
+  "schema_version": "deplume.v1",
+  "name": "feather_plume_fan",
+  "description": "Six graded pressure-swelled plume feathers crossed by a continuous hairline counter-scroll.",
+  "canvas": {
+    "width": 740.0,
+    "height": 440.0,
+    "units": "px",
+    "background": "#faf8f4",
+    "ink_color": "#161519"
+  },
+  "pens": [
+    {
+      "id": "plume_nib",
+      "kind": "pointed_flex",
+      "hairline_width": 1.5,
+      "max_width": 12.5,
+      "nib_angle_deg": -42.0,
+      "directional_strength": 0.35,
+      "asymmetry": 0.0,
+      "vertical_width": 12.0,
+      "contrast": 0.25
+    },
+    {
+      "id": "hairline",
+      "kind": "pointed_flex",
+      "hairline_width": 1.7,
+      "max_width": 2.2,
+      "nib_angle_deg": -52.0,
+      "directional_strength": 0.1,
+      "asymmetry": 0.0,
+      "vertical_width": 12.0,
+      "contrast": 0.25
+    }
+  ],
+  "strokes": [
+    {
+      "id": "counter_scroll",
+      "group": "scroll",
+      "pen_id": "hairline",
+      "knots": [
+        {
+          "x": 220.0,
+          "y": 385.0,
+          "pressure": 0.1,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 345.0,
+          "y": 270.0,
+          "pressure": 0.12,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 455.0,
+          "y": 145.0,
+          "pressure": 0.1,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 615.0,
+          "y": 75.0,
+          "pressure": 0.08,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.35,
+        "taper_fraction": 0.1,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.35,
+        "taper_fraction": 0.12,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 5,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {}
+    }
+  ],
+  "rules": [
+    {
+      "id": "plume_fan",
+      "kind": "feather_fan",
+      "group": "feathers",
+      "pen_id": "plume_nib",
+      "anchor_knots": [
+        {
+          "x": 105.0,
+          "y": 175.0,
+          "pressure": 0.35,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 155.0,
+          "y": 245.0,
+          "pressure": 0.35,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 235.0,
+          "y": 305.0,
+          "pressure": 0.35,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "count": 6,
+      "spacing": 1.0,
+      "length_start": 235.0,
+      "length_end": 350.0,
+      "angle_start_deg": -26.0,
+      "angle_end_deg": 12.0,
+      "arch_start": -46.0,
+      "arch_end": -62.0,
+      "pressure": 0.82,
+      "pressure_pos": 0.4,
+      "sweep_scale": 1.0,
+      "rotation_deg": 0.0,
+      "z_order": 0
+    }
+  ],
+  "crossings": [],
+  "metadata": {}
+}

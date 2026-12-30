@@ -1,0 +1,267 @@
+"""Versioned editable document schema for deplume (.deplume.json, v1).
+
+Represents ornamental penmanship via:
+- reusable pen models (pointed flexible steel nib, broad nib, direct variable-width),
+- Hobby G2 open and closed cubic spines with decoupled continuous C2 width profiles,
+- integrated terminals (hairline taper, round, flat, G1 teardrop),
+- explicit crossings with multi-hypothesis continuations and uncertainty scores,
+- and editable procedural rules (loop trains, feather fans, nested whorls, cross-hatch).
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Annotated, Any, Literal, Union
+
+from pydantic import BaseModel, Field
+
+
+class CanvasSpec(BaseModel):
+    width: float = 800.0
+    height: float = 600.0
+    units: str = "px"
+    background: str = "#faf8f4"
+    ink_color: str = "#161519"
+
+
+class PenSpec(BaseModel):
+    """Parametric nib/width model for rendering variable-width strokes."""
+
+    id: str = "default"
+    kind: Literal["pointed_flex", "broad_nib", "variable_width"] = "pointed_flex"
+    # Pointed flexible nib (Spencerian / off-hand flourishing)
+    hairline_width: float = 1.4
+    max_width: float = 15.0
+    nib_angle_deg: float = -55.0
+    directional_strength: float = 0.55
+    asymmetry: float = 0.0
+    # Broad nib (italic / chancery)
+    vertical_width: float = 12.0
+    contrast: float = 0.25
+
+
+class KnotSpec(BaseModel):
+    x: float
+    y: float
+    pressure: float = 0.35
+    wl: float | None = None
+    wr: float | None = None
+    point_type: Literal["smooth", "corner", "line"] = "smooth"
+    in_angle_deg: float | None = None
+    out_angle_deg: float | None = None
+    tension_in: float = 1.0
+    tension_out: float = 1.0
+
+
+class WidthSample(BaseModel):
+    """Decoupled continuous half-width sample at normalized arc length u in [0, 1]."""
+
+    u: float = Field(..., ge=0.0, le=1.0)
+    wl: float = Field(..., ge=0.0)
+    wr: float = Field(..., ge=0.0)
+
+
+class TerminalSpec(BaseModel):
+    kind: Literal["taper", "round", "flat", "teardrop"] = "taper"
+    tip_radius: float = 0.35
+    taper_fraction: float = 0.08
+    # Teardrop / ball terminal parameters
+    cx: float = 0.0
+    cy: float = 0.0
+    rx: float = 10.0
+    ry: float = 10.0
+    angle_deg: float = 0.0
+    phi_l_deg: float | None = None
+    phi_r_deg: float | None = None
+    neck_t_l: float = 0.42
+    neck_t_r: float = 0.42
+    bulb_t_l: float = 0.42
+    bulb_t_r: float = 0.42
+
+
+class StrokeSpec(BaseModel):
+    id: str
+    group: str = "default"
+    pen_id: str = "default"
+    knots: list[KnotSpec]
+    closed: bool = False
+    width_profile: list[WidthSample] = Field(default_factory=list)
+    start_terminal: TerminalSpec = Field(default_factory=TerminalSpec)
+    end_terminal: TerminalSpec = Field(default_factory=TerminalSpec)
+    width_scale: float = 1.0
+    z_order: int = 0
+    rule_id: str | None = None
+    rule_index: int | None = None
+    metadata: dict[str, Any] = Field(default_factory=dict)
+
+
+class CrossingArm(BaseModel):
+    arm_id: str
+    fragment_id: str
+    end: Literal["start", "end"]
+    entry_point: tuple[float, float]
+    tangent_deg: float  # pointing OUTWARD away from crossing center
+    curvature: float = 0.0
+    width_px: float = 2.0
+    width_slope: float = 0.0
+
+
+class CrossingHypothesis(BaseModel):
+    """One candidate continuation decomposition across an opaque crossing."""
+
+    label: str
+    pairs: list[tuple[str, str]]
+    unpaired: list[str] = Field(default_factory=list)
+    total_cost: float
+    tangent_cost: float = 0.0
+    collinearity_cost: float = 0.0
+    curvature_cost: float = 0.0
+    width_cost: float = 0.0
+    probability: float = Field(..., ge=0.0, le=1.0)
+
+
+class CrossingSpec(BaseModel):
+    """Explicit crossing / junction record preserving decomposition uncertainty."""
+
+    id: str
+    center: tuple[float, float]
+    radius: float
+    kind: Literal["X_crossing", "T_junction", "Y_fork", "grazing_contact", "multi_crossing"] = "X_crossing"
+    arms: list[CrossingArm]
+    hypotheses: list[CrossingHypothesis]
+    selected_hypothesis: int = 0
+    entropy: float = 0.0
+    ambiguous: bool = False
+    stroke_ids: list[str] = Field(default_factory=list)
+
+
+class LoopTrainRule(BaseModel):
+    """Repeated elliptical loops transported along a smooth carrier spine."""
+
+    id: str
+    kind: Literal["loop_train"] = "loop_train"
+    group: str = "loops"
+    pen_id: str = "default"
+    carrier_knots: list[KnotSpec]
+    loop_count: int = Field(8, ge=1, le=200)
+    spacing: float = Field(1.0, gt=0.0)  # multiplier on carrier span [0..1]
+    start_u: float = 0.04
+    end_u: float = 0.96
+    rx_start: float = 26.0
+    rx_end: float = 10.0
+    ry_start: float = 14.0
+    ry_end: float = 5.5
+    tilt_deg: float = -35.0
+    tilt_end_deg: float | None = None
+    follow_tangent: bool = True
+    continuous_coil: bool = False
+    pressure: float = 0.55
+    pressure_phase_deg: float = 120.0
+    sweep_scale: float = 1.0
+    rotation_deg: float = 0.0
+    z_order: int = 0
+
+
+class FeatherFanRule(BaseModel):
+    """Graded family of sweeping pressure-modulated plume/feather strokes."""
+
+    id: str
+    kind: Literal["feather_fan"] = "feather_fan"
+    group: str = "feathers"
+    pen_id: str = "default"
+    anchor_knots: list[KnotSpec]
+    count: int = Field(7, ge=1, le=100)
+    spacing: float = Field(1.0, gt=0.0)
+    length_start: float = 120.0
+    length_end: float = 220.0
+    angle_start_deg: float = -22.0
+    angle_end_deg: float = 14.0
+    arch_start: float = 34.0
+    arch_end: float = 52.0
+    pressure: float = 0.75
+    pressure_pos: float = 0.42
+    sweep_scale: float = 1.0
+    rotation_deg: float = 0.0
+    z_order: int = 0
+
+
+class NestedWhorlRule(BaseModel):
+    """Concentric or drifting oval whorl / calligraphic spiral (e.g. bird breast)."""
+
+    id: str
+    kind: Literal["nested_whorl"] = "nested_whorl"
+    group: str = "whorl"
+    pen_id: str = "default"
+    cx: float
+    cy: float
+    count: int = Field(4, ge=1, le=40)
+    rx_outer: float = 95.0
+    ry_outer: float = 58.0
+    scale_step: float = 0.76
+    drift_x: float = 8.0
+    drift_y: float = -4.0
+    rotation_deg: float = -12.0
+    pressure: float = 0.72
+    pressure_angle_deg: float = 105.0
+    continuous_spiral: bool = False
+    sweep_scale: float = 1.0
+    z_order: int = 0
+
+
+class CrossHatchRule(BaseModel):
+    """Two intersecting curved families of fine tapering strokes (feather lattice)."""
+
+    id: str
+    kind: Literal["cross_hatch"] = "cross_hatch"
+    group: str = "hatch"
+    pen_id: str = "default"
+    carrier_knots: list[KnotSpec]
+    count_a: int = Field(10, ge=1, le=100)
+    count_b: int = Field(10, ge=1, le=100)
+    angle_a_deg: float = 48.0
+    angle_b_deg: float = -48.0
+    length: float = 46.0
+    arch: float = 8.0
+    pressure: float = 0.12
+    spacing: float = 1.0
+    rotation_deg: float = 0.0
+    sweep_scale: float = 1.0
+    z_order: int = 0
+
+
+ProceduralRule = Annotated[
+    Union[LoopTrainRule, FeatherFanRule, NestedWhorlRule, CrossHatchRule],
+    Field(discriminator="kind"),
+]
+
+
+class DeplumeDocument(BaseModel):
+    schema_version: Literal["deplume.v1"] = "deplume.v1"
+    name: str = "untitled"
+    description: str = ""
+    canvas: CanvasSpec = Field(default_factory=CanvasSpec)
+    pens: list[PenSpec] = Field(default_factory=lambda: [PenSpec()])
+    strokes: list[StrokeSpec] = Field(default_factory=list)
+    rules: list[ProceduralRule] = Field(default_factory=list)
+    crossings: list[CrossingSpec] = Field(default_factory=list)
+    metadata: dict[str, Any] = Field(default_factory=dict)
+
+    def pen_map(self) -> dict[str, PenSpec]:
+        m = {p.id: p for p in self.pens}
+        if "default" not in m:
+            m["default"] = PenSpec()
+        return m
+
+    def to_json(self, indent: int = 2) -> str:
+        return self.model_dump_json(indent=indent) + "\n"
+
+    def save(self, path: Path | str) -> None:
+        p = Path(path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(self.to_json())
+
+    @classmethod
+    def load(cls, path: Path | str) -> "DeplumeDocument":
+        data = json.loads(Path(path).read_text())
+        return cls.model_validate(data)
