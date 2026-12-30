@@ -50,6 +50,13 @@ deplume evaluate bird.deplume.json recovered.deplume.json -o report.json
 
 # Standardize private reference images to compact 4:4:4 progressive JPEG
 deplume ingest-refs path/to/raw_refs -o journal/private-references
+
+# Validate a recovered or generated flourish against a versioned StyleProfile
+deplume check-profile flourish.deplume.json --profile corpus/profiles/offhand_ornamental_v1.style.json
+
+# Synthesize a brand-new editable flourish constrained by a fitted StyleProfile
+deplume synthesize --profile corpus/profiles/offhand_ornamental_v1.style.json \
+  --motif loop_train --carrier s_curve --count 9 -o novel.deplume.json --svg novel.svg
 ```
 
 ## Architecture
@@ -58,6 +65,9 @@ deplume ingest-refs path/to/raw_refs -o journal/private-references
 - [`src/deplume/geometry.py`](src/deplume/geometry.py) — Exact John Hobby (1986) $G^2$ spline solver for both open chains and closed cyclic loops, pointed flexible steel-nib & broad-nib models, and rotated ellipse fitting.
 - [`src/deplume/stroke.py`](src/deplume/stroke.py) — $C^2$ continuous asymmetric width expansion, inner-offset curvature cusp clamping, hairline taper / round / flat / integrated $G^1$ teardrop terminals.
 - [`src/deplume/procedural.py`](src/deplume/procedural.py) — Forward procedural synthesis (`LoopTrainRule`, `ContinuousCoilRule`, `FeatherFanRule`, `NestedWhorlRule`, `CrossHatchRule`), protected-group coherent parametric variation, and independent stroke editing.
+- [`src/deplume/analysis.py`](src/deplume/analysis.py) — Generic scale-normalized kinematic analysis ($\tilde{\kappa}$, $\tilde{\kappa}'$, MVC/Elastica energy, inflections, turning angles), direction-invariant nib-axis & two-factor motion-width coupling, curvature-asymmetry coupling, terminal taper, and motif-family geometric relations.
+- [`src/deplume/style_profile.py`](src/deplume/style_profile.py) — Versioned `deplume.style_profile.v1` schema (`StyleProfile`), corpus profile fitting (`fit_style_profile`), loader, and constraint conformance checker (`check_profile_constraints`).
+- [`src/deplume/synthesize.py`](src/deplume/synthesize.py) — Generic profile-constrained procedural synthesis & transfer operators (`generate_carrier_trajectory`, `constrain_carrier_curve`, `apply_profile_nib_dynamics`, `synthesize_*_from_profile`, `regenerate_motif_with_profile`, `fit_unconstrained_spline_baseline`).
 - [`src/deplume/preprocess.py`](src/deplume/preprocess.py) — Illumination-normalized hairline-preserving ink extraction (plus direct `img2bez` cubic-contour parser and rejected Otsu baseline).
 - [`src/deplume/recover.py`](src/deplume/recover.py) — Supersampled medial-axis graph extraction (preserved baseline), salience spur pruning, H-junction clustering, multi-hypothesis crossing solver, and occluded-core spine/width bridging.
 - [`src/deplume/contour_first.py`](src/deplume/contour_first.py) — Competing contour-first variable-width recovery directly from opposed subpixel ink boundaries (or direct `img2bez` cubics) with zero skeletonization: reflex-notch/torn-rim segmentation, bilateral interior-verified pairing, explicit `AmbiguousZone` tracking, K-best global continuation, and piecewise Hobby $G^2$ fitting preserving sharp cusps.

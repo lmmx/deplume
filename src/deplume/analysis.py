@@ -526,9 +526,45 @@ def fit_nib_kinematic_coupling(samples_list: Sequence[StrokeSamples]) -> dict[st
     }
 
 
+def _fit_loop_from_slice(
+    stroke_id: str,
+    pts_xy: np.ndarray,
+    full_w: np.ndarray,
+    *,
+    max_residual: float = 0.28,
+) -> DetectedLoop | None:
+    if len(pts_xy) < 12:
+        return None
+    diag = float(np.hypot(np.ptp(pts_xy[:, 0]), np.ptp(pts_xy[:, 1])))
+    if diag < 14.0:
+        return None
+    ef = fit_ellipse_pca(pts_xy)
+    if ef["residual"] > max_residual or ef["ry"] < 4.0 or ef["rx"] / max(ef["ry"], 1e-3) > 5.5:
+        return None
+    peak_i = int(np.argmax(full_w))
+    th = math.radians(ef["angle_deg"])
+    ct, st_s = math.cos(th), math.sin(th)
+    dx = pts_xy[peak_i, 0] - ef["cx"]
+    dy = pts_xy[peak_i, 1] - ef["cy"]
+    phase_deg = math.degrees(
+        math.atan2((-dx * st_s + dy * ct) / max(ef["ry"], 1e-6), (dx * ct + dy * st_s) / max(ef["rx"], 1e-6))
+    )
+    return DetectedLoop(
+        stroke_id=stroke_id,
+        cx=ef["cx"],
+        cy=ef["cy"],
+        rx=ef["rx"],
+        ry=ef["ry"],
+        angle_deg=ef["angle_deg"],
+        residual=ef["residual"],
+        peak_width=float(np.percentile(full_w, 95)),
+        min_width=float(np.percentile(full_w, 10)),
+        pressure_phase_deg=phase_deg,
+    )
+
+
 def _detect_loops_broad(doc: DeplumeDocument) -> list[DetectedLoop]:
-    """Detect elliptical loops including both closed strokes and near-closed recovered oval segments."""
-    # First run standard detector on materialized strokes
+    """Detect elliptical loops from closed strokes, open oval turns, and multi-turn continuous spirals/coils."""
     mat = DeplumeDocument(
         name=doc.name,
         canvas=doc.canvas,
@@ -538,7 +574,6 @@ def _detect_loops_broad(doc: DeplumeDocument) -> list[DetectedLoop]:
     loops = detect_elliptical_loops(mat, max_residual=0.30)
     seen = {lp.stroke_id for lp in loops}
 
-    # Also inspect individual high-turning open arcs (>= 210 deg) that represent open-ended oval turns
     pens = mat.pen_map()
     for st in mat.strokes:
         if st.id in seen or st.closed:
@@ -548,41 +583,47 @@ def _detect_loops_broad(doc: DeplumeDocument) -> list[DetectedLoop]:
         if len(exp.spine_pts) < 16:
             continue
         pts_xy = np.column_stack([exp.spine_pts.real, exp.spine_pts.imag])
-        diag = float(np.hypot(np.ptp(pts_xy[:, 0]), np.ptp(pts_xy[:, 1])))
-        if diag < 14.0:
-            continue
+        full_w = exp.half_widths_l + exp.half_widths_r
         dxy = np.diff(pts_xy, axis=0)
+        seg_l = np.hypot(dxy[:, 0], dxy[:, 1])
+        keep = seg_l > 1e-5
+        if int(np.sum(keep)) < 10:
+            continue
         angs = np.arctan2(dxy[:, 1], dxy[:, 0])
         d_ang = np.array([wrap_pi(float(a)) for a in np.diff(angs)], dtype=np.float64)
-        net_turn_deg = abs(math.degrees(float(np.sum(d_ang))))
-        if net_turn_deg < 230.0:
+        cum_turn_deg = np.concatenate([[0.0, 0.0], np.cumsum(np.degrees(d_ang))])
+        net_turn_deg = abs(float(cum_turn_deg[-1]))
+        tot_turn_deg = float(np.sum(np.abs(np.degrees(d_ang))))
+        sign_dom = net_turn_deg / max(tot_turn_deg, 1e-4)
+
+        # Case 1: Multi-turn continuous spiral or coil (>= 480 deg net turn) -> slice into individual 360-deg turns
+        if net_turn_deg >= 480.0 and sign_dom >= 0.65:
+            abs_cum = np.abs(cum_turn_deg)
+            turn_step = 360.0
+            n_turns = int(math.ceil(net_turn_deg / 360.0))
+            for t_idx in range(n_turns):
+                a0 = t_idx * turn_step
+                a1 = min(float(abs_cum[-1]), a0 + 360.0)
+                if a1 - a0 < 175.0:
+                    continue
+                i0 = int(np.searchsorted(abs_cum, a0))
+                i1 = int(np.searchsorted(abs_cum, a1))
+                lp = _fit_loop_from_slice(f"{st.id}_turn{t_idx}", pts_xy[i0 : i1 + 1], full_w[i0 : i1 + 1], max_residual=0.28)
+                if lp is not None:
+                    loops.append(lp)
             continue
-        ef = fit_ellipse_pca(pts_xy)
-        if ef["residual"] > 0.28 or ef["ry"] < 4.0 or ef["rx"] / max(ef["ry"], 1e-3) > 5.5:
-            continue
-        full_w = exp.half_widths_l + exp.half_widths_r
-        peak_i = int(np.argmax(full_w))
-        th = math.radians(ef["angle_deg"])
-        ct, st_s = math.cos(th), math.sin(th)
-        dx = pts_xy[peak_i, 0] - ef["cx"]
-        dy = pts_xy[peak_i, 1] - ef["cy"]
-        phase_deg = math.degrees(
-            math.atan2((-dx * st_s + dy * ct) / max(ef["ry"], 1e-6), (dx * ct + dy * st_s) / max(ef["rx"], 1e-6))
-        )
-        loops.append(
-            DetectedLoop(
-                stroke_id=st.id,
-                cx=ef["cx"],
-                cy=ef["cy"],
-                rx=ef["rx"],
-                ry=ef["ry"],
-                angle_deg=ef["angle_deg"],
-                residual=ef["residual"],
-                peak_width=float(np.percentile(full_w, 95)),
-                min_width=float(np.percentile(full_w, 10)),
-                pressure_phase_deg=phase_deg,
-            )
-        )
+
+        # Case 2: Single open oval loop (>= 185 deg consistent-sign turn)
+        if net_turn_deg >= 185.0 and sign_dom >= 0.72:
+            # If slightly over 360 deg, trim to core 360 deg turn for cleaner ellipse fit
+            if net_turn_deg > 390.0:
+                abs_cum = np.abs(cum_turn_deg)
+                i1 = int(np.searchsorted(abs_cum, 360.0))
+                lp = _fit_loop_from_slice(st.id, pts_xy[: i1 + 1], full_w[: i1 + 1], max_residual=0.26)
+            else:
+                lp = _fit_loop_from_slice(st.id, pts_xy, full_w, max_residual=0.26)
+            if lp is not None:
+                loops.append(lp)
     return loops
 
 

@@ -94,3 +94,11 @@ Documents recovered from damaged or partially masked specimens store damaged reg
 
 `protected_groups` lists stroke/rule group names (for example `["lettering"]`) that must remain invariant during parametric edits (`apply_variation` / `deplume vary`). Combined with `target_groups` (`--target-groups inferred_completion`), users can edit reconstructed flourish loop count, spacing, pressure, or sweep with `0.000 px` deformation of adjacent lettering.
 
+## 7. Style Profiles (`deplume.style_profile.v1`)
+
+Reusable penmanship construction constraints are serialized separately from individual drawings as `.style.json` files (`StyleProfile` in `src/deplume/style_profile.py`):
+
+- **`kinematics`**: Scale-normalized permissible trajectory bounds ($\tilde{\kappa}_{\mathrm{rms}}$, $\tilde{\kappa}'_{\mathrm{rms}}$, $\log(1+E_{\mathrm{MVC}})$, Elastica energy, turning angles, inflection rates, $\log \tilde{\kappa}$ vs $\log \tilde{\kappa}'$ regression, and 2D Mahalanobis 95% envelope).
+- **`nib_dynamics`**: Direction-invariant nib-axis angle $\theta_{\mathrm{nib}}$ (with uncertainty), swell exponent $\gamma$, dynamic contrast ratio, pressure envelope shape (`peak_width_u`, `swell_fwhm_u`, `swell_skewness`), terminal tapers, two-factor motion-width law (direction + curvature), and direction-invariant asymmetry-vs-signed-curvature regression.
+- **`loop_train`**, **`nested_whorl`**, **`feather_fan`**: Fitted procedural family parameter distributions (`UncertainParam` with mean, std, median, `q10`/`q90`, 95% CI, and sample count `n`) plus cross-parameter `CorrelatedLaw` regressions (`pitch_vs_rx`, `width_vs_rx`, `drift_vs_scale_step`, `arch_vs_length`, `width_vs_length`).
+- **`crossings`**: Inter-stroke crossing angle distribution, crossing width contrast, and near-endpoint transition continuity.

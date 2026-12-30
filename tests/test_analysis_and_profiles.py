@@ -164,3 +164,43 @@ def test_heldout_regeneration_and_unconstrained_baseline():
     rep_base = check_profile_constraints(base, profile, motif_kind="loop_train")
     # Profile-constrained regeneration must maintain higher nib/style conformance than uniform-width spline baseline
     assert rep_regen.overall_score > rep_base.overall_score
+
+
+def test_continuous_spiral_whorl_detection():
+    """Multi-turn continuous spiral whorls must segment into per-turn nested ovals automatically."""
+    from deplume import NestedWhorlRule, measure_nested_whorl_metrics
+
+    doc = DeplumeDocument(
+        name="synthetic_continuous_spiral",
+        canvas=CanvasSpec(width=500, height=400),
+        rules=[
+            NestedWhorlRule(
+                id="sp_whorl",
+                cx=250.0,
+                cy=200.0,
+                count=3,
+                rx_outer=110.0,
+                ry_outer=68.0,
+                scale_step=0.72,
+                drift_x=5.0,
+                drift_y=-3.0,
+                rotation_deg=-14.0,
+                continuous_spiral=True,
+            )
+        ],
+    )
+    # Materialize into explicit strokes (simulating recovery of one unbroken spiral trajectory)
+    from deplume import materialize_strokes
+
+    mat_doc = DeplumeDocument(
+        name="synthetic_continuous_spiral_mat",
+        canvas=doc.canvas,
+        pens=doc.pens,
+        strokes=materialize_strokes(doc),
+    )
+    whs = measure_nested_whorl_metrics(mat_doc)
+    assert len(whs) >= 1
+    assert whs[0]["ring_count"] >= 2
+    assert 0.55 <= whs[0]["scale_step"] <= 0.88
+    assert 0.60 <= whs[0]["eccentricity_mean"] <= 0.90
+

@@ -1,0 +1,326 @@
+[
+  {
+    "motif_id": "d1896_whorl_breast",
+    "specimen_id": "dennis_1896_swan_flourish",
+    "motif_kind": "nested_whorl",
+    "split": "train",
+    "crop_wh": [
+      450,
+      375
+    ],
+    "recovery_method": "hybrid",
+    "stroke_count": 46,
+    "total_crossings": 37,
+    "ambiguous_crossings": 2,
+    "direction_ambiguous_fraction": 0.0652,
+    "iou_05": 0.8473,
+    "soft_iou": 0.8307,
+    "bd_mean_px": 0.453
+  },
+  {
+    "motif_id": "d1896_loops_wing_outer",
+    "specimen_id": "dennis_1896_swan_flourish",
+    "motif_kind": "loop_train",
+    "split": "train",
+    "crop_wh": [
+      370,
+      320
+    ],
+    "recovery_method": "hybrid",
+    "stroke_count": 27,
+    "total_crossings": 21,
+    "ambiguous_crossings": 3,
+    "direction_ambiguous_fraction": 0.0741,
+    "iou_05": 0.8652,
+    "soft_iou": 0.8451,
+    "bd_mean_px": 0.559
+  },
+  {
+    "motif_id": "d1896_loops_wing_inner",
+    "specimen_id": "dennis_1896_swan_flourish",
+    "motif_kind": "loop_train",
+    "split": "held_out",
+    "crop_wh": [
+      260,
+      300
+    ],
+    "recovery_method": "hybrid",
+    "stroke_count": 31,
+    "total_crossings": 29,
+    "ambiguous_crossings": 4,
+    "direction_ambiguous_fraction": 0.0968,
+    "iou_05": 0.7726,
+    "soft_iou": 0.7401,
+    "bd_mean_px": 0.487
+  },
+  {
+    "motif_id": "d1896_fan_tail",
+    "specimen_id": "dennis_1896_swan_flourish",
+    "motif_kind": "feather_fan",
+    "split": "train",
+    "crop_wh": [
+      650,
+      330
+    ],
+    "recovery_method": "hybrid",
+    "stroke_count": 32,
+    "total_crossings": 22,
+    "ambiguous_crossings": 2,
+    "direction_ambiguous_fraction": 0.1562,
+    "iou_05": 0.876,
+    "soft_iou": 0.8699,
+    "bd_mean_px": 0.562
+  },
+  {
+    "motif_id": "d1896_sweeps_wing_top",
+    "specimen_id": "dennis_1896_swan_flourish",
+    "motif_kind": "sweep",
+    "split": "train",
+    "crop_wh": [
+      690,
+      225
+    ],
+    "recovery_method": "hybrid",
+    "stroke_count": 15,
+    "total_crossings": 9,
+    "ambiguous_crossings": 0,
+    "direction_ambiguous_fraction": 0.2667,
+    "iou_05": 0.9032,
+    "soft_iou": 0.8955,
+    "bd_mean_px": 0.493
+  },
+  {
+    "motif_id": "d1896_interconn_left_plume",
+    "specimen_id": "dennis_1896_swan_flourish",
+    "motif_kind": "interconnection",
+    "split": "train",
+    "crop_wh": [
+      540,
+      570
+    ],
+    "recovery_method": "hybrid",
+    "stroke_count": 57,
+    "total_crossings": 16,
+    "ambiguous_crossings": 1,
+    "direction_ambiguous_fraction": 0.193,
+    "iou_05": 0.8523,
+    "soft_iou": 0.8387,
+    "bd_mean_px": 0.538
+  },
+  {
+    "motif_id": "dbird_fan_lower",
+    "specimen_id": "dennis_bird_plume_fan",
+    "motif_kind": "feather_fan",
+    "split": "train",
+    "crop_wh": [
+      685,
+      200
+    ],
+    "recovery_method": "hybrid",
+    "stroke_count": 38,
+    "total_crossings": 20,
+    "ambiguous_crossings": 6,
+    "direction_ambiguous_fraction": 0.1316,
+    "iou_05": 0.7816,
+    "soft_iou": 0.6689,
+    "bd_mean_px": 0.78
+  },
+  {
+    "motif_id": "dbird_fan_upper",
+    "specimen_id": "dennis_bird_plume_fan",
+    "motif_kind": "feather_fan",
+    "split": "held_out",
+    "crop_wh": [
+      410,
+      340
+    ],
+    "recovery_method": "hybrid",
+    "stroke_count": 86,
+    "total_crossings": 43,
+    "ambiguous_crossings": 4,
+    "direction_ambiguous_fraction": 0.1744,
+    "iou_05": 0.6855,
+    "soft_iou": 0.6053,
+    "bd_mean_px": 1.377
+  },
+  {
+    "motif_id": "dbird_sweeps_body",
+    "specimen_id": "dennis_bird_plume_fan",
+    "motif_kind": "sweep",
+    "split": "held_out",
+    "crop_wh": [
+      630,
+      235
+    ],
+    "recovery_method": "hybrid",
+    "stroke_count": 106,
+    "total_crossings": 49,
+    "ambiguous_crossings": 4,
+    "direction_ambiguous_fraction": 0.0943,
+    "iou_05": 0.7306,
+    "soft_iou": 0.6312,
+    "bd_mean_px": 0.937
+  },
+  {
+    "motif_id": "dbird_terminals_right",
+    "specimen_id": "dennis_bird_plume_fan",
+    "motif_kind": "terminal",
+    "split": "train",
+    "crop_wh": [
+      330,
+      375
+    ],
+    "recovery_method": "hybrid",
+    "stroke_count": 71,
+    "total_crossings": 41,
+    "ambiguous_crossings": 8,
+    "direction_ambiguous_fraction": 0.1268,
+    "iou_05": 0.6236,
+    "soft_iou": 0.5475,
+    "bd_mean_px": 1.087
+  },
+  {
+    "motif_id": "eagle_loops_right_wing",
+    "specimen_id": "eagle_e_pluribus_unum",
+    "motif_kind": "loop_train",
+    "split": "train",
+    "crop_wh": [
+      285,
+      140
+    ],
+    "recovery_method": "hybrid_2x",
+    "stroke_count": 63,
+    "total_crossings": 58,
+    "ambiguous_crossings": 10,
+    "direction_ambiguous_fraction": 0.0952,
+    "iou_05": 0.6357,
+    "soft_iou": 0.6309,
+    "bd_mean_px": 0.7
+  },
+  {
+    "motif_id": "eagle_loops_left_wing",
+    "specimen_id": "eagle_e_pluribus_unum",
+    "motif_kind": "loop_train",
+    "split": "train",
+    "crop_wh": [
+      265,
+      145
+    ],
+    "recovery_method": "hybrid_2x",
+    "stroke_count": 56,
+    "total_crossings": 59,
+    "ambiguous_crossings": 5,
+    "direction_ambiguous_fraction": 0.0893,
+    "iou_05": 0.6099,
+    "soft_iou": 0.6171,
+    "bd_mean_px": 0.795
+  },
+  {
+    "motif_id": "eagle_whorl_breast",
+    "specimen_id": "eagle_e_pluribus_unum",
+    "motif_kind": "nested_whorl",
+    "split": "held_out",
+    "crop_wh": [
+      190,
+      130
+    ],
+    "recovery_method": "hybrid_2x",
+    "stroke_count": 59,
+    "total_crossings": 42,
+    "ambiguous_crossings": 8,
+    "direction_ambiguous_fraction": 0.0847,
+    "iou_05": 0.655,
+    "soft_iou": 0.615,
+    "bd_mean_px": 0.562
+  },
+  {
+    "motif_id": "eagle_fan_tail",
+    "specimen_id": "eagle_e_pluribus_unum",
+    "motif_kind": "feather_fan",
+    "split": "train",
+    "crop_wh": [
+      285,
+      145
+    ],
+    "recovery_method": "hybrid_2x",
+    "stroke_count": 54,
+    "total_crossings": 23,
+    "ambiguous_crossings": 2,
+    "direction_ambiguous_fraction": 0.0926,
+    "iou_05": 0.6663,
+    "soft_iou": 0.6512,
+    "bd_mean_px": 0.716
+  },
+  {
+    "motif_id": "eagle_sweep_left_spine",
+    "specimen_id": "eagle_e_pluribus_unum",
+    "motif_kind": "sweep",
+    "split": "train",
+    "crop_wh": [
+      230,
+      250
+    ],
+    "recovery_method": "hybrid_2x",
+    "stroke_count": 36,
+    "total_crossings": 40,
+    "ambiguous_crossings": 6,
+    "direction_ambiguous_fraction": 0.0278,
+    "iou_05": 0.6802,
+    "soft_iou": 0.665,
+    "bd_mean_px": 0.677
+  },
+  {
+    "motif_id": "swan_whorl_breast",
+    "specimen_id": "swan_lattice_whorl",
+    "motif_kind": "nested_whorl",
+    "split": "train",
+    "crop_wh": [
+      190,
+      120
+    ],
+    "recovery_method": "hybrid_2x",
+    "stroke_count": 24,
+    "total_crossings": 24,
+    "ambiguous_crossings": 7,
+    "direction_ambiguous_fraction": 0.0833,
+    "iou_05": 0.6835,
+    "soft_iou": 0.6767,
+    "bd_mean_px": 0.615
+  },
+  {
+    "motif_id": "swan_fan_right_wing",
+    "specimen_id": "swan_lattice_whorl",
+    "motif_kind": "feather_fan",
+    "split": "held_out",
+    "crop_wh": [
+      255,
+      250
+    ],
+    "recovery_method": "hybrid_2x",
+    "stroke_count": 52,
+    "total_crossings": 21,
+    "ambiguous_crossings": 3,
+    "direction_ambiguous_fraction": 0.25,
+    "iou_05": 0.8164,
+    "soft_iou": 0.8114,
+    "bd_mean_px": 0.534
+  },
+  {
+    "motif_id": "swan_interconn_neck_body",
+    "specimen_id": "swan_lattice_whorl",
+    "motif_kind": "interconnection",
+    "split": "held_out",
+    "crop_wh": [
+      260,
+      235
+    ],
+    "recovery_method": "hybrid_2x",
+    "stroke_count": 167,
+    "total_crossings": 126,
+    "ambiguous_crossings": 20,
+    "direction_ambiguous_fraction": 0.0778,
+    "iou_05": 0.6125,
+    "soft_iou": 0.5928,
+    "bd_mean_px": 0.716
+  }
+]
