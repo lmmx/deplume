@@ -13,12 +13,37 @@ from .complete import (
     split_strokes_at_boundary_kinks,
     summarize_top1_vs_oracle,
 )
+from .contour_first import (
+    AmbiguousZone,
+    BoundaryArc,
+    ContourFirstConfig,
+    ContourFirstResult,
+    ContourRibbon,
+    recover_contour_first_from_alpha,
+    recover_contour_first_from_image,
+)
 from .evaluate import compare_alphas, evaluate_recovery_against_gt, verify_independent_editability
 from .geometry import CubicSeg, fit_ellipse_pca, solve_hobby_spline
 from .ipm import detect_elliptical_loops, extract_procedural_rules
+from .motif import (
+    MacroArcPrior,
+    PlanarPocketStats,
+    SameStrokeTurnPrior,
+    SeparatedMotifPrior,
+    estimate_separated_motif_prior,
+    recommend_oval_turn_depth,
+    should_propose_coil_in_region,
+)
 from .procedural import apply_variation, edit_stroke, materialize_strokes
 from .recover import RecoveryConfig, RecoveryResult, recover_from_alpha, recover_from_image
-from .render import document_to_svg, expand_document, make_contact_sheet, render_document_alpha, render_document_rgb
+from .render import (
+    document_to_svg,
+    expand_document,
+    make_contact_sheet,
+    render_document_alpha,
+    render_document_rgb,
+    render_opposed_contours_rgb,
+)
 from .schema import (
     BoundaryStub,
     CanvasSpec,
@@ -45,11 +70,16 @@ __version__ = "0.1.0"
 
 __all__ = [
     "__version__",
+    "AmbiguousZone",
+    "BoundaryArc",
     "BoundaryStub",
     "CanvasSpec",
     "CoilTurn",
     "CompletionHypothesis",
     "ContinuousCoilRule",
+    "ContourFirstConfig",
+    "ContourFirstResult",
+    "ContourRibbon",
     "CrossHatchRule",
     "CrossingArm",
     "CrossingHypothesis",
@@ -59,12 +89,16 @@ __all__ = [
     "FeatherFanRule",
     "KnotSpec",
     "LoopTrainRule",
+    "MacroArcPrior",
     "MissingRegionSpec",
     "NestedWhorlRule",
     "PenSpec",
+    "PlanarPocketStats",
     "RecoveryConfig",
     "RecoveryResult",
     "SPECIMEN_BUILDERS",
+    "SameStrokeTurnPrior",
+    "SeparatedMotifPrior",
     "StrokeSpec",
     "TerminalSpec",
     "WidthSample",
@@ -77,6 +111,7 @@ __all__ = [
     "detect_self_crossing_turns",
     "document_to_svg",
     "edit_stroke",
+    "estimate_separated_motif_prior",
     "estimate_surviving_motif_stats",
     "evaluate_blind_completion_against_original",
     "evaluate_recovery_against_gt",
@@ -91,10 +126,15 @@ __all__ = [
     "make_contact_sheet",
     "mask_alpha_with_regions",
     "materialize_strokes",
+    "recommend_oval_turn_depth",
+    "recover_contour_first_from_alpha",
+    "recover_contour_first_from_image",
     "recover_from_alpha",
     "recover_from_image",
     "render_document_alpha",
     "render_document_rgb",
+    "render_opposed_contours_rgb",
+    "should_propose_coil_in_region",
     "solve_hobby_spline",
     "split_strokes_at_boundary_kinks",
     "summarize_top1_vs_oracle",

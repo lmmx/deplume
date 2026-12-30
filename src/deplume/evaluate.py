@@ -171,7 +171,17 @@ def evaluate_recovery_against_gt(
     width_rel_unocc: list[float] = []
     width_abs_occ: list[float] = []
     width_rel_occ: list[float] = []
+    asym_w_errs: list[float] = []
+    curv_abs_errs: list[float] = []
     intact_stroke_matches = 0
+
+    def _spine_curv_abs(xy: np.ndarray) -> np.ndarray:
+        if len(xy) < 5:
+            return np.zeros(len(xy), dtype=np.float64)
+        dxy = np.gradient(xy, axis=0)
+        ds = np.maximum(np.hypot(dxy[:, 0], dxy[:, 1]), 1e-4)
+        ang = np.unwrap(np.arctan2(dxy[:, 1], dxy[:, 0]))
+        return np.abs(np.gradient(ang) / ds)
 
     if n_gt > 0 and n_rec > 0:
         cost = np.full((n_gt, n_rec), 1e4, dtype=np.float64)
@@ -192,14 +202,30 @@ def evaluate_recovery_against_gt(
             matched_spine_errs.append(c_val)
             g_xy, g_w = gt_pts_list[i]
             r_xy, r_w = rec_pts_list[j]
+            g_curv = _spine_curv_abs(g_xy)
+            r_curv = _spine_curv_abs(r_xy)
+            g_wl, g_wr = gt_exp[i].half_widths_l, gt_exp[i].half_widths_r
+            r_wl, r_wr = rec_exp[j].half_widths_l, rec_exp[j].half_widths_r
+            # Detect whether r_xy traverses opposite direction to g_xy so left/right halves align fairly
+            rev = False
+            if len(g_xy) >= 2 and len(r_xy) >= 2:
+                vg = g_xy[-1] - g_xy[0]
+                vr = r_xy[-1] - r_xy[0]
+                if float(np.dot(vg, vr)) < 0.0:
+                    rev = True
             d_m, idx_m = cKDTree(r_xy).query(g_xy)
             if float(np.mean(d_m <= 4.0)) >= 0.80:
                 intact_stroke_matches += 1
             for k in range(len(g_xy)):
                 if d_m[k] > 5.0:
                     continue
-                err_w = abs(float(r_w[idx_m[k]]) - float(g_w[k]))
+                rk = int(idx_m[k])
+                err_w = abs(float(r_w[rk]) - float(g_w[k]))
                 rel_w = err_w / max(float(g_w[k]), 0.8)
+                rl_k, rr_k = (float(r_wr[rk]), float(r_wl[rk])) if rev else (float(r_wl[rk]), float(r_wr[rk]))
+                asym_w_errs.append(0.5 * (abs(rl_k - float(g_wl[k])) + abs(rr_k - float(g_wr[k]))))
+                if 2 <= k < len(g_xy) - 2 and 2 <= rk < len(r_xy) - 2:
+                    curv_abs_errs.append(min(abs(float(r_curv[rk]) - float(g_curv[k])), 0.25))
                 near_x = any(math.hypot(g_xy[k, 0] - gx["x"], g_xy[k, 1] - gx["y"]) <= 12.0 for gx in gt_crossings)
                 if near_x:
                     width_abs_occ.append(err_w)
@@ -214,7 +240,6 @@ def evaluate_recovery_against_gt(
         sa, sb = gx["stroke_a"], gx["stroke_b"]
         ra, rb = matched_gt_to_rec.get(sa), matched_gt_to_rec.get(sb)
         if ra is not None and rb is not None and ra != rb:
-            # Verify both recovered strokes pass cleanly within 8 px of the GT crossing point!
             exp_a = next((e for e in rec_exp if e.stroke_id == ra), None)
             exp_b = next((e for e in rec_exp if e.stroke_id == rb), None)
             if exp_a is not None and exp_b is not None:
@@ -225,7 +250,6 @@ def evaluate_recovery_against_gt(
 
     # 3. Elliptical loop survival
     gt_loops = detect_elliptical_loops(gt_doc, max_residual=0.28)
-    # Also include ground-truth materialized loops from rules
     if not gt_loops and gt_doc.rules:
         from .procedural import materialize_strokes
 
@@ -263,22 +287,29 @@ def evaluate_recovery_against_gt(
     entropies = [x.entropy for x in rec_doc.crossings]
     all_w_abs = width_abs_unocc + width_abs_occ
     all_w_rel = width_rel_unocc + width_rel_occ
+    missed_gt_strokes = max(0, n_gt - len(matched_gt_to_rec))
+    spurious_rec_strokes = max(0, n_rec - len(matched_gt_to_rec))
 
     return {
         "silhouette": sil,
         "trajectory": {
             "gt_strokes": n_gt,
             "recovered_strokes": n_rec,
+            "matched_strokes": len(matched_gt_to_rec),
+            "missed_gt_strokes": missed_gt_strokes,
+            "spurious_rec_strokes": spurious_rec_strokes,
             "fragmentation_ratio": round(n_rec / max(n_gt, 1), 3),
             "intact_stroke_recall": round(intact_stroke_matches / max(n_gt, 1), 4),
             "spine_chamfer_mean_px": round(global_spine_mean, 3),
             "spine_chamfer_p95_px": round(global_spine_p95, 3),
             "matched_stroke_mean_px": round(float(np.mean(matched_spine_errs)), 3) if matched_spine_errs else float("nan"),
+            "curvature_mae_inv_px": round(float(np.mean(curv_abs_errs)), 5) if curv_abs_errs else float("nan"),
             "gt_coverage_3px": round(gt_coverage_3px, 4),
         },
         "width_recovery": {
             "overall_mae_px": round(float(np.mean(all_w_abs)), 3) if all_w_abs else float("nan"),
             "overall_rel_err": round(float(np.mean(all_w_rel)), 4) if all_w_rel else float("nan"),
+            "asym_half_width_mae_px": round(float(np.mean(asym_w_errs)), 3) if asym_w_errs else float("nan"),
             "unoccluded_mae_px": round(float(np.mean(width_abs_unocc)), 3) if width_abs_unocc else float("nan"),
             "crossing_occluded_mae_px": round(float(np.mean(width_abs_occ)), 3) if width_abs_occ else float("nan"),
             "crossing_occluded_rel_err": round(float(np.mean(width_rel_occ)), 4) if width_rel_occ else float("nan"),

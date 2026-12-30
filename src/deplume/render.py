@@ -197,6 +197,92 @@ def render_document_rgb(
     return svg_to_rgb(svg, width=w, height=h, background=background or doc.canvas.background)
 
 
+def render_opposed_contours_rgb(
+    doc: DeplumeDocument,
+    *,
+    width: int | None = None,
+    height: int | None = None,
+    show_ambiguous_zones: bool = True,
+    show_missing_regions: bool = True,
+    left_color: str = "#0284c7",
+    right_color: str = "#db2777",
+) -> np.ndarray:
+    """Render inferred stroke trajectories alongside their opposed left/right ink boundaries in distinct colors."""
+    w = int(round(width or doc.canvas.width))
+    h = int(round(height or doc.canvas.height))
+    expanded = expand_document(doc)
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {doc.canvas.width:.2f} {doc.canvas.height:.2f}">',
+        f'  <rect width="100%" height="100%" fill="{doc.canvas.background}"/>',
+    ]
+    if show_missing_regions and doc.missing_regions:
+        for reg in doc.missing_regions:
+            pts_str = " ".join(f"{x:.1f},{y:.1f}" for x, y in reg.polygon)
+            lines.append(
+                f'  <polygon points="{pts_str}" fill="#fef3c7" fill-opacity="0.45" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5,3"/>'
+            )
+
+    for exp in expanded:
+        d = cubics_to_svg_d(exp.contours, closed=True)
+        if d:
+            lines.append(f'  <path d="{d}" fill="#94a3b8" fill-opacity="0.22" fill-rule="evenodd"/>')
+
+    stroke_meta = {s.id: s.metadata for s in doc.strokes}
+    for idx, exp in enumerate(expanded):
+        meta = stroke_meta.get(exp.stroke_id, {})
+        l_pts = meta.get("left_contour")
+        r_pts = meta.get("right_contour")
+        if l_pts and len(l_pts) >= 2:
+            d_l = "M" + " L".join(f"{p[0]:.2f},{p[1]:.2f}" for p in l_pts)
+            lines.append(f'  <path d="{d_l}" fill="none" stroke="{left_color}" stroke-width="1.35" stroke-opacity="0.92"/>')
+        elif len(exp.spine_pts) >= 2:
+            pts_xy = np.column_stack([exp.spine_pts.real, exp.spine_pts.imag])
+            dxy = np.gradient(pts_xy, axis=0)
+            mag = np.maximum(np.hypot(dxy[:, 0], dxy[:, 1]), 1e-6)
+            nx, ny = -dxy[:, 1] / mag, dxy[:, 0] / mag
+            lp = np.column_stack([pts_xy[:, 0] + nx * exp.half_widths_l, pts_xy[:, 1] + ny * exp.half_widths_l])
+            d_l = "M" + " L".join(f"{p[0]:.2f},{p[1]:.2f}" for p in lp[::2])
+            lines.append(f'  <path d="{d_l}" fill="none" stroke="{left_color}" stroke-width="1.25" stroke-opacity="0.88"/>')
+
+        if r_pts and len(r_pts) >= 2:
+            d_r = "M" + " L".join(f"{p[0]:.2f},{p[1]:.2f}" for p in r_pts)
+            lines.append(f'  <path d="{d_r}" fill="none" stroke="{right_color}" stroke-width="1.35" stroke-opacity="0.92"/>')
+        elif len(exp.spine_pts) >= 2:
+            pts_xy = np.column_stack([exp.spine_pts.real, exp.spine_pts.imag])
+            dxy = np.gradient(pts_xy, axis=0)
+            mag = np.maximum(np.hypot(dxy[:, 0], dxy[:, 1]), 1e-6)
+            nx, ny = -dxy[:, 1] / mag, dxy[:, 0] / mag
+            rp = np.column_stack([pts_xy[:, 0] - nx * exp.half_widths_r, pts_xy[:, 1] - ny * exp.half_widths_r])
+            d_r = "M" + " L".join(f"{p[0]:.2f},{p[1]:.2f}" for p in rp[::2])
+            lines.append(f'  <path d="{d_r}" fill="none" stroke="{right_color}" stroke-width="1.25" stroke-opacity="0.88"/>')
+
+        if exp.spine_segs:
+            sp_col = IDENTITY_PALETTE[idx % len(IDENTITY_PALETTE)]
+            d_sp = cubics_to_svg_d([exp.spine_segs], closed=exp.closed)
+            lines.append(f'  <path d="{d_sp}" fill="none" stroke="{sp_col}" stroke-width="1.75" stroke-opacity="0.95"/>')
+
+    if show_ambiguous_zones:
+        z_colors = {
+            "crossing": "#059669",
+            "grazing_contact": "#d97706",
+            "torn_boundary": "#dc2626",
+            "faded_ink": "#64748b",
+            "cusp": "#7c3aed",
+        }
+        for z in doc.metadata.get("ambiguous_zones", []):
+            cx, cy = z["center"]
+            rad = max(4.0, min(float(z.get("radius", 6.0)), 14.0))
+            col = z_colors.get(z.get("kind", "crossing"), "#d97706")
+            dash = ' stroke-dasharray="3,2"' if z.get("kind") in ("grazing_contact", "faded_ink") else ""
+            lines.append(
+                f'  <circle cx="{cx:.2f}" cy="{cy:.2f}" r="{rad:.2f}" fill="none" stroke="{col}" stroke-width="1.4"{dash}/>'
+            )
+
+    lines.append("</svg>\n")
+    return svg_to_rgb("\n".join(lines), width=w, height=h, background=doc.canvas.background)
+
+
 def make_contact_sheet(
     panels: Sequence[tuple[str, np.ndarray]],
     *,

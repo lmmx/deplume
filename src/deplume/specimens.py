@@ -22,6 +22,7 @@ from .schema import (
     PenSpec,
     StrokeSpec,
     TerminalSpec,
+    WidthSample,
 )
 
 
@@ -516,6 +517,265 @@ def make_self_crossing_continuous_coil() -> DeplumeDocument:
     )
 
 
+def make_broad_nib_asymmetric_crossing() -> DeplumeDocument:
+    """Broad-nib asymmetric italic strokes with strong directional thick/thin contrast crossing cleanly."""
+    return DeplumeDocument(
+        name="broad_nib_asymmetric_crossing",
+        description="Broad-nib calligraphy strokes with asymmetric left/right support and 4:1 directional contrast crossing at ~65 deg.",
+        canvas=CanvasSpec(width=520, height=360),
+        pens=[
+            PenSpec(id="chancery_nib", kind="broad_nib", vertical_width=13.5, contrast=0.22, nib_angle_deg=-35.0),
+            PenSpec(id="asym_var", kind="variable_width"),
+        ],
+        strokes=[
+            StrokeSpec(
+                id="broad_arch",
+                group="broad",
+                pen_id="chancery_nib",
+                knots=[
+                    KnotSpec(x=65, y=275),
+                    KnotSpec(x=165, y=130),
+                    KnotSpec(x=315, y=105),
+                    KnotSpec(x=445, y=245),
+                ],
+                start_terminal=TerminalSpec(kind="flat"),
+                end_terminal=TerminalSpec(kind="flat"),
+            ),
+            StrokeSpec(
+                id="asym_sweep",
+                group="broad",
+                pen_id="asym_var",
+                knots=[
+                    KnotSpec(x=70, y=125),
+                    KnotSpec(x=245, y=195),
+                    KnotSpec(x=445, y=145),
+                ],
+                width_profile=[
+                    WidthSample(u=0.0, wl=1.2, wr=0.8),
+                    WidthSample(u=0.45, wl=7.8, wr=2.1),
+                    WidthSample(u=0.75, wl=6.2, wr=1.8),
+                    WidthSample(u=1.0, wl=1.0, wr=0.7),
+                ],
+                start_terminal=TerminalSpec(kind="taper"),
+                end_terminal=TerminalSpec(kind="taper"),
+            ),
+        ],
+    )
+
+
+def make_parallel_hairlines_crossing() -> DeplumeDocument:
+    """Three closely spaced parallel fine hairlines (~6 px center spacing) crossing a bold shaded sweep."""
+    return DeplumeDocument(
+        name="parallel_hairlines_crossing",
+        description="Three closely spaced parallel fine hairlines crossing a bold variable-width shaded sweep.",
+        canvas=CanvasSpec(width=520, height=360),
+        pens=[PenSpec(id="var", kind="variable_width")],
+        strokes=[
+            StrokeSpec(
+                id="bold_diagonal",
+                group="thick",
+                pen_id="var",
+                knots=[
+                    KnotSpec(x=125, y=45),
+                    KnotSpec(x=245, y=180),
+                    KnotSpec(x=375, y=315),
+                ],
+                width_profile=[
+                    WidthSample(u=0.0, wl=1.2, wr=1.2),
+                    WidthSample(u=0.5, wl=6.8, wr=6.8),
+                    WidthSample(u=1.0, wl=1.2, wr=1.2),
+                ],
+                start_terminal=TerminalSpec(kind="taper"),
+                end_terminal=TerminalSpec(kind="taper"),
+            ),
+            *[
+                StrokeSpec(
+                    id=f"hairline_{idx}",
+                    group="hairline",
+                    pen_id="var",
+                    knots=[
+                        KnotSpec(x=60, y=195 + dy),
+                        KnotSpec(x=250, y=162 + dy),
+                        KnotSpec(x=455, y=130 + dy),
+                    ],
+                    width_profile=[
+                        WidthSample(u=0.0, wl=0.85, wr=0.85),
+                        WidthSample(u=0.5, wl=1.05, wr=1.05),
+                        WidthSample(u=1.0, wl=0.85, wr=0.85),
+                    ],
+                    start_terminal=TerminalSpec(kind="taper"),
+                    end_terminal=TerminalSpec(kind="taper"),
+                )
+                for idx, dy in enumerate((-12.0, 0.0, 12.0))
+            ],
+        ],
+    )
+
+
+def make_abrupt_cusp_and_crossing() -> DeplumeDocument:
+    """Calligraphic V-cusp stroke with a legitimate sharp corner crossed by an ornamental hairline sweep."""
+    return DeplumeDocument(
+        name="abrupt_cusp_and_crossing",
+        description="Sharp calligraphic V-cusp stroke (legitimate point_type='corner') crossed by a continuous sweeping hairline.",
+        canvas=CanvasSpec(width=500, height=360),
+        pens=[PenSpec(id="var", kind="variable_width")],
+        strokes=[
+            StrokeSpec(
+                id="cusp_v",
+                group="lettering",
+                pen_id="var",
+                knots=[
+                    KnotSpec(x=95, y=70, pressure=2.2),
+                    KnotSpec(x=155, y=180, pressure=6.4),
+                    KnotSpec(x=235, y=285, pressure=2.4, point_type="corner"),
+                    KnotSpec(x=320, y=175, pressure=2.6),
+                    KnotSpec(x=395, y=75, pressure=2.0),
+                ],
+                width_profile=[
+                    WidthSample(u=0.0, wl=1.2, wr=1.2),
+                    WidthSample(u=0.25, wl=3.4, wr=3.4),
+                    WidthSample(u=0.50, wl=1.5, wr=1.5),
+                    WidthSample(u=0.75, wl=1.6, wr=1.6),
+                    WidthSample(u=1.0, wl=1.0, wr=1.0),
+                ],
+                start_terminal=TerminalSpec(kind="taper"),
+                end_terminal=TerminalSpec(kind="taper"),
+            ),
+            StrokeSpec(
+                id="crossing_sweep",
+                group="flourish",
+                pen_id="var",
+                knots=[
+                    KnotSpec(x=55, y=215),
+                    KnotSpec(x=245, y=178),
+                    KnotSpec(x=445, y=195),
+                ],
+                width_profile=[
+                    WidthSample(u=0.0, wl=0.9, wr=0.9),
+                    WidthSample(u=0.5, wl=2.1, wr=2.1),
+                    WidthSample(u=1.0, wl=0.9, wr=0.9),
+                ],
+                start_terminal=TerminalSpec(kind="taper"),
+                end_terminal=TerminalSpec(kind="taper"),
+            ),
+        ],
+    )
+
+
+def make_unequal_widths_grazing() -> DeplumeDocument:
+    """Extreme 14:1 bold shaded sweep crossing a fine hairline plus a shallow grazing contact."""
+    return DeplumeDocument(
+        name="unequal_widths_grazing",
+        description="14:1 bold shaded sweep crossing a 1.4 px hairline and grazing a secondary medium arc at ~18 deg.",
+        canvas=CanvasSpec(width=540, height=360),
+        pens=[PenSpec(id="var", kind="variable_width")],
+        strokes=[
+            StrokeSpec(
+                id="bold_shade",
+                group="thick",
+                pen_id="var",
+                knots=[
+                    KnotSpec(x=65, y=255),
+                    KnotSpec(x=265, y=180),
+                    KnotSpec(x=475, y=115),
+                ],
+                width_profile=[
+                    WidthSample(u=0.0, wl=1.0, wr=1.0),
+                    WidthSample(u=0.48, wl=9.2, wr=9.2),
+                    WidthSample(u=0.72, wl=7.0, wr=7.0),
+                    WidthSample(u=1.0, wl=1.0, wr=1.0),
+                ],
+                start_terminal=TerminalSpec(kind="taper"),
+                end_terminal=TerminalSpec(kind="taper"),
+            ),
+            StrokeSpec(
+                id="fine_cross",
+                group="hairline",
+                pen_id="var",
+                knots=[
+                    KnotSpec(x=135, y=65),
+                    KnotSpec(x=245, y=190),
+                    KnotSpec(x=345, y=315),
+                ],
+                width_profile=[
+                    WidthSample(u=0.0, wl=0.7, wr=0.7),
+                    WidthSample(u=0.5, wl=0.75, wr=0.75),
+                    WidthSample(u=1.0, wl=0.7, wr=0.7),
+                ],
+                start_terminal=TerminalSpec(kind="taper"),
+                end_terminal=TerminalSpec(kind="taper"),
+            ),
+            StrokeSpec(
+                id="grazing_arc",
+                group="medium",
+                pen_id="var",
+                knots=[
+                    KnotSpec(x=120, y=150),
+                    KnotSpec(x=295, y=166),
+                    KnotSpec(x=470, y=220),
+                ],
+                width_profile=[
+                    WidthSample(u=0.0, wl=1.1, wr=1.1),
+                    WidthSample(u=0.5, wl=2.0, wr=2.0),
+                    WidthSample(u=1.0, wl=1.1, wr=1.1),
+                ],
+                start_terminal=TerminalSpec(kind="taper"),
+                end_terminal=TerminalSpec(kind="taper"),
+            ),
+        ],
+    )
+
+
+def make_continuous_crossing_curves() -> DeplumeDocument:
+    """Three sweeping variable-width S/C curves intersecting in a clean 3-crossing triangle."""
+    return DeplumeDocument(
+        name="continuous_crossing_curves",
+        description="Three continuous variable-width calligraphic sweeps intersecting in three well-separated crossings.",
+        canvas=CanvasSpec(width=540, height=380),
+        pens=[
+            PenSpec(id="flex", kind="pointed_flex", hairline_width=1.8, max_width=11.0, nib_angle_deg=-48.0, directional_strength=0.45),
+        ],
+        strokes=[
+            StrokeSpec(
+                id="sweep_upper",
+                group="flourish",
+                pen_id="flex",
+                knots=[
+                    KnotSpec(x=55, y=140, pressure=0.15),
+                    KnotSpec(x=265, y=115, pressure=0.75),
+                    KnotSpec(x=485, y=165, pressure=0.15),
+                ],
+                start_terminal=TerminalSpec(kind="taper"),
+                end_terminal=TerminalSpec(kind="taper"),
+            ),
+            StrokeSpec(
+                id="sweep_diag_lr",
+                group="flourish",
+                pen_id="flex",
+                knots=[
+                    KnotSpec(x=105, y=55, pressure=0.15),
+                    KnotSpec(x=235, y=205, pressure=0.88),
+                    KnotSpec(x=465, y=295, pressure=0.15),
+                ],
+                start_terminal=TerminalSpec(kind="taper"),
+                end_terminal=TerminalSpec(kind="taper"),
+            ),
+            StrokeSpec(
+                id="sweep_diag_rl",
+                group="flourish",
+                pen_id="flex",
+                knots=[
+                    KnotSpec(x=420, y=55, pressure=0.15),
+                    KnotSpec(x=295, y=195, pressure=0.62),
+                    KnotSpec(x=90, y=315, pressure=0.15),
+                ],
+                start_terminal=TerminalSpec(kind="taper"),
+                end_terminal=TerminalSpec(kind="taper"),
+            ),
+        ],
+    )
+
+
 SPECIMEN_BUILDERS = {
     "thick_crosses_hairline": make_thick_crosses_hairline,
     "symmetric_ambiguous_crossing": make_symmetric_ambiguous_crossing,
@@ -524,6 +784,11 @@ SPECIMEN_BUILDERS = {
     "feather_plume_fan": make_feather_plume_fan,
     "ornamental_bird_flourish": make_ornamental_bird_flourish,
     "dense_crosshatch_negative": make_dense_crosshatch_negative,
+    "continuous_crossing_curves": make_continuous_crossing_curves,
+    "broad_nib_asymmetric_crossing": make_broad_nib_asymmetric_crossing,
+    "parallel_hairlines_crossing": make_parallel_hairlines_crossing,
+    "abrupt_cusp_and_crossing": make_abrupt_cusp_and_crossing,
+    "unequal_widths_grazing": make_unequal_widths_grazing,
 }
 
 

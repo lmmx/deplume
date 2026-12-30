@@ -1,0 +1,7832 @@
+{
+  "schema_version": "deplume.v1",
+  "name": "sk_base_fresh_5_mid_right_M_arch",
+  "description": "Recovered via deplume (frontend=raster, preprocess=adaptive, width_cost=True, cluster=True)",
+  "canvas": {
+    "width": 260.0,
+    "height": 250.0,
+    "units": "px",
+    "background": "#faf8f4",
+    "ink_color": "#161519"
+  },
+  "pens": [
+    {
+      "id": "recovered_var",
+      "kind": "variable_width",
+      "hairline_width": 1.4,
+      "max_width": 15.0,
+      "nib_angle_deg": -55.0,
+      "directional_strength": 0.55,
+      "asymmetry": 0.0,
+      "vertical_width": 12.0,
+      "contrast": 0.25
+    },
+    {
+      "id": "completion_var",
+      "kind": "variable_width",
+      "hairline_width": 1.4,
+      "max_width": 15.0,
+      "nib_angle_deg": -55.0,
+      "directional_strength": 0.55,
+      "asymmetry": 0.0,
+      "vertical_width": 12.0,
+      "contrast": 0.25
+    },
+    {
+      "id": "completion_flex",
+      "kind": "pointed_flex",
+      "hairline_width": 0.8,
+      "max_width": 5.3,
+      "nib_angle_deg": -48.0,
+      "directional_strength": 0.4,
+      "asymmetry": 0.0,
+      "vertical_width": 12.0,
+      "contrast": 0.25
+    }
+  ],
+  "strokes": [
+    {
+      "id": "s000",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 4.25,
+          "y": 0.25,
+          "pressure": 1.482,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 1.31,
+          "y": 4.25,
+          "pressure": 3.18,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 0.25,
+          "y": 14.25,
+          "pressure": 0.896,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.631,
+          "wr": 0.851
+        },
+        {
+          "u": 0.25,
+          "wl": 1.537,
+          "wr": 1.868
+        },
+        {
+          "u": 0.5,
+          "wl": 0.95,
+          "wr": 1.398
+        },
+        {
+          "u": 0.75,
+          "wl": 0.606,
+          "wr": 0.68
+        },
+        {
+          "u": 1.0,
+          "wl": 0.448,
+          "wr": 0.448
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.49500000000000005,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.3500178566873411,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "crossing_ids": [],
+        "arc_length_px": 15.95
+      }
+    },
+    {
+      "id": "s001",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 29.25,
+          "y": 0.25,
+          "pressure": 0.763,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 48.75,
+          "y": 1.92,
+          "pressure": 3.234,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 67.75,
+          "y": 0.25,
+          "pressure": 0.848,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.382,
+          "wr": 0.382
+        },
+        {
+          "u": 0.25,
+          "wl": 1.036,
+          "wr": 0.87
+        },
+        {
+          "u": 0.5,
+          "wl": 1.849,
+          "wr": 1.401
+        },
+        {
+          "u": 0.75,
+          "wl": 1.287,
+          "wr": 0.84
+        },
+        {
+          "u": 1.0,
+          "wl": 0.424,
+          "wr": 0.424
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.315,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.315,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "crossing_ids": [],
+        "arc_length_px": 40.57
+      }
+    },
+    {
+      "id": "s002",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 216.75,
+          "y": 0.25,
+          "pressure": 1.219,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 198.25,
+          "y": 36.75,
+          "pressure": 1.533,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 179.25,
+          "y": 72.25,
+          "pressure": 1.178,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.572,
+          "wr": 0.647
+        },
+        {
+          "u": 0.25,
+          "wl": 0.547,
+          "wr": 0.685
+        },
+        {
+          "u": 0.5,
+          "wl": 0.74,
+          "wr": 0.789
+        },
+        {
+          "u": 0.75,
+          "wl": 0.578,
+          "wr": 0.709
+        },
+        {
+          "u": 1.0,
+          "wl": 0.549,
+          "wr": 0.628
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.49500000000000005,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.4282998877048141,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "crossing_ids": [],
+        "arc_length_px": 88.12
+      }
+    },
+    {
+      "id": "s003",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 156.25,
+          "y": 0.75,
+          "pressure": 2.42,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 137.08,
+          "y": 41.75,
+          "pressure": 1.793,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 131.91,
+          "y": 50.26,
+          "pressure": 1.805,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 123.7,
+          "y": 62.24,
+          "pressure": 1.217,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 120.26,
+          "y": 63.49,
+          "pressure": 3.98,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.729,
+          "wr": 1.691
+        },
+        {
+          "u": 0.25,
+          "wl": 1.016,
+          "wr": 1.422
+        },
+        {
+          "u": 0.5,
+          "wl": 0.837,
+          "wr": 0.994
+        },
+        {
+          "u": 0.75,
+          "wl": 0.846,
+          "wr": 0.896
+        },
+        {
+          "u": 1.0,
+          "wl": 1.877,
+          "wr": 2.104
+        }
+      ],
+      "start_terminal": {
+        "kind": "round",
+        "tip_radius": 0.35,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "round",
+        "tip_radius": 0.35,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "crossing_ids": [],
+        "arc_length_px": 79.28
+      }
+    },
+    {
+      "id": "s004",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 230.75,
+          "y": 1.25,
+          "pressure": 2.766,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 216.3,
+          "y": 59.75,
+          "pressure": 3.661,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 209.75,
+          "y": 106.76,
+          "pressure": 4.315,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 209.25,
+          "y": 117.78,
+          "pressure": 4.037,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 209.03,
+          "y": 121.27,
+          "pressure": 4.723,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 1.3,
+          "wr": 1.466
+        },
+        {
+          "u": 0.1667,
+          "wl": 1.695,
+          "wr": 1.777
+        },
+        {
+          "u": 0.3333,
+          "wl": 1.999,
+          "wr": 2.539
+        },
+        {
+          "u": 0.5,
+          "wl": 1.654,
+          "wr": 2.012
+        },
+        {
+          "u": 0.6667,
+          "wl": 1.846,
+          "wr": 2.205
+        },
+        {
+          "u": 0.8333,
+          "wl": 1.943,
+          "wr": 2.337
+        },
+        {
+          "u": 1.0,
+          "wl": 2.504,
+          "wr": 2.219
+        }
+      ],
+      "start_terminal": {
+        "kind": "round",
+        "tip_radius": 0.35,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "round",
+        "tip_radius": 0.35,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "crossing_ids": [],
+        "arc_length_px": 128.95
+      }
+    },
+    {
+      "id": "s005",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 259.25,
+          "y": 20.25,
+          "pressure": 0.716,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 234.63,
+          "y": 68.25,
+          "pressure": 1.233,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 221.92,
+          "y": 102.25,
+          "pressure": 1.59,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 217.42,
+          "y": 115.75,
+          "pressure": 1.276,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 215.03,
+          "y": 124.75,
+          "pressure": 1.087,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 209.92,
+          "y": 130.42,
+          "pressure": 6.966,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.358,
+          "wr": 0.358
+        },
+        {
+          "u": 0.1667,
+          "wl": 0.424,
+          "wr": 0.485
+        },
+        {
+          "u": 0.3333,
+          "wl": 0.62,
+          "wr": 0.734
+        },
+        {
+          "u": 0.5,
+          "wl": 0.565,
+          "wr": 0.772
+        },
+        {
+          "u": 0.6667,
+          "wl": 0.742,
+          "wr": 0.837
+        },
+        {
+          "u": 0.8333,
+          "wl": 0.644,
+          "wr": 0.741
+        },
+        {
+          "u": 1.0,
+          "wl": 3.916,
+          "wr": 3.049
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.315,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "round",
+        "tip_radius": 0.35,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "crossing_ids": [],
+        "arc_length_px": 131.24
+      }
+    },
+    {
+      "id": "s006",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 70.75,
+          "y": 1.25,
+          "pressure": 3.218,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 71.25,
+          "y": 29.28,
+          "pressure": 3.932,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 71.75,
+          "y": 41.16,
+          "pressure": 3.493,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 71.74,
+          "y": 48.75,
+          "pressure": 3.338,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 66.07,
+          "y": 82.75,
+          "pressure": 2.116,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 52.08,
+          "y": 109.75,
+          "pressure": 0.851,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 28.21,
+          "y": 134.64,
+          "pressure": 2.162,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 1.407,
+          "wr": 1.811
+        },
+        {
+          "u": 0.1429,
+          "wl": 1.91,
+          "wr": 1.887
+        },
+        {
+          "u": 0.2857,
+          "wl": 1.878,
+          "wr": 1.698
+        },
+        {
+          "u": 0.4286,
+          "wl": 1.034,
+          "wr": 1.356
+        },
+        {
+          "u": 0.5714,
+          "wl": 0.776,
+          "wr": 1.088
+        },
+        {
+          "u": 0.7143,
+          "wl": 0.537,
+          "wr": 0.442
+        },
+        {
+          "u": 0.8571,
+          "wl": 0.546,
+          "wr": 0.404
+        },
+        {
+          "u": 1.0,
+          "wl": 1.163,
+          "wr": 0.998
+        }
+      ],
+      "start_terminal": {
+        "kind": "round",
+        "tip_radius": 0.35,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "round",
+        "tip_radius": 0.35,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "crossing_ids": [
+          "x001"
+        ],
+        "arc_length_px": 154.14
+      }
+    },
+    {
+      "id": "s007",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 0.75,
+          "y": 23.75,
+          "pressure": 1.589,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 22.25,
+          "y": 26.92,
+          "pressure": 2.823,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 42.2,
+          "y": 40.75,
+          "pressure": 3.147,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 49.21,
+          "y": 51.72,
+          "pressure": 3.034,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 52.7,
+          "y": 63.25,
+          "pressure": 2.462,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 51.25,
+          "y": 81.25,
+          "pressure": 0.7,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.99,
+          "wr": 0.599
+        },
+        {
+          "u": 0.25,
+          "wl": 1.449,
+          "wr": 1.362
+        },
+        {
+          "u": 0.5,
+          "wl": 1.535,
+          "wr": 1.524
+        },
+        {
+          "u": 0.75,
+          "wl": 1.001,
+          "wr": 1.184
+        },
+        {
+          "u": 1.0,
+          "wl": 0.35,
+          "wr": 0.35
+        }
+      ],
+      "start_terminal": {
+        "kind": "round",
+        "tip_radius": 0.35,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.315,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "crossing_ids": [
+          "x002"
+        ],
+        "arc_length_px": 95.23
+      }
+    },
+    {
+      "id": "s008",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 0.75,
+          "y": 61.25,
+          "pressure": 1.39,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 41.75,
+          "y": 51.42,
+          "pressure": 1.479,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 56.75,
+          "y": 45.37,
+          "pressure": 1.235,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 88.75,
+          "y": 25.08,
+          "pressure": 1.185,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 104.75,
+          "y": 11.2,
+          "pressure": 1.439,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 114.39,
+          "y": 2.7,
+          "pressure": 3.392,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 116.92,
+          "y": 8.75,
+          "pressure": 3.48,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 118.8,
+          "y": 17.94,
+          "pressure": 3.351,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 120.23,
+          "y": 33.06,
+          "pressure": 3.09,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 121.03,
+          "y": 51.75,
+          "pressure": 2.634,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 120.08,
+          "y": 67.75,
+          "pressure": 2.546,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 115.25,
+          "y": 72.25,
+          "pressure": 0.741,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.676,
+          "wr": 0.714
+        },
+        {
+          "u": 0.1,
+          "wl": 1.056,
+          "wr": 0.914
+        },
+        {
+          "u": 0.2,
+          "wl": 0.789,
+          "wr": 0.538
+        },
+        {
+          "u": 0.3,
+          "wl": 0.772,
+          "wr": 0.663
+        },
+        {
+          "u": 0.4,
+          "wl": 1.079,
+          "wr": 1.009
+        },
+        {
+          "u": 0.5,
+          "wl": 0.691,
+          "wr": 0.611
+        },
+        {
+          "u": 0.6,
+          "wl": 0.748,
+          "wr": 0.579
+        },
+        {
+          "u": 0.7,
+          "wl": 1.739,
+          "wr": 2.236
+        },
+        {
+          "u": 0.8,
+          "wl": 1.278,
+          "wr": 1.844
+        },
+        {
+          "u": 0.9,
+          "wl": 1.223,
+          "wr": 1.46
+        },
+        {
+          "u": 1.0,
+          "wl": 0.371,
+          "wr": 0.37
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.49500000000000005,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.315,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "crossing_ids": [
+          "x000",
+          "x001",
+          "x002",
+          "x003"
+        ],
+        "arc_length_px": 214.21
+      }
+    },
+    {
+      "id": "s009",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 0.25,
+          "y": 105.25,
+          "pressure": 0.714,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 12.75,
+          "y": 109.25,
+          "pressure": 0.862,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 24.75,
+          "y": 108.25,
+          "pressure": 0.73,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.358,
+          "wr": 0.356
+        },
+        {
+          "u": 0.25,
+          "wl": 0.625,
+          "wr": 0.478
+        },
+        {
+          "u": 0.5,
+          "wl": 0.557,
+          "wr": 0.382
+        },
+        {
+          "u": 0.75,
+          "wl": 0.351,
+          "wr": 0.35
+        },
+        {
+          "u": 1.0,
+          "wl": 0.356,
+          "wr": 0.375
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.315,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.315,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "crossing_ids": [],
+        "arc_length_px": 26.57
+      }
+    },
+    {
+      "id": "s010",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 72.75,
+          "y": 111.25,
+          "pressure": 0.803,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 46.25,
+          "y": 127.62,
+          "pressure": 0.856,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 12.75,
+          "y": 140.92,
+          "pressure": 4.474,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 1.75,
+          "y": 146.75,
+          "pressure": 4.903,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.399,
+          "wr": 0.405
+        },
+        {
+          "u": 0.25,
+          "wl": 0.473,
+          "wr": 0.54
+        },
+        {
+          "u": 0.5,
+          "wl": 0.471,
+          "wr": 0.65
+        },
+        {
+          "u": 0.75,
+          "wl": 0.937,
+          "wr": 1.131
+        },
+        {
+          "u": 1.0,
+          "wl": 1.988,
+          "wr": 2.915
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.315,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "round",
+        "tip_radius": 0.35,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "crossing_ids": [
+          "x005"
+        ],
+        "arc_length_px": 86.01
+      }
+    },
+    {
+      "id": "s011",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 209.03,
+          "y": 121.27,
+          "pressure": 4.576,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 210.69,
+          "y": 119.91,
+          "pressure": 2.896,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 211.97,
+          "y": 120.3,
+          "pressure": 1.074,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 210.69,
+          "y": 121.24,
+          "pressure": 2.113,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 209.03,
+          "y": 121.27,
+          "pressure": 3.178,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 2.119,
+          "wr": 2.457
+        },
+        {
+          "u": 0.25,
+          "wl": 1.716,
+          "wr": 1.898
+        },
+        {
+          "u": 0.5,
+          "wl": 0.575,
+          "wr": 0.57
+        },
+        {
+          "u": 0.75,
+          "wl": 0.907,
+          "wr": 0.852
+        },
+        {
+          "u": 1.0,
+          "wl": 1.593,
+          "wr": 1.585
+        }
+      ],
+      "start_terminal": {
+        "kind": "round",
+        "tip_radius": 0.35,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "round",
+        "tip_radius": 0.35,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "crossing_ids": [],
+        "arc_length_px": 8.08
+      }
+    },
+    {
+      "id": "s012",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 209.11,
+          "y": 132.57,
+          "pressure": 5.537,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 202.75,
+          "y": 138.75,
+          "pressure": 0.821,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 2.728,
+          "wr": 2.81
+        },
+        {
+          "u": 0.25,
+          "wl": 0.829,
+          "wr": 1.116
+        },
+        {
+          "u": 0.5,
+          "wl": 0.925,
+          "wr": 1.082
+        },
+        {
+          "u": 0.75,
+          "wl": 0.89,
+          "wr": 1.268
+        },
+        {
+          "u": 1.0,
+          "wl": 0.397,
+          "wr": 0.424
+        }
+      ],
+      "start_terminal": {
+        "kind": "round",
+        "tip_radius": 0.35,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.315,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "crossing_ids": [],
+        "arc_length_px": 9.84
+      }
+    },
+    {
+      "id": "s013",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 259.25,
+          "y": 160.25,
+          "pressure": 0.743,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 248.42,
+          "y": 172.8,
+          "pressure": 1.025,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 237.75,
+          "y": 183.75,
+          "pressure": 0.717,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.371,
+          "wr": 0.372
+        },
+        {
+          "u": 0.25,
+          "wl": 0.535,
+          "wr": 0.439
+        },
+        {
+          "u": 0.5,
+          "wl": 0.434,
+          "wr": 0.638
+        },
+        {
+          "u": 0.75,
+          "wl": 0.445,
+          "wr": 0.544
+        },
+        {
+          "u": 1.0,
+          "wl": 0.359,
+          "wr": 0.357
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.315,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.315,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "crossing_ids": [],
+        "arc_length_px": 33.58
+      }
+    },
+    {
+      "id": "s014",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 0.25,
+          "y": 161.75,
+          "pressure": 0.989,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 1.76,
+          "y": 163.7,
+          "pressure": 2.776,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 13.75,
+          "y": 165.8,
+          "pressure": 2.801,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 28.75,
+          "y": 167.25,
+          "pressure": 2.181,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 72.25,
+          "y": 162.25,
+          "pressure": 1.267,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.449,
+          "wr": 0.54
+        },
+        {
+          "u": 0.25,
+          "wl": 1.652,
+          "wr": 1.15
+        },
+        {
+          "u": 0.5,
+          "wl": 1.229,
+          "wr": 0.551
+        },
+        {
+          "u": 0.75,
+          "wl": 1.019,
+          "wr": 0.767
+        },
+        {
+          "u": 1.0,
+          "wl": 0.793,
+          "wr": 0.474
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.315,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.5289560705330749,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "crossing_ids": [],
+        "arc_length_px": 77.0
+      }
+    },
+    {
+      "id": "s015",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 85.75,
+          "y": 178.25,
+          "pressure": 0.795,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 79.48,
+          "y": 186.99,
+          "pressure": 0.769,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 77.25,
+          "y": 191.25,
+          "pressure": 0.709,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.397,
+          "wr": 0.399
+        },
+        {
+          "u": 0.25,
+          "wl": 0.646,
+          "wr": 0.569
+        },
+        {
+          "u": 0.5,
+          "wl": 0.521,
+          "wr": 0.461
+        },
+        {
+          "u": 0.75,
+          "wl": 0.374,
+          "wr": 0.371
+        },
+        {
+          "u": 1.0,
+          "wl": 0.354,
+          "wr": 0.354
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.315,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.315,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "crossing_ids": [
+          "x006"
+        ],
+        "arc_length_px": 16.22
+      }
+    },
+    {
+      "id": "s016",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 0.25,
+          "y": 206.75,
+          "pressure": 1.479,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 69.25,
+          "y": 185.3,
+          "pressure": 4.869,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 77.34,
+          "y": 184.29,
+          "pressure": 4.718,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 87.24,
+          "y": 183.25,
+          "pressure": 4.364,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 131.25,
+          "y": 181.26,
+          "pressure": 4.794,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 202.03,
+          "y": 192.91,
+          "pressure": 5.283,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 217.32,
+          "y": 197.77,
+          "pressure": 4.35,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 225.19,
+          "y": 200.36,
+          "pressure": 5.379,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 235.25,
+          "y": 204.63,
+          "pressure": 4.36,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 251.79,
+          "y": 213.13,
+          "pressure": 4.631,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 259.75,
+          "y": 219.25,
+          "pressure": 0.991,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.81,
+          "wr": 0.669
+        },
+        {
+          "u": 0.0769,
+          "wl": 1.569,
+          "wr": 1.538
+        },
+        {
+          "u": 0.1538,
+          "wl": 2.033,
+          "wr": 1.763
+        },
+        {
+          "u": 0.2308,
+          "wl": 2.28,
+          "wr": 2.35
+        },
+        {
+          "u": 0.3077,
+          "wl": 2.469,
+          "wr": 2.028
+        },
+        {
+          "u": 0.3846,
+          "wl": 2.457,
+          "wr": 2.511
+        },
+        {
+          "u": 0.4615,
+          "wl": 2.907,
+          "wr": 2.149
+        },
+        {
+          "u": 0.5385,
+          "wl": 2.721,
+          "wr": 2.516
+        },
+        {
+          "u": 0.6154,
+          "wl": 3.041,
+          "wr": 2.365
+        },
+        {
+          "u": 0.6923,
+          "wl": 2.791,
+          "wr": 2.733
+        },
+        {
+          "u": 0.7692,
+          "wl": 2.755,
+          "wr": 2.556
+        },
+        {
+          "u": 0.8462,
+          "wl": 2.646,
+          "wr": 3.235
+        },
+        {
+          "u": 0.9231,
+          "wl": 2.12,
+          "wr": 2.04
+        },
+        {
+          "u": 1.0,
+          "wl": 0.552,
+          "wr": 0.439
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.49500000000000005,
+        "taper_fraction": 0.0489,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.3500178566873411,
+        "taper_fraction": 0.0489,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "crossing_ids": [
+          "x006",
+          "x007",
+          "x008"
+        ],
+        "arc_length_px": 286.11
+      }
+    },
+    {
+      "id": "s017",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 230.75,
+          "y": 190.75,
+          "pressure": 0.725,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 224.39,
+          "y": 196.88,
+          "pressure": 1.439,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 217.64,
+          "y": 201.71,
+          "pressure": 0.77,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 204.25,
+          "y": 212.09,
+          "pressure": 0.795,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 170.75,
+          "y": 230.87,
+          "pressure": 1.271,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 113.25,
+          "y": 247.7,
+          "pressure": 2.671,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 68.75,
+          "y": 248.26,
+          "pressure": 2.23,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 52.25,
+          "y": 247.7,
+          "pressure": 4.542,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 38.24,
+          "y": 244.29,
+          "pressure": 4.713,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 30.31,
+          "y": 242.11,
+          "pressure": 4.834,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 18.75,
+          "y": 239.24,
+          "pressure": 5.569,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 0.25,
+          "y": 228.75,
+          "pressure": 0.988,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.359,
+          "wr": 0.366
+        },
+        {
+          "u": 0.0833,
+          "wl": 0.357,
+          "wr": 0.37
+        },
+        {
+          "u": 0.1667,
+          "wl": 0.519,
+          "wr": 0.641
+        },
+        {
+          "u": 0.25,
+          "wl": 0.527,
+          "wr": 0.627
+        },
+        {
+          "u": 0.3333,
+          "wl": 0.627,
+          "wr": 0.754
+        },
+        {
+          "u": 0.4167,
+          "wl": 0.682,
+          "wr": 0.964
+        },
+        {
+          "u": 0.5,
+          "wl": 1.517,
+          "wr": 1.449
+        },
+        {
+          "u": 0.5833,
+          "wl": 1.238,
+          "wr": 0.88
+        },
+        {
+          "u": 0.6667,
+          "wl": 0.793,
+          "wr": 0.589
+        },
+        {
+          "u": 0.75,
+          "wl": 1.756,
+          "wr": 1.7
+        },
+        {
+          "u": 0.8333,
+          "wl": 2.283,
+          "wr": 2.411
+        },
+        {
+          "u": 0.9167,
+          "wl": 2.534,
+          "wr": 2.585
+        },
+        {
+          "u": 1.0,
+          "wl": 0.541,
+          "wr": 0.447
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.315,
+        "taper_fraction": 0.0531,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.315,
+        "taper_fraction": 0.0531,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "crossing_ids": [
+          "x007",
+          "x009"
+        ],
+        "arc_length_px": 263.54
+      }
+    },
+    {
+      "id": "s018",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 71.75,
+          "y": 199.75,
+          "pressure": 0.728,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 52.24,
+          "y": 224.7,
+          "pressure": 1.014,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 41.24,
+          "y": 236.75,
+          "pressure": 0.885,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 27.75,
+          "y": 249.75,
+          "pressure": 0.813,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.365,
+          "wr": 0.363
+        },
+        {
+          "u": 0.25,
+          "wl": 0.573,
+          "wr": 0.468
+        },
+        {
+          "u": 0.5,
+          "wl": 0.389,
+          "wr": 0.6
+        },
+        {
+          "u": 0.75,
+          "wl": 0.545,
+          "wr": 0.613
+        },
+        {
+          "u": 1.0,
+          "wl": 0.407,
+          "wr": 0.407
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.315,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.3500178566873411,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "crossing_ids": [
+          "x009"
+        ],
+        "arc_length_px": 69.8
+      }
+    },
+    {
+      "id": "s019",
+      "group": "recovered",
+      "pen_id": "recovered_var",
+      "knots": [
+        {
+          "x": 259.75,
+          "y": 211.25,
+          "pressure": 0.736,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 246.93,
+          "y": 223.75,
+          "pressure": 1.472,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 238.64,
+          "y": 246.23,
+          "pressure": 3.091,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.371,
+          "wr": 0.365
+        },
+        {
+          "u": 0.25,
+          "wl": 0.811,
+          "wr": 0.67
+        },
+        {
+          "u": 0.5,
+          "wl": 0.44,
+          "wr": 0.565
+        },
+        {
+          "u": 0.75,
+          "wl": 1.418,
+          "wr": 1.079
+        },
+        {
+          "u": 1.0,
+          "wl": 1.282,
+          "wr": 1.81
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.315,
+        "taper_fraction": 0.06,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "round",
+        "tip_radius": 0.35,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": null,
+      "rule_index": null,
+      "metadata": {
+        "crossing_ids": [
+          "x008"
+        ],
+        "arc_length_px": 44.14
+      }
+    }
+  ],
+  "rules": [],
+  "crossings": [
+    {
+      "id": "x000",
+      "center": [
+        119.48,
+        25.47
+      ],
+      "radius": 6.48,
+      "kind": "X_crossing",
+      "arms": [
+        {
+          "arm_id": "f0014:start",
+          "fragment_id": "f0014",
+          "end": "start",
+          "entry_point": [
+            117.75,
+            21.75
+          ],
+          "tangent_deg": 151.21,
+          "curvature": -0.0,
+          "width_px": 2.0,
+          "width_slope": -0.6941
+        },
+        {
+          "arm_id": "f0019:start",
+          "fragment_id": "f0019",
+          "end": "start",
+          "entry_point": [
+            122.25,
+            31.25
+          ],
+          "tangent_deg": 11.31,
+          "curvature": 0.0,
+          "width_px": 1.0,
+          "width_slope": -0.1044
+        },
+        {
+          "arm_id": "f0020:start",
+          "fragment_id": "f0020",
+          "end": "start",
+          "entry_point": [
+            120.25,
+            32.75
+          ],
+          "tangent_deg": 86.0,
+          "curvature": 0.00407,
+          "width_px": 3.0,
+          "width_slope": -0.0197
+        },
+        {
+          "arm_id": "f0010:end",
+          "fragment_id": "f0010",
+          "end": "end",
+          "entry_point": [
+            118.75,
+            18.25
+          ],
+          "tangent_deg": -102.7,
+          "curvature": 0.00111,
+          "width_px": 4.0,
+          "width_slope": -0.0094
+        }
+      ],
+      "hypotheses": [
+        {
+          "label": "partial_match_0",
+          "pairs": [
+            [
+              "f0020:start",
+              "f0010:end"
+            ]
+          ],
+          "unpaired": [
+            "f0014:start",
+            "f0019:start"
+          ],
+          "total_cost": 5.0649,
+          "tangent_cost": 0.0646,
+          "collinearity_cost": 0.0241,
+          "curvature_cost": 0.0034,
+          "width_cost": 0.1728,
+          "probability": 0.9945
+        },
+        {
+          "label": "all_terminate",
+          "pairs": [],
+          "unpaired": [
+            "f0014:start",
+            "f0019:start",
+            "f0020:start",
+            "f0010:end"
+          ],
+          "total_cost": 9.6,
+          "tangent_cost": 0.0,
+          "collinearity_cost": 0.0,
+          "curvature_cost": 0.0,
+          "width_cost": 0.0,
+          "probability": 0.0048
+        },
+        {
+          "label": "partial_match_2",
+          "pairs": [
+            [
+              "f0014:start",
+              "f0010:end"
+            ]
+          ],
+          "unpaired": [
+            "f0019:start",
+            "f0020:start"
+          ],
+          "total_cost": 11.1821,
+          "tangent_cost": 4.6593,
+          "collinearity_cost": 0.7675,
+          "curvature_cost": 0.0001,
+          "width_cost": 0.9552,
+          "probability": 0.0007
+        },
+        {
+          "label": "partial_match_3",
+          "pairs": [
+            [
+              "f0019:start",
+              "f0010:end"
+            ]
+          ],
+          "unpaired": [
+            "f0014:start",
+            "f0020:start"
+          ],
+          "total_cost": 14.9025,
+          "tangent_cost": 3.7142,
+          "collinearity_cost": 2.9787,
+          "curvature_cost": 0.0001,
+          "width_cost": 3.4095,
+          "probability": 0.0
+        }
+      ],
+      "selected_hypothesis": 0,
+      "entropy": 0.0204,
+      "ambiguous": false,
+      "stroke_ids": [
+        "s008"
+      ]
+    },
+    {
+      "id": "x001",
+      "center": [
+        71.77,
+        36.56
+      ],
+      "radius": 3.43,
+      "kind": "X_crossing",
+      "arms": [
+        {
+          "arm_id": "f0026:start",
+          "fragment_id": "f0026",
+          "end": "start",
+          "entry_point": [
+            68.75,
+            39.25
+          ],
+          "tangent_deg": 152.95,
+          "curvature": -0.00348,
+          "width_px": 2.0,
+          "width_slope": -0.0018
+        },
+        {
+          "arm_id": "f0010:start",
+          "fragment_id": "f0010",
+          "end": "start",
+          "entry_point": [
+            75.25,
+            34.25
+          ],
+          "tangent_deg": -34.1,
+          "curvature": -0.00218,
+          "width_px": 2.0,
+          "width_slope": -0.0534
+        },
+        {
+          "arm_id": "f0018:start",
+          "fragment_id": "f0018",
+          "end": "start",
+          "entry_point": [
+            71.75,
+            32.25
+          ],
+          "tangent_deg": -91.3,
+          "curvature": -0.0025,
+          "width_px": 4.0,
+          "width_slope": -0.0231
+        },
+        {
+          "arm_id": "f0027:start",
+          "fragment_id": "f0027",
+          "end": "start",
+          "entry_point": [
+            71.75,
+            40.75
+          ],
+          "tangent_deg": 91.74,
+          "curvature": 0.0013,
+          "width_px": 4.0,
+          "width_slope": -0.0037
+        }
+      ],
+      "hypotheses": [
+        {
+          "label": "pass_through",
+          "pairs": [
+            [
+              "f0026:start",
+              "f0010:start"
+            ],
+            [
+              "f0018:start",
+              "f0027:start"
+            ]
+          ],
+          "unpaired": [],
+          "total_cost": 0.2063,
+          "tangent_cost": 0.0503,
+          "collinearity_cost": 0.1531,
+          "curvature_cost": 0.0029,
+          "width_cost": 0.0,
+          "probability": 0.9919
+        },
+        {
+          "label": "partial_match_1",
+          "pairs": [
+            [
+              "f0018:start",
+              "f0027:start"
+            ]
+          ],
+          "unpaired": [
+            "f0026:start",
+            "f0010:start"
+          ],
+          "total_cost": 4.8091,
+          "tangent_cost": 0.0079,
+          "collinearity_cost": 0.0011,
+          "curvature_cost": 0.0001,
+          "width_cost": 0.0,
+          "probability": 0.0044
+        },
+        {
+          "label": "partial_match_2",
+          "pairs": [
+            [
+              "f0026:start",
+              "f0010:start"
+            ]
+          ],
+          "unpaired": [
+            "f0018:start",
+            "f0027:start"
+          ],
+          "total_cost": 4.9971,
+          "tangent_cost": 0.0424,
+          "collinearity_cost": 0.152,
+          "curvature_cost": 0.0028,
+          "width_cost": 0.0,
+          "probability": 0.0035
+        },
+        {
+          "label": "partial_match_3",
+          "pairs": [
+            [
+              "f0010:start",
+              "f0027:start"
+            ]
+          ],
+          "unpaired": [
+            "f0026:start",
+            "f0018:start"
+          ],
+          "total_cost": 8.5707,
+          "tangent_cost": 2.5019,
+          "collinearity_cost": 0.3135,
+          "curvature_cost": 0.0001,
+          "width_cost": 0.9552,
+          "probability": 0.0001
+        }
+      ],
+      "selected_hypothesis": 0,
+      "entropy": 0.0296,
+      "ambiguous": false,
+      "stroke_ids": [
+        "s006",
+        "s008"
+      ]
+    },
+    {
+      "id": "x002",
+      "center": [
+        47.44,
+        48.97
+      ],
+      "radius": 2.5,
+      "kind": "X_crossing",
+      "arms": [
+        {
+          "arm_id": "f0026:end",
+          "fragment_id": "f0026",
+          "end": "end",
+          "entry_point": [
+            50.25,
+            48.25
+          ],
+          "tangent_deg": -22.94,
+          "curvature": -0.01069,
+          "width_px": 2.0,
+          "width_slope": -0.0054
+        },
+        {
+          "arm_id": "f0028:start",
+          "fragment_id": "f0028",
+          "end": "start",
+          "entry_point": [
+            44.75,
+            50.25
+          ],
+          "tangent_deg": 155.55,
+          "curvature": 0.01412,
+          "width_px": 2.0,
+          "width_slope": 0.0104
+        },
+        {
+          "arm_id": "f0030:start",
+          "fragment_id": "f0030",
+          "end": "start",
+          "entry_point": [
+            49.25,
+            51.25
+          ],
+          "tangent_deg": 65.29,
+          "curvature": 0.0226,
+          "width_px": 2.236,
+          "width_slope": -0.0411
+        },
+        {
+          "arm_id": "f0025:start",
+          "fragment_id": "f0025",
+          "end": "start",
+          "entry_point": [
+            45.75,
+            46.25
+          ],
+          "tangent_deg": -125.27,
+          "curvature": -0.01755,
+          "width_px": 3.606,
+          "width_slope": -0.0056
+        }
+      ],
+      "hypotheses": [
+        {
+          "label": "pass_through",
+          "pairs": [
+            [
+              "f0026:end",
+              "f0028:start"
+            ],
+            [
+              "f0030:start",
+              "f0025:start"
+            ]
+          ],
+          "unpaired": [],
+          "total_cost": 0.6775,
+          "tangent_cost": 0.0971,
+          "collinearity_cost": 0.1218,
+          "curvature_cost": 0.0032,
+          "width_cost": 0.4554,
+          "probability": 0.989
+        },
+        {
+          "label": "partial_match_1",
+          "pairs": [
+            [
+              "f0026:end",
+              "f0028:start"
+            ]
+          ],
+          "unpaired": [
+            "f0030:start",
+            "f0025:start"
+          ],
+          "total_cost": 4.8458,
+          "tangent_cost": 0.0019,
+          "collinearity_cost": 0.0428,
+          "curvature_cost": 0.001,
+          "width_cost": 0.0,
+          "probability": 0.0073
+        },
+        {
+          "label": "partial_match_2",
+          "pairs": [
+            [
+              "f0030:start",
+              "f0025:start"
+            ]
+          ],
+          "unpaired": [
+            "f0026:end",
+            "f0028:start"
+          ],
+          "total_cost": 5.4317,
+          "tangent_cost": 0.0951,
+          "collinearity_cost": 0.079,
+          "curvature_cost": 0.0022,
+          "width_cost": 0.4554,
+          "probability": 0.0037
+        },
+        {
+          "label": "all_terminate",
+          "pairs": [],
+          "unpaired": [
+            "f0026:end",
+            "f0028:start",
+            "f0030:start",
+            "f0025:start"
+          ],
+          "total_cost": 9.6,
+          "tangent_cost": 0.0,
+          "collinearity_cost": 0.0,
+          "curvature_cost": 0.0,
+          "width_cost": 0.0,
+          "probability": 0.0
+        }
+      ],
+      "selected_hypothesis": 0,
+      "entropy": 0.038,
+      "ambiguous": false,
+      "stroke_ids": [
+        "s007",
+        "s008"
+      ]
+    },
+    {
+      "id": "x003",
+      "center": [
+        120.26,
+        63.49
+      ],
+      "radius": 2.24,
+      "kind": "T_junction",
+      "arms": [
+        {
+          "arm_id": "f0020:end",
+          "fragment_id": "f0020",
+          "end": "end",
+          "entry_point": [
+            120.25,
+            60.75
+          ],
+          "tangent_deg": -80.34,
+          "curvature": -0.01819,
+          "width_px": 3.0,
+          "width_slope": -0.0159
+        },
+        {
+          "arm_id": "f0003:end",
+          "fragment_id": "f0003",
+          "end": "end",
+          "entry_point": [
+            123.25,
+            62.75
+          ],
+          "tangent_deg": -53.16,
+          "curvature": -0.00516,
+          "width_px": 2.0,
+          "width_slope": 0.0201
+        },
+        {
+          "arm_id": "f0034:start",
+          "fragment_id": "f0034",
+          "end": "start",
+          "entry_point": [
+            120.25,
+            66.25
+          ],
+          "tangent_deg": 96.61,
+          "curvature": 0.10925,
+          "width_px": 2.497,
+          "width_slope": -0.2535
+        }
+      ],
+      "hypotheses": [
+        {
+          "label": "t_abutment",
+          "pairs": [
+            [
+              "f0020:end",
+              "f0034:start"
+            ]
+          ],
+          "unpaired": [
+            "f0003:end"
+          ],
+          "total_cost": 3.3966,
+          "tangent_cost": 0.0079,
+          "collinearity_cost": 0.2056,
+          "curvature_cost": 0.7164,
+          "width_cost": 0.0666,
+          "probability": 0.896
+        },
+        {
+          "label": "t_abutment",
+          "pairs": [
+            [
+              "f0003:end",
+              "f0034:start"
+            ]
+          ],
+          "unpaired": [
+            "f0020:end"
+          ],
+          "total_cost": 5.3148,
+          "tangent_cost": 0.7795,
+          "collinearity_cost": 1.1071,
+          "curvature_cost": 0.9361,
+          "width_cost": 0.0921,
+          "probability": 0.0938
+        },
+        {
+          "label": "all_terminate",
+          "pairs": [],
+          "unpaired": [
+            "f0020:end",
+            "f0003:end",
+            "f0034:start"
+          ],
+          "total_cost": 7.2,
+          "tangent_cost": 0.0,
+          "collinearity_cost": 0.0,
+          "curvature_cost": 0.0,
+          "width_cost": 0.0,
+          "probability": 0.0102
+        },
+        {
+          "label": "t_abutment",
+          "pairs": [
+            [
+              "f0020:end",
+              "f0003:end"
+            ]
+          ],
+          "unpaired": [
+            "f0034:start"
+          ],
+          "total_cost": 25.4639,
+          "tangent_cost": 19.9193,
+          "collinearity_cost": 2.7821,
+          "curvature_cost": 0.0471,
+          "width_cost": 0.3154,
+          "probability": 0.0
+        }
+      ],
+      "selected_hypothesis": 0,
+      "entropy": 0.2649,
+      "ambiguous": false,
+      "stroke_ids": [
+        "s008"
+      ]
+    },
+    {
+      "id": "x004",
+      "center": [
+        209.39,
+        128.14
+      ],
+      "radius": 8.23,
+      "kind": "multi_crossing",
+      "arms": [
+        {
+          "arm_id": "f0013:end",
+          "fragment_id": "f0013",
+          "end": "end",
+          "entry_point": [
+            215.75,
+            121.25
+          ],
+          "tangent_deg": -71.95,
+          "curvature": -0.00105,
+          "width_px": 2.0,
+          "width_slope": 0.029
+        },
+        {
+          "arm_id": "f0043:start",
+          "fragment_id": "f0043",
+          "end": "start",
+          "entry_point": [
+            211.75,
+            119.75
+          ],
+          "tangent_deg": 80.93,
+          "curvature": 0.25,
+          "width_px": 1.0,
+          "width_slope": 0.6118
+        },
+        {
+          "arm_id": "f0043:end",
+          "fragment_id": "f0043",
+          "end": "end",
+          "entry_point": [
+            211.75,
+            121.25
+          ],
+          "tangent_deg": -97.69,
+          "curvature": -0.15346,
+          "width_px": 1.0,
+          "width_slope": 0.6544
+        },
+        {
+          "arm_id": "f0044:start",
+          "fragment_id": "f0044",
+          "end": "start",
+          "entry_point": [
+            207.25,
+            122.75
+          ],
+          "tangent_deg": 165.96,
+          "curvature": 0.0,
+          "width_px": 2.0,
+          "width_slope": -1.0
+        },
+        {
+          "arm_id": "f0047:start",
+          "fragment_id": "f0047",
+          "end": "start",
+          "entry_point": [
+            209.75,
+            132.75
+          ],
+          "tangent_deg": -164.27,
+          "curvature": 0.0,
+          "width_px": 5.332,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "f0047:end",
+          "fragment_id": "f0047",
+          "end": "end",
+          "entry_point": [
+            209.75,
+            132.75
+          ],
+          "tangent_deg": -164.27,
+          "curvature": 0.0,
+          "width_px": 5.392,
+          "width_slope": 0.0
+        },
+        {
+          "arm_id": "f0006:end",
+          "fragment_id": "f0006",
+          "end": "end",
+          "entry_point": [
+            209.25,
+            118.75
+          ],
+          "tangent_deg": -88.21,
+          "curvature": 0.00319,
+          "width_px": 5.0,
+          "width_slope": -0.0474
+        },
+        {
+          "arm_id": "f0048:start",
+          "fragment_id": "f0048",
+          "end": "start",
+          "entry_point": [
+            206.25,
+            135.25
+          ],
+          "tangent_deg": 160.68,
+          "curvature": -0.20604,
+          "width_px": 2.0,
+          "width_slope": -0.1089
+        }
+      ],
+      "hypotheses": [
+        {
+          "label": "all_terminate",
+          "pairs": [],
+          "unpaired": [
+            "f0013:end",
+            "f0043:start",
+            "f0043:end",
+            "f0044:start",
+            "f0047:start",
+            "f0047:end",
+            "f0006:end",
+            "f0048:start"
+          ],
+          "total_cost": 19.2,
+          "tangent_cost": 0.0,
+          "collinearity_cost": 0.0,
+          "curvature_cost": 0.0,
+          "width_cost": 0.0,
+          "probability": 0.558
+        },
+        {
+          "label": "partial_match_1",
+          "pairs": [
+            [
+              "f0013:end",
+              "f0048:start"
+            ]
+          ],
+          "unpaired": [
+            "f0043:start",
+            "f0043:end",
+            "f0044:start",
+            "f0047:start",
+            "f0047:end",
+            "f0006:end"
+          ],
+          "total_cost": 19.737,
+          "tangent_cost": 2.3625,
+          "collinearity_cost": 0.5745,
+          "curvature_cost": 2.4,
+          "width_cost": 0.0,
+          "probability": 0.2966
+        },
+        {
+          "label": "partial_match_2",
+          "pairs": [
+            [
+              "f0013:end",
+              "f0044:start"
+            ]
+          ],
+          "unpaired": [
+            "f0043:start",
+            "f0043:end",
+            "f0047:start",
+            "f0047:end",
+            "f0006:end",
+            "f0048:start"
+          ],
+          "total_cost": 20.6414,
+          "tangent_cost": 2.8604,
+          "collinearity_cost": 3.381,
+          "curvature_cost": 0.0001,
+          "width_cost": 0.0,
+          "probability": 0.1024
+        },
+        {
+          "label": "partial_match_3",
+          "pairs": [
+            [
+              "f0044:start",
+              "f0006:end"
+            ]
+          ],
+          "unpaired": [
+            "f0013:end",
+            "f0043:start",
+            "f0043:end",
+            "f0047:start",
+            "f0047:end",
+            "f0048:start"
+          ],
+          "total_cost": 21.7955,
+          "tangent_cost": 4.6921,
+          "collinearity_cost": 0.9927,
+          "curvature_cost": 0.0009,
+          "width_cost": 1.7098,
+          "probability": 0.0263
+        }
+      ],
+      "selected_hypothesis": 0,
+      "entropy": 0.6089,
+      "ambiguous": true,
+      "stroke_ids": []
+    },
+    {
+      "id": "x005",
+      "center": [
+        28.21,
+        134.64
+      ],
+      "radius": 1.58,
+      "kind": "T_junction",
+      "arms": [
+        {
+          "arm_id": "f0042:end",
+          "fragment_id": "f0042",
+          "end": "end",
+          "entry_point": [
+            30.25,
+            134.75
+          ],
+          "tangent_deg": -20.04,
+          "curvature": -0.00796,
+          "width_px": 1.414,
+          "width_slope": -0.0563
+        },
+        {
+          "arm_id": "f0049:start",
+          "fragment_id": "f0049",
+          "end": "start",
+          "entry_point": [
+            26.25,
+            135.75
+          ],
+          "tangent_deg": 154.54,
+          "curvature": 0.00885,
+          "width_px": 2.828,
+          "width_slope": 0.0988
+        },
+        {
+          "arm_id": "f0027:end",
+          "fragment_id": "f0027",
+          "end": "end",
+          "entry_point": [
+            28.75,
+            132.75
+          ],
+          "tangent_deg": -33.47,
+          "curvature": -0.01445,
+          "width_px": 1.414,
+          "width_slope": -0.0284
+        }
+      ],
+      "hypotheses": [
+        {
+          "label": "t_abutment",
+          "pairs": [
+            [
+              "f0042:end",
+              "f0049:start"
+            ]
+          ],
+          "unpaired": [
+            "f0027:end"
+          ],
+          "total_cost": 3.5246,
+          "tangent_cost": 0.0251,
+          "collinearity_cost": 0.2359,
+          "curvature_cost": 0.0001,
+          "width_cost": 0.8636,
+          "probability": 0.7828
+        },
+        {
+          "label": "t_abutment",
+          "pairs": [
+            [
+              "f0049:start",
+              "f0027:end"
+            ]
+          ],
+          "unpaired": [
+            "f0042:end"
+          ],
+          "total_cost": 4.6562,
+          "tangent_cost": 0.0547,
+          "collinearity_cost": 1.3351,
+          "curvature_cost": 0.0027,
+          "width_cost": 0.8636,
+          "probability": 0.2068
+        },
+        {
+          "label": "all_terminate",
+          "pairs": [],
+          "unpaired": [
+            "f0042:end",
+            "f0049:start",
+            "f0027:end"
+          ],
+          "total_cost": 7.2,
+          "tangent_cost": 0.0,
+          "collinearity_cost": 0.0,
+          "curvature_cost": 0.0,
+          "width_cost": 0.0,
+          "probability": 0.0104
+        },
+        {
+          "label": "t_abutment",
+          "pairs": [
+            [
+              "f0042:end",
+              "f0027:end"
+            ]
+          ],
+          "unpaired": [
+            "f0049:start"
+          ],
+          "total_cost": 29.3408,
+          "tangent_cost": 23.665,
+          "collinearity_cost": 3.2324,
+          "curvature_cost": 0.0434,
+          "width_cost": 0.0,
+          "probability": 0.0
+        }
+      ],
+      "selected_hypothesis": 0,
+      "entropy": 0.4075,
+      "ambiguous": false,
+      "stroke_ids": [
+        "s010"
+      ]
+    },
+    {
+      "id": "x006",
+      "center": [
+        82.09,
+        183.74
+      ],
+      "radius": 3.7,
+      "kind": "X_crossing",
+      "arms": [
+        {
+          "arm_id": "f0056:end",
+          "fragment_id": "f0056",
+          "end": "end",
+          "entry_point": [
+            84.25,
+            180.75
+          ],
+          "tangent_deg": -60.65,
+          "curvature": 0.0384,
+          "width_px": 1.414,
+          "width_slope": -0.2231
+        },
+        {
+          "arm_id": "f0064:start",
+          "fragment_id": "f0064",
+          "end": "start",
+          "entry_point": [
+            79.25,
+            187.25
+          ],
+          "tangent_deg": 106.93,
+          "curvature": 0.07857,
+          "width_px": 1.0,
+          "width_slope": -0.016
+        },
+        {
+          "arm_id": "f0063:start",
+          "fragment_id": "f0063",
+          "end": "start",
+          "entry_point": [
+            77.75,
+            184.25
+          ],
+          "tangent_deg": 175.42,
+          "curvature": -0.00995,
+          "width_px": 5.0,
+          "width_slope": -0.0423
+        },
+        {
+          "arm_id": "f0072:end",
+          "fragment_id": "f0072",
+          "end": "end",
+          "entry_point": [
+            86.25,
+            183.25
+          ],
+          "tangent_deg": -9.19,
+          "curvature": 0.00911,
+          "width_px": 5.0,
+          "width_slope": 0.0252
+        }
+      ],
+      "hypotheses": [
+        {
+          "label": "pass_through",
+          "pairs": [
+            [
+              "f0056:end",
+              "f0064:start"
+            ],
+            [
+              "f0063:start",
+              "f0072:end"
+            ]
+          ],
+          "unpaired": [],
+          "total_cost": 2.1556,
+          "tangent_cost": 0.1497,
+          "collinearity_cost": 0.6492,
+          "curvature_cost": 1.1822,
+          "width_cost": 0.1745,
+          "probability": 0.9548
+        },
+        {
+          "label": "partial_match_1",
+          "pairs": [
+            [
+              "f0063:start",
+              "f0072:end"
+            ]
+          ],
+          "unpaired": [
+            "f0056:end",
+            "f0064:start"
+          ],
+          "total_cost": 4.8205,
+          "tangent_cost": 0.0181,
+          "collinearity_cost": 0.0023,
+          "curvature_cost": 0.0001,
+          "width_cost": 0.0,
+          "probability": 0.0415
+        },
+        {
+          "label": "partial_match_2",
+          "pairs": [
+            [
+              "f0056:end",
+              "f0064:start"
+            ]
+          ],
+          "unpaired": [
+            "f0063:start",
+            "f0072:end"
+          ],
+          "total_cost": 6.935,
+          "tangent_cost": 0.1316,
+          "collinearity_cost": 0.6468,
+          "curvature_cost": 1.1821,
+          "width_cost": 0.1745,
+          "probability": 0.0035
+        },
+        {
+          "label": "all_terminate",
+          "pairs": [],
+          "unpaired": [
+            "f0056:end",
+            "f0064:start",
+            "f0063:start",
+            "f0072:end"
+          ],
+          "total_cost": 9.6,
+          "tangent_cost": 0.0,
+          "collinearity_cost": 0.0,
+          "curvature_cost": 0.0,
+          "width_cost": 0.0,
+          "probability": 0.0002
+        }
+      ],
+      "selected_hypothesis": 0,
+      "entropy": 0.1102,
+      "ambiguous": false,
+      "stroke_ids": [
+        "s015",
+        "s016"
+      ]
+    },
+    {
+      "id": "x007",
+      "center": [
+        221.2,
+        199.08
+      ],
+      "radius": 3.26,
+      "kind": "X_crossing",
+      "arms": [
+        {
+          "arm_id": "f0070:end",
+          "fragment_id": "f0070",
+          "end": "end",
+          "entry_point": [
+            224.75,
+            196.75
+          ],
+          "tangent_deg": -47.44,
+          "curvature": 0.0138,
+          "width_px": 1.414,
+          "width_slope": -0.0579
+        },
+        {
+          "arm_id": "f0074:start",
+          "fragment_id": "f0074",
+          "end": "start",
+          "entry_point": [
+            217.75,
+            201.25
+          ],
+          "tangent_deg": 138.78,
+          "curvature": 0.00653,
+          "width_px": 1.414,
+          "width_slope": 0.0246
+        },
+        {
+          "arm_id": "f0076:start",
+          "fragment_id": "f0076",
+          "end": "start",
+          "entry_point": [
+            224.75,
+            200.25
+          ],
+          "tangent_deg": 24.13,
+          "curvature": -0.00173,
+          "width_px": 5.0,
+          "width_slope": -0.0452
+        },
+        {
+          "arm_id": "f0072:start",
+          "fragment_id": "f0072",
+          "end": "start",
+          "entry_point": [
+            217.75,
+            197.75
+          ],
+          "tangent_deg": -174.12,
+          "curvature": 0.02451,
+          "width_px": 5.0,
+          "width_slope": 0.0774
+        }
+      ],
+      "hypotheses": [
+        {
+          "label": "pass_through",
+          "pairs": [
+            [
+              "f0070:end",
+              "f0074:start"
+            ],
+            [
+              "f0076:start",
+              "f0072:start"
+            ]
+          ],
+          "unpaired": [],
+          "total_cost": 0.9088,
+          "tangent_cost": 0.3171,
+          "collinearity_cost": 0.5112,
+          "curvature_cost": 0.0805,
+          "width_cost": 0.0,
+          "probability": 0.988
+        },
+        {
+          "label": "partial_match_1",
+          "pairs": [
+            [
+              "f0076:start",
+              "f0072:start"
+            ]
+          ],
+          "unpaired": [
+            "f0070:end",
+            "f0074:start"
+          ],
+          "total_cost": 5.2224,
+          "tangent_cost": 0.2841,
+          "collinearity_cost": 0.0934,
+          "curvature_cost": 0.0448,
+          "width_cost": 0.0,
+          "probability": 0.0062
+        },
+        {
+          "label": "partial_match_2",
+          "pairs": [
+            [
+              "f0070:end",
+              "f0074:start"
+            ]
+          ],
+          "unpaired": [
+            "f0076:start",
+            "f0072:start"
+          ],
+          "total_cost": 5.2864,
+          "tangent_cost": 0.033,
+          "collinearity_cost": 0.4177,
+          "curvature_cost": 0.0357,
+          "width_cost": 0.0,
+          "probability": 0.0057
+        },
+        {
+          "label": "all_terminate",
+          "pairs": [],
+          "unpaired": [
+            "f0070:end",
+            "f0074:start",
+            "f0076:start",
+            "f0072:start"
+          ],
+          "total_cost": 9.6,
+          "tangent_cost": 0.0,
+          "collinearity_cost": 0.0,
+          "curvature_cost": 0.0,
+          "width_cost": 0.0,
+          "probability": 0.0
+        }
+      ],
+      "selected_hypothesis": 0,
+      "entropy": 0.0409,
+      "ambiguous": false,
+      "stroke_ids": [
+        "s016",
+        "s017"
+      ]
+    },
+    {
+      "id": "x008",
+      "center": [
+        255.08,
+        215.17
+      ],
+      "radius": 3.04,
+      "kind": "X_crossing",
+      "arms": [
+        {
+          "arm_id": "f0076:end",
+          "fragment_id": "f0076",
+          "end": "end",
+          "entry_point": [
+            252.25,
+            213.25
+          ],
+          "tangent_deg": -148.87,
+          "curvature": -0.00683,
+          "width_px": 4.243,
+          "width_slope": -0.023
+        },
+        {
+          "arm_id": "f0078:end",
+          "fragment_id": "f0078",
+          "end": "end",
+          "entry_point": [
+            257.25,
+            213.75
+          ],
+          "tangent_deg": -45.0,
+          "curvature": 0.0,
+          "width_px": 1.414,
+          "width_slope": -0.202
+        },
+        {
+          "arm_id": "f0079:start",
+          "fragment_id": "f0079",
+          "end": "start",
+          "entry_point": [
+            252.75,
+            217.75
+          ],
+          "tangent_deg": 138.39,
+          "curvature": -0.02664,
+          "width_px": 2.0,
+          "width_slope": -0.0036
+        },
+        {
+          "arm_id": "f0081:start",
+          "fragment_id": "f0081",
+          "end": "start",
+          "entry_point": [
+            257.75,
+            216.25
+          ],
+          "tangent_deg": 50.11,
+          "curvature": 0.07601,
+          "width_px": 2.473,
+          "width_slope": -0.8641
+        }
+      ],
+      "hypotheses": [
+        {
+          "label": "pass_through",
+          "pairs": [
+            [
+              "f0076:end",
+              "f0081:start"
+            ],
+            [
+              "f0078:end",
+              "f0079:start"
+            ]
+          ],
+          "unpaired": [],
+          "total_cost": 2.0515,
+          "tangent_cost": 0.3171,
+          "collinearity_cost": 0.4568,
+          "curvature_cost": 0.4748,
+          "width_cost": 0.8028,
+          "probability": 0.9678
+        },
+        {
+          "label": "partial_match_1",
+          "pairs": [
+            [
+              "f0078:end",
+              "f0079:start"
+            ]
+          ],
+          "unpaired": [
+            "f0076:end",
+            "f0081:start"
+          ],
+          "total_cost": 5.0836,
+          "tangent_cost": 0.0098,
+          "collinearity_cost": 0.0087,
+          "curvature_cost": 0.0613,
+          "width_cost": 0.2037,
+          "probability": 0.0273
+        },
+        {
+          "label": "partial_match_2",
+          "pairs": [
+            [
+              "f0076:end",
+              "f0081:start"
+            ]
+          ],
+          "unpaired": [
+            "f0078:end",
+            "f0079:start"
+          ],
+          "total_cost": 6.5679,
+          "tangent_cost": 0.3073,
+          "collinearity_cost": 0.4481,
+          "curvature_cost": 0.4135,
+          "width_cost": 0.599,
+          "probability": 0.0048
+        },
+        {
+          "label": "all_terminate",
+          "pairs": [],
+          "unpaired": [
+            "f0076:end",
+            "f0078:end",
+            "f0079:start",
+            "f0081:start"
+          ],
+          "total_cost": 9.6,
+          "tangent_cost": 0.0,
+          "collinearity_cost": 0.0,
+          "curvature_cost": 0.0,
+          "width_cost": 0.0,
+          "probability": 0.0001
+        }
+      ],
+      "selected_hypothesis": 0,
+      "entropy": 0.0875,
+      "ambiguous": false,
+      "stroke_ids": [
+        "s016",
+        "s019"
+      ]
+    },
+    {
+      "id": "x009",
+      "center": [
+        34.05,
+        243.18
+      ],
+      "radius": 2.92,
+      "kind": "X_crossing",
+      "arms": [
+        {
+          "arm_id": "f0074:end",
+          "fragment_id": "f0074",
+          "end": "end",
+          "entry_point": [
+            37.25,
+            244.25
+          ],
+          "tangent_deg": 14.09,
+          "curvature": -0.00274,
+          "width_px": 5.0,
+          "width_slope": 0.0216
+        },
+        {
+          "arm_id": "f0077:end",
+          "fragment_id": "f0077",
+          "end": "end",
+          "entry_point": [
+            37.25,
+            241.25
+          ],
+          "tangent_deg": -49.96,
+          "curvature": 0.00595,
+          "width_px": 1.414,
+          "width_slope": -0.0544
+        },
+        {
+          "arm_id": "f0082:end",
+          "fragment_id": "f0082",
+          "end": "end",
+          "entry_point": [
+            30.75,
+            242.25
+          ],
+          "tangent_deg": -168.72,
+          "curvature": 0.01025,
+          "width_px": 5.0,
+          "width_slope": 0.0279
+        },
+        {
+          "arm_id": "f0084:start",
+          "fragment_id": "f0084",
+          "end": "start",
+          "entry_point": [
+            31.75,
+            245.75
+          ],
+          "tangent_deg": 118.21,
+          "curvature": 0.0929,
+          "width_px": 1.414,
+          "width_slope": -0.0192
+        }
+      ],
+      "hypotheses": [
+        {
+          "label": "pass_through",
+          "pairs": [
+            [
+              "f0074:end",
+              "f0082:end"
+            ],
+            [
+              "f0077:end",
+              "f0084:start"
+            ]
+          ],
+          "unpaired": [],
+          "total_cost": 1.8906,
+          "tangent_cost": 0.1261,
+          "collinearity_cost": 0.9153,
+          "curvature_cost": 0.8491,
+          "width_cost": 0.0,
+          "probability": 0.9672
+        },
+        {
+          "label": "partial_match_1",
+          "pairs": [
+            [
+              "f0074:end",
+              "f0082:end"
+            ]
+          ],
+          "unpaired": [
+            "f0077:end",
+            "f0084:start"
+          ],
+          "total_cost": 4.8722,
+          "tangent_cost": 0.0067,
+          "collinearity_cost": 0.0606,
+          "curvature_cost": 0.0049,
+          "width_cost": 0.0,
+          "probability": 0.029
+        },
+        {
+          "label": "partial_match_2",
+          "pairs": [
+            [
+              "f0077:end",
+              "f0084:start"
+            ]
+          ],
+          "unpaired": [
+            "f0074:end",
+            "f0082:end"
+          ],
+          "total_cost": 6.6183,
+          "tangent_cost": 0.1194,
+          "collinearity_cost": 0.8547,
+          "curvature_cost": 0.8442,
+          "width_cost": 0.0,
+          "probability": 0.0037
+        },
+        {
+          "label": "all_terminate",
+          "pairs": [],
+          "unpaired": [
+            "f0074:end",
+            "f0077:end",
+            "f0082:end",
+            "f0084:start"
+          ],
+          "total_cost": 9.6,
+          "tangent_cost": 0.0,
+          "collinearity_cost": 0.0,
+          "curvature_cost": 0.0,
+          "width_cost": 0.0,
+          "probability": 0.0001
+        }
+      ],
+      "selected_hypothesis": 0,
+      "entropy": 0.0875,
+      "ambiguous": false,
+      "stroke_ids": [
+        "s017",
+        "s018"
+      ]
+    }
+  ],
+  "missing_regions": [
+    {
+      "id": "fresh_5_mid_right_M_arch",
+      "polygon": [
+        [
+          73.0,
+          73.0
+        ],
+        [
+          187.0,
+          73.0
+        ],
+        [
+          187.0,
+          177.0
+        ],
+        [
+          73.0,
+          177.0
+        ]
+      ],
+      "kind": "hole",
+      "description": "Mid-right M-flourish variable-width sweeps below blind_new_2 (y<=295) and above ctrl_3 (y>=610)."
+    }
+  ],
+  "boundary_stubs": [
+    {
+      "stub_id": "stub_000",
+      "stroke_id": "s010",
+      "end": "start",
+      "point": [
+        72.75,
+        111.25
+      ],
+      "tangent_deg": -37.53,
+      "curvature": -0.008,
+      "width_px": 1.026,
+      "width_slope": -0.0069,
+      "region_id": "fresh_5_mid_right_M_arch",
+      "group": "recovered"
+    },
+    {
+      "stub_id": "stub_001",
+      "stroke_id": "s008",
+      "end": "end",
+      "point": [
+        115.25,
+        72.25
+      ],
+      "tangent_deg": 109.31,
+      "curvature": 0.019014,
+      "width_px": 2.711,
+      "width_slope": -0.0715,
+      "region_id": "fresh_5_mid_right_M_arch",
+      "group": "recovered"
+    },
+    {
+      "stub_id": "stub_002",
+      "stroke_id": "s003",
+      "end": "end",
+      "point": [
+        120.26,
+        63.49
+      ],
+      "tangent_deg": 124.64,
+      "curvature": 0.003856,
+      "width_px": 1.821,
+      "width_slope": 0.0628,
+      "region_id": "fresh_5_mid_right_M_arch",
+      "group": "recovered"
+    },
+    {
+      "stub_id": "stub_003",
+      "stroke_id": "s002",
+      "end": "end",
+      "point": [
+        179.25,
+        72.25
+      ],
+      "tangent_deg": 118.66,
+      "curvature": 0.000549,
+      "width_px": 1.326,
+      "width_slope": -0.0115,
+      "region_id": "fresh_5_mid_right_M_arch",
+      "group": "recovered"
+    },
+    {
+      "stub_id": "stub_004",
+      "stroke_id": "s015",
+      "end": "start",
+      "point": [
+        85.75,
+        178.25
+      ],
+      "tangent_deg": -52.15,
+      "curvature": 0.017653,
+      "width_px": 0.76,
+      "width_slope": 0.0508,
+      "region_id": "fresh_5_mid_right_M_arch",
+      "group": "recovered"
+    },
+    {
+      "stub_id": "stub_005",
+      "stroke_id": "s014",
+      "end": "end",
+      "point": [
+        72.25,
+        162.25
+      ],
+      "tangent_deg": -16.94,
+      "curvature": -0.009955,
+      "width_px": 1.728,
+      "width_slope": -0.0048,
+      "region_id": "fresh_5_mid_right_M_arch",
+      "group": "recovered"
+    }
+  ],
+  "completion_hypotheses": [
+    {
+      "id": "hyp_0_procedural_oval",
+      "label": "H1: Global-Trajectory Procedural Continuation (Rank 0)",
+      "strategy": "procedural_oval_loop",
+      "description": "Rank-0 global-trajectory matching (Elastica bending, surviving-tail arc fit, curvature/width/scale continuity, empty-paper containment).",
+      "pairings": [
+        [
+          "stub_000",
+          "stub_002"
+        ],
+        [
+          "stub_001",
+          "stub_004"
+        ],
+        [
+          "stub_003",
+          "stub_005"
+        ]
+      ],
+      "unpaired_stubs": [],
+      "region_pairings": {
+        "fresh_5_mid_right_M_arch": [
+          [
+            "stub_000",
+            "stub_002"
+          ],
+          [
+            "stub_001",
+            "stub_004"
+          ],
+          [
+            "stub_003",
+            "stub_005"
+          ]
+        ]
+      },
+      "ambiguous_assignments": [
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_000",
+          "stroke_id": "s010",
+          "point": [
+            72.75,
+            111.25
+          ],
+          "top_assignment": "stub_002",
+          "top_probability": 0.8967,
+          "candidates": [
+            {
+              "partner": "stub_002",
+              "probability": 0.8967
+            },
+            {
+              "partner": "stub_001",
+              "probability": 0.1033
+            }
+          ]
+        },
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_001",
+          "stroke_id": "s008",
+          "point": [
+            115.25,
+            72.25
+          ],
+          "top_assignment": "stub_004",
+          "top_probability": 0.4173,
+          "candidates": [
+            {
+              "partner": "stub_004",
+              "probability": 0.4173
+            },
+            {
+              "partner": "UNPAIRED",
+              "probability": 0.4131
+            },
+            {
+              "partner": "stub_000",
+              "probability": 0.1033
+            },
+            {
+              "partner": "stub_005",
+              "probability": 0.0662
+            }
+          ]
+        },
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_003",
+          "stroke_id": "s002",
+          "point": [
+            179.25,
+            72.25
+          ],
+          "top_assignment": "stub_005",
+          "top_probability": 0.8957,
+          "candidates": [
+            {
+              "partner": "stub_005",
+              "probability": 0.8957
+            },
+            {
+              "partner": "stub_004",
+              "probability": 0.1043
+            }
+          ]
+        },
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_004",
+          "stroke_id": "s015",
+          "point": [
+            85.75,
+            178.25
+          ],
+          "top_assignment": "UNPAIRED",
+          "top_probability": 0.4516,
+          "candidates": [
+            {
+              "partner": "UNPAIRED",
+              "probability": 0.4516
+            },
+            {
+              "partner": "stub_001",
+              "probability": 0.4173
+            },
+            {
+              "partner": "stub_003",
+              "probability": 0.1043
+            },
+            {
+              "partner": "stub_002",
+              "probability": 0.0268
+            }
+          ]
+        }
+      ],
+      "strokes": [
+        {
+          "id": "hyp_0_procedural_oval_s00",
+          "group": "inferred_completion",
+          "pen_id": "completion_var",
+          "knots": [
+            {
+              "x": 72.75,
+              "y": 111.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": -37.53,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 120.26,
+              "y": 63.49,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": -55.36,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            }
+          ],
+          "closed": false,
+          "width_profile": [
+            {
+              "u": 0.0,
+              "wl": 0.513,
+              "wr": 0.513
+            },
+            {
+              "u": 0.5,
+              "wl": 0.944,
+              "wr": 0.944
+            },
+            {
+              "u": 1.0,
+              "wl": 0.91,
+              "wr": 0.91
+            }
+          ],
+          "start_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "end_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "width_scale": 1.0,
+          "z_order": 10,
+          "rule_id": null,
+          "rule_index": null,
+          "metadata": {
+            "completion_pair": [
+              "stub_000",
+              "stub_002"
+            ],
+            "bridge_mode": "across_bridge",
+            "region_id": "fresh_5_mid_right_M_arch",
+            "evidence": "inferred"
+          }
+        },
+        {
+          "id": "hyp_0_procedural_oval_s01",
+          "group": "inferred_completion",
+          "pen_id": "completion_var",
+          "knots": [
+            {
+              "x": 115.25,
+              "y": 72.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": 109.31,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 85.75,
+              "y": 178.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": 127.85,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            }
+          ],
+          "closed": false,
+          "width_profile": [
+            {
+              "u": 0.0,
+              "wl": 1.355,
+              "wr": 1.355
+            },
+            {
+              "u": 0.5,
+              "wl": 0.827,
+              "wr": 0.827
+            },
+            {
+              "u": 1.0,
+              "wl": 0.45,
+              "wr": 0.45
+            }
+          ],
+          "start_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "end_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "width_scale": 1.0,
+          "z_order": 10,
+          "rule_id": null,
+          "rule_index": null,
+          "metadata": {
+            "completion_pair": [
+              "stub_001",
+              "stub_004"
+            ],
+            "bridge_mode": "across_bridge",
+            "region_id": "fresh_5_mid_right_M_arch",
+            "evidence": "inferred"
+          }
+        },
+        {
+          "id": "hyp_0_procedural_oval_s02",
+          "group": "inferred_completion",
+          "pen_id": "completion_var",
+          "knots": [
+            {
+              "x": 179.25,
+              "y": 72.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": 118.66,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 72.25,
+              "y": 162.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": 163.06,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            }
+          ],
+          "closed": false,
+          "width_profile": [
+            {
+              "u": 0.0,
+              "wl": 0.663,
+              "wr": 0.663
+            },
+            {
+              "u": 0.5,
+              "wl": 0.564,
+              "wr": 0.564
+            },
+            {
+              "u": 1.0,
+              "wl": 0.864,
+              "wr": 0.864
+            }
+          ],
+          "start_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "end_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "width_scale": 1.0,
+          "z_order": 10,
+          "rule_id": null,
+          "rule_index": null,
+          "metadata": {
+            "completion_pair": [
+              "stub_003",
+              "stub_005"
+            ],
+            "bridge_mode": "across_bridge",
+            "region_id": "fresh_5_mid_right_M_arch",
+            "evidence": "inferred"
+          }
+        }
+      ],
+      "rules": [],
+      "cost_total": 10.7824,
+      "cost_breakdown": {
+        "tangent_bending": 2.9119,
+        "global_arc": 0.0275,
+        "curvature": 4.369,
+        "width": 3.2442,
+        "outside_paper": 0.0,
+        "crossing": 0.0,
+        "length": 0.5798,
+        "unpaired": 0.0,
+        "motif_prior": -0.35
+      },
+      "probability": 0.4624,
+      "inferred_loop_count": 0
+    },
+    {
+      "id": "hyp_alt_fresh_5_mid_right_M_arch_r1",
+      "label": "Alt Pairing (fresh_5_mid_right_M_arch rank 1)",
+      "strategy": "alt_pairing",
+      "description": "Competing rank-1 stub-pairing topology in fresh_5_mid_right_M_arch preserving pairing ambiguity.",
+      "pairings": [
+        [
+          "stub_000",
+          "stub_002"
+        ],
+        [
+          "stub_003",
+          "stub_005"
+        ]
+      ],
+      "unpaired_stubs": [
+        "stub_001",
+        "stub_004"
+      ],
+      "region_pairings": {
+        "fresh_5_mid_right_M_arch": [
+          [
+            "stub_000",
+            "stub_002"
+          ],
+          [
+            "stub_003",
+            "stub_005"
+          ]
+        ]
+      },
+      "ambiguous_assignments": [
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_000",
+          "stroke_id": "s010",
+          "point": [
+            72.75,
+            111.25
+          ],
+          "top_assignment": "stub_002",
+          "top_probability": 0.8967,
+          "candidates": [
+            {
+              "partner": "stub_002",
+              "probability": 0.8967
+            },
+            {
+              "partner": "stub_001",
+              "probability": 0.1033
+            }
+          ]
+        },
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_001",
+          "stroke_id": "s008",
+          "point": [
+            115.25,
+            72.25
+          ],
+          "top_assignment": "stub_004",
+          "top_probability": 0.4173,
+          "candidates": [
+            {
+              "partner": "stub_004",
+              "probability": 0.4173
+            },
+            {
+              "partner": "UNPAIRED",
+              "probability": 0.4131
+            },
+            {
+              "partner": "stub_000",
+              "probability": 0.1033
+            },
+            {
+              "partner": "stub_005",
+              "probability": 0.0662
+            }
+          ]
+        },
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_003",
+          "stroke_id": "s002",
+          "point": [
+            179.25,
+            72.25
+          ],
+          "top_assignment": "stub_005",
+          "top_probability": 0.8957,
+          "candidates": [
+            {
+              "partner": "stub_005",
+              "probability": 0.8957
+            },
+            {
+              "partner": "stub_004",
+              "probability": 0.1043
+            }
+          ]
+        },
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_004",
+          "stroke_id": "s015",
+          "point": [
+            85.75,
+            178.25
+          ],
+          "top_assignment": "UNPAIRED",
+          "top_probability": 0.4516,
+          "candidates": [
+            {
+              "partner": "UNPAIRED",
+              "probability": 0.4516
+            },
+            {
+              "partner": "stub_001",
+              "probability": 0.4173
+            },
+            {
+              "partner": "stub_003",
+              "probability": 0.1043
+            },
+            {
+              "partner": "stub_002",
+              "probability": 0.0268
+            }
+          ]
+        }
+      ],
+      "strokes": [
+        {
+          "id": "hyp_alt_fresh_5_mid_right_M_arch_r1_s00",
+          "group": "inferred_completion",
+          "pen_id": "completion_var",
+          "knots": [
+            {
+              "x": 72.75,
+              "y": 111.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": -37.53,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 120.26,
+              "y": 63.49,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": -55.36,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            }
+          ],
+          "closed": false,
+          "width_profile": [
+            {
+              "u": 0.0,
+              "wl": 0.513,
+              "wr": 0.513
+            },
+            {
+              "u": 0.5,
+              "wl": 0.944,
+              "wr": 0.944
+            },
+            {
+              "u": 1.0,
+              "wl": 0.91,
+              "wr": 0.91
+            }
+          ],
+          "start_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "end_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "width_scale": 1.0,
+          "z_order": 10,
+          "rule_id": null,
+          "rule_index": null,
+          "metadata": {
+            "completion_pair": [
+              "stub_000",
+              "stub_002"
+            ],
+            "bridge_mode": "across_bridge",
+            "region_id": "fresh_5_mid_right_M_arch",
+            "evidence": "inferred"
+          }
+        },
+        {
+          "id": "hyp_alt_fresh_5_mid_right_M_arch_r1_s01",
+          "group": "inferred_completion",
+          "pen_id": "completion_var",
+          "knots": [
+            {
+              "x": 179.25,
+              "y": 72.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": 118.66,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 72.25,
+              "y": 162.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": 163.06,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            }
+          ],
+          "closed": false,
+          "width_profile": [
+            {
+              "u": 0.0,
+              "wl": 0.663,
+              "wr": 0.663
+            },
+            {
+              "u": 0.5,
+              "wl": 0.564,
+              "wr": 0.564
+            },
+            {
+              "u": 1.0,
+              "wl": 0.864,
+              "wr": 0.864
+            }
+          ],
+          "start_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "end_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "width_scale": 1.0,
+          "z_order": 10,
+          "rule_id": null,
+          "rule_index": null,
+          "metadata": {
+            "completion_pair": [
+              "stub_003",
+              "stub_005"
+            ],
+            "bridge_mode": "across_bridge",
+            "region_id": "fresh_5_mid_right_M_arch",
+            "evidence": "inferred"
+          }
+        },
+        {
+          "id": "hyp_alt_fresh_5_mid_right_M_arch_r1_u02",
+          "group": "inferred_completion",
+          "pen_id": "completion_var",
+          "knots": [
+            {
+              "x": 115.25,
+              "y": 72.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": 109.31,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 109.18,
+              "y": 84.33,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 100.25,
+              "y": 94.46,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            }
+          ],
+          "closed": false,
+          "width_profile": [
+            {
+              "u": 0.0,
+              "wl": 1.355,
+              "wr": 1.355
+            },
+            {
+              "u": 0.5,
+              "wl": 0.881,
+              "wr": 0.881
+            },
+            {
+              "u": 1.0,
+              "wl": 0.35,
+              "wr": 0.35
+            }
+          ],
+          "start_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "end_terminal": {
+            "kind": "taper",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.25,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "width_scale": 1.0,
+          "z_order": 10,
+          "rule_id": null,
+          "rule_index": null,
+          "metadata": {
+            "completion_unpaired": "stub_001",
+            "style": "taper",
+            "region_id": "fresh_5_mid_right_M_arch",
+            "evidence": "inferred"
+          }
+        },
+        {
+          "id": "hyp_alt_fresh_5_mid_right_M_arch_r1_u03",
+          "group": "inferred_completion",
+          "pen_id": "completion_var",
+          "knots": [
+            {
+              "x": 85.75,
+              "y": 178.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": -52.15,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 95.25,
+              "y": 168.64,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 106.76,
+              "y": 161.55,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            }
+          ],
+          "closed": false,
+          "width_profile": [
+            {
+              "u": 0.0,
+              "wl": 0.45,
+              "wr": 0.45
+            },
+            {
+              "u": 0.5,
+              "wl": 0.4,
+              "wr": 0.4
+            },
+            {
+              "u": 1.0,
+              "wl": 0.35,
+              "wr": 0.35
+            }
+          ],
+          "start_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "end_terminal": {
+            "kind": "taper",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.25,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "width_scale": 1.0,
+          "z_order": 10,
+          "rule_id": null,
+          "rule_index": null,
+          "metadata": {
+            "completion_unpaired": "stub_004",
+            "style": "taper",
+            "region_id": "fresh_5_mid_right_M_arch",
+            "evidence": "inferred"
+          }
+        }
+      ],
+      "rules": [],
+      "cost_total": 11.2817,
+      "cost_breakdown": {
+        "tangent_bending": 0.5374,
+        "global_arc": 0.0066,
+        "curvature": 0.369,
+        "width": 0.9889,
+        "outside_paper": 0.0,
+        "crossing": 0.0,
+        "length": 0.3798,
+        "unpaired": 9.0,
+        "motif_prior": 0.0
+      },
+      "probability": 0.3277,
+      "inferred_loop_count": 0
+    },
+    {
+      "id": "hyp_alt_fresh_5_mid_right_M_arch_r2",
+      "label": "Alt Pairing (fresh_5_mid_right_M_arch rank 2)",
+      "strategy": "alt_pairing",
+      "description": "Competing rank-2 stub-pairing topology in fresh_5_mid_right_M_arch preserving pairing ambiguity.",
+      "pairings": [
+        [
+          "stub_000",
+          "stub_001"
+        ],
+        [
+          "stub_003",
+          "stub_005"
+        ]
+      ],
+      "unpaired_stubs": [
+        "stub_002",
+        "stub_004"
+      ],
+      "region_pairings": {
+        "fresh_5_mid_right_M_arch": [
+          [
+            "stub_000",
+            "stub_001"
+          ],
+          [
+            "stub_003",
+            "stub_005"
+          ]
+        ]
+      },
+      "ambiguous_assignments": [
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_000",
+          "stroke_id": "s010",
+          "point": [
+            72.75,
+            111.25
+          ],
+          "top_assignment": "stub_002",
+          "top_probability": 0.8967,
+          "candidates": [
+            {
+              "partner": "stub_002",
+              "probability": 0.8967
+            },
+            {
+              "partner": "stub_001",
+              "probability": 0.1033
+            }
+          ]
+        },
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_001",
+          "stroke_id": "s008",
+          "point": [
+            115.25,
+            72.25
+          ],
+          "top_assignment": "stub_004",
+          "top_probability": 0.4173,
+          "candidates": [
+            {
+              "partner": "stub_004",
+              "probability": 0.4173
+            },
+            {
+              "partner": "UNPAIRED",
+              "probability": 0.4131
+            },
+            {
+              "partner": "stub_000",
+              "probability": 0.1033
+            },
+            {
+              "partner": "stub_005",
+              "probability": 0.0662
+            }
+          ]
+        },
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_003",
+          "stroke_id": "s002",
+          "point": [
+            179.25,
+            72.25
+          ],
+          "top_assignment": "stub_005",
+          "top_probability": 0.8957,
+          "candidates": [
+            {
+              "partner": "stub_005",
+              "probability": 0.8957
+            },
+            {
+              "partner": "stub_004",
+              "probability": 0.1043
+            }
+          ]
+        },
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_004",
+          "stroke_id": "s015",
+          "point": [
+            85.75,
+            178.25
+          ],
+          "top_assignment": "UNPAIRED",
+          "top_probability": 0.4516,
+          "candidates": [
+            {
+              "partner": "UNPAIRED",
+              "probability": 0.4516
+            },
+            {
+              "partner": "stub_001",
+              "probability": 0.4173
+            },
+            {
+              "partner": "stub_003",
+              "probability": 0.1043
+            },
+            {
+              "partner": "stub_002",
+              "probability": 0.0268
+            }
+          ]
+        }
+      ],
+      "strokes": [
+        {
+          "id": "hyp_alt_fresh_5_mid_right_M_arch_r2_s00",
+          "group": "inferred_completion",
+          "pen_id": "completion_var",
+          "knots": [
+            {
+              "x": 72.75,
+              "y": 111.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": -37.53,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 115.25,
+              "y": 72.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": -70.69,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            }
+          ],
+          "closed": false,
+          "width_profile": [
+            {
+              "u": 0.0,
+              "wl": 0.513,
+              "wr": 0.513
+            },
+            {
+              "u": 0.5,
+              "wl": 0.539,
+              "wr": 0.539
+            },
+            {
+              "u": 1.0,
+              "wl": 1.355,
+              "wr": 1.355
+            }
+          ],
+          "start_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "end_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "width_scale": 1.0,
+          "z_order": 10,
+          "rule_id": null,
+          "rule_index": null,
+          "metadata": {
+            "completion_pair": [
+              "stub_000",
+              "stub_001"
+            ],
+            "bridge_mode": "across_bridge",
+            "region_id": "fresh_5_mid_right_M_arch",
+            "evidence": "inferred"
+          }
+        },
+        {
+          "id": "hyp_alt_fresh_5_mid_right_M_arch_r2_s01",
+          "group": "inferred_completion",
+          "pen_id": "completion_var",
+          "knots": [
+            {
+              "x": 179.25,
+              "y": 72.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": 118.66,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 72.25,
+              "y": 162.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": 163.06,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            }
+          ],
+          "closed": false,
+          "width_profile": [
+            {
+              "u": 0.0,
+              "wl": 0.663,
+              "wr": 0.663
+            },
+            {
+              "u": 0.5,
+              "wl": 0.564,
+              "wr": 0.564
+            },
+            {
+              "u": 1.0,
+              "wl": 0.864,
+              "wr": 0.864
+            }
+          ],
+          "start_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "end_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "width_scale": 1.0,
+          "z_order": 10,
+          "rule_id": null,
+          "rule_index": null,
+          "metadata": {
+            "completion_pair": [
+              "stub_003",
+              "stub_005"
+            ],
+            "bridge_mode": "across_bridge",
+            "region_id": "fresh_5_mid_right_M_arch",
+            "evidence": "inferred"
+          }
+        },
+        {
+          "id": "hyp_alt_fresh_5_mid_right_M_arch_r2_u02",
+          "group": "inferred_completion",
+          "pen_id": "completion_var",
+          "knots": [
+            {
+              "x": 120.26,
+              "y": 63.49,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": 124.64,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 112.29,
+              "y": 74.4,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 103.77,
+              "y": 84.89,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            }
+          ],
+          "closed": false,
+          "width_profile": [
+            {
+              "u": 0.0,
+              "wl": 0.91,
+              "wr": 0.91
+            },
+            {
+              "u": 0.5,
+              "wl": 0.592,
+              "wr": 0.592
+            },
+            {
+              "u": 1.0,
+              "wl": 0.35,
+              "wr": 0.35
+            }
+          ],
+          "start_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "end_terminal": {
+            "kind": "taper",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.25,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "width_scale": 1.0,
+          "z_order": 10,
+          "rule_id": null,
+          "rule_index": null,
+          "metadata": {
+            "completion_unpaired": "stub_002",
+            "style": "taper",
+            "region_id": "fresh_5_mid_right_M_arch",
+            "evidence": "inferred"
+          }
+        },
+        {
+          "id": "hyp_alt_fresh_5_mid_right_M_arch_r2_u03",
+          "group": "inferred_completion",
+          "pen_id": "completion_var",
+          "knots": [
+            {
+              "x": 85.75,
+              "y": 178.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": -52.15,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 95.25,
+              "y": 168.64,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 106.76,
+              "y": 161.55,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            }
+          ],
+          "closed": false,
+          "width_profile": [
+            {
+              "u": 0.0,
+              "wl": 0.45,
+              "wr": 0.45
+            },
+            {
+              "u": 0.5,
+              "wl": 0.4,
+              "wr": 0.4
+            },
+            {
+              "u": 1.0,
+              "wl": 0.35,
+              "wr": 0.35
+            }
+          ],
+          "start_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "end_terminal": {
+            "kind": "taper",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.25,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "width_scale": 1.0,
+          "z_order": 10,
+          "rule_id": null,
+          "rule_index": null,
+          "metadata": {
+            "completion_unpaired": "stub_004",
+            "style": "taper",
+            "region_id": "fresh_5_mid_right_M_arch",
+            "evidence": "inferred"
+          }
+        }
+      ],
+      "rules": [],
+      "cost_total": 13.508,
+      "cost_breakdown": {
+        "tangent_bending": 2.0958,
+        "global_arc": 0.0698,
+        "curvature": 0.7674,
+        "width": 1.2113,
+        "outside_paper": 0.0,
+        "crossing": 0.0,
+        "length": 0.3638,
+        "unpaired": 9.0,
+        "motif_prior": 0.0
+      },
+      "probability": 0.0706,
+      "inferred_loop_count": 0
+    },
+    {
+      "id": "hyp_alt_fresh_5_mid_right_M_arch_r3",
+      "label": "Alt Pairing (fresh_5_mid_right_M_arch rank 3)",
+      "strategy": "alt_pairing",
+      "description": "Competing rank-3 stub-pairing topology in fresh_5_mid_right_M_arch preserving pairing ambiguity.",
+      "pairings": [
+        [
+          "stub_000",
+          "stub_002"
+        ],
+        [
+          "stub_001",
+          "stub_005"
+        ],
+        [
+          "stub_003",
+          "stub_004"
+        ]
+      ],
+      "unpaired_stubs": [],
+      "region_pairings": {
+        "fresh_5_mid_right_M_arch": [
+          [
+            "stub_000",
+            "stub_002"
+          ],
+          [
+            "stub_001",
+            "stub_005"
+          ],
+          [
+            "stub_003",
+            "stub_004"
+          ]
+        ]
+      },
+      "ambiguous_assignments": [
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_000",
+          "stroke_id": "s010",
+          "point": [
+            72.75,
+            111.25
+          ],
+          "top_assignment": "stub_002",
+          "top_probability": 0.8967,
+          "candidates": [
+            {
+              "partner": "stub_002",
+              "probability": 0.8967
+            },
+            {
+              "partner": "stub_001",
+              "probability": 0.1033
+            }
+          ]
+        },
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_001",
+          "stroke_id": "s008",
+          "point": [
+            115.25,
+            72.25
+          ],
+          "top_assignment": "stub_004",
+          "top_probability": 0.4173,
+          "candidates": [
+            {
+              "partner": "stub_004",
+              "probability": 0.4173
+            },
+            {
+              "partner": "UNPAIRED",
+              "probability": 0.4131
+            },
+            {
+              "partner": "stub_000",
+              "probability": 0.1033
+            },
+            {
+              "partner": "stub_005",
+              "probability": 0.0662
+            }
+          ]
+        },
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_003",
+          "stroke_id": "s002",
+          "point": [
+            179.25,
+            72.25
+          ],
+          "top_assignment": "stub_005",
+          "top_probability": 0.8957,
+          "candidates": [
+            {
+              "partner": "stub_005",
+              "probability": 0.8957
+            },
+            {
+              "partner": "stub_004",
+              "probability": 0.1043
+            }
+          ]
+        },
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_004",
+          "stroke_id": "s015",
+          "point": [
+            85.75,
+            178.25
+          ],
+          "top_assignment": "UNPAIRED",
+          "top_probability": 0.4516,
+          "candidates": [
+            {
+              "partner": "UNPAIRED",
+              "probability": 0.4516
+            },
+            {
+              "partner": "stub_001",
+              "probability": 0.4173
+            },
+            {
+              "partner": "stub_003",
+              "probability": 0.1043
+            },
+            {
+              "partner": "stub_002",
+              "probability": 0.0268
+            }
+          ]
+        }
+      ],
+      "strokes": [
+        {
+          "id": "hyp_alt_fresh_5_mid_right_M_arch_r3_s00",
+          "group": "inferred_completion",
+          "pen_id": "completion_var",
+          "knots": [
+            {
+              "x": 72.75,
+              "y": 111.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": -37.53,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 120.26,
+              "y": 63.49,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": -55.36,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            }
+          ],
+          "closed": false,
+          "width_profile": [
+            {
+              "u": 0.0,
+              "wl": 0.513,
+              "wr": 0.513
+            },
+            {
+              "u": 0.5,
+              "wl": 0.944,
+              "wr": 0.944
+            },
+            {
+              "u": 1.0,
+              "wl": 0.91,
+              "wr": 0.91
+            }
+          ],
+          "start_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "end_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "width_scale": 1.0,
+          "z_order": 10,
+          "rule_id": null,
+          "rule_index": null,
+          "metadata": {
+            "completion_pair": [
+              "stub_000",
+              "stub_002"
+            ],
+            "bridge_mode": "across_bridge",
+            "region_id": "fresh_5_mid_right_M_arch",
+            "evidence": "inferred"
+          }
+        },
+        {
+          "id": "hyp_alt_fresh_5_mid_right_M_arch_r3_s01",
+          "group": "inferred_completion",
+          "pen_id": "completion_var",
+          "knots": [
+            {
+              "x": 115.25,
+              "y": 72.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": 109.31,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 72.25,
+              "y": 162.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": 163.06,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            }
+          ],
+          "closed": false,
+          "width_profile": [
+            {
+              "u": 0.0,
+              "wl": 1.355,
+              "wr": 1.355
+            },
+            {
+              "u": 0.5,
+              "wl": 0.606,
+              "wr": 0.606
+            },
+            {
+              "u": 1.0,
+              "wl": 0.864,
+              "wr": 0.864
+            }
+          ],
+          "start_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "end_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "width_scale": 1.0,
+          "z_order": 10,
+          "rule_id": null,
+          "rule_index": null,
+          "metadata": {
+            "completion_pair": [
+              "stub_001",
+              "stub_005"
+            ],
+            "bridge_mode": "across_bridge",
+            "region_id": "fresh_5_mid_right_M_arch",
+            "evidence": "inferred"
+          }
+        },
+        {
+          "id": "hyp_alt_fresh_5_mid_right_M_arch_r3_s02",
+          "group": "inferred_completion",
+          "pen_id": "completion_var",
+          "knots": [
+            {
+              "x": 179.25,
+              "y": 72.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": 118.66,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 85.75,
+              "y": 178.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": 127.85,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            }
+          ],
+          "closed": false,
+          "width_profile": [
+            {
+              "u": 0.0,
+              "wl": 0.663,
+              "wr": 0.663
+            },
+            {
+              "u": 0.5,
+              "wl": 0.72,
+              "wr": 0.72
+            },
+            {
+              "u": 1.0,
+              "wl": 0.45,
+              "wr": 0.45
+            }
+          ],
+          "start_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "end_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "width_scale": 1.0,
+          "z_order": 10,
+          "rule_id": null,
+          "rule_index": null,
+          "metadata": {
+            "completion_pair": [
+              "stub_003",
+              "stub_004"
+            ],
+            "bridge_mode": "across_bridge",
+            "region_id": "fresh_5_mid_right_M_arch",
+            "evidence": "inferred"
+          }
+        }
+      ],
+      "rules": [],
+      "cost_total": 13.7093,
+      "cost_breakdown": {
+        "tangent_bending": 5.124,
+        "global_arc": 0.0422,
+        "curvature": 6.0188,
+        "width": 1.9588,
+        "outside_paper": 0.0,
+        "crossing": 0.0,
+        "length": 0.5655,
+        "unpaired": 0.0,
+        "motif_prior": 0.0
+      },
+      "probability": 0.0614,
+      "inferred_loop_count": 0
+    },
+    {
+      "id": "hyp_spline_baseline",
+      "label": "Minimal-Bending Spline Extrapolation (Endpoint Baseline)",
+      "strategy": "spline_extrapolation",
+      "description": "Endpoint-only matching and direct cubic Hermite/Hobby continuation without global-trajectory ranking or motif expansion.",
+      "pairings": [
+        [
+          "stub_000",
+          "stub_002"
+        ],
+        [
+          "stub_001",
+          "stub_005"
+        ],
+        [
+          "stub_003",
+          "stub_004"
+        ]
+      ],
+      "unpaired_stubs": [],
+      "region_pairings": {
+        "fresh_5_mid_right_M_arch": [
+          [
+            "stub_000",
+            "stub_002"
+          ],
+          [
+            "stub_001",
+            "stub_005"
+          ],
+          [
+            "stub_003",
+            "stub_004"
+          ]
+        ]
+      },
+      "ambiguous_assignments": [
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_000",
+          "stroke_id": "s010",
+          "point": [
+            72.75,
+            111.25
+          ],
+          "top_assignment": "stub_002",
+          "top_probability": 0.8967,
+          "candidates": [
+            {
+              "partner": "stub_002",
+              "probability": 0.8967
+            },
+            {
+              "partner": "stub_001",
+              "probability": 0.1033
+            }
+          ]
+        },
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_001",
+          "stroke_id": "s008",
+          "point": [
+            115.25,
+            72.25
+          ],
+          "top_assignment": "stub_004",
+          "top_probability": 0.4173,
+          "candidates": [
+            {
+              "partner": "stub_004",
+              "probability": 0.4173
+            },
+            {
+              "partner": "UNPAIRED",
+              "probability": 0.4131
+            },
+            {
+              "partner": "stub_000",
+              "probability": 0.1033
+            },
+            {
+              "partner": "stub_005",
+              "probability": 0.0662
+            }
+          ]
+        },
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_003",
+          "stroke_id": "s002",
+          "point": [
+            179.25,
+            72.25
+          ],
+          "top_assignment": "stub_005",
+          "top_probability": 0.8957,
+          "candidates": [
+            {
+              "partner": "stub_005",
+              "probability": 0.8957
+            },
+            {
+              "partner": "stub_004",
+              "probability": 0.1043
+            }
+          ]
+        },
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_004",
+          "stroke_id": "s015",
+          "point": [
+            85.75,
+            178.25
+          ],
+          "top_assignment": "UNPAIRED",
+          "top_probability": 0.4516,
+          "candidates": [
+            {
+              "partner": "UNPAIRED",
+              "probability": 0.4516
+            },
+            {
+              "partner": "stub_001",
+              "probability": 0.4173
+            },
+            {
+              "partner": "stub_003",
+              "probability": 0.1043
+            },
+            {
+              "partner": "stub_002",
+              "probability": 0.0268
+            }
+          ]
+        }
+      ],
+      "strokes": [
+        {
+          "id": "hyp_spline_baseline_s00",
+          "group": "inferred_completion",
+          "pen_id": "completion_var",
+          "knots": [
+            {
+              "x": 72.75,
+              "y": 111.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": -37.53,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 120.26,
+              "y": 63.49,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": -55.36,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            }
+          ],
+          "closed": false,
+          "width_profile": [
+            {
+              "u": 0.0,
+              "wl": 0.513,
+              "wr": 0.513
+            },
+            {
+              "u": 0.5,
+              "wl": 0.944,
+              "wr": 0.944
+            },
+            {
+              "u": 1.0,
+              "wl": 0.91,
+              "wr": 0.91
+            }
+          ],
+          "start_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "end_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "width_scale": 1.0,
+          "z_order": 10,
+          "rule_id": null,
+          "rule_index": null,
+          "metadata": {
+            "completion_pair": [
+              "stub_000",
+              "stub_002"
+            ],
+            "bridge_mode": "across_bridge",
+            "region_id": "fresh_5_mid_right_M_arch",
+            "evidence": "inferred"
+          }
+        },
+        {
+          "id": "hyp_spline_baseline_s01",
+          "group": "inferred_completion",
+          "pen_id": "completion_var",
+          "knots": [
+            {
+              "x": 115.25,
+              "y": 72.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": 109.31,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 72.25,
+              "y": 162.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": 163.06,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            }
+          ],
+          "closed": false,
+          "width_profile": [
+            {
+              "u": 0.0,
+              "wl": 1.355,
+              "wr": 1.355
+            },
+            {
+              "u": 0.5,
+              "wl": 0.606,
+              "wr": 0.606
+            },
+            {
+              "u": 1.0,
+              "wl": 0.864,
+              "wr": 0.864
+            }
+          ],
+          "start_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "end_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "width_scale": 1.0,
+          "z_order": 10,
+          "rule_id": null,
+          "rule_index": null,
+          "metadata": {
+            "completion_pair": [
+              "stub_001",
+              "stub_005"
+            ],
+            "bridge_mode": "across_bridge",
+            "region_id": "fresh_5_mid_right_M_arch",
+            "evidence": "inferred"
+          }
+        },
+        {
+          "id": "hyp_spline_baseline_s02",
+          "group": "inferred_completion",
+          "pen_id": "completion_var",
+          "knots": [
+            {
+              "x": 179.25,
+              "y": 72.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": 118.66,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 85.75,
+              "y": 178.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": 127.85,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            }
+          ],
+          "closed": false,
+          "width_profile": [
+            {
+              "u": 0.0,
+              "wl": 0.663,
+              "wr": 0.663
+            },
+            {
+              "u": 0.5,
+              "wl": 0.72,
+              "wr": 0.72
+            },
+            {
+              "u": 1.0,
+              "wl": 0.45,
+              "wr": 0.45
+            }
+          ],
+          "start_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "end_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "width_scale": 1.0,
+          "z_order": 10,
+          "rule_id": null,
+          "rule_index": null,
+          "metadata": {
+            "completion_pair": [
+              "stub_003",
+              "stub_004"
+            ],
+            "bridge_mode": "across_bridge",
+            "region_id": "fresh_5_mid_right_M_arch",
+            "evidence": "inferred"
+          }
+        }
+      ],
+      "rules": [],
+      "cost_total": 14.2593,
+      "cost_breakdown": {
+        "tangent_bending": 5.124,
+        "global_arc": 0.0422,
+        "curvature": 6.0188,
+        "width": 1.9588,
+        "outside_paper": 0.0,
+        "crossing": 0.0,
+        "length": 0.5655,
+        "unpaired": 0.0,
+        "motif_prior": 0.55
+      },
+      "probability": 0.042,
+      "inferred_loop_count": 0
+    },
+    {
+      "id": "hyp_alt_fresh_5_mid_right_M_arch_r4",
+      "label": "Alt Pairing (fresh_5_mid_right_M_arch rank 4)",
+      "strategy": "alt_pairing",
+      "description": "Competing rank-4 stub-pairing topology in fresh_5_mid_right_M_arch preserving pairing ambiguity.",
+      "pairings": [
+        [
+          "stub_000",
+          "stub_002"
+        ],
+        [
+          "stub_003",
+          "stub_004"
+        ]
+      ],
+      "unpaired_stubs": [
+        "stub_001",
+        "stub_005"
+      ],
+      "region_pairings": {
+        "fresh_5_mid_right_M_arch": [
+          [
+            "stub_000",
+            "stub_002"
+          ],
+          [
+            "stub_003",
+            "stub_004"
+          ]
+        ]
+      },
+      "ambiguous_assignments": [
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_000",
+          "stroke_id": "s010",
+          "point": [
+            72.75,
+            111.25
+          ],
+          "top_assignment": "stub_002",
+          "top_probability": 0.8967,
+          "candidates": [
+            {
+              "partner": "stub_002",
+              "probability": 0.8967
+            },
+            {
+              "partner": "stub_001",
+              "probability": 0.1033
+            }
+          ]
+        },
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_001",
+          "stroke_id": "s008",
+          "point": [
+            115.25,
+            72.25
+          ],
+          "top_assignment": "stub_004",
+          "top_probability": 0.4173,
+          "candidates": [
+            {
+              "partner": "stub_004",
+              "probability": 0.4173
+            },
+            {
+              "partner": "UNPAIRED",
+              "probability": 0.4131
+            },
+            {
+              "partner": "stub_000",
+              "probability": 0.1033
+            },
+            {
+              "partner": "stub_005",
+              "probability": 0.0662
+            }
+          ]
+        },
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_003",
+          "stroke_id": "s002",
+          "point": [
+            179.25,
+            72.25
+          ],
+          "top_assignment": "stub_005",
+          "top_probability": 0.8957,
+          "candidates": [
+            {
+              "partner": "stub_005",
+              "probability": 0.8957
+            },
+            {
+              "partner": "stub_004",
+              "probability": 0.1043
+            }
+          ]
+        },
+        {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_id": "stub_004",
+          "stroke_id": "s015",
+          "point": [
+            85.75,
+            178.25
+          ],
+          "top_assignment": "UNPAIRED",
+          "top_probability": 0.4516,
+          "candidates": [
+            {
+              "partner": "UNPAIRED",
+              "probability": 0.4516
+            },
+            {
+              "partner": "stub_001",
+              "probability": 0.4173
+            },
+            {
+              "partner": "stub_003",
+              "probability": 0.1043
+            },
+            {
+              "partner": "stub_002",
+              "probability": 0.0268
+            }
+          ]
+        }
+      ],
+      "strokes": [
+        {
+          "id": "hyp_alt_fresh_5_mid_right_M_arch_r4_s00",
+          "group": "inferred_completion",
+          "pen_id": "completion_var",
+          "knots": [
+            {
+              "x": 72.75,
+              "y": 111.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": -37.53,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 120.26,
+              "y": 63.49,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": -55.36,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            }
+          ],
+          "closed": false,
+          "width_profile": [
+            {
+              "u": 0.0,
+              "wl": 0.513,
+              "wr": 0.513
+            },
+            {
+              "u": 0.5,
+              "wl": 0.944,
+              "wr": 0.944
+            },
+            {
+              "u": 1.0,
+              "wl": 0.91,
+              "wr": 0.91
+            }
+          ],
+          "start_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "end_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "width_scale": 1.0,
+          "z_order": 10,
+          "rule_id": null,
+          "rule_index": null,
+          "metadata": {
+            "completion_pair": [
+              "stub_000",
+              "stub_002"
+            ],
+            "bridge_mode": "across_bridge",
+            "region_id": "fresh_5_mid_right_M_arch",
+            "evidence": "inferred"
+          }
+        },
+        {
+          "id": "hyp_alt_fresh_5_mid_right_M_arch_r4_s01",
+          "group": "inferred_completion",
+          "pen_id": "completion_var",
+          "knots": [
+            {
+              "x": 179.25,
+              "y": 72.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": 118.66,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 85.75,
+              "y": 178.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": 127.85,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            }
+          ],
+          "closed": false,
+          "width_profile": [
+            {
+              "u": 0.0,
+              "wl": 0.663,
+              "wr": 0.663
+            },
+            {
+              "u": 0.5,
+              "wl": 0.72,
+              "wr": 0.72
+            },
+            {
+              "u": 1.0,
+              "wl": 0.45,
+              "wr": 0.45
+            }
+          ],
+          "start_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "end_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "width_scale": 1.0,
+          "z_order": 10,
+          "rule_id": null,
+          "rule_index": null,
+          "metadata": {
+            "completion_pair": [
+              "stub_003",
+              "stub_004"
+            ],
+            "bridge_mode": "across_bridge",
+            "region_id": "fresh_5_mid_right_M_arch",
+            "evidence": "inferred"
+          }
+        },
+        {
+          "id": "hyp_alt_fresh_5_mid_right_M_arch_r4_u02",
+          "group": "inferred_completion",
+          "pen_id": "completion_var",
+          "knots": [
+            {
+              "x": 115.25,
+              "y": 72.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": 109.31,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 109.18,
+              "y": 84.33,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 100.25,
+              "y": 94.46,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            }
+          ],
+          "closed": false,
+          "width_profile": [
+            {
+              "u": 0.0,
+              "wl": 1.355,
+              "wr": 1.355
+            },
+            {
+              "u": 0.5,
+              "wl": 0.881,
+              "wr": 0.881
+            },
+            {
+              "u": 1.0,
+              "wl": 0.35,
+              "wr": 0.35
+            }
+          ],
+          "start_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "end_terminal": {
+            "kind": "taper",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.25,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "width_scale": 1.0,
+          "z_order": 10,
+          "rule_id": null,
+          "rule_index": null,
+          "metadata": {
+            "completion_unpaired": "stub_001",
+            "style": "taper",
+            "region_id": "fresh_5_mid_right_M_arch",
+            "evidence": "inferred"
+          }
+        },
+        {
+          "id": "hyp_alt_fresh_5_mid_right_M_arch_r4_u03",
+          "group": "inferred_completion",
+          "pen_id": "completion_var",
+          "knots": [
+            {
+              "x": 72.25,
+              "y": 162.25,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": -16.94,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 84.88,
+              "y": 157.45,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            },
+            {
+              "x": 96.76,
+              "y": 151.0,
+              "pressure": 0.35,
+              "wl": null,
+              "wr": null,
+              "point_type": "smooth",
+              "in_angle_deg": null,
+              "out_angle_deg": null,
+              "tension_in": 1.0,
+              "tension_out": 1.0
+            }
+          ],
+          "closed": false,
+          "width_profile": [
+            {
+              "u": 0.0,
+              "wl": 0.864,
+              "wr": 0.864
+            },
+            {
+              "u": 0.5,
+              "wl": 0.562,
+              "wr": 0.562
+            },
+            {
+              "u": 1.0,
+              "wl": 0.35,
+              "wr": 0.35
+            }
+          ],
+          "start_terminal": {
+            "kind": "round",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.08,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "end_terminal": {
+            "kind": "taper",
+            "tip_radius": 0.35,
+            "taper_fraction": 0.25,
+            "cx": 0.0,
+            "cy": 0.0,
+            "rx": 10.0,
+            "ry": 10.0,
+            "angle_deg": 0.0,
+            "phi_l_deg": null,
+            "phi_r_deg": null,
+            "neck_t_l": 0.42,
+            "neck_t_r": 0.42,
+            "bulb_t_l": 0.42,
+            "bulb_t_r": 0.42
+          },
+          "width_scale": 1.0,
+          "z_order": 10,
+          "rule_id": null,
+          "rule_index": null,
+          "metadata": {
+            "completion_unpaired": "stub_005",
+            "style": "taper",
+            "region_id": "fresh_5_mid_right_M_arch",
+            "evidence": "inferred"
+          }
+        }
+      ],
+      "rules": [],
+      "cost_total": 14.4855,
+      "cost_breakdown": {
+        "tangent_bending": 1.5014,
+        "global_arc": 0.0068,
+        "curvature": 2.0188,
+        "width": 1.5815,
+        "outside_paper": 0.0,
+        "crossing": 0.0,
+        "length": 0.377,
+        "unpaired": 9.0,
+        "motif_prior": 0.0
+      },
+      "probability": 0.036,
+      "inferred_loop_count": 0
+    }
+  ],
+  "selected_completion": 0,
+  "protected_groups": [],
+  "metadata": {
+    "recovery_config": {
+      "frontend": "raster",
+      "preprocess_mode": "adaptive",
+      "cluster_junctions": true,
+      "use_width_cost": true,
+      "bridge_occluded_widths": true
+    },
+    "img2bez_stats": null,
+    "raw_fragment_count": 48,
+    "crossing_count": 10,
+    "ambiguous_crossing_count": 1,
+    "completion_summary": {
+      "missing_region_count": 1,
+      "boundary_stub_count": 6,
+      "used_oracle_stubs": false,
+      "used_separated_motif_prior": true,
+      "boundary_kink_splits": [],
+      "coil_gate_decisions": {
+        "fresh_5_mid_right_M_arch": {
+          "propose_coil": false,
+          "reason": "bounded_interior_hole"
+        }
+      },
+      "hypothesis_count": 6,
+      "hypothesis_entropy": 0.7443,
+      "per_region_ambiguity": {
+        "fresh_5_mid_right_M_arch": {
+          "region_id": "fresh_5_mid_right_M_arch",
+          "stub_count": 6,
+          "matching_count": 6,
+          "entropy": 0.7425,
+          "top_matchings": [
+            {
+              "rank": 0,
+              "cost": 11.1324,
+              "probability": 0.4173,
+              "pairings": [
+                [
+                  "stub_000",
+                  "stub_002"
+                ],
+                [
+                  "stub_001",
+                  "stub_004"
+                ],
+                [
+                  "stub_003",
+                  "stub_005"
+                ]
+              ],
+              "unpaired": []
+            },
+            {
+              "rank": 1,
+              "cost": 11.2817,
+              "probability": 0.3751,
+              "pairings": [
+                [
+                  "stub_000",
+                  "stub_002"
+                ],
+                [
+                  "stub_003",
+                  "stub_005"
+                ]
+              ],
+              "unpaired": [
+                "stub_001",
+                "stub_004"
+              ]
+            },
+            {
+              "rank": 2,
+              "cost": 13.508,
+              "probability": 0.0765,
+              "pairings": [
+                [
+                  "stub_000",
+                  "stub_001"
+                ],
+                [
+                  "stub_003",
+                  "stub_005"
+                ]
+              ],
+              "unpaired": [
+                "stub_002",
+                "stub_004"
+              ]
+            },
+            {
+              "rank": 3,
+              "cost": 13.7093,
+              "probability": 0.0662,
+              "pairings": [
+                [
+                  "stub_000",
+                  "stub_002"
+                ],
+                [
+                  "stub_001",
+                  "stub_005"
+                ],
+                [
+                  "stub_003",
+                  "stub_004"
+                ]
+              ],
+              "unpaired": []
+            },
+            {
+              "rank": 4,
+              "cost": 14.4855,
+              "probability": 0.038,
+              "pairings": [
+                [
+                  "stub_000",
+                  "stub_002"
+                ],
+                [
+                  "stub_003",
+                  "stub_004"
+                ]
+              ],
+              "unpaired": [
+                "stub_001",
+                "stub_005"
+              ]
+            },
+            {
+              "rank": 5,
+              "cost": 14.9753,
+              "probability": 0.0268,
+              "pairings": [
+                [
+                  "stub_000",
+                  "stub_001"
+                ],
+                [
+                  "stub_002",
+                  "stub_004"
+                ],
+                [
+                  "stub_003",
+                  "stub_005"
+                ]
+              ],
+              "unpaired": []
+            }
+          ],
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_5_mid_right_M_arch",
+              "stub_id": "stub_000",
+              "stroke_id": "s010",
+              "point": [
+                72.75,
+                111.25
+              ],
+              "top_assignment": "stub_002",
+              "top_probability": 0.8967,
+              "candidates": [
+                {
+                  "partner": "stub_002",
+                  "probability": 0.8967
+                },
+                {
+                  "partner": "stub_001",
+                  "probability": 0.1033
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_5_mid_right_M_arch",
+              "stub_id": "stub_001",
+              "stroke_id": "s008",
+              "point": [
+                115.25,
+                72.25
+              ],
+              "top_assignment": "stub_004",
+              "top_probability": 0.4173,
+              "candidates": [
+                {
+                  "partner": "stub_004",
+                  "probability": 0.4173
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.4131
+                },
+                {
+                  "partner": "stub_000",
+                  "probability": 0.1033
+                },
+                {
+                  "partner": "stub_005",
+                  "probability": 0.0662
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_5_mid_right_M_arch",
+              "stub_id": "stub_003",
+              "stroke_id": "s002",
+              "point": [
+                179.25,
+                72.25
+              ],
+              "top_assignment": "stub_005",
+              "top_probability": 0.8957,
+              "candidates": [
+                {
+                  "partner": "stub_005",
+                  "probability": 0.8957
+                },
+                {
+                  "partner": "stub_004",
+                  "probability": 0.1043
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_5_mid_right_M_arch",
+              "stub_id": "stub_004",
+              "stroke_id": "s015",
+              "point": [
+                85.75,
+                178.25
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.4516,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.4516
+                },
+                {
+                  "partner": "stub_001",
+                  "probability": 0.4173
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.1043
+                },
+                {
+                  "partner": "stub_002",
+                  "probability": 0.0268
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "surviving_motif_stats": {
+        "same_stroke_turns": {
+          "count": 0,
+          "closed_loop_count": 0,
+          "self_crossing_turn_count": 0,
+          "median_rx": 22.0,
+          "median_ry": 13.0,
+          "median_aspect": 1.75,
+          "median_tilt_deg": -15.0,
+          "median_spacing": 30.0,
+          "has_coil_evidence": false
+        },
+        "planar_pockets_excluded_from_coil_prior": {
+          "count": 0,
+          "median_rx": 0.0,
+          "median_ry": 0.0,
+          "median_aspect": 1.0
+        },
+        "macro_arcs": {
+          "count": 4,
+          "median_radius_px": 132.34,
+          "p75_radius_px": 165.56,
+          "median_arc_span_px": 96.86,
+          "max_arc_span_px": 139.73,
+          "dominant_tilt_deg": -25.56,
+          "sheet_scale_rx": 109.2,
+          "sheet_scale_ry": 71.75
+        },
+        "median_hairline_width": 0.8,
+        "median_peak_width": 5.299
+      },
+      "truncated_rule_extensions": 0
+    }
+  }
+}

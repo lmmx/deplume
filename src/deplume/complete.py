@@ -25,6 +25,12 @@ from .coils import detect_planar_oval_cycles, detect_self_crossing_turns
 from .evaluate import compare_alphas
 from .geometry import sample_spine_uniform, solve_hobby_spline, wrap_pi
 from .ipm import detect_elliptical_loops
+from .motif import (
+    SeparatedMotifPrior,
+    estimate_separated_motif_prior,
+    recommend_oval_turn_depth,
+    should_propose_coil_in_region,
+)
 from .procedural import evaluate_rule, materialize_strokes
 from .recover import RecoveryConfig, _fit_hobby_knots_to_polyline, recover_from_alpha
 from .render import expand_document, render_document_alpha
@@ -777,7 +783,11 @@ def _build_bridge_stroke(
         else:
             n_out = n_out / nm
 
-        base_depth = max(0.55 * dist, 0.95 * motif.median_rx) * expansion_factor
+        if isinstance(motif, SeparatedMotifPrior):
+            rec_depth, _ = recommend_oval_turn_depth(a, b, motif)
+            base_depth = rec_depth * expansion_factor
+        else:
+            base_depth = max(0.55 * dist, 0.95 * motif.median_rx) * expansion_factor
         max_allow = max(
             25.0,
             min(
@@ -1282,6 +1292,66 @@ def _build_unpaired_continuation(
     )
 
 
+def _build_macro_sweep_unpaired(
+    stub: BoundaryStub,
+    stroke_id: str,
+    *,
+    sep_motif: SeparatedMotifPrior,
+    canvas_w: float,
+    canvas_h: float,
+    group: str = "inferred_completion",
+    pen_id: str = "completion_var",
+) -> StrokeSpec:
+    """Extrapolate an unpaired open-corner stub along a sheet-scale macro-oval / long sweeping arc."""
+    p0 = np.array(stub.point, dtype=np.float64)
+    th0 = math.radians(stub.tangent_deg)
+    w0 = max(0.9, stub.width_px)
+
+    # Blend local stub curvature with sheet-scale macro-arc radius (preserving turning sense)
+    r_macro = max(sep_motif.macro_arcs.median_radius_px, sep_motif.macro_arcs.sheet_scale_rx, 80.0)
+    k_macro = 1.0 / r_macro
+    turn_sign = 1.0 if stub.curvature >= 0 else -1.0
+    k_eff = turn_sign * float(np.clip(0.55 * abs(stub.curvature) + 0.45 * k_macro, 0.0025, 0.016))
+    # Sweep ~75-115 deg along the macro-oval arc (bounded inside margins)
+    arc_len = float(np.clip(1.35 / max(abs(k_eff), 1e-4), 85.0, min(260.0, 0.35 * max(canvas_w, canvas_h))))
+    n_k = 6
+    ds = arc_len / (n_k - 1)
+    pts = [p0.copy()]
+    ang = th0
+    curr = p0.copy()
+    for _ in range(1, n_k):
+        ang_mid = ang + 0.5 * k_eff * ds
+        nxt = curr + ds * np.array([math.cos(ang_mid), math.sin(ang_mid)])
+        if nxt[0] < 18.0 or nxt[0] > canvas_w - 18.0 or nxt[1] < 18.0 or nxt[1] > canvas_h - 18.0:
+            break
+        pts.append(nxt)
+        curr = nxt
+        ang += k_eff * ds
+    if len(pts) < 2:
+        pts.append(p0 + 18.0 * np.array([math.cos(th0), math.sin(th0)]))
+
+    knots = [KnotSpec(x=round(float(p[0]), 2), y=round(float(p[1]), 2)) for p in pts]
+    knots[0].out_angle_deg = round(stub.tangent_deg, 2)
+    wp = [
+        WidthSample(u=0.0, wl=round(0.5 * w0, 3), wr=round(0.5 * w0, 3)),
+        WidthSample(u=0.35, wl=round(0.5 * max(0.85, w0 * 0.88), 3), wr=round(0.5 * max(0.85, w0 * 0.88), 3)),
+        WidthSample(u=0.72, wl=round(0.5 * max(0.65, w0 * 0.50), 3), wr=round(0.5 * max(0.65, w0 * 0.50), 3)),
+        WidthSample(u=1.0, wl=0.32, wr=0.32),
+    ]
+    return StrokeSpec(
+        id=stroke_id,
+        group=group,
+        pen_id=pen_id,
+        knots=knots,
+        closed=False,
+        width_profile=wp,
+        start_terminal=TerminalSpec(kind="round"),
+        end_terminal=TerminalSpec(kind="taper", taper_fraction=0.18),
+        z_order=10,
+        metadata={"completion_unpaired": stub.stub_id, "style": "macro_oval_sweep", "evidence": "inferred"},
+    )
+
+
 def _infer_truncated_rule_extensions(
     doc: DeplumeDocument,
     regions: Sequence[MissingRegionSpec],
@@ -1391,27 +1461,57 @@ def complete_missing_regions(
     unpaired_penalty: float = 3.6,
     split_boundary_kinks: bool = True,
     max_alt_pairings: int = 3,
+    use_separated_motif_prior: bool = True,
+    oracle_stubs: Sequence[BoundaryStub] | None = None,
 ) -> DeplumeDocument:
     """Infer a ranked ensemble of plausible completions into ``regions`` (preserving uncertainty).
 
     Key capabilities:
     - Splits strokes fused by boundary-truncated crossings (sharp boundary kinks whose both rays
       pierce the missing region).
-    - Extracts ray-piercing boundary stubs with surviving global trajectory context.
+    - Extracts ray-piercing boundary stubs with surviving global trajectory context (or accepts
+      ``oracle_stubs`` for clean upstream-vs-downstream ablation).
+    - Separates same-stroke turn priors from planar pockets and sheet-scale macro-arcs
+      (``use_separated_motif_prior=True``).
     - Scores candidate bridges by global reconstructed trajectory (Elastica bending energy,
       surviving-tail arc/circle continuity, curvature/width/scale continuity, negative-evidence
       containment) and joint crossing plausibility.
     - Enumerates top-K competing stub pairings for EVERY region (including interior holes!)
       and explicitly records ambiguous stub assignments.
     """
-    if split_boundary_kinks:
+    if split_boundary_kinks and oracle_stubs is None:
         out, kink_splits = split_strokes_at_boundary_kinks(doc, regions)
     else:
         out, kink_splits = copy.deepcopy(doc), []
 
     out.missing_regions = list(regions)
-    motif = estimate_surviving_motif_stats(out)
-    stubs, ctx_map = extract_boundary_stubs_with_context(out, regions, boundary_margin_px=boundary_margin_px)
+    sep_motif = estimate_separated_motif_prior(out) if use_separated_motif_prior else None
+    motif: MotifStats | SeparatedMotifPrior = sep_motif if sep_motif is not None else estimate_surviving_motif_stats(out)
+
+    if oracle_stubs is not None:
+        stubs = [s.model_copy(deep=True) for s in oracle_stubs]
+        # Attach nearest surviving stroke tail context if available for global-trajectory scoring
+        _, auto_ctx = extract_boundary_stubs_with_context(out, regions, boundary_margin_px=boundary_margin_px)
+        ctx_map: dict[str, StubContext] = {}
+        for sb in stubs:
+            best_c = None
+            best_d = 18.0
+            for c in auto_ctx.values():
+                d = math.hypot(sb.point[0] - c.stub.point[0], sb.point[1] - c.stub.point[1])
+                ang = abs(math.degrees(wrap_pi(math.radians(sb.tangent_deg - c.stub.tangent_deg))))
+                if d < best_d and ang < 45.0:
+                    best_d = d
+                    best_c = c
+            if best_c is not None:
+                ctx_map[sb.stub_id] = StubContext(
+                    stub=sb,
+                    tail_pts=best_c.tail_pts,
+                    tail_s=best_c.tail_s,
+                    tail_widths=best_c.tail_widths,
+                    parent_length_px=best_c.parent_length_px,
+                )
+    else:
+        stubs, ctx_map = extract_boundary_stubs_with_context(out, regions, boundary_margin_px=boundary_margin_px)
     out.boundary_stubs = stubs
 
     pens = out.pen_map()
@@ -1454,13 +1554,12 @@ def complete_missing_regions(
                     ctx_map.get(r_stubs[j].stub_id),
                     r,
                     poly,
-                    motif,
+                    motif,  # type: ignore[arg-type]
                     cw,
                     ch,
                 )
                 pinfo_ep[(i, j)] = _stub_pair_endpoint_geometry(r_stubs[i], r_stubs[j])
 
-        # Slightly higher unpaired penalty for bounded interior holes where ink must continue across
         eff_unp = unpaired_penalty * (1.25 if r.kind == "hole" else 1.0)
         m_glob = _solve_top_stub_matchings(
             r_stubs,
@@ -1482,7 +1581,20 @@ def complete_missing_regions(
         per_region_ambiguity[r.id] = amb
         all_ambiguous_stubs.extend(amb["ambiguous_stubs"])
 
-    rule_exts = _infer_truncated_rule_extensions(out, regions, motif, "completion_flex")
+    rule_exts = _infer_truncated_rule_extensions(out, regions, motif, "completion_flex")  # type: ignore[arg-type]
+
+    # Decide per region whether a compact coil is actually supported by separated motif priors
+    coil_gate_decisions: dict[str, dict[str, Any]] = {}
+    for r in regions:
+        r_has_ext = any(rid == r.id for rid, _, _ in rule_exts)
+        if sep_motif is not None:
+            allow_coil, reason = should_propose_coil_in_region(
+                stubs_by_reg.get(r.id, []), r, sep_motif, has_truncated_coil_rule=r_has_ext
+            )
+        else:
+            allow_coil = (r.kind != "hole") or r_has_ext
+            reason = "legacy_pooled_prior"
+        coil_gate_decisions[r.id] = {"propose_coil": allow_coil, "reason": reason}
 
     raw_hyps: list[CompletionHypothesis] = []
 
@@ -1508,7 +1620,7 @@ def complete_missing_regions(
         c_tan = c_curv = c_w = c_len = c_unp = c_glob = c_out = c_cross = 0.0
         loop_cnt = 0
 
-        if strategy in ("procedural_oval_loop", "procedural_coil_continuation") and rule_exts:
+        if strategy in ("procedural_oval_loop", "macro_oval_sweep", "procedural_coil_continuation") and rule_exts:
             for _, ext_r, n_pred in rule_exts:
                 er = copy.deepcopy(ext_r)
                 if isinstance(er, LoopTrainRule):
@@ -1530,7 +1642,6 @@ def complete_missing_regions(
             req_rank = (matching_rank_by_region or {}).get(r.id, 0)
             use_rank = min(max(req_rank, 0), len(m_list) - 1)
             _, pairs, unp, pinfo_used = m_list[use_rank]
-            # Always evaluate global cost breakdown for consistent cross-hypothesis ranking!
             g_pinfo = top_matchings_by_reg[r.id][0][3] if top_matchings_by_reg.get(r.id) else pinfo_used
             eff_unp = unpaired_penalty * (1.25 if r.kind == "hole" else 1.0)
 
@@ -1552,12 +1663,13 @@ def complete_missing_regions(
                     sb,
                     f"{hyp_id}_s{s_counter:02d}",
                     mode=eff_mode,
-                    motif=motif,
+                    motif=motif,  # type: ignore[arg-type]
                     expansion_factor=exp_f,
                     canvas_w=cw,
                     canvas_h=ch,
                 )
                 st_b.metadata["region_id"] = r.id
+                st_b.metadata["evidence"] = "inferred"
                 h_strokes.append(st_b)
                 all_pairs.append((sa.stub_id, sb.stub_id))
                 reg_pair_map[r.id].append((sa.stub_id, sb.stub_id))
@@ -1575,21 +1687,39 @@ def complete_missing_regions(
                 su = r_stubs[idx_u]
                 all_unp.append(su.stub_id)
                 c_unp += eff_unp
-                st_u = _build_unpaired_continuation(
-                    su,
-                    f"{hyp_id}_u{s_counter:02d}",
-                    style=unpaired_style,
-                    motif=motif,
-                    canvas_w=cw,
-                    canvas_h=ch,
-                )
+                eff_u_style = unpaired_style
+                if strategy == "macro_oval_sweep" and sep_motif is not None and r.kind != "hole":
+                    # Extend open framing sweeps using macro-arc radius instead of short local taper!
+                    st_u = _build_macro_sweep_unpaired(
+                        su,
+                        f"{hyp_id}_u{s_counter:02d}",
+                        sep_motif=sep_motif,
+                        canvas_w=cw,
+                        canvas_h=ch,
+                    )
+                else:
+                    st_u = _build_unpaired_continuation(
+                        su,
+                        f"{hyp_id}_u{s_counter:02d}",
+                        style=eff_u_style,
+                        motif=motif,  # type: ignore[arg-type]
+                        canvas_w=cw,
+                        canvas_h=ch,
+                    )
                 st_u.metadata["region_id"] = r.id
+                st_u.metadata["evidence"] = "inferred"
                 h_strokes.append(st_u)
-                if unpaired_style == "scroll_curl":
+                if eff_u_style == "scroll_curl":
                     loop_cnt += 1
                 s_counter += 1
 
-            if add_coil_rule and r.kind != "hole" and not h_rules and len(r_stubs) >= 2:
+            if (
+                add_coil_rule
+                and coil_gate_decisions.get(r.id, {}).get("propose_coil", False)
+                and r.kind != "hole"
+                and not h_rules
+                and len(r_stubs) >= 2
+            ):
                 poly = Polygon(r.polygon)
                 pts_r = np.array([s.point for s in r_stubs], dtype=np.float64)
                 order = np.argsort(pts_r[:, 1])
@@ -1600,8 +1730,10 @@ def complete_missing_regions(
                 c2 = 0.72 * p_bot + 0.28 * centroid
                 c1 = 0.40 * (p_top + p_bot) * 0.5 + 0.60 * centroid
                 span_l = float(np.linalg.norm(c2 - c0))
-                rx_c = float(np.clip(motif.median_rx * 0.92, 26.0, 95.0))
-                ry_c = float(np.clip(motif.median_ry * 0.85, 16.0, 58.0))
+                base_rx = sep_motif.same_stroke.median_rx if sep_motif is not None else motif.median_rx
+                base_ry = sep_motif.same_stroke.median_ry if sep_motif is not None else motif.median_ry
+                rx_c = float(np.clip(base_rx * 0.92, 24.0, 95.0))
+                ry_c = float(np.clip(base_ry * 0.85, 14.0, 58.0))
                 n_turns_est = max(2, min(3, int(round(span_l / max(rx_c * 1.8, 55.0))) + coil_turns_delta))
                 coil_rule = ContinuousCoilRule(
                     id=f"{hyp_id}_coil_{r.id}",
@@ -1672,10 +1804,25 @@ def complete_missing_regions(
         )
     )
 
+    # 1b. Sheet-scale Macro-Oval / Long-Arc Sweep Continuation (when separated prior sees open non-hole tears!)
+    has_non_hole = any(r.kind != "hole" for r in regions)
+    if sep_motif is not None and has_non_hole and sep_motif.macro_arcs.count >= 2:
+        raw_hyps.append(
+            _assemble_hypothesis(
+                "hyp_macro_oval_sweep",
+                "Macro-Oval / Long-Arc Sheet-Scale Continuation",
+                "macro_oval_sweep",
+                "Continues open boundary sweeps using sheet-scale macro-arc curvature and framing oval scale without assuming a compact coil.",
+                matching_rank_by_region={r.id: 0 for r in regions},
+                oval_expansion=1.25,
+                unpaired_style="taper",
+                motif_bonus=-0.20,
+            )
+        )
+
     # 2. Competing Topological Pairings (independently per region so interior-hole alternatives
     #    are never masked by cost jumps in another region!)
     seen_reg_sigs: set[tuple] = {tuple((r.id, 0) for r in regions)}
-    alt_idx = 1
     for r_focus in regions:
         n_m = len(top_matchings_by_reg.get(r_focus.id, []))
         for alt_r in range(1, min(n_m, max_alt_pairings + 1)):
@@ -1696,17 +1843,16 @@ def complete_missing_regions(
                     motif_bonus=0.0,
                 )
             )
-            alt_idx += 1
 
-    # 3. Procedural Continuous-Coil Continuation (for truncated rules or open non-hole tears/masks)
-    has_non_hole = any(r.kind != "hole" for r in regions)
-    if has_non_hole or rule_exts:
+    # 3. Procedural Continuous-Coil Continuation (GATED by separated motif prior: only when coil evidence exists!)
+    any_coil_allowed = any(v["propose_coil"] for v in coil_gate_decisions.values()) or bool(rule_exts)
+    if any_coil_allowed:
         raw_hyps.append(
             _assemble_hypothesis(
                 "hyp_procedural_coil",
                 "Procedural Continuous-Coil Continuation",
                 "procedural_coil_continuation",
-                "Continues truncated motif with an editable self-crossing ContinuousCoilRule matched to surviving loop spacing.",
+                "Continues truncated coil/loop motif with an editable ContinuousCoilRule matched to same-stroke loop rhythm.",
                 matching_rank_by_region={r.id: 0 for r in regions},
                 oval_expansion=0.92,
                 unpaired_style="taper",
@@ -1716,7 +1862,7 @@ def complete_missing_regions(
             )
         )
 
-    # 4. Returning Scroll Closure (if unpaired stubs exist in an open region and fewer than 4 hypotheses)
+    # 4. Returning Scroll Closure (if fewer than 4 hypotheses)
     if len(raw_hyps) < 4:
         raw_hyps.append(
             _assemble_hypothesis(
@@ -1766,17 +1912,24 @@ def complete_missing_regions(
     out.metadata["completion_summary"] = {
         "missing_region_count": len(regions),
         "boundary_stub_count": len(stubs),
+        "used_oracle_stubs": oracle_stubs is not None,
+        "used_separated_motif_prior": use_separated_motif_prior,
         "boundary_kink_splits": kink_splits,
+        "coil_gate_decisions": coil_gate_decisions,
         "hypothesis_count": len(raw_hyps),
         "hypothesis_entropy": round(float(ent), 4),
         "per_region_ambiguity": per_region_ambiguity,
-        "surviving_motif_stats": {
-            "median_rx": round(motif.median_rx, 2),
-            "median_ry": round(motif.median_ry, 2),
-            "median_spacing": round(motif.median_spacing, 2),
-            "median_peak_width": round(motif.median_peak_width, 2),
-            "oval_count": motif.oval_count,
-        },
+        "surviving_motif_stats": (
+            sep_motif.to_summary_dict()
+            if sep_motif is not None
+            else {
+                "median_rx": round(motif.median_rx, 2),
+                "median_ry": round(motif.median_ry, 2),
+                "median_spacing": round(motif.median_spacing, 2),
+                "median_peak_width": round(motif.median_peak_width, 2),
+                "oval_count": motif.oval_count,
+            }
+        ),
         "truncated_rule_extensions": len(rule_exts),
     }
     return out

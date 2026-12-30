@@ -296,6 +296,7 @@ class CompletionHypothesis(BaseModel):
     strategy: Literal[
         "spline_extrapolation",
         "procedural_oval_loop",
+        "macro_oval_sweep",
         "procedural_coil_continuation",
         "scroll_closure",
         "alt_pairing",
