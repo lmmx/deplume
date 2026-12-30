@@ -12,6 +12,7 @@ from PIL import Image
 from .complete import complete_missing_regions
 from .contour_first import ContourFirstConfig, recover_contour_first_from_image
 from .evaluate import evaluate_recovery_against_gt
+from .hybrid import HybridConfig, recover_hybrid_from_image
 from .ipm import extract_procedural_rules
 from .preprocess import find_img2bez_binary
 from .procedural import apply_variation, edit_stroke
@@ -56,7 +57,14 @@ def _cmd_recover(args: argparse.Namespace) -> int:
         print("Error: --frontend img2bez requires img2bez binary on PATH or --img2bez-bin", file=sys.stderr)
         return 2
 
-    if args.method == "contour_first":
+    if args.method == "hybrid":
+        h_cfg = HybridConfig(
+            frontend="img2bez" if args.frontend == "img2bez" else "isocontour",
+            img2bez_bin=img2bez_bin,
+            preprocess_mode=args.preprocess,
+        )
+        res = recover_hybrid_from_image(args.image, cfg=h_cfg)
+    elif args.method == "contour_first":
         cf_cfg = ContourFirstConfig(
             frontend="img2bez" if args.frontend == "img2bez" else "isocontour",
             img2bez_bin=img2bez_bin,
@@ -99,7 +107,7 @@ def _cmd_complete(args: argparse.Namespace) -> int:
     reg_raw = json.loads(Path(args.regions).read_text())
     reg_list = reg_raw if isinstance(reg_raw, list) else reg_raw.get("missing_regions", [reg_raw])
     regions = [MissingRegionSpec.model_validate(r) for r in reg_list]
-    completed = complete_missing_regions(doc, regions, boundary_margin_px=args.margin)
+    completed = complete_missing_regions(doc, regions, boundary_margin_px=args.margin, ranker=args.ranker)
     out = Path(args.output)
     completed.save(out)
     if args.render_dir:
@@ -238,7 +246,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_rec = sub.add_parser("recover", help="Recover variable-width strokes, crossings, and optional IPM rules from an image.")
     p_rec.add_argument("image", help="Input raster image.")
     p_rec.add_argument("-o", "--output", required=True, help="Output .deplume.json path.")
-    p_rec.add_argument("--method", choices=["skeleton", "contour_first"], default="skeleton", help="Recovery architecture.")
+    p_rec.add_argument("--method", choices=["skeleton", "contour_first", "hybrid"], default="skeleton", help="Recovery architecture.")
     p_rec.add_argument("--frontend", choices=["raster", "img2bez"], default="raster")
     p_rec.add_argument("--img2bez-bin", default=None, help="Path to img2bez binary.")
     p_rec.add_argument("--preprocess", choices=["adaptive", "otsu"], default="adaptive")
@@ -255,6 +263,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_cmp.add_argument("--regions", required=True, help="JSON file with MissingRegionSpec list.")
     p_cmp.add_argument("-o", "--output", required=True, help="Output completed .deplume.json path.")
     p_cmp.add_argument("--margin", type=float, default=22.0, help="Boundary stub proximity margin (px).")
+    p_cmp.add_argument("--ranker", choices=["v1", "joint"], default="joint", help="Continuation ranking objective.")
     p_cmp.add_argument("--render-dir", default=None, help="Optional directory to write one SVG per completion hypothesis.")
     p_cmp.set_defaults(func=_cmd_complete)
 

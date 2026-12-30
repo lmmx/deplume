@@ -283,6 +283,124 @@ def render_opposed_contours_rgb(
     return svg_to_rgb("\n".join(lines), width=w, height=h, background=doc.canvas.background)
 
 
+def render_hybrid_trajectories_rgb(
+    doc: DeplumeDocument,
+    *,
+    width: int | None = None,
+    height: int | None = None,
+    show_regime_switches: bool = True,
+    show_ambiguity: bool = True,
+    show_missing_regions: bool = True,
+    completion_color: str | None = None,
+) -> np.ndarray:
+    """Render recovered continuous variable-width strokes colored by identity with faithful widths,
+    highlighting where the hybrid model switches evidence regimes (opposed boundary vs transition
+    vs subpixel intensity ridge) and where competing crossing/completion interpretations remain.
+    """
+    w = int(round(width or doc.canvas.width))
+    h = int(round(height or doc.canvas.height))
+    expanded = expand_document(doc)
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {doc.canvas.width:.2f} {doc.canvas.height:.2f}">',
+        f'  <rect width="100%" height="100%" fill="{doc.canvas.background}"/>',
+    ]
+    if show_missing_regions and doc.missing_regions:
+        for reg in doc.missing_regions:
+            pts_str = " ".join(f"{x:.1f},{y:.1f}" for x, y in reg.polygon)
+            lines.append(
+                f'  <polygon points="{pts_str}" fill="#fef3c7" fill-opacity="0.45" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5,3"/>'
+            )
+
+    stroke_meta = {s.id: s.metadata for s in doc.strokes}
+    # 1. Faithful variable-width filled trajectories colored by stroke identity
+    for idx, exp in enumerate(expanded):
+        d = cubics_to_svg_d(exp.contours, closed=True)
+        if not d:
+            continue
+        is_comp = exp.group.startswith("inferred_completion")
+        fill = (completion_color or "#0f766e") if is_comp else IDENTITY_PALETTE[idx % len(IDENTITY_PALETTE)]
+        opacity = "0.86" if not is_comp else "0.90"
+        lines.append(f'  <path d="{d}" fill="{fill}" fill-opacity="{opacity}" fill-rule="evenodd"/>')
+
+    # 2. Evidence-regime overlay directly along each continuous trajectory
+    if show_regime_switches:
+        for exp in expanded:
+            meta = stroke_meta.get(exp.stroke_id, {})
+            reg_segs = meta.get("regime_segments")
+            if not reg_segs or len(exp.spine_pts) < 3:
+                continue
+            pts_xy = np.column_stack([exp.spine_pts.real, exp.spine_pts.imag])
+            tot = max(float(exp.arc_s[-1]), 1e-6)
+            u_arr = exp.arc_s / tot
+
+            for seg_i, rseg in enumerate(reg_segs):
+                u0, u1 = float(rseg["u_start"]), float(rseg["u_end"])
+                reg_kind = str(rseg["regime"])
+                mask = (u_arr >= u0 - 1e-4) & (u_arr <= u1 + 1e-4)
+                idxs = np.nonzero(mask)[0]
+                if len(idxs) < 2:
+                    continue
+                sub = pts_xy[idxs]
+                d_sub = "M" + " L".join(f"{x:.2f},{y:.2f}" for x, y in sub[:: max(1, len(sub) // 60)])
+                if reg_kind == "subpixel_ridge":
+                    # Magenta dashed spine highlight for subpixel intensity-ridge evidence
+                    lines.append(
+                        f'  <path d="{d_sub}" fill="none" stroke="#e11d48" stroke-width="1.35" stroke-dasharray="3.5,2.5" stroke-opacity="0.95"/>'
+                    )
+                elif reg_kind == "transition":
+                    # Amber solid highlight + switch marker for continuous boundary<->ridge transitions
+                    lines.append(
+                        f'  <path d="{d_sub}" fill="none" stroke="#f59e0b" stroke-width="2.1" stroke-opacity="0.95"/>'
+                    )
+                    mx, my = float(sub[len(sub) // 2, 0]), float(sub[len(sub) // 2, 1])
+                    lines.append(
+                        f'  <circle cx="{mx:.2f}" cy="{my:.2f}" r="3.4" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>'
+                    )
+                else:
+                    # Subtle white center hairline marks opposed-boundary support without cluttering identity color
+                    lines.append(
+                        f'  <path d="{d_sub}" fill="none" stroke="#ffffff" stroke-width="0.65" stroke-opacity="0.72"/>'
+                    )
+                # Explicit switch diamond where consecutive segments change regime
+                if seg_i > 0 and reg_kind != reg_segs[seg_i - 1]["regime"]:
+                    sx, sy = float(sub[0, 0]), float(sub[0, 1])
+                    lines.append(
+                        f'  <rect x="{sx - 2.6:.2f}" y="{sy - 2.6:.2f}" width="5.2" height="5.2" '
+                        f'transform="rotate(45 {sx:.2f} {sy:.2f})" fill="#fbbf24" stroke="#92400e" stroke-width="1.0"/>'
+                    )
+
+    # 3. Competing interpretations & explicit ambiguous zones (cusps, torn rims, ambiguous crossings)
+    if show_ambiguity:
+        for x in doc.crossings:
+            cx, cy = x.center
+            rad = max(5.0, min(x.radius, 13.0))
+            if x.ambiguous:
+                lines.append(
+                    f'  <circle cx="{cx:.2f}" cy="{cy:.2f}" r="{rad:.2f}" fill="#fef3c7" fill-opacity="0.32" '
+                    f'stroke="#d97706" stroke-width="1.6" stroke-dasharray="3,2"/>'
+                )
+            else:
+                lines.append(
+                    f'  <circle cx="{cx:.2f}" cy="{cy:.2f}" r="{max(3.5, rad * 0.72):.2f}" fill="none" '
+                    f'stroke="#059669" stroke-width="1.0" stroke-opacity="0.65"/>'
+                )
+        for z in doc.metadata.get("ambiguous_zones", []):
+            zk = z.get("kind")
+            cx, cy = z["center"]
+            if zk == "cusp":
+                lines.append(
+                    f'  <circle cx="{cx:.2f}" cy="{cy:.2f}" r="4.5" fill="none" stroke="#7c3aed" stroke-width="1.6"/>'
+                )
+            elif zk == "torn_boundary":
+                lines.append(
+                    f'  <circle cx="{cx:.2f}" cy="{cy:.2f}" r="3.6" fill="none" stroke="#dc2626" stroke-width="1.3"/>'
+                )
+
+    lines.append("</svg>\n")
+    return svg_to_rgb("\n".join(lines), width=w, height=h, background=doc.canvas.background)
+
+
 def make_contact_sheet(
     panels: Sequence[tuple[str, np.ndarray]],
     *,

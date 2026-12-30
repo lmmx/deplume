@@ -24,6 +24,14 @@ from .contour_first import (
 )
 from .evaluate import compare_alphas, evaluate_recovery_against_gt, verify_independent_editability
 from .geometry import CubicSeg, fit_ellipse_pca, solve_hobby_spline
+from .hybrid import (
+    HybridConfig,
+    HybridRecoveryResult,
+    UnifiedEvidenceSpan,
+    extract_subpixel_ridge_spans,
+    recover_hybrid_from_alpha,
+    recover_hybrid_from_image,
+)
 from .ipm import detect_elliptical_loops, extract_procedural_rules
 from .motif import (
     MacroArcPrior,
@@ -35,6 +43,12 @@ from .motif import (
     should_propose_coil_in_region,
 )
 from .procedural import apply_variation, edit_stroke, materialize_strokes
+from .ranking import (
+    NibWidthModel,
+    estimate_nib_width_model,
+    score_joint_partition_interaction,
+    score_pair_joint_trajectory,
+)
 from .recover import RecoveryConfig, RecoveryResult, recover_from_alpha, recover_from_image
 from .render import (
     document_to_svg,
@@ -42,6 +56,7 @@ from .render import (
     make_contact_sheet,
     render_document_alpha,
     render_document_rgb,
+    render_hybrid_trajectories_rgb,
     render_opposed_contours_rgb,
 )
 from .schema import (
@@ -87,11 +102,14 @@ __all__ = [
     "CubicSeg",
     "DeplumeDocument",
     "FeatherFanRule",
+    "HybridConfig",
+    "HybridRecoveryResult",
     "KnotSpec",
     "LoopTrainRule",
     "MacroArcPrior",
     "MissingRegionSpec",
     "NestedWhorlRule",
+    "NibWidthModel",
     "PenSpec",
     "PlanarPocketStats",
     "RecoveryConfig",
@@ -101,6 +119,7 @@ __all__ = [
     "SeparatedMotifPrior",
     "StrokeSpec",
     "TerminalSpec",
+    "UnifiedEvidenceSpan",
     "WidthSample",
     "apply_variation",
     "build_specimen",
@@ -111,6 +130,7 @@ __all__ = [
     "detect_self_crossing_turns",
     "document_to_svg",
     "edit_stroke",
+    "estimate_nib_width_model",
     "estimate_separated_motif_prior",
     "estimate_surviving_motif_stats",
     "evaluate_blind_completion_against_original",
@@ -121,6 +141,7 @@ __all__ = [
     "extract_procedural_rules",
     "extract_region_gt_topology_from_alpha",
     "extract_region_gt_topology_from_doc",
+    "extract_subpixel_ridge_spans",
     "fit_ellipse_pca",
     "infer_continuous_coils",
     "make_contact_sheet",
@@ -131,9 +152,14 @@ __all__ = [
     "recover_contour_first_from_image",
     "recover_from_alpha",
     "recover_from_image",
+    "recover_hybrid_from_alpha",
+    "recover_hybrid_from_image",
     "render_document_alpha",
     "render_document_rgb",
+    "render_hybrid_trajectories_rgb",
     "render_opposed_contours_rgb",
+    "score_joint_partition_interaction",
+    "score_pair_joint_trajectory",
     "should_propose_coil_in_region",
     "solve_hobby_spline",
     "split_strokes_at_boundary_kinks",

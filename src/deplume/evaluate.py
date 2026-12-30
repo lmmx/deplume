@@ -290,6 +290,23 @@ def evaluate_recovery_against_gt(
     missed_gt_strokes = max(0, n_gt - len(matched_gt_to_rec))
     spurious_rec_strokes = max(0, n_rec - len(matched_gt_to_rec))
 
+    # False merge detection: any recovered stroke that absorbs >= 35% of >= 2 distinct GT strokes
+    false_merge_count = 0
+    if n_gt >= 2 and n_rec > 0:
+        for r_xy, _ in rec_pts_list:
+            if len(r_xy) < 2:
+                continue
+            t_r = cKDTree(r_xy)
+            covered_gt = 0
+            for g_xy, _ in gt_pts_list:
+                if len(g_xy) < 2:
+                    continue
+                d_g, _ = t_r.query(g_xy)
+                if float(np.mean(d_g <= 4.0)) >= 0.35:
+                    covered_gt += 1
+            if covered_gt >= 2:
+                false_merge_count += covered_gt - 1
+
     return {
         "silhouette": sil,
         "trajectory": {
@@ -298,6 +315,8 @@ def evaluate_recovery_against_gt(
             "matched_strokes": len(matched_gt_to_rec),
             "missed_gt_strokes": missed_gt_strokes,
             "spurious_rec_strokes": spurious_rec_strokes,
+            "false_merge_count": false_merge_count,
+            "false_merge_rate": round(false_merge_count / max(n_gt, 1), 4),
             "fragmentation_ratio": round(n_rec / max(n_gt, 1), 3),
             "intact_stroke_recall": round(intact_stroke_matches / max(n_gt, 1), 4),
             "spine_chamfer_mean_px": round(global_spine_mean, 3),

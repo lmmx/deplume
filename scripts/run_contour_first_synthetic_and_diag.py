@@ -104,9 +104,20 @@ def _scale_doc_coords(doc: DeplumeDocument, scale: float, new_w: float, new_h: f
         for wp in st.width_profile:
             wp.wl = round(wp.wl * scale, 3)
             wp.wr = round(wp.wr * scale, 3)
+        for ck in ("left_contour", "right_contour"):
+            if ck in st.metadata and isinstance(st.metadata[ck], list):
+                st.metadata[ck] = [[round(p[0] * scale, 2), round(p[1] * scale, 2)] for p in st.metadata[ck]]
     for x in d.crossings:
         x.center = (round(x.center[0] * scale, 2), round(x.center[1] * scale, 2))
         x.radius = round(x.radius * scale, 2)
+    for r in d.missing_regions:
+        r.polygon = [(round(px * scale, 2), round(py * scale, 2)) for px, py in r.polygon]
+    if "ambiguous_zones" in d.metadata and isinstance(d.metadata["ambiguous_zones"], list):
+        for z in d.metadata["ambiguous_zones"]:
+            if "center" in z:
+                z["center"] = [round(z["center"][0] * scale, 2), round(z["center"][1] * scale, 2)]
+            if "radius" in z:
+                z["radius"] = round(float(z["radius"]) * scale, 2)
     return d
 
 

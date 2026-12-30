@@ -14,7 +14,7 @@ from __future__ import annotations
 import copy
 import math
 from dataclasses import dataclass, field
-from typing import Any, Sequence
+from typing import Any, Literal, Sequence
 
 import numpy as np
 from scipy.optimize import linear_sum_assignment
@@ -32,6 +32,12 @@ from .motif import (
     should_propose_coil_in_region,
 )
 from .procedural import evaluate_rule, materialize_strokes
+from .ranking import (
+    NibWidthModel,
+    estimate_nib_width_model,
+    score_joint_partition_interaction,
+    score_pair_joint_trajectory,
+)
 from .recover import RecoveryConfig, _fit_hobby_knots_to_polyline, recover_from_alpha
 from .render import expand_document, render_document_alpha
 from .schema import (
@@ -580,8 +586,8 @@ def extract_boundary_stubs_with_context(
                 group=st.group,
             )
 
-            # Retain up to 120 px of surviving tail geometry for global-trajectory ranking
-            tail_mask = s_ord <= min(tot_len, 120.0)
+            # Retain up to 145 px of surviving tail geometry for global/joint trajectory ranking
+            tail_mask = s_ord <= min(tot_len, 145.0)
             t_idx = np.where(tail_mask)[0]
             if len(t_idx) < 4:
                 t_idx = np.arange(0, min(len(p_ord), 8))
@@ -1061,6 +1067,7 @@ def _solve_top_stub_matchings(
     unpaired_penalty: float = 3.2,
     max_results: int = 6,
     use_crossing_check: bool = True,
+    use_joint_interaction: bool = False,
 ) -> list[tuple[float, list[tuple[int, int]], list[int], dict[tuple[int, int], dict[str, Any]]]]:
     """Find top-K distinct stub-pairing topologies per missing region."""
     n = len(stubs)
@@ -1135,17 +1142,23 @@ def _solve_top_stub_matchings(
                     candidates.append((c_u, base + [np_key], new_u))
 
     candidates.sort(key=lambda x: x[0])
-    # Refine top 28 candidates with joint crossing-plausibility check
+    # Refine top 40 candidates with joint crossing / anti-crossing / concentric interaction check
     dedup_raw: list[tuple[float, list[tuple[int, int]], list[int]]] = []
     seen_sig: set[tuple] = set()
+    limit_refine = 44 if use_joint_interaction else 28
     for c, ps, unp in candidates:
         sig = tuple(sorted(ps))
         if sig in seen_sig:
             continue
         seen_sig.add(sig)
-        c_joint = c + (_matching_crossing_penalty(ps, pinfo) if use_crossing_check else 0.0)
+        if use_joint_interaction:
+            c_joint = c + score_joint_partition_interaction(ps, pinfo)
+        elif use_crossing_check:
+            c_joint = c + _matching_crossing_penalty(ps, pinfo)
+        else:
+            c_joint = c
         dedup_raw.append((c_joint, ps, unp))
-        if len(dedup_raw) >= 28:
+        if len(dedup_raw) >= limit_refine:
             break
 
     dedup_raw.sort(key=lambda x: x[0])
@@ -1463,6 +1476,7 @@ def complete_missing_regions(
     max_alt_pairings: int = 3,
     use_separated_motif_prior: bool = True,
     oracle_stubs: Sequence[BoundaryStub] | None = None,
+    ranker: Literal["v1", "joint"] = "v1",
 ) -> DeplumeDocument:
     """Infer a ranked ensemble of plausible completions into ``regions`` (preserving uncertainty).
 
@@ -1473,9 +1487,10 @@ def complete_missing_regions(
       ``oracle_stubs`` for clean upstream-vs-downstream ablation).
     - Separates same-stroke turn priors from planar pockets and sheet-scale macro-arcs
       (``use_separated_motif_prior=True``).
-    - Scores candidate bridges by global reconstructed trajectory (Elastica bending energy,
-      surviving-tail arc/circle continuity, curvature/width/scale continuity, negative-evidence
-      containment) and joint crossing plausibility.
+    - Supports both baseline global-trajectory ranking (``ranker="v1"``) and the independent
+      joint whole-trajectory objective (``ranker="joint"``: MVC curvature variation, long-tail
+      osculating extrapolation, unsupervised nib-angle width law, macro-oval alignment, and joint
+      crossing / anti-crossing partition constraints).
     - Enumerates top-K competing stub pairings for EVERY region (including interior holes!)
       and explicitly records ambiguous stub assignments.
     """
@@ -1487,22 +1502,38 @@ def complete_missing_regions(
     out.missing_regions = list(regions)
     sep_motif = estimate_separated_motif_prior(out) if use_separated_motif_prior else None
     motif: MotifStats | SeparatedMotifPrior = sep_motif if sep_motif is not None else estimate_surviving_motif_stats(out)
+    nib_model: NibWidthModel | None = estimate_nib_width_model(out) if ranker == "joint" else None
 
     if oracle_stubs is not None:
         stubs = [s.model_copy(deep=True) for s in oracle_stubs]
-        # Attach nearest surviving stroke tail context if available for global-trajectory scoring
+        # Attach surviving exterior stroke tail context via 1-to-1 Hungarian matching (never sharing one tail!)
         _, auto_ctx = extract_boundary_stubs_with_context(out, regions, boundary_margin_px=boundary_margin_px)
+        ctx_list = list(auto_ctx.values())
         ctx_map: dict[str, StubContext] = {}
-        for sb in stubs:
-            best_c = None
-            best_d = 18.0
-            for c in auto_ctx.values():
-                d = math.hypot(sb.point[0] - c.stub.point[0], sb.point[1] - c.stub.point[1])
-                ang = abs(math.degrees(wrap_pi(math.radians(sb.tangent_deg - c.stub.tangent_deg))))
-                if d < best_d and ang < 45.0:
-                    best_d = d
-                    best_c = c
-            if best_c is not None:
+        if stubs and ctx_list:
+            c_mat = np.full((len(stubs), len(ctx_list)), 1e4, dtype=np.float64)
+            for i_s, sb in enumerate(stubs):
+                for j_c, c in enumerate(ctx_list):
+                    d = math.hypot(sb.point[0] - c.stub.point[0], sb.point[1] - c.stub.point[1])
+                    ang = abs(math.degrees(wrap_pi(math.radians(sb.tangent_deg - c.stub.tangent_deg))))
+                    if d < 18.0 and ang < 65.0:
+                        c_mat[i_s, j_c] = d + 0.18 * ang
+            ri_m, ci_m = linear_sum_assignment(c_mat)
+            for i_s, j_c in zip(ri_m, ci_m):
+                if c_mat[i_s, j_c] >= 500.0:
+                    continue
+                sb = stubs[i_s]
+                best_c = ctx_list[j_c]
+                # If oracle stub carries placeholder defaults (w=3.0, k=0.0), enrich strictly from matched EXTERIOR ink
+                if sb.group == "oracle" and abs(sb.width_px - 3.0) < 1e-3 and abs(sb.curvature) < 1e-6:
+                    sb = sb.model_copy(
+                        update={
+                            "width_px": best_c.stub.width_px,
+                            "width_slope": best_c.stub.width_slope,
+                            "curvature": best_c.stub.curvature,
+                        }
+                    )
+                    stubs[i_s] = sb
                 ctx_map[sb.stub_id] = StubContext(
                     stub=sb,
                     tail_pts=best_c.tail_pts,
@@ -1547,26 +1578,46 @@ def complete_missing_regions(
         pinfo_ep: dict[tuple[int, int], dict[str, Any]] = {}
         for i in range(len(r_stubs)):
             for j in range(i + 1, len(r_stubs)):
-                pinfo_global[(i, j)] = _score_pair_global_trajectory(
-                    r_stubs[i],
-                    r_stubs[j],
-                    ctx_map.get(r_stubs[i].stub_id),
-                    ctx_map.get(r_stubs[j].stub_id),
-                    r,
-                    poly,
-                    motif,  # type: ignore[arg-type]
-                    cw,
-                    ch,
-                )
+                if ranker == "joint" and nib_model is not None:
+                    pinfo_global[(i, j)] = score_pair_joint_trajectory(
+                        r_stubs[i],
+                        r_stubs[j],
+                        ctx_map.get(r_stubs[i].stub_id),
+                        ctx_map.get(r_stubs[j].stub_id),
+                        r,
+                        poly,
+                        motif,
+                        nib_model,
+                        cw,
+                        ch,
+                        endpoint_geom_fn=_stub_pair_endpoint_geometry,
+                        build_bridge_fn=_build_bridge_stroke,
+                    )
+                else:
+                    pinfo_global[(i, j)] = _score_pair_global_trajectory(
+                        r_stubs[i],
+                        r_stubs[j],
+                        ctx_map.get(r_stubs[i].stub_id),
+                        ctx_map.get(r_stubs[j].stub_id),
+                        r,
+                        poly,
+                        motif,  # type: ignore[arg-type]
+                        cw,
+                        ch,
+                    )
                 pinfo_ep[(i, j)] = _stub_pair_endpoint_geometry(r_stubs[i], r_stubs[j])
 
-        eff_unp = unpaired_penalty * (1.25 if r.kind == "hole" else 1.0)
+        if ranker == "joint":
+            eff_unp = unpaired_penalty * (1.05 if r.kind == "hole" else 0.92)
+        else:
+            eff_unp = unpaired_penalty * (1.25 if r.kind == "hole" else 1.0)
         m_glob = _solve_top_stub_matchings(
             r_stubs,
             pinfo=pinfo_global,
             unpaired_penalty=eff_unp,
             max_results=max(6, max_alt_pairings + 2),
             use_crossing_check=True,
+            use_joint_interaction=(ranker == "joint"),
         )
         m_ep = _solve_top_stub_matchings(
             r_stubs,

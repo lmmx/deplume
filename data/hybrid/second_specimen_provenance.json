@@ -1,0 +1,24 @@
+{
+  "experiment": "Cross-specimen generalization benchmark: Jan van de Velde — Alle goede gifte (1605)",
+  "purpose": "Second public-domain historical pen-and-ink calligraphic flourish specimen to test generalization of deplume hybrid inverse pen-stroke recovery and joint whole-trajectory continuation ranking beyond Vive la plume (200614227).",
+  "object": {
+    "persistent_uri": "https://id.rijksmuseum.nl/200614254",
+    "object_number": "RP-P-1896-A-19245-9(V)",
+    "title": "Ontwerp van een schrijfvoorbeeld: Alle goede gifte (...)",
+    "series": "Spieghel der schrijfkonste",
+    "creator": "Jan van de Velde (I) (1568-1623)",
+    "date": "1605",
+    "institution": "Rijksmuseum, Amsterdam",
+    "rights": "Public Domain (CC0 1.0 Universal)",
+    "iiif_info_url": "https://iiif.micr.io/QIgaa/info.json",
+    "iiif_full_url": "https://iiif.micr.io/QIgaa/full/max/0/default.jpg",
+    "downloaded_utc": "2026-12-30T19:10:40Z",
+    "full_resolution_px": [
+      6602,
+      4180
+    ],
+    "full_sha256": "3dff3011ab86d242fbc7ba0c1bd5563271774777c50bbec86fdf2f3bd348a959",
+    "local_raw_path": "data/raw/rijksmuseum_200614254_alle_goede_gifte_max.jpg",
+    "archival_std_path": "journal/assets/agg_200614254_alle_goede_gifte_std.jpg"
+  }
+}
