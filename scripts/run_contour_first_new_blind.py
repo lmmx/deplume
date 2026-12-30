@@ -345,7 +345,7 @@ def run_uncover_phase(repo_root: Path, copy_sheets_to: Path | None = None) -> di
 
         short = rid.replace("fresh_", "F")
         panels.extend([
-            (f"{short}: Withheld GT ({len(gt_topo['gt_continuations'])} cont)", _draw_poly(sub_gt_rgb, local_reg.polygon)),
+            (f"{short}: GT ({len(gt_topo['gt_continuations'])} cont)", _draw_poly(sub_gt_rgb, local_reg.polygon)),
             (f"Skel Base T1: F1={t_sb['continuation_f1']:.2f} st={t_sb['stub_precision']:.2f}/{t_sb['stub_recall']:.2f} miss={t_sb['missed_stroke_coverage']:.0%}", _t1_rgb(loaded_docs["skeleton_baseline"], "#c2410c")),
             (f"Nat Skel T1: F1={t_sn['continuation_f1']:.2f} st={t_sn['stub_precision']:.2f}/{t_sn['stub_recall']:.2f} miss={t_sn['missed_stroke_coverage']:.0%}", _t1_rgb(loaded_docs["skeleton_native_ctrl"], "#d97706")),
             (f"CF Nat T1: F1={t_cf['continuation_f1']:.2f} (Orc={o_cf['continuation_f1']:.2f}) st={t_cf['stub_precision']:.2f}/{t_cf['stub_recall']:.2f}", _t1_rgb(loaded_docs["contour_first_native"], "#059669")),

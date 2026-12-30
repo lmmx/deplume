@@ -28,8 +28,11 @@ deplume render bird.deplume.json -o bird_id.svg --by-identity --show-spines --sh
 deplume recover bird.png -o recovered.deplume.json --extract-rules \
   --svg recovered.svg --debug-svg recovered_debug.svg
 
-# Optional img2bez outline front-end (when img2bez is installed)
-deplume recover thick_hair.png -o recovered_i2b.deplume.json --frontend img2bez
+# Competing contour-first variable-width recovery (no skeletonization; preserves opposed contours & cusps)
+deplume recover bird.png -o recovered_cf.deplume.json --method contour_first
+
+# Optional direct img2bez cubic-outline front end (when img2bez is installed)
+deplume recover thick_hair.png -o recovered_i2b.deplume.json --method contour_first --frontend img2bez
 
 # Independently edit a single recovered stroke (e.g. thick sweep crossing hairline)
 deplume edit-stroke recovered.deplume.json --stroke s001 --dx 20 --dy -24 --pressure 1.4 -o edited.deplume.json
@@ -54,13 +57,15 @@ deplume ingest-refs path/to/raw_refs -o journal/private-references
 - [`src/deplume/geometry.py`](src/deplume/geometry.py) — Exact John Hobby (1986) $G^2$ spline solver for both open chains and closed cyclic loops, pointed flexible steel-nib & broad-nib models, and rotated ellipse fitting.
 - [`src/deplume/stroke.py`](src/deplume/stroke.py) — $C^2$ continuous asymmetric width expansion, inner-offset curvature cusp clamping, hairline taper / round / flat / integrated $G^1$ teardrop terminals.
 - [`src/deplume/procedural.py`](src/deplume/procedural.py) — Forward procedural synthesis (`LoopTrainRule`, `ContinuousCoilRule`, `FeatherFanRule`, `NestedWhorlRule`, `CrossHatchRule`), protected-group coherent parametric variation, and independent stroke editing.
-- [`src/deplume/preprocess.py`](src/deplume/preprocess.py) — Illumination-normalized hairline-preserving ink extraction (plus `img2bez` Rust outline front-end adapter and rejected Otsu baseline).
+- [`src/deplume/preprocess.py`](src/deplume/preprocess.py) — Illumination-normalized hairline-preserving ink extraction (plus direct `img2bez` cubic-contour parser and rejected Otsu baseline).
 - [`src/deplume/recover.py`](src/deplume/recover.py) — Supersampled medial-axis graph extraction, salience spur pruning, H-junction clustering, multi-hypothesis crossing solver (tangent + co-circularity + curvature + log-width continuity + Shannon entropy uncertainty), and occluded-core spine/width bridging.
+- [`src/deplume/contour_first.py`](src/deplume/contour_first.py) — Competing contour-first variable-width recovery directly from opposed subpixel ink boundaries (or direct `img2bez` cubics) with zero skeletonization: reflex-notch/torn-rim segmentation, bilateral interior-verified pairing, explicit `AmbiguousZone` tracking, K-best global continuation, and piecewise Hobby $G^2$ fitting preserving sharp cusps.
+- [`src/deplume/motif.py`](src/deplume/motif.py) — Separated motif priors distinguishing true same-stroke turns/coils from planar pockets between intersecting strokes, plus sheet-scale macro-arc extraction and coil-proposal gating.
 - [`src/deplume/coils.py`](src/deplume/coils.py) — Self-crossing continuous-coil turn decomposition, planar arrangement oval cycle detection, and `ContinuousCoilRule` inference.
 - [`src/deplume/ipm.py`](src/deplume/ipm.py) — Inverse procedural rule inference for loop trains, self-crossing continuous coils, nested whorls, and feather fans.
-- [`src/deplume/complete.py`](src/deplume/complete.py) — Reusable ambiguity-preserving missing-region boundary stub extraction, multi-hypothesis continuation solver (procedural oval, continuous coil, alternate scroll, and spline baseline), and masked blind-control evaluator.
-- [`src/deplume/evaluate.py`](src/deplume/evaluate.py) — Silhouette, matched spine Chamfer, unoccluded & crossing-occluded width MAE, crossing pairing accuracy, loop survival, and independent editability verification.
-- [`src/deplume/render.py`](src/deplume/render.py) — SVG/PNG rendering, stroke-identity, missing-region & uncertainty overlays, and contact sheets.
+- [`src/deplume/complete.py`](src/deplume/complete.py) — Reusable ambiguity-preserving missing-region boundary stub extraction, multi-hypothesis continuation solver (procedural oval, macro-oval sweep, continuous coil, alternate scroll, and spline baseline), oracle-stub ablation support, and masked blind-control evaluator.
+- [`src/deplume/evaluate.py`](src/deplume/evaluate.py) — Silhouette, matched spine Chamfer, curvature MAE, unoccluded/crossing-occluded/asymmetric width MAE, missed/spurious stroke counts, crossing pairing accuracy, loop survival, and independent editability verification.
+- [`src/deplume/render.py`](src/deplume/render.py) — SVG/PNG rendering, opposed-contour overlays (`render_opposed_contours_rgb`), stroke-identity, missing-region & uncertainty overlays, and contact sheets.
 
 ## Highlights & Evidence
 
@@ -73,5 +78,7 @@ deplume ingest-refs path/to/raw_refs -o journal/private-references
   - **Unblinded comparison vs. engraving (`NCC = 0.948`, surviving `BD = 1.06 px`):** Interior-hole bridges achieved `8.14 px` Chamfer (`75%` topology) with pixel-accurate alignment of the bold `V` stem, while the open outer tear exposed honest falsification of the helical-coil hypothesis (`H2`) against the engraving's wide macro-ovals.
   - **Non-destructive editability:** Varying reconstructed loop count (`2–5`), spacing, pressure, and sweep produced `0.000000 px` spine and width drift across all 35 protected lettering strokes.
 - **Interior-Hole Continuation Audit, Global-Trajectory Fix & New Independent Blind Tests:** [`journal/2026-12-30-interior-hole-continuation-audit-and-fix.md`](journal/2026-12-30-interior-hole-continuation-audit-and-fix.md) — pixel-level forensic audit of `ll_interior_hole` (`G1`–`G6` numbered stubs, adjudicated GT pairing diagram distinguishing crossings from connections), boundary-kink splitting (`split_strokes_at_boundary_kinks`), global-trajectory continuation ranking, per-region competing pairing enumeration, true per-region stub/continuation/coverage evaluation, and 6 new independent blind interior-hole benchmarks reporting Top-1 separately from Best-of-K Oracle.
-- **Reproducible benchmarks:** `python scripts/run_benchmarks.py`, `python scripts/run_vlp_blind_experiment.py`, `python scripts/run_vlp_unblinded_comparison.py`, and `python scripts/run_vlp_hole_audit_and_blind_eval.py`.
+- **Contour-First Recovery, Separated Motif Priors & 4-Way Fresh Blind Historical Ablation:** [`journal/2026-12-30-contour-first-recovery-and-ablation.md`](journal/2026-12-30-contour-first-recovery-and-ablation.md) — competing zero-skeletonization contour-first engine (`contour_first.py`), direct `img2bez` cubic contour front end, separated same-stroke vs. planar-pocket vs. macro-arc motif priors (`motif.py`, `-38%` Chamfer on diagnostic `ll_corner_tear`), upstream rim-crossing boomerang prevention (`6/6` stubs, `F1=1.00`, `0%` missed on `syn_rim_hole` and diagnostic `ll_interior_hole` with `split_boundary_kinks=False`), sharp cusp retention, true continuous editability (`0.000 px` partner drift), and a strictly frozen 5-region fresh blind 4-way historical ablation (`60b6bea`) revealing honest negative findings on degraded 1-pixel iron-gall hairlines (`stR = 0.84` vs `1.00` for native skeletonization) and downstream crossing-ranking headroom (`Top-1 0.65` vs `Oracle 0.92` on oracle stubs).
+- **Reproducible benchmarks:** `python scripts/run_benchmarks.py`, `python scripts/run_vlp_blind_experiment.py`, `python scripts/run_vlp_unblinded_comparison.py`, `python scripts/run_vlp_hole_audit_and_blind_eval.py`, `python scripts/run_contour_first_synthetic_and_diag.py`, and `python scripts/run_contour_first_new_blind.py --phase {freeze,uncover}`.
+
 
