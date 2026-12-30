@@ -76,6 +76,21 @@ Editable generative rules express recurring calligraphic structures compactly an
 | `kind` | Description | Key Editable Parameters |
 | --- | --- | --- |
 | `loop_train` | Repeated elliptical loops (or continuous trochoidal coil) along a Hobby $G^2$ carrier spine | `carrier_knots`, `loop_count`, `spacing`, `rx_start`/`rx_end`, `ry_start`/`ry_end`, `tilt_deg`/`tilt_end_deg`, `follow_tangent`, `continuous_coil`, `pressure`, `pressure_phase_deg`, `sweep_scale`, `rotation_deg` |
+| `continuous_coil` | Single-trajectory self-crossing continuous loop coil along a curved carrier (`ContinuousCoilRule`) | `carrier_knots`, `turns`, `spacing`, `rx_start`/`rx_end`, `ry_start`/`ry_end`, `tilt_deg`/`tilt_end_deg`, `phase_start_deg`, `handedness`, `pressure`, `pressure_phase_deg`, `sweep_scale`, `rotation_deg` |
 | `feather_fan` | Graded family of sweeping pressure-modulated plume strokes along an anchor curve | `anchor_knots`, `count`, `spacing`, `length_start`/`length_end`, `angle_start_deg`/`angle_end_deg`, `arch_start`/`arch_end`, `pressure`, `pressure_pos`, `sweep_scale`, `rotation_deg` |
 | `nested_whorl` | Concentric or drifting nested oval whorl / continuous spiral | `cx`, `cy`, `count`, `rx_outer`, `ry_outer`, `scale_step`, `drift_x`, `drift_y`, `rotation_deg`, `pressure`, `pressure_angle_deg`, `continuous_spiral` |
 | `cross_hatch` | Two intersecting curved stroke families along a carrier | `carrier_knots`, `count_a`, `count_b`, `angle_a_deg`, `angle_b_deg`, `length`, `arch`, `pressure`, `spacing`, `rotation_deg` |
+
+## 5. Missing Regions & Ambiguity-Preserving Completion Hypotheses
+
+Documents recovered from damaged or partially masked specimens store damaged regions and competing continuations explicitly without collapsing ambiguity into a single fixed guess:
+
+- `missing_regions`: list of `MissingRegionSpec` polygons (`id`, `label`, `polygon`, `kind` such as `"torn_corner"`, `"paper_hole"`, or `"synthetic_mask"`).
+- `boundary_stubs`: list of `BoundaryStub` records detected where surviving strokes terminate on a missing-region boundary (`stub_id`, `stroke_id`, `end`, `point`, `tangent_deg`, `curvature`, `width_px`, `width_slope`, `region_id`, `group`).
+- `completion_hypotheses`: ordered list of `CompletionHypothesis` objects (`id`, `label`, `strategy`, `probability`, `cost_total`, `cost_breakdown`, `pairings`, `unpaired_stubs`, `strokes`, `rules`, `inferred_loop_count`, `notes`).
+- `selected_completion`: optional integer index selecting which hypothesis is materialized alongside surviving ink during rendering or variation (`null` renders surviving ink only).
+
+## 6. Protected Groups (`protected_groups`)
+
+`protected_groups` lists stroke/rule group names (for example `["lettering"]`) that must remain invariant during parametric edits (`apply_variation` / `deplume vary`). Combined with `target_groups` (`--target-groups inferred_completion`), users can edit reconstructed flourish loop count, spacing, pressure, or sweep with `0.000 px` deformation of adjacent lettering.
+

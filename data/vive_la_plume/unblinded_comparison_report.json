@@ -1,0 +1,187 @@
+{
+  "frozen_blind_commit": "5b2c2b360f23d613ca5b6e7cd21dd8dcf2dd020d",
+  "frozen_sha256_verified": true,
+  "frozen_doc_sha256": "4deec1849963884146f51b3d440557ee47e6c994eb3929c7a044f658e27ab203",
+  "engraving_registration": {
+    "affine_params": [
+      1.06004,
+      1.05829,
+      0.00577,
+      -0.00802,
+      -53.56753,
+      -13.36895
+    ],
+    "surviving_ncc": 0.9482,
+    "surviving_drawing_vs_engraving": {
+      "iou_05": 0.603,
+      "soft_iou": 0.5634,
+      "norm_xor": 0.5639,
+      "bd_mean_px": 1.057,
+      "bd_p95_px": 1.837
+    }
+  },
+  "unblinded_evaluation_vs_engraving": {
+    "ll_corner_tear": [
+      {
+        "hypothesis_id": "hyp_0_procedural_oval",
+        "strategy": "procedural_oval_loop",
+        "probability": 0.4281,
+        "masked_iou": 0.1023,
+        "masked_soft_iou": 0.0545,
+        "masked_bd_mean_px": 27.327,
+        "masked_spine_chamfer_px": 23.422,
+        "masked_spine_p95_px": 125.383,
+        "masked_width_mae_px": 1.604,
+        "gt_loops_in_mask": 2,
+        "pred_loops_in_mask": 1,
+        "loop_count_abs_err": 1,
+        "pairing_count": 4,
+        "continuation_topology_acc": 0.75
+      },
+      {
+        "hypothesis_id": "hyp_1_procedural_coil",
+        "strategy": "procedural_coil_continuation",
+        "probability": 0.293,
+        "masked_iou": 0.1009,
+        "masked_soft_iou": 0.069,
+        "masked_bd_mean_px": 11.13,
+        "masked_spine_chamfer_px": 15.189,
+        "masked_spine_p95_px": 80.434,
+        "masked_width_mae_px": 1.489,
+        "gt_loops_in_mask": 2,
+        "pred_loops_in_mask": 3,
+        "loop_count_abs_err": 1,
+        "pairing_count": 4,
+        "continuation_topology_acc": 0.75
+      },
+      {
+        "hypothesis_id": "hyp_3_spline_baseline",
+        "strategy": "spline_extrapolation",
+        "probability": 0.2302,
+        "masked_iou": 0.1023,
+        "masked_soft_iou": 0.0545,
+        "masked_bd_mean_px": 27.327,
+        "masked_spine_chamfer_px": 23.422,
+        "masked_spine_p95_px": 125.383,
+        "masked_width_mae_px": 1.604,
+        "gt_loops_in_mask": 2,
+        "pred_loops_in_mask": 1,
+        "loop_count_abs_err": 1,
+        "pairing_count": 4,
+        "continuation_topology_acc": 0.75
+      },
+      {
+        "hypothesis_id": "hyp_2_alt_scroll",
+        "strategy": "alt_pairing",
+        "probability": 0.0487,
+        "masked_iou": 0.0391,
+        "masked_soft_iou": 0.0303,
+        "masked_bd_mean_px": 20.21,
+        "masked_spine_chamfer_px": 25.365,
+        "masked_spine_p95_px": 84.67,
+        "masked_width_mae_px": 1.618,
+        "gt_loops_in_mask": 2,
+        "pred_loops_in_mask": 4,
+        "loop_count_abs_err": 2,
+        "pairing_count": 4,
+        "continuation_topology_acc": 0.75
+      }
+    ],
+    "ll_interior_hole": [
+      {
+        "hypothesis_id": "hyp_0_procedural_oval",
+        "strategy": "procedural_oval_loop",
+        "probability": 0.4281,
+        "masked_iou": 0.1073,
+        "masked_soft_iou": 0.1033,
+        "masked_bd_mean_px": 9.726,
+        "masked_spine_chamfer_px": 8.142,
+        "masked_spine_p95_px": 44.02,
+        "masked_width_mae_px": 2.732,
+        "gt_loops_in_mask": 1,
+        "pred_loops_in_mask": 0,
+        "loop_count_abs_err": 1,
+        "pairing_count": 4,
+        "continuation_topology_acc": 0.75
+      },
+      {
+        "hypothesis_id": "hyp_1_procedural_coil",
+        "strategy": "procedural_coil_continuation",
+        "probability": 0.293,
+        "masked_iou": 0.1073,
+        "masked_soft_iou": 0.1033,
+        "masked_bd_mean_px": 9.726,
+        "masked_spine_chamfer_px": 8.142,
+        "masked_spine_p95_px": 44.02,
+        "masked_width_mae_px": 2.732,
+        "gt_loops_in_mask": 1,
+        "pred_loops_in_mask": 0,
+        "loop_count_abs_err": 1,
+        "pairing_count": 4,
+        "continuation_topology_acc": 0.75
+      },
+      {
+        "hypothesis_id": "hyp_3_spline_baseline",
+        "strategy": "spline_extrapolation",
+        "probability": 0.2302,
+        "masked_iou": 0.1073,
+        "masked_soft_iou": 0.1033,
+        "masked_bd_mean_px": 9.726,
+        "masked_spine_chamfer_px": 8.142,
+        "masked_spine_p95_px": 44.02,
+        "masked_width_mae_px": 2.732,
+        "gt_loops_in_mask": 1,
+        "pred_loops_in_mask": 0,
+        "loop_count_abs_err": 1,
+        "pairing_count": 4,
+        "continuation_topology_acc": 0.75
+      },
+      {
+        "hypothesis_id": "hyp_2_alt_scroll",
+        "strategy": "alt_pairing",
+        "probability": 0.0487,
+        "masked_iou": 0.0899,
+        "masked_soft_iou": 0.0888,
+        "masked_bd_mean_px": 11.461,
+        "masked_spine_chamfer_px": 11.491,
+        "masked_spine_p95_px": 50.589,
+        "masked_width_mae_px": 2.724,
+        "gt_loops_in_mask": 1,
+        "pred_loops_in_mask": 0,
+        "loop_count_abs_err": 1,
+        "pairing_count": 4,
+        "continuation_topology_acc": 0.75
+      }
+    ]
+  },
+  "protected_lettering_edit_verification": [
+    {
+      "variant": "A. Baseline (3 loops, 1.0x)",
+      "protected_lettering_count": 35,
+      "lettering_max_spine_drift_px": 0.0,
+      "lettering_max_width_drift_px": 0.0,
+      "zero_lettering_deformation": true
+    },
+    {
+      "variant": "B. Loop Count (5 loops, locked)",
+      "protected_lettering_count": 35,
+      "lettering_max_spine_drift_px": 0.0,
+      "lettering_max_width_drift_px": 0.0,
+      "zero_lettering_deformation": true
+    },
+    {
+      "variant": "C. Sweep & Press (1.24x, 1.4x)",
+      "protected_lettering_count": 35,
+      "lettering_max_spine_drift_px": 0.0,
+      "lettering_max_width_drift_px": 0.0,
+      "zero_lettering_deformation": true
+    },
+    {
+      "variant": "D. Compact (2 loops, sp=0.75, 0.88x)",
+      "protected_lettering_count": 35,
+      "lettering_max_spine_drift_px": 0.0,
+      "lettering_max_width_drift_px": 0.0,
+      "zero_lettering_deformation": true
+    }
+  ]
+}

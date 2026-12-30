@@ -1,5 +1,5 @@
 {
-  "experiment": "Jan van de Velde — Vive la plume (1605) blind historical reconstruction",
+  "experiment": "Jan van de Velde \u2014 Vive la plume (1605) blind historical reconstruction",
   "blind_protocol": "Drawing (200614227) downloaded and analyzed first. Engraving (200649474) strictly withheld until all blind completion predictions are frozen, hashed, and committed.",
   "objects": {
     "original_drawing": {
@@ -14,7 +14,10 @@
       "iiif_info_url": "https://iiif.micr.io/vzdpa/info.json",
       "iiif_full_url": "https://iiif.micr.io/vzdpa/full/max/0/default.jpg",
       "downloaded_utc": "2026-12-30T16:43:45Z",
-      "full_resolution_px": [6710, 4314],
+      "full_resolution_px": [
+        6710,
+        4314
+      ],
       "full_file_bytes": 3321242,
       "full_sha256": "9d28a75785d39f03a073930427590a996ad6786c39ee301e3bc2f40ff17a1233",
       "local_raw_path": "data/raw/rijksmuseum_200614227_drawing_max.jpg",
@@ -22,7 +25,26 @@
     },
     "engraving_after_drawing": {
       "persistent_uri": "https://id.rijksmuseum.nl/200649474",
-      "status": "WITHHELD_BLIND_UNTIL_PREDICTIONS_FROZEN"
+      "object_number": "20",
+      "title": "Schrijfvoorbeeld: Vive la plume",
+      "series": "Spieghel der schrijfkonste",
+      "creator": "Jan van de Velde (I) / Simon Frisius (engraver)",
+      "date": "1605",
+      "institution": "Rijksmuseum, Amsterdam",
+      "rights": "Public Domain (CC0 1.0 Universal)",
+      "iiif_info_url": "https://iiif.micr.io/adXhT/info.json",
+      "iiif_full_url": "https://iiif.micr.io/adXhT/full/max/0/default.jpg",
+      "downloaded_utc": "2026-12-30T16:59:22Z",
+      "full_resolution_px": [
+        4028,
+        2856
+      ],
+      "full_file_bytes": 1882793,
+      "full_sha256": "eb35d2c4e4c867de2eee9d273501934c5019c419e7c3d95639cb7ffbfa1922b3",
+      "local_raw_path": "data/raw/rijksmuseum_200649474_engraving_max.jpg",
+      "archival_std_path": "journal/assets/vlp_200649474_engraving_std.jpg",
+      "status": "UNBLINDED_AFTER_COMMIT_5b2c2b3"
     }
-  }
+  },
+  "frozen_blind_commit": "5b2c2b360f23d613ca5b6e7cd21dd8dcf2dd020d"
 }
