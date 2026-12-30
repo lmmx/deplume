@@ -201,3 +201,185 @@ def test_isolate_strokes_by_ids_and_zero_corpus_leakage() -> None:
         text = py_file.read_text()
         for tok in forbidden:
             assert tok not in text, f"Corpus token {tok!r} leaked into library file {py_file.name}"
+
+
+def test_first_class_intrinsic_stroke_roundtrip_edit_and_export_bounds() -> None:
+    """First-class IntrinsicSpineSpec + ContinuousWidthSpec must round-trip JSON, edit cleanly,
+    and satisfy strict curvature-aware SVG cubic export error bounds on spine and both edges."""
+    from deplume import (
+        ContinuousWidthSpec,
+        compact_loop_train_to_document,
+        eval_von_mises_loop_waveform,
+        verify_stroke_export_bounds,
+    )
+
+    # Strictly 2-peak wrapped von Mises waveform must have exactly 2 peaks per cycle and exact 2*pi mean
+    phi_grid = np.linspace(0.0, 2.0 * math.pi, 512, endpoint=False)
+    wave = eval_von_mises_loop_waveform(
+        phi_grid,
+        vm_base=0.22,
+        vm_c_r=3.2,
+        vm_beta_r=14.0,
+        vm_phi_r=0.0,
+        vm_c_l=2.6,
+        vm_beta_l=12.0,
+        vm_phi_l=3.8,
+        vm_c_arch=0.0,
+        vm_beta_arch=1.2,
+        vm_phi_arch=1.9,
+        bridge_offset=0.08,
+    )
+    assert abs(float(np.mean(wave)) - 2.0 * math.pi) < 1e-4
+    peaks = (wave > np.roll(wave, 1)) & (wave >= np.roll(wave, -1)) & (wave > 0.5)
+    assert int(peaks.sum()) == 2, f"Expected strictly 2 peaks per cycle, got {int(peaks.sum())}"
+
+    # Verify exact 2*pi per-loop turning across N=5, 8, 11 (zero cumulative drift) and tight export bounds on N=11
+    pen = PenSpec(id="default", kind="pointed_flex", min_width=0.35, max_width=16.0, nib_angle_deg=55.0)
+    turns_by_n: dict[int, float] = {}
+    for n_lp in (5, 8, 11):
+        params = CompactLoopTrainCurvatureParams(
+            x0=40.0,
+            y0=260.0,
+            theta0=math.radians(64.0),
+            length=185.0 * n_lp,
+            n_loops=float(n_lp),
+            handedness=-1,
+            phase_offset=0.9,
+            wave_cos=[],
+            wave_sin=[],
+            bridge_offset=0.08,
+            scale_poly=[-0.1, -0.25, 0.0],
+            carrier_kappa=[0.4, 0.0, 0.0],
+            entry_frac=0.5,
+            exit_frac=0.5,
+            wave_kind="von_mises",
+            vm_base=0.22,
+            vm_c_r=3.2,
+            vm_beta_r=14.0,
+            vm_phi_r=0.0,
+            vm_c_l=2.6,
+            vm_beta_l=12.0,
+            vm_phi_l=3.8,
+            vm_c_arch=0.0,
+            vm_beta_arch=1.2,
+            vm_phi_arch=1.9,
+        )
+        ev = eval_compact_loop_train(params, n_samples=n_lp * 100)
+        # Integer cycles (n_lp + 0.5 + 0.5) => exact -2*pi*(n_lp + 1) + carrier_kappa[0]
+        expected_turn = -2.0 * math.pi * (n_lp + 1.0) + 0.4
+        actual_turn = float(ev["theta"][-1] - ev["theta"][0])
+        turns_by_n[n_lp] = actual_turn
+        assert abs(actual_turn - expected_turn) < 0.08
+
+        if n_lp == 11:
+            xy = ev["xy"]
+            params.x0 += float(-xy[:, 0].min() + 24.0)
+            params.y0 += float(-xy[:, 1].min() + 24.0)
+            W = int(math.ceil(xy[:, 0].max() - xy[:, 0].min() + 48.0))
+            H = int(math.ceil(xy[:, 1].max() - xy[:, 1].min() + 48.0))
+            w_spec = ContinuousWidthSpec(
+                regime="cyclic_nib",
+                w_hair=1.0,
+                theta_shade_deg=-130.0,
+                nib_exponent=4.2,
+                env_coeffs=[4.5, 5.0, 4.8, 4.0],
+                asym_base=-0.04,
+                asym_kappa_slope=-0.002,
+                asym_swell_bias=0.35,
+            )
+            doc = compact_loop_train_to_document(params, CanvasSpec(width=W, height=H), width_model=w_spec, pen=pen, stroke_id="vm_11")
+            assert doc.strokes[0].intrinsic_spine is not None
+            assert doc.strokes[0].continuous_width is not None
+            assert len(doc.strokes[0].knots) == 0
+
+            # JSON round-trip
+            doc_rt = DeplumeDocument.model_validate_json(doc.to_json())
+            assert doc_rt.strokes[0].intrinsic_spine is not None
+            assert doc_rt.strokes[0].intrinsic_spine.wave_kind == "von_mises"
+
+            # Curvature-aware SVG export bounds must be sub-0.1px and ~1 deg on spine & both edges
+            bounds = verify_stroke_export_bounds(doc_rt.strokes[0], pen)
+            assert bounds["spine"]["pos_max_px"] < 0.08
+            assert bounds["spine"]["tan_max_deg"] < 1.2
+            assert bounds["left_edge"]["pos_max_px"] < 0.12
+            assert bounds["right_edge"]["pos_max_px"] < 0.12
+            assert bounds["left_edge"]["tan_p95_deg"] < 1.0
+            assert bounds["right_edge"]["tan_p95_deg"] < 1.0
+
+            svg = document_to_svg(doc_rt)
+            assert 'fill-rule="nonzero"' in svg
+
+            # Direct editability (pure translate, then centroid-centered rotate + scale + pressure)
+            doc_tr = edit_stroke(doc_rt, "vm_11", dx=12.0, dy=-8.0)
+            assert doc_tr.strokes[0].intrinsic_spine is not None
+            assert abs(doc_tr.strokes[0].intrinsic_spine.x0 - (doc_rt.strokes[0].intrinsic_spine.x0 + 12.0)) < 1e-4
+            assert abs(doc_tr.strokes[0].intrinsic_spine.y0 - (doc_rt.strokes[0].intrinsic_spine.y0 - 8.0)) < 1e-4
+
+            doc_ed = edit_stroke(doc_rt, "vm_11", dx=12.0, dy=-8.0, rotate_deg=6.0, scale=0.92, pressure_scale=1.2)
+            assert doc_ed.strokes[0].intrinsic_spine is not None
+            assert abs(doc_ed.strokes[0].intrinsic_spine.theta0_rad - (doc_rt.strokes[0].intrinsic_spine.theta0_rad + math.radians(6.0))) < 1e-4
+            assert abs(doc_ed.strokes[0].intrinsic_spine.scale - 0.92) < 1e-4
+            assert abs(doc_ed.strokes[0].width_scale - 1.2) < 1e-4
+            assert float(np.abs(render_document_alpha(doc_ed) - render_document_alpha(doc_rt)).sum()) > 50.0
+
+    # Zero cumulative heading drift per added loop between 5, 8, and 11 loops
+    assert abs((turns_by_n[8] - turns_by_n[5]) / 3.0 - (-2.0 * math.pi)) < 0.02
+    assert abs((turns_by_n[11] - turns_by_n[8]) / 3.0 - (-2.0 * math.pi)) < 0.02
+
+
+def test_measure_opposed_ink_widths_optical_mass_conservation() -> None:
+    """measure_opposed_ink_widths_along_spine must recover both thin hairlines and wide swells
+    accurately even under Gaussian PSF scanner blur."""
+    from scipy.ndimage import gaussian_filter
+
+    from deplume import measure_opposed_ink_widths_along_spine
+
+    pen = PenSpec(id="default", kind="pointed_flex", min_width=0.35, max_width=16.0, nib_angle_deg=55.0)
+    u_w = np.linspace(0.0, 1.0, 81)
+    w_true = 1.2 + 5.2 * (np.sin(math.pi * u_w) ** 2.2)
+    st = StrokeSpec(
+        id="s_cal",
+        pen_id="default",
+        knots=[
+            KnotSpec(x=30.0, y=120.0),
+            KnotSpec(x=130.0, y=80.0),
+            KnotSpec(x=240.0, y=85.0),
+            KnotSpec(x=330.0, y=125.0),
+        ],
+        width_profile=[WidthSample(u=float(u), wl=float(w * 0.62), wr=float(w * 0.38)) for u, w in zip(u_w, w_true)],
+    )
+    doc = DeplumeDocument(canvas=CanvasSpec(width=360, height=200), pens=[pen], strokes=[st])
+    alpha = render_document_alpha(doc)
+    # Apply sigma=0.75px PSF blur (simulating scanned historical paper!)
+    alpha_blur = gaussian_filter(alpha, sigma=0.75)
+
+    _, c, T, _, s, hl_gt, hr_gt, _, _ = _sample_spine_widths_and_derivs(st, pen, samples_per_seg=35)
+    xy = np.column_stack([c.real, c.imag])
+    th = np.unwrap(np.arctan2(T.imag, T.real))
+    u_s = s / float(s[-1])
+    meas = measure_opposed_ink_widths_along_spine(xy, th, alpha_blur, u=u_s, max_half_width=12.0)
+
+    # Check interior away from terminal tapers (u in [0.12, 0.88])
+    m = meas["valid"] & (u_s >= 0.12) & (u_s <= 0.88)
+    assert int(m.sum()) > 40
+    w_gt = hl_gt + hr_gt
+    mae = float(np.mean(np.abs(meas["w_total"][m] - w_gt[m])))
+    assert mae < 0.35, f"Optical ink-mass width MAE too high under PSF blur: {mae:.3f}px"
+    # Verify asymmetry sign preserved (+N_L wider than -N_L on thick center)
+    mid = m & (w_gt > 4.0)
+    assert float(np.median(meas["wl_from_spine"][mid] - meas["wr_from_spine"][mid])) > 0.35
+
+
+def test_legacy_hobby_cusp_and_crossing_preserved() -> None:
+    """Legacy Hobby documents with sharp cusps and self-crossings must still expand and render cleanly."""
+    from deplume import build_specimen
+
+    doc = build_specimen("abrupt_cusp_and_crossing")
+    svg = document_to_svg(doc)
+    assert "<path" in svg
+    alpha = render_document_alpha(doc)
+    assert float(alpha.sum()) > 100.0
+    for st in doc.strokes:
+        exp = expand_stroke(st, doc.pen_map()[st.pen_id])
+        assert len(exp.contours) >= 1
+

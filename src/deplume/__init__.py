@@ -59,17 +59,24 @@ from .render import (
     render_hybrid_trajectories_rgb,
     render_opposed_contours_rgb,
 )
+from .intrinsic_eval import (
+    eval_von_mises_loop_waveform,
+    evaluate_continuous_width_spec,
+    evaluate_intrinsic_spine_spec,
+)
 from .schema import (
     BoundaryStub,
     CanvasSpec,
     CompletionHypothesis,
     ContinuousCoilRule,
+    ContinuousWidthSpec,
     CrossHatchRule,
     CrossingArm,
     CrossingHypothesis,
     CrossingSpec,
     DeplumeDocument,
     FeatherFanRule,
+    IntrinsicSpineSpec,
     KnotSpec,
     LoopTrainRule,
     MissingRegionSpec,
@@ -79,6 +86,7 @@ from .schema import (
     TerminalSpec,
     WidthSample,
 )
+from .stroke import verify_stroke_export_bounds
 from .analysis import (
     StrokeKinematics,
     StrokeSamples,
@@ -123,14 +131,21 @@ from .intrinsic_curve import (
     fit_width_profile_separately,
     integrate_intrinsic_curve,
     intrinsic_curve_to_document,
+    intrinsic_curve_to_spine_spec,
     intrinsic_curve_to_stroke_spec,
+    measure_opposed_ink_widths_along_spine,
     segment_loops_by_crossings_and_turns,
+    separate_width_model_to_spec,
 )
 from .intrinsic_families import (
     CompactLoopTrainCurvatureParams,
     CompactWhorlCurvatureParams,
     IntrinsicFanFieldParams,
     compact_eval_to_document,
+    compact_loop_train_to_document,
+    compact_loop_train_to_spine_spec,
+    compact_whorl_to_document,
+    compact_whorl_to_spine_spec,
     eval_compact_loop_train,
     eval_compact_whorl_curvature,
     eval_intrinsic_fan_field,
@@ -140,6 +155,7 @@ from .intrinsic_families import (
     fit_compact_loop_train_to_spine,
     fit_compact_whorl_to_spine,
     fit_intrinsic_fan_field,
+    fit_von_mises_loop_train_to_spine,
 )
 from .specimens import SPECIMEN_BUILDERS, build_specimen
 from .style_profile import (
@@ -185,6 +201,7 @@ __all__ = [
     "ConstraintCheckItem",
     "ConstraintCheckReport",
     "ContinuousCoilRule",
+    "ContinuousWidthSpec",
     "ContourFirstConfig",
     "ContourFirstResult",
     "ContourRibbon",
@@ -200,6 +217,7 @@ __all__ = [
     "FeatherFanRule",
     "HybridConfig",
     "HybridRecoveryResult",
+    "IntrinsicSpineSpec",
     "KinematicEnvelope",
     "KnotSpec",
     "LoopTrainFamilyProfile",
@@ -242,7 +260,10 @@ __all__ = [
     "estimate_nib_width_model",
     "estimate_separated_motif_prior",
     "estimate_surviving_motif_stats",
+    "eval_von_mises_loop_waveform",
     "evaluate_blind_completion_against_original",
+    "evaluate_continuous_width_spec",
+    "evaluate_intrinsic_spine_spec",
     "evaluate_recovery_against_gt",
     "expand_document",
     "extract_boundary_stubs",
@@ -291,4 +312,5 @@ __all__ = [
     "synthesize_nested_whorl_from_profile",
     "synthesize_sweep_from_profile",
     "verify_independent_editability",
+    "verify_stroke_export_bounds",
 ]

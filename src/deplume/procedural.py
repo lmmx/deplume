@@ -617,11 +617,17 @@ def apply_variation(
         if not _is_editable(st_obj.group):
             continue
         st_obj.width_scale = max(0.15, st_obj.width_scale * pressure_scale)
-        if use_local_piv and st_obj.knots:
+        if st_obj.intrinsic_spine is not None:
+            isp = st_obj.intrinsic_spine
+            isp.scale = max(0.1, isp.scale * sweep_scale)
+            isp.theta0_rad += math.radians(rotation_deg)
+            if st_obj.continuous_width is not None:
+                st_obj.continuous_width.theta_shade_deg = ((st_obj.continuous_width.theta_shade_deg + rotation_deg + 180.0) % 360.0) - 180.0
+        elif use_local_piv and st_obj.knots:
             px = float(np.mean([k.x for k in st_obj.knots]))
             py = float(np.mean([k.y for k in st_obj.knots]))
             _xform_knots(st_obj.knots, px, py)
-        else:
+        elif st_obj.knots:
             _xform_knots(st_obj.knots)
 
     if out.selected_completion is not None and 0 <= out.selected_completion < len(out.completion_hypotheses):
@@ -647,9 +653,10 @@ def edit_stroke(
     dy: float = 0.0,
     rotate_deg: float = 0.0,
     pressure_scale: float = 1.0,
+    scale: float = 1.0,
     delete: bool = False,
 ) -> DeplumeDocument:
-    """Independently edit or delete a single stroke by ID without disturbing any other stroke."""
+    """Independently edit or delete a single stroke by ID (both Hobby and first-class intrinsic strokes)."""
     out = copy.deepcopy(doc)
     idx = next((i for i, s in enumerate(out.strokes) if s.id == stroke_id), None)
     if idx is None:
@@ -659,12 +666,31 @@ def edit_stroke(
         return out
 
     st = out.strokes[idx]
+    if st.intrinsic_spine is not None:
+        from .intrinsic_eval import evaluate_intrinsic_spine_spec
+
+        isp = st.intrinsic_spine
+        ev = evaluate_intrinsic_spine_spec(isp, n_samples=160)
+        cx = float(np.mean(ev["xy"][:, 0]))
+        cy = float(np.mean(ev["xy"][:, 1]))
+        th = math.radians(rotate_deg)
+        ct, st_sin = math.cos(th), math.sin(th)
+        rx0, ry0 = (isp.x0 - cx) * scale, (isp.y0 - cy) * scale
+        isp.x0 = cx + rx0 * ct - ry0 * st_sin + dx
+        isp.y0 = cy + rx0 * st_sin + ry0 * ct + dy
+        isp.theta0_rad += th
+        isp.scale = max(0.05, isp.scale * scale)
+        if st.continuous_width is not None:
+            st.continuous_width.theta_shade_deg = ((st.continuous_width.theta_shade_deg + rotate_deg + 180.0) % 360.0) - 180.0
+        st.width_scale = max(0.1, st.width_scale * pressure_scale)
+        return out
+
     cx = float(np.mean([k.x for k in st.knots]))
     cy = float(np.mean([k.y for k in st.knots]))
     th = math.radians(rotate_deg)
     ct, st_sin = math.cos(th), math.sin(th)
     for k in st.knots:
-        rx, ry = k.x - cx, k.y - cy
+        rx, ry = (k.x - cx) * scale, (k.y - cy) * scale
         k.x = cx + rx * ct - ry * st_sin + dx
         k.y = cy + rx * st_sin + ry * ct + dy
         k.pressure = max(0.0, k.pressure * pressure_scale)

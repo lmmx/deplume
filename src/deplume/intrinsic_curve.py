@@ -28,7 +28,7 @@ from typing import Any, Sequence
 
 import numpy as np
 from scipy.interpolate import BSpline
-from scipy.ndimage import gaussian_filter1d
+from scipy.ndimage import gaussian_filter1d, map_coordinates
 from scipy.optimize import least_squares, minimize
 from scipy.signal import find_peaks
 
@@ -37,7 +37,17 @@ from .fit_families import build_width_profile_from_arrays, eval_asym_pressure_en
 from .geometry import fit_ellipse_pca, sample_spine_uniform, solve_hobby_spline, wrap_pi
 from .procedural import materialize_strokes
 from .render import render_document_alpha
-from .schema import CanvasSpec, DeplumeDocument, KnotSpec, PenSpec, StrokeSpec, TerminalSpec, WidthSample
+from .schema import (
+    CanvasSpec,
+    ContinuousWidthSpec,
+    DeplumeDocument,
+    IntrinsicSpineSpec,
+    KnotSpec,
+    PenSpec,
+    StrokeSpec,
+    TerminalSpec,
+    WidthSample,
+)
 from .stroke import sample_stroke_spine_and_widths
 
 
@@ -145,8 +155,11 @@ class SeparateWidthModel:
     env_coeffs: list[float]  # smooth amplitude modulation A(u) over [0, 1]
     asym_base: float
     asym_kappa_slope: float
-    # Curvature-coupled pressure release (0 = disabled; >0 multiplies swell by 1/(1+(kappa_norm/kappa_release)^2))
+    # Curvature-coupled pressure release (0 = disabled; >0 multiplies swell by 1/(1+(|kappa_norm|/kappa_release)^pow))
     kappa_release: float = 0.0
+    kappa_release_pow: float = 2.0
+    # Swell-weighted outward/inward asymmetry bias (positive expands +N_L outer crescent edge while keeping -N_L inner edge crisp)
+    asym_swell_bias: float = 0.0
     # Open envelope extras (used when regime == "open_envelope")
     u_peak: float = 0.36
     sig_l: float = 0.22
@@ -159,13 +172,54 @@ class SeparateWidthModel:
         if self.regime == "hairline":
             return 2
         if self.regime == "cyclic_nib":
-            return 4 + len(self.env_coeffs) + 2
-        return 8 + len(self.env_coeffs) + 2
+            return 5 + len(self.env_coeffs) + 3
+        return 9 + len(self.env_coeffs) + 3
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
         d["n_params"] = self.n_params
         return d
+
+
+def intrinsic_curve_to_spine_spec(
+    curve: IntrinsicCurvatureCurve,
+    *,
+    sample_density_per_turn: int = 180,
+) -> IntrinsicSpineSpec:
+    """Convert an ``IntrinsicCurvatureCurve`` directly into a first-class ``IntrinsicSpineSpec``."""
+    return IntrinsicSpineSpec(
+        kind="bspline_kappa",
+        x0=round(float(curve.x0), 4),
+        y0=round(float(curve.y0), 4),
+        theta0_rad=round(float(curve.theta0), 6),
+        length=round(float(curve.length), 4),
+        degree=int(curve.degree),
+        curvature_scale=round(float(curve.curvature_scale), 4) if curve.curvature_scale is not None else None,
+        interior_knots=[round(float(t), 6) for t in curve.interior_knots],
+        coeffs=[round(float(c), 5) for c in curve.coeffs],
+        sample_density_per_turn=int(sample_density_per_turn),
+    )
+
+
+def separate_width_model_to_spec(model: SeparateWidthModel) -> ContinuousWidthSpec:
+    """Convert a ``SeparateWidthModel`` directly into a first-class ``ContinuousWidthSpec``."""
+    return ContinuousWidthSpec(
+        regime=model.regime,  # type: ignore[arg-type]
+        w_hair=round(float(model.w_hair), 4),
+        theta_shade_deg=round(float(model.theta_shade_deg), 3),
+        nib_exponent=round(float(model.nib_exponent), 4),
+        env_coeffs=[round(float(v), 4) for v in model.env_coeffs],
+        asym_base=round(float(model.asym_base), 5),
+        asym_kappa_slope=round(float(model.asym_kappa_slope), 6),
+        asym_swell_bias=round(float(model.asym_swell_bias), 5),
+        kappa_release=round(float(model.kappa_release), 3),
+        kappa_release_pow=round(float(model.kappa_release_pow), 3),
+        u_peak=round(float(model.u_peak), 4),
+        sig_l=round(float(model.sig_l), 4),
+        sig_r=round(float(model.sig_r), 4),
+        env_power=round(float(model.env_power), 4),
+        dir_blend=round(float(model.dir_blend), 4),
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -1376,6 +1430,174 @@ def fit_adaptive_curvature_curve(
 
 
 # ---------------------------------------------------------------------------
+# Direct subpixel measurement of opposed ink contours on a raster ink image
+# ---------------------------------------------------------------------------
+
+
+def measure_opposed_ink_widths_along_spine(
+    xy: np.ndarray,
+    theta: np.ndarray,
+    ink_alpha: np.ndarray,
+    *,
+    u: np.ndarray | None = None,
+    max_half_width: float = 14.0,
+    ridge_search_px: float = 2.5,
+    step_px: float = 0.125,
+    crossing_exclusion_px: float = 8.0,
+    edge_frac: float = 0.48,
+    min_ink: float = 0.20,
+) -> dict[str, np.ndarray]:
+    """Measure true subpixel opposed ink contours along ``+/- N_L(s)`` of any ordered spine.
+
+    Centers each normal ray on the nearest local ink ridge within ``[-ridge_search_px, +ridge_search_px]``,
+    isolates the single valley-bounded stroke cross-section lobe, and computes the PSF-invariant
+    optical ink-mass equivalent width ``w_total = integral(ink(r) dr)`` and subpixel ink centroid
+    ``center_shift_n = integral(r * ink(r) dr) / w_total``. Because optical ink mass is conserved
+    under scanner/antialiasing blur, razor-thin hairlines (e.g. 1.0-1.2px strokes blurred to 2.2px
+    FWHM at 0.48 peak darkness) are recovered at their true physical stroke thickness.
+
+    Returns a dict with arrays of shape ``(N,)`` (or ``(N, 2)`` for ``ink_mid_xy``):
+        ``wl_from_spine, wr_from_spine, w_total, w_fwhm, center_shift_n, ink_mid_xy, peak_ink, valid``.
+    """
+    pts = np.asarray(xy, dtype=np.float64)
+    th = np.asarray(theta, dtype=np.float64)
+    ink = np.clip(np.asarray(ink_alpha, dtype=np.float64), 0.0, 1.0)
+    N = len(pts)
+    if u is None:
+        ds = np.hypot(np.diff(pts[:, 0]), np.diff(pts[:, 1]))
+        s = np.concatenate([[0.0], np.cumsum(ds)])
+        u_arr = s / max(float(s[-1]), 1e-9)
+    else:
+        u_arr = np.asarray(u, dtype=np.float64)
+
+    N_L = np.column_stack([-np.sin(th), np.cos(th)])
+    n_side = max(8, int(round(max_half_width / max(step_px, 0.05))))
+    r_all = np.linspace(-max_half_width, max_half_width, 2 * n_side + 1)
+    dr = float(r_all[1] - r_all[0])
+    search_mask = np.abs(r_all) <= float(ridge_search_px)
+    search_indices = np.where(search_mask)[0]
+
+    wl_out = np.zeros(N, dtype=np.float64)
+    wr_out = np.zeros(N, dtype=np.float64)
+    w_tot = np.zeros(N, dtype=np.float64)
+    w_fwhm = np.zeros(N, dtype=np.float64)
+    shift_n = np.zeros(N, dtype=np.float64)
+    peak_ink = np.zeros(N, dtype=np.float64)
+    valid = np.zeros(N, dtype=bool)
+
+    for i in range(N):
+        xs = pts[i, 0] + r_all * N_L[i, 0]
+        ys = pts[i, 1] + r_all * N_L[i, 1]
+        vals = map_coordinates(ink, [ys, xs], order=1, mode="nearest")
+        local_vals = vals[search_indices]
+        best_rel = int(np.argmax(local_vals))
+        idx_pk = int(search_indices[best_rel])
+        pk = float(vals[idx_pk])
+        peak_ink[i] = pk
+        if pk < min_ink:
+            continue
+
+        # Isolate contiguous lobe around idx_pk bounded by background floor OR local valley
+        bg_thr = max(0.025, 0.05 * pk)
+        j_hi = len(r_all) - 1
+        hit_plus = False
+        min_seen = pk
+        for j in range(idx_pk + 1, len(r_all)):
+            vj = float(vals[j])
+            if vj < bg_thr:
+                j_hi = j
+                hit_plus = True
+                break
+            if vj < min_seen:
+                min_seen = vj
+            elif vj > min_seen + 0.05 and min_seen < 0.65 * pk:
+                # Reached valley before an adjacent stroke
+                j_hi = j - 1
+                hit_plus = True
+                break
+
+        j_lo = 0
+        hit_minus = False
+        min_seen = pk
+        for j in range(idx_pk - 1, -1, -1):
+            vj = float(vals[j])
+            if vj < bg_thr:
+                j_lo = j
+                hit_minus = True
+                break
+            if vj < min_seen:
+                min_seen = vj
+            elif vj > min_seen + 0.05 and min_seen < 0.65 * pk:
+                j_lo = j + 1
+                hit_minus = True
+                break
+
+        if not (hit_plus and hit_minus) or j_hi <= j_lo + 1:
+            continue
+
+        # Subtract only tiny paper baseline if present without eroding PSF tails
+        r_seg = r_all[j_lo : j_hi + 1]
+        v_seg = vals[j_lo : j_hi + 1]
+        base = min(float(v_seg[0]), float(v_seg[-1]), 0.03)
+        v_clean = np.maximum(0.0, v_seg - base)
+        mass = float(np.trapezoid(v_clean, r_seg)) if hasattr(np, "trapezoid") else float(np.trapz(v_clean, r_seg))
+        if mass <= 0.15:
+            continue
+        r_cen = (
+            float(np.trapezoid(r_seg * v_clean, r_seg))
+            if hasattr(np, "trapezoid")
+            else float(np.trapz(r_seg * v_clean, r_seg))
+        ) / mass
+
+        # Also record FWHM for diagnostic comparison
+        thr_hm = max(min_ink * 0.85, float(edge_frac) * pk)
+        r_p = float(r_seg[-1])
+        for j in range(idx_pk + 1, j_hi + 1):
+            if vals[j] < thr_hm:
+                v0, v1 = float(vals[j - 1]), float(vals[j])
+                r_p = float(r_all[j - 1] + np.clip((v0 - thr_hm) / max(v0 - v1, 1e-6), 0.0, 1.0) * dr)
+                break
+        r_m = float(r_seg[0])
+        for j in range(idx_pk - 1, j_lo - 1, -1):
+            if vals[j] < thr_hm:
+                v0, v1 = float(vals[j + 1]), float(vals[j])
+                r_m = float(r_all[j + 1] - np.clip((v0 - thr_hm) / max(v0 - v1, 1e-6), 0.0, 1.0) * dr)
+                break
+
+        w_tot[i] = mass
+        w_fwhm[i] = max(0.0, r_p - r_m)
+        shift_n[i] = r_cen
+        # Preserve exact invariant wl + wr == mass (no artificial hairline inflation from subpixel spine offset)
+        r_asym = float(np.clip(r_cen, -0.42 * mass, 0.42 * mass))
+        wl_out[i] = max(0.16, 0.5 * mass + r_asym)
+        wr_out[i] = max(0.16, 0.5 * mass - r_asym)
+        if (
+            mass < 1.5 * max_half_width
+            and abs(r_all[j_hi]) < max_half_width * 0.90
+            and abs(r_all[j_lo]) < max_half_width * 0.90
+            and abs(r_cen) <= max(2.2, 0.75 * mass)
+        ):
+            valid[i] = True
+
+    if crossing_exclusion_px > 0.0 and N >= 12:
+        for cr in detect_self_crossings(pts, u_arr):
+            d_cr = np.hypot(pts[:, 0] - cr["x"], pts[:, 1] - cr["y"])
+            valid &= d_cr > float(crossing_exclusion_px)
+
+    ink_mid_xy = pts + shift_n[:, None] * N_L
+    return {
+        "wl_from_spine": wl_out,
+        "wr_from_spine": wr_out,
+        "w_total": w_tot,
+        "w_fwhm": w_fwhm,
+        "center_shift_n": shift_n,
+        "ink_mid_xy": ink_mid_xy,
+        "peak_ink": peak_ink,
+        "valid": valid,
+    }
+
+
+# ---------------------------------------------------------------------------
 # Separate post-hoc width profile fitting along matched arclength u
 # ---------------------------------------------------------------------------
 
@@ -1400,22 +1622,36 @@ def eval_separate_width_model(
 
     # Smooth curvature-coupled pressure release (releases pressure smoothly into tight corners!)
     k_rel = float(model.kappa_release)
-    rel_fac = 1.0 / (1.0 + (np.asarray(kappa_norm, dtype=np.float64) / k_rel) ** 2) if k_rel > 1e-4 else 1.0
+    k_pow = max(1.0, float(model.kappa_release_pow))
+    rel_fac = (
+        1.0 / (1.0 + np.power(np.abs(np.asarray(kappa_norm, dtype=np.float64)) / k_rel, k_pow))
+        if k_rel > 1e-4
+        else 1.0
+    )
 
+    w_hair_val = max(0.30, float(model.w_hair))
     if model.regime == "hairline":
-        w_tot = np.full_like(uu, max(0.35, float(model.w_hair)))
+        swell = np.zeros_like(uu)
     elif model.regime == "cyclic_nib":
         resp = eval_pointed_nib_directed(theta, model.theta_shade_deg, model.nib_exponent) * rel_fac
-        w_tot = np.maximum(0.35, float(model.w_hair) + amp * resp)
+        swell = amp * resp
     else:
         env = eval_asym_pressure_envelope(uu, model.u_peak, model.sig_l, model.sig_r, model.env_power)
         resp = eval_pointed_nib_directed(theta, model.theta_shade_deg, model.nib_exponent)
         blend = float(np.clip(model.dir_blend, 0.0, 1.0))
-        w_tot = np.maximum(0.35, float(model.w_hair) + amp * env * ((1.0 - blend) + blend * resp) * rel_fac)
+        swell = amp * env * ((1.0 - blend) + blend * resp) * rel_fac
 
-    asym = np.clip(float(model.asym_base) + float(model.asym_kappa_slope) * np.clip(kappa_norm, -40.0, 40.0), -0.35, 0.35)
-    wl = np.maximum(0.18, w_tot * (0.5 + 0.5 * asym))
-    wr = np.maximum(0.18, w_tot * (0.5 - 0.5 * asym))
+    w_tot = np.maximum(0.30, w_hair_val + swell)
+    swell_frac = swell / np.maximum(w_hair_val + swell, 1e-6)
+    asym = np.clip(
+        float(model.asym_base)
+        + float(model.asym_kappa_slope) * np.clip(kappa_norm, -60.0, 60.0)
+        + float(model.asym_swell_bias) * swell_frac,
+        -0.48,
+        0.48,
+    )
+    wl = np.maximum(0.16, w_tot * (0.5 + 0.5 * asym))
+    wr = np.maximum(0.16, w_tot * (0.5 - 0.5 * asym))
     return wl, wr
 
 
@@ -1426,19 +1662,41 @@ def fit_width_profile_separately(
     regime: str = "cyclic_nib",
     n_env_coeffs: int = 5,
     use_kappa_release: bool = True,
+    wl_target: np.ndarray | None = None,
+    wr_target: np.ndarray | None = None,
+    valid_mask: np.ndarray | None = None,
+    min_nib_exponent: float = 1.5,
+    kappa_release_pow: float = 2.0,
+    fit_asym_swell_bias: bool = True,
 ) -> tuple[SeparateWidthModel, np.ndarray, np.ndarray]:
-    """Fit variable width ``(wl, wr)`` separately along the already-fitted spine ``fit_eval``."""
+    """Fit variable width ``(wl, wr)`` separately along the already-fitted spine ``fit_eval``.
+
+    When ``wl_target`` and ``wr_target`` (e.g. measured directly from original opposed ink contours)
+    and optional ``valid_mask`` (excluding self-crossings) are provided, optimizes both the total
+    width envelope and asymmetric outer/inner swell bias against those contours directly.
+    """
     u = ref.u
     th = np.interp(u, fit_eval["u"], fit_eval["theta"]) if len(fit_eval["u"]) != len(u) else fit_eval["theta"]
     kn = np.interp(u, fit_eval["u"], fit_eval["kappa_norm"]) if len(fit_eval["u"]) != len(u) else fit_eval["kappa_norm"]
-    w_ref = ref.w_total
+    wl_ref = np.asarray(wl_target, dtype=np.float64) if wl_target is not None else ref.wl
+    wr_ref = np.asarray(wr_target, dtype=np.float64) if wr_target is not None else ref.wr
+    w_ref = wl_ref + wr_ref
 
-    w_hair_init = float(np.percentile(w_ref, 12))
-    w_swell_init = max(0.2, float(np.percentile(w_ref, 96) - w_hair_init))
+    if valid_mask is not None and int(np.sum(valid_mask)) >= 12:
+        vm = np.asarray(valid_mask, dtype=bool)
+    else:
+        vm = np.ones(len(u), dtype=bool)
+
+    w_v = w_ref[vm]
+    th_v = th[vm]
+    kn_v = kn[vm]
+
+    w_hair_init = float(np.percentile(w_v, 15))
+    w_swell_init = max(0.2, float(np.percentile(w_v, 96) - w_hair_init))
 
     if regime == "hairline":
-        w_med = float(np.median(w_ref))
-        asym_ref = (ref.wl - ref.wr) / np.maximum(w_ref, 0.2)
+        w_med = float(np.median(w_v))
+        asym_ref = (wl_ref[vm] - wr_ref[vm]) / np.maximum(w_v, 0.2)
         model = SeparateWidthModel(
             regime="hairline",
             w_hair=w_med,
@@ -1460,27 +1718,30 @@ def fit_width_profile_separately(
         n_inner = max(0, K_env - deg - 1)
         inner = np.linspace(0.0, 1.0, n_inner + 2)[1:-1] if n_inner > 0 else np.empty(0)
         _, B_env, _, _, _ = _build_bspline_matrices(u, inner, degree=deg)
+    B_v = B_env[vm]
+    k_pow = max(1.0, float(kappa_release_pow))
 
     k_rel_opt = 0.0
     if regime == "cyclic_nib":
-        k_med = max(float(np.percentile(np.abs(kn), 65)), 8.0)
-        k_rel_grid = [0.0, k_med * 0.8, k_med * 1.5, k_med * 3.0] if use_kappa_release else [0.0]
+        k_med = max(float(np.percentile(np.abs(kn_v), 65)), 8.0)
+        k_rel_grid = [0.0, k_med * 0.65, k_med * 1.25, k_med * 2.5] if use_kappa_release else [0.0]
+        gam_min = max(1.05, float(min_nib_exponent))
 
         best_loss = 1e18
-        best_tuple = (0.0, 1.6, w_hair_init, 0.0, np.full(K_env, w_swell_init))
+        best_tuple = (0.0, max(1.8, gam_min), w_hair_init, 0.0, np.full(K_env, w_swell_init))
         for ang_deg in np.linspace(-180.0, 168.0, 30):
-            for gamma in (1.2, 2.2, 3.6):
-                base_resp = eval_pointed_nib_directed(th, float(ang_deg), float(gamma))
+            for gamma in (max(gam_min, 1.6), max(gam_min, 2.4), 3.6):
+                base_resp = eval_pointed_nib_directed(th_v, float(ang_deg), float(gamma))
                 for kr in k_rel_grid:
-                    rf = 1.0 / (1.0 + (kn / kr) ** 2) if kr > 1e-4 else 1.0
+                    rf = 1.0 / (1.0 + np.power(np.abs(kn_v) / kr, k_pow)) if kr > 1e-4 else 1.0
                     resp = base_resp * rf
-                    X = np.column_stack([np.ones(len(u)), B_env * resp[:, None]])
+                    X = np.column_stack([np.ones(len(w_v)), B_v * resp[:, None]])
                     reg = np.diag([0.0] + [1e-3] * K_env)
-                    coef = np.linalg.solve(X.T @ X + reg, X.T @ w_ref)
-                    w_h = float(np.clip(coef[0], 0.35, np.percentile(w_ref, 45)))
+                    coef = np.linalg.solve(X.T @ X + reg, X.T @ w_v)
+                    w_h = float(np.clip(coef[0], 0.35, max(0.8, np.percentile(w_v, 40))))
                     ec = np.maximum(0.0, coef[1:])
-                    pred = w_h + (B_env @ ec) * resp
-                    loss = float(np.mean((pred - w_ref) ** 2))
+                    pred = w_h + (B_v @ ec) * resp
+                    loss = float(np.mean((pred - w_v) ** 2))
                     if loss < best_loss:
                         best_loss = loss
                         best_tuple = (float(ang_deg), float(gamma), w_h, float(kr), ec)
@@ -1490,25 +1751,25 @@ def fit_width_profile_separately(
 
         def obj_cyc(z: np.ndarray) -> float:
             ang = float(z[0])
-            gam = float(np.clip(z[1], 0.6, 6.5))
+            gam = float(np.clip(z[1], gam_min, 6.5))
             wh = float(np.clip(z[2], 0.35, 10.0))
             inv_kr = max(0.0, float(z[3])) if use_kappa_release else 0.0
             ec = np.maximum(0.0, z[4:])
-            rf = 1.0 / (1.0 + (kn * inv_kr) ** 2) if inv_kr > 1e-7 else 1.0
-            resp = eval_pointed_nib_directed(th, ang, gam) * rf
-            pred = wh + (B_env @ ec) * resp
-            mse = float(np.mean((pred - w_ref) ** 2))
+            rf = 1.0 / (1.0 + np.power(np.abs(kn_v) * inv_kr, k_pow)) if inv_kr > 1e-7 else 1.0
+            resp = eval_pointed_nib_directed(th_v, ang, gam) * rf
+            pred = wh + (B_v @ ec) * resp
+            mse = float(np.mean((pred - w_v) ** 2))
             smooth = 0.02 * float(np.mean(np.diff(ec) ** 2)) if len(ec) > 1 else 0.0
             return mse + smooth
 
         z_init = np.concatenate([[ang0, gam0, wh0, inv_kr0], ec0])
-        inv_kr_max = (1.0 / max(float(np.percentile(np.abs(kn), 15)), 2.0)) if use_kappa_release else 0.0
+        inv_kr_max = (1.0 / max(float(np.percentile(np.abs(kn_v), 12)), 2.0)) if use_kappa_release else 0.0
         bounds = [
             (-360.0, 360.0),
-            (0.6, 6.5),
-            (0.35, max(1.8, float(np.percentile(w_ref, 50)))),
+            (gam_min, 6.5),
+            (0.35, max(1.6, float(np.percentile(w_v, 45)))),
             (0.0, inv_kr_max),
-        ] + [(0.0, max(5.0, 2.5 * float(np.max(w_ref))))] * K_env
+        ] + [(0.0, max(5.0, 2.5 * float(np.max(w_v))))] * K_env
         res = minimize(obj_cyc, z_init, method="L-BFGS-B", bounds=bounds)
         z_opt = res.x
         ang_opt = ((float(z_opt[0]) + 180.0) % 360.0) - 180.0
@@ -1519,13 +1780,14 @@ def fit_width_profile_separately(
         ec_opt = [round(float(v), 4) for v in np.maximum(0.0, z_opt[4:])]
         u_peak_opt, sig_l_opt, sig_r_opt, epow_opt, dblend_opt = 0.36, 0.22, 0.28, 1.6, 1.0
     else:
-        idx_pk = int(np.argmax(w_ref))
-        up0 = float(np.clip(u[idx_pk], 0.12, 0.88))
-        ang0 = math.degrees(float(th[idx_pk]))
+        u_v = u[vm]
+        idx_pk = int(np.argmax(w_v))
+        up0 = float(np.clip(u_v[idx_pk], 0.12, 0.88))
+        ang0 = math.degrees(float(th_v[idx_pk]))
 
         def obj_open(z: np.ndarray) -> float:
             ang = float(z[0])
-            gam = float(np.clip(z[1], 0.6, 4.0))
+            gam = float(np.clip(z[1], 0.8, 4.0))
             wh = float(np.clip(z[2], 0.35, 10.0))
             up = float(np.clip(z[3], 0.08, 0.92))
             sl = float(np.clip(z[4], 0.06, 0.65))
@@ -1533,22 +1795,22 @@ def fit_width_profile_separately(
             ep = float(np.clip(z[6], 0.8, 3.5))
             db = float(np.clip(z[7], 0.0, 1.0))
             ec = np.maximum(0.0, z[8:])
-            env = eval_asym_pressure_envelope(u, up, sl, sr, ep)
-            resp = eval_pointed_nib_directed(th, ang, gam)
-            pred = wh + (B_env @ ec) * env * ((1.0 - db) + db * resp)
-            return float(np.mean((pred - w_ref) ** 2))
+            env = eval_asym_pressure_envelope(u_v, up, sl, sr, ep)
+            resp = eval_pointed_nib_directed(th_v, ang, gam)
+            pred = wh + (B_v @ ec) * env * ((1.0 - db) + db * resp)
+            return float(np.mean((pred - w_v) ** 2))
 
         z_init = np.concatenate([[ang0, 1.5, w_hair_init, up0, 0.22, 0.28, 1.6, 0.4], np.full(K_env, w_swell_init)])
         bounds = [
             (-360.0, 360.0),
-            (0.6, 4.0),
-            (0.35, max(2.0, float(np.percentile(w_ref, 60)))),
+            (0.8, 4.0),
+            (0.35, max(2.0, float(np.percentile(w_v, 60)))),
             (0.08, 0.92),
             (0.06, 0.65),
             (0.06, 0.65),
             (0.8, 3.5),
             (0.0, 1.0),
-        ] + [(0.0, max(5.0, 3.0 * float(np.max(w_ref))))] * K_env
+        ] + [(0.0, max(5.0, 3.0 * float(np.max(w_v))))] * K_env
         res = minimize(obj_open, z_init, method="L-BFGS-B", bounds=bounds)
         z_opt = res.x
         ang_opt = ((float(z_opt[0]) + 180.0) % 360.0) - 180.0
@@ -1561,14 +1823,35 @@ def fit_width_profile_separately(
         dblend_opt = float(z_opt[7])
         ec_opt = [round(float(v), 4) for v in np.maximum(0.0, z_opt[8:])]
 
-    asym_ref = (ref.wl - ref.wr) / np.maximum(w_ref, 0.2)
-    kn_clip = np.clip(kn, -40.0, 40.0)
-    wt = np.maximum(w_ref - float(np.min(w_ref)) + 0.5, 0.5)
-    X_a = np.column_stack([np.ones(len(u)), kn_clip]) * wt[:, None]
-    y_a = asym_ref * wt
-    a_coef, *_ = np.linalg.lstsq(X_a, y_a, rcond=None)
-    asym_base = float(np.clip(a_coef[0], -0.30, 0.30))
-    asym_slope = float(np.clip(a_coef[1], -0.025, 0.025))
+    # Fit asymmetric distribution (wl vs wr) on valid samples, including swell-weighted outer/inner bias
+    asym_ref = (wl_ref[vm] - wr_ref[vm]) / np.maximum(w_v, 0.2)
+    kn_clip = np.clip(kn_v, -60.0, 60.0)
+    wt = np.maximum(w_v - float(np.min(w_v)) + 0.4, 0.4)
+    if fit_asym_swell_bias:
+        # Compute fitted swell fraction on valid samples
+        tmp_mod = SeparateWidthModel(
+            regime=regime, w_hair=wh_opt, theta_shade_deg=ang_opt, nib_exponent=gam_opt,
+            env_coeffs=ec_opt, asym_base=0.0, asym_kappa_slope=0.0, kappa_release=k_rel_opt,
+            kappa_release_pow=k_pow, u_peak=u_peak_opt, sig_l=sig_l_opt, sig_r=sig_r_opt,
+            env_power=epow_opt, dir_blend=dblend_opt,
+        )
+        wl_tmp, wr_tmp = eval_separate_width_model(tmp_mod, u, th, kn)
+        w_pred_v = (wl_tmp + wr_tmp)[vm]
+        s_frac_v = np.maximum(0.0, w_pred_v - wh_opt) / np.maximum(w_pred_v, 1e-6)
+        X_a = np.column_stack([np.ones(len(w_v)), kn_clip, s_frac_v]) * wt[:, None]
+        y_a = asym_ref * wt
+        reg_a = np.diag([1e-3, 1e-2, 1e-3])
+        a_coef = np.linalg.solve(X_a.T @ X_a + reg_a, X_a.T @ y_a)
+        asym_base = float(np.clip(a_coef[0], -0.25, 0.25))
+        asym_slope = float(np.clip(a_coef[1], -0.02, 0.02))
+        asym_swell = float(np.clip(a_coef[2], -0.45, 0.45))
+    else:
+        X_a = np.column_stack([np.ones(len(w_v)), kn_clip]) * wt[:, None]
+        y_a = asym_ref * wt
+        a_coef, *_ = np.linalg.lstsq(X_a, y_a, rcond=None)
+        asym_base = float(np.clip(a_coef[0], -0.30, 0.30))
+        asym_slope = float(np.clip(a_coef[1], -0.025, 0.025))
+        asym_swell = 0.0
 
     model = SeparateWidthModel(
         regime=regime,
@@ -1579,6 +1862,8 @@ def fit_width_profile_separately(
         asym_base=round(asym_base, 5),
         asym_kappa_slope=round(asym_slope, 6),
         kappa_release=round(k_rel_opt, 3),
+        kappa_release_pow=round(k_pow, 3),
+        asym_swell_bias=round(asym_swell, 5),
         u_peak=round(u_peak_opt, 4),
         sig_l=round(sig_l_opt, 4),
         sig_r=round(sig_r_opt, 4),
@@ -1590,7 +1875,7 @@ def fit_width_profile_separately(
 
 
 # ---------------------------------------------------------------------------
-# Editable continuous DeplumeDocument materialization
+# Editable continuous DeplumeDocument materialization (First-Class Intrinsic)
 # ---------------------------------------------------------------------------
 
 
@@ -1599,13 +1884,50 @@ def intrinsic_curve_to_stroke_spec(
     *,
     wl: np.ndarray | None = None,
     wr: np.ndarray | None = None,
+    width_model: SeparateWidthModel | ContinuousWidthSpec | None = None,
     stroke_id: str = "s000",
     pen_id: str = "default",
     n_eval: int = 500,
     max_hobby_knots: int = 64,
     target_hobby_err_px: float = 0.35,
+    legacy_hobby: bool = False,
+    sample_density_per_turn: int = 180,
 ) -> StrokeSpec:
-    """Convert an ``IntrinsicCurvatureCurve`` into a single editable continuous Hobby ``StrokeSpec``."""
+    """Convert an ``IntrinsicCurvatureCurve`` into an editable ``StrokeSpec``.
+
+    By default (``legacy_hobby=False``), stores the curve directly as a first-class
+    ``IntrinsicSpineSpec`` (+ ``ContinuousWidthSpec`` when ``width_model`` is provided),
+    preserving exact curvature, tangent evolution, and continuous width through editing
+    and curvature-aware SVG export with zero Hobby approximation or width-sample caps.
+    """
+    if not legacy_hobby:
+        spine_spec = intrinsic_curve_to_spine_spec(curve, sample_density_per_turn=sample_density_per_turn)
+        c_width: ContinuousWidthSpec | None = None
+        width_profile: list[WidthSample] = []
+        if isinstance(width_model, ContinuousWidthSpec):
+            c_width = width_model
+        elif isinstance(width_model, SeparateWidthModel):
+            c_width = separate_width_model_to_spec(width_model)
+        elif wl is not None and wr is not None:
+            # Preserve full supplied width resolution without any global 96-sample cap
+            u_w = np.linspace(0.0, 1.0, len(wl))
+            width_profile = [
+                WidthSample(u=round(float(uv), 6), wl=round(float(max(0.16, l)), 4), wr=round(float(max(0.16, r)), 4))
+                for uv, l, r in zip(u_w, wl, wr)
+            ]
+        else:
+            c_width = ContinuousWidthSpec(regime="hairline", w_hair=1.8)
+        return StrokeSpec(
+            id=stroke_id,
+            pen_id=pen_id,
+            intrinsic_spine=spine_spec,
+            continuous_width=c_width,
+            width_profile=width_profile,
+            closed=False,
+            start_terminal=TerminalSpec(kind="taper", length=0.03, min_width_ratio=0.15),
+            end_terminal=TerminalSpec(kind="taper", length=0.03, min_width_ratio=0.15),
+        )
+
     ev = integrate_intrinsic_curve(curve, n_samples=n_eval)
     u = ev["u"]
     xy = ev["xy"]
@@ -1658,7 +1980,6 @@ def intrinsic_curve_to_stroke_spec(
     knots = [KnotSpec(x=round(float(xy[i, 0]), 3), y=round(float(xy[i, 1]), 3)) for i in idx]
 
     if wl is not None and wr is not None:
-        # Dense smooth PCHIP width sampling so sharp crescent arches never stair-step
         n_w = min(240, max(48, len(knot_u) * 3))
         uq = np.linspace(0.0, 1.0, n_w)
         u_w = np.linspace(0.0, 1.0, len(wl))
@@ -1688,11 +2009,21 @@ def intrinsic_curve_to_document(
     *,
     wl: np.ndarray | None = None,
     wr: np.ndarray | None = None,
+    width_model: SeparateWidthModel | ContinuousWidthSpec | None = None,
     pen: PenSpec | None = None,
     stroke_id: str = "s000",
     metadata: dict[str, Any] | None = None,
+    legacy_hobby: bool = False,
 ) -> DeplumeDocument:
-    """Wrap an ``IntrinsicCurvatureCurve`` as a complete editable ``DeplumeDocument``."""
+    """Wrap an ``IntrinsicCurvatureCurve`` as a complete editable first-class ``DeplumeDocument``."""
     pen_obj = pen or PenSpec(id="default", kind="pointed_flex", min_width=0.4, max_width=16.0, nib_angle_deg=55.0)
-    st = intrinsic_curve_to_stroke_spec(curve, wl=wl, wr=wr, stroke_id=stroke_id, pen_id=pen_obj.id)
+    st = intrinsic_curve_to_stroke_spec(
+        curve,
+        wl=wl,
+        wr=wr,
+        width_model=width_model,
+        stroke_id=stroke_id,
+        pen_id=pen_obj.id,
+        legacy_hobby=legacy_hobby,
+    )
     return DeplumeDocument(canvas=canvas, pens=[pen_obj], strokes=[st], metadata=metadata or {})

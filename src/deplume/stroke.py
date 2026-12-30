@@ -253,6 +253,90 @@ def _fit_offset_adaptive(
     )
 
 
+def _eval_cubic_fit_errors(
+    seg: CubicSeg,
+    pts: np.ndarray,
+    tans: np.ndarray,
+    kappas: np.ndarray | None = None,
+) -> tuple[float, float, float, int]:
+    """Evaluate max position (px), max tangent (deg), max relative curvature error, and worst index."""
+    ds = np.abs(np.diff(pts))
+    s = np.concatenate([[0.0], np.cumsum(ds)])
+    tot = float(s[-1])
+    if tot < 1e-9 or len(pts) <= 2:
+        return 0.0, 0.0, 0.0, len(pts) // 2
+    u = s / tot
+    p_c = seg.points_vec(u)
+    d1 = seg.deriv_vec(u)
+    sp = np.maximum(np.abs(d1), 1e-9)
+    t_c = d1 / sp
+
+    pos_e = np.abs(p_c - pts)
+    dot = np.clip(t_c.real * tans.real + t_c.imag * tans.imag, -1.0, 1.0)
+    tan_e = np.degrees(np.arccos(dot))
+
+    if kappas is not None and len(kappas) == len(pts):
+        k_c = seg.curvature_vec(u)
+        # Scale-aware curvature discrepancy (normalized by local curvature + gentle baseline 0.02 1/px)
+        k_e = np.abs(k_c - kappas) / (np.abs(kappas) + 0.02)
+        # Ignore single-sample boundary derivatives if very short
+        if len(k_e) >= 5:
+            k_e[0] = k_e[-1] = 0.0
+    else:
+        k_e = np.zeros_like(pos_e)
+
+    combined = pos_e / 0.06 + tan_e / 1.0 + k_e / 0.15
+    # Avoid splitting right on endpoints
+    if len(combined) > 4:
+        worst_idx = int(np.argmax(combined[2:-2])) + 2
+    else:
+        worst_idx = len(pts) // 2
+    return float(pos_e.max()), float(tan_e.max()), float(k_e.max()), worst_idx
+
+
+def _fit_curve_curvature_aware(
+    pts: np.ndarray,
+    tans: np.ndarray,
+    kappas: np.ndarray | None = None,
+    *,
+    pos_tol: float = 0.06,
+    tan_tol_deg: float = 1.0,
+    curv_rel_tol: float = 0.14,
+    max_depth: int = 8,
+) -> list[CubicSeg]:
+    """Adaptive Hermite cubic export enforcing verified bounds on position, tangent, and curvature."""
+    if len(pts) <= 2:
+        p0, p3 = complex(pts[0]), complex(pts[-1])
+        return [CubicSeg(p0, p0 + (p3 - p0) / 3.0, p3 - (p3 - p0) / 3.0, p3, is_line=True)]
+
+    # Split upfront if total turning over this span exceeds 48 deg so cubics stay strictly well-conditioned
+    th = np.unwrap(np.arctan2(tans.imag, tans.real))
+    span_deg = float(np.degrees(np.max(th) - np.min(th)))
+    if span_deg > 48.0 and len(pts) >= 7 and max_depth > 0:
+        mid = len(pts) // 2
+        k_l = kappas[: mid + 1] if kappas is not None else None
+        k_r = kappas[mid:] if kappas is not None else None
+        return _fit_curve_curvature_aware(
+            pts[: mid + 1], tans[: mid + 1], k_l, pos_tol=pos_tol, tan_tol_deg=tan_tol_deg, curv_rel_tol=curv_rel_tol, max_depth=max_depth - 1
+        ) + _fit_curve_curvature_aware(
+            pts[mid:], tans[mid:], k_r, pos_tol=pos_tol, tan_tol_deg=tan_tol_deg, curv_rel_tol=curv_rel_tol, max_depth=max_depth - 1
+        )
+
+    seg, _ = _fit_cubic_hermite_samples(pts, complex(tans[0]), complex(tans[-1]))
+    pe, te, ke, worst_idx = _eval_cubic_fit_errors(seg, pts, tans, kappas)
+    if (pe <= pos_tol and te <= tan_tol_deg and ke <= curv_rel_tol) or max_depth <= 0 or len(pts) < 6:
+        return [seg]
+
+    split = max(2, min(len(pts) - 3, worst_idx))
+    k_l = kappas[: split + 1] if kappas is not None else None
+    k_r = kappas[split:] if kappas is not None else None
+    return _fit_curve_curvature_aware(
+        pts[: split + 1], tans[: split + 1], k_l, pos_tol=pos_tol, tan_tol_deg=tan_tol_deg, curv_rel_tol=curv_rel_tol, max_depth=max_depth - 1
+    ) + _fit_curve_curvature_aware(
+        pts[split:], tans[split:], k_r, pos_tol=pos_tol, tan_tol_deg=tan_tol_deg, curv_rel_tol=curv_rel_tol, max_depth=max_depth - 1
+    )
+
+
 def _global_unit_tangents(pts: np.ndarray, s_param: np.ndarray, fallback_T: np.ndarray, closed: bool = False) -> np.ndarray:
     if closed and len(pts) >= 4:
         # Wrap periodic finite difference
@@ -384,10 +468,66 @@ def _sample_spine_widths_and_derivs(
     *,
     samples_per_seg: int = 21,
 ) -> tuple[list[CubicSeg], np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Internal sampler returning spine kinematics plus smooth half-widths and analytic dh/ds."""
-    spine_segs = solve_hobby_spline(stroke.knots, closed=stroke.closed)
+    """Internal sampler returning spine kinematics plus smooth half-widths and analytic dh/ds.
+
+    Supports both first-class ``stroke.intrinsic_spine`` / ``stroke.continuous_width``
+    (evaluated directly from the continuous curvature and width functions with zero Hobby
+    conversion or width-sample caps) and legacy Hobby-knot ``StrokeSpec`` documents.
+    """
     empty_c = np.empty(0, dtype=np.complex128)
     empty_f = np.empty(0, dtype=np.float64)
+
+    if stroke.intrinsic_spine is not None:
+        from .intrinsic_eval import evaluate_continuous_width_spec, evaluate_intrinsic_spine_spec
+
+        ev = evaluate_intrinsic_spine_spec(stroke.intrinsic_spine)
+        c_all = ev["c"]
+        T_all = ev["T"]
+        kappa_all = ev["kappa"]
+        s_all = ev["s"]
+        u_all = ev["u"]
+        s_max = max(float(s_all[-1]), 1e-9)
+        if len(c_all) < 2 or s_max < 1e-5:
+            return [], empty_c, empty_c, empty_f, empty_f, empty_f, empty_f, empty_f, empty_f
+
+        # Export curvature-aware spine cubics directly from true intrinsic (c, T, kappa)
+        spine_segs = _fit_curve_curvature_aware(
+            c_all, T_all, kappa_all, pos_tol=0.06, tan_tol_deg=1.0, curv_rel_tol=0.14, max_depth=9
+        )
+
+        if stroke.continuous_width is not None:
+            hl, hr = evaluate_continuous_width_spec(
+                stroke.continuous_width, u_all, ev["theta"], ev["kappa_norm"], width_scale=stroke.width_scale
+            )
+            dhl_ds = np.gradient(hl, s_all, edge_order=2 if len(s_all) >= 3 else 1)
+            dhr_ds = np.gradient(hr, s_all, edge_order=2 if len(s_all) >= 3 else 1)
+        elif stroke.width_profile:
+            u_wp = np.array([wp.u for wp in stroke.width_profile], dtype=np.float64)
+            wl_wp = np.array([wp.wl for wp in stroke.width_profile], dtype=np.float64)
+            wr_wp = np.array([wp.wr for wp in stroke.width_profile], dtype=np.float64)
+            order = np.argsort(u_wp)
+            hl_raw, dhl_ds = _eval_smooth_width_and_deriv(
+                u_wp[order], wl_wp[order] * stroke.width_scale, u_all, 1.0 / s_max, closed=stroke.closed
+            )
+            hr_raw, dhr_ds = _eval_smooth_width_and_deriv(
+                u_wp[order], wr_wp[order] * stroke.width_scale, u_all, 1.0 / s_max, closed=stroke.closed
+            )
+            hl = np.maximum(0.16, hl_raw)
+            hr = np.maximum(0.16, hr_raw)
+        else:
+            hl, hr = eval_pen_half_widths(pen, T_all, np.full_like(u_all, 0.45), width_scale=stroke.width_scale)
+            dhl_ds = np.gradient(hl, s_all, edge_order=2 if len(s_all) >= 3 else 1)
+            dhr_ds = np.gradient(hr, s_all, edge_order=2 if len(s_all) >= 3 else 1)
+
+        if not stroke.closed:
+            hl, dhl_ds = _apply_taper_envelope_and_deriv(u_all, hl, dhl_ds, s_max, stroke.start_terminal, stroke.end_terminal)
+            hr, dhr_ds = _apply_taper_envelope_and_deriv(u_all, hr, dhr_ds, s_max, stroke.start_terminal, stroke.end_terminal)
+
+        hl_safe, dhl_safe_ds = _smooth_curvature_cap_and_deriv(hl, dhl_ds, kappa_all, s_all, alpha=0.88, r0=0.55)
+        hr_safe, dhr_safe_ds = _smooth_curvature_cap_and_deriv(hr, dhr_ds, -kappa_all, s_all, alpha=0.88, r0=0.55)
+        return spine_segs, c_all, T_all, kappa_all, s_all, hl_safe, hr_safe, dhl_safe_ds, dhr_safe_ds
+
+    spine_segs = solve_hobby_spline(stroke.knots, closed=stroke.closed)
     if not spine_segs:
         return [], empty_c, empty_c, empty_f, empty_f, empty_f, empty_f, empty_f, empty_f
 
@@ -426,7 +566,16 @@ def _sample_spine_widths_and_derivs(
     s_max = max(float(s_all[-1]), 1e-9)
     u_all = np.clip(s_all / s_max, 0.0, 1.0)
 
-    if stroke.width_profile:
+    if stroke.continuous_width is not None:
+        from .intrinsic_eval import evaluate_continuous_width_spec
+
+        th_unw = np.unwrap(np.arctan2(T_all.imag, T_all.real))
+        hl, hr = evaluate_continuous_width_spec(
+            stroke.continuous_width, u_all, th_unw, kappa_all * s_max, width_scale=stroke.width_scale
+        )
+        dhl_ds = np.gradient(hl, s_all, edge_order=2 if len(s_all) >= 3 else 1)
+        dhr_ds = np.gradient(hr, s_all, edge_order=2 if len(s_all) >= 3 else 1)
+    elif stroke.width_profile:
         u_wp = np.array([wp.u for wp in stroke.width_profile], dtype=np.float64)
         wl_wp = np.array([wp.wl for wp in stroke.width_profile], dtype=np.float64)
         wr_wp = np.array([wp.wr for wp in stroke.width_profile], dtype=np.float64)
@@ -484,6 +633,18 @@ def sample_stroke_spine_and_widths(
     return spine_segs, c_all, T_all, kappa_all, s_all, hl_safe, hr_safe
 
 
+def _compute_offset_curvature(pts: np.ndarray, tans: np.ndarray) -> np.ndarray:
+    """Compute signed curvature along a densely sampled offset curve from exact analytic tangents."""
+    ds = np.abs(np.diff(pts))
+    s = np.concatenate([[0.0], np.cumsum(ds)])
+    th = np.unwrap(np.arctan2(tans.imag, tans.real))
+    if len(s) < 3 or float(s[-1]) < 1e-6:
+        return np.zeros(len(pts), dtype=np.float64)
+    # Guard any near-zero step for gradient stability
+    s_mon = s + np.linspace(0.0, 1e-6, len(s))
+    return np.gradient(th, s_mon, edge_order=2)
+
+
 def expand_stroke(
     stroke: StrokeSpec,
     pen: PenSpec,
@@ -491,7 +652,12 @@ def expand_stroke(
     fit_tol: float = 0.14,
     samples_per_seg: int = 29,
 ) -> ExpandedStroke:
-    """Expand a StrokeSpec into smooth cubic contour(s) using exact analytic offset derivatives."""
+    """Expand a StrokeSpec into smooth cubic contour(s) using exact analytic offset derivatives.
+
+    For first-class intrinsic strokes (``stroke.intrinsic_spine is not None``), exports both
+    offset edges using curvature-aware adaptive cubic fitting with verified bounds on position,
+    tangent, and curvature.
+    """
     spine_segs, c_all, T_all, kappa_all, s_all, hl_safe, hr_safe, dhl_ds, dhr_ds = _sample_spine_widths_and_derivs(
         stroke, pen, samples_per_seg=samples_per_seg
     )
@@ -515,48 +681,57 @@ def expand_stroke(
     tans_l = np.where(mL > 1e-7, dL_ds / np.maximum(mL, 1e-7), T_all)
     tans_r = np.where(mR > 1e-7, dR_ds / np.maximum(mR, 1e-7), T_all)
 
-    # Split offset fitting into smooth runs separated by genuine C0 corners (where spine tangent jumps)
-    dot_adj = T_all[:-1].real * T_all[1:].real + T_all[:-1].imag * T_all[1:].imag
-    corner_splits = [int(idx) + 1 for idx in np.where(dot_adj < 0.92)[0]]
+    if stroke.intrinsic_spine is not None:
+        # Curvature-aware adaptive cubic export with verified bounds on position, tangent, and curvature!
+        kl_off = _compute_offset_curvature(pts_l, tans_l)
+        kr_off = _compute_offset_curvature(pts_r, tans_r)
+        pos_tol = min(0.06, fit_tol)
+        left_cubics = _fit_curve_curvature_aware(
+            pts_l, tans_l, kl_off, pos_tol=pos_tol, tan_tol_deg=1.0, curv_rel_tol=0.14, max_depth=9
+        )
+        right_cubics = _fit_curve_curvature_aware(
+            pts_r, tans_r, kr_off, pos_tol=pos_tol, tan_tol_deg=1.0, curv_rel_tol=0.14, max_depth=9
+        )
+    else:
+        # Split offset fitting into smooth runs separated by genuine C0 corners (where spine tangent jumps)
+        dot_adj = T_all[:-1].real * T_all[1:].real + T_all[:-1].imag * T_all[1:].imag
+        corner_splits = [int(idx) + 1 for idx in np.where(dot_adj < 0.92)[0]]
 
-    def _fit_smooth_runs(pts: np.ndarray, tans: np.ndarray) -> list[CubicSeg]:
-        run_edges = [0] + corner_splits + [len(pts) - 1]
-        out_segs: list[CubicSeg] = []
-        for r0, r1 in zip(run_edges[:-1], run_edges[1:]):
-            if r1 <= r0:
-                continue
-            if r1 == r0 + 1:
-                p0, p3 = complex(pts[r0]), complex(pts[r1])
-                out_segs.append(CubicSeg(p0, p0 + (p3 - p0) / 3.0, p3 - (p3 - p0) / 3.0, p3, is_line=True))
-                continue
-            # If starting right after a C0 corner, use outgoing tangent at r0+1 for r0 if mismatched
-            t_run = tans[r0 : r1 + 1].copy()
-            if r0 in corner_splits and len(t_run) >= 2:
-                d_out = pts[r0 + 1] - pts[r0]
-                if abs(d_out) > 1e-7:
-                    t_run[0] = d_out / abs(d_out)
-            if r1 in corner_splits and len(t_run) >= 2:
-                d_in = pts[r1] - pts[r1 - 1]
-                if abs(d_in) > 1e-7:
-                    t_run[-1] = d_in / abs(d_in)
-            sub_len = float(s_all[r1] - s_all[r0])
-            n_ck = max(4 if (stroke.closed and not corner_splits) else 1, int(round(sub_len / 110.0)))
-            edges = np.linspace(0, len(t_run) - 1, n_ck + 1, dtype=int)
-            p_run = pts[r0 : r1 + 1]
-            for ck in range(n_ck):
-                i0, i1 = int(edges[ck]), int(edges[ck + 1])
-                if i1 <= i0 + 1:
+        def _fit_smooth_runs(pts: np.ndarray, tans: np.ndarray) -> list[CubicSeg]:
+            run_edges = [0] + corner_splits + [len(pts) - 1]
+            out_segs: list[CubicSeg] = []
+            for r0, r1 in zip(run_edges[:-1], run_edges[1:]):
+                if r1 <= r0:
                     continue
-                out_segs.extend(_fit_offset_adaptive(p_run[i0 : i1 + 1], t_run[i0 : i1 + 1], tol=fit_tol, max_depth=6))
-        return out_segs
+                if r1 == r0 + 1:
+                    p0, p3 = complex(pts[r0]), complex(pts[r1])
+                    out_segs.append(CubicSeg(p0, p0 + (p3 - p0) / 3.0, p3 - (p3 - p0) / 3.0, p3, is_line=True))
+                    continue
+                t_run = tans[r0 : r1 + 1].copy()
+                if r0 in corner_splits and len(t_run) >= 2:
+                    d_out = pts[r0 + 1] - pts[r0]
+                    if abs(d_out) > 1e-7:
+                        t_run[0] = d_out / abs(d_out)
+                if r1 in corner_splits and len(t_run) >= 2:
+                    d_in = pts[r1] - pts[r1 - 1]
+                    if abs(d_in) > 1e-7:
+                        t_run[-1] = d_in / abs(d_in)
+                sub_len = float(s_all[r1] - s_all[r0])
+                n_ck = max(4 if (stroke.closed and not corner_splits) else 1, int(round(sub_len / 110.0)))
+                edges = np.linspace(0, len(t_run) - 1, n_ck + 1, dtype=int)
+                p_run = pts[r0 : r1 + 1]
+                for ck in range(n_ck):
+                    i0, i1 = int(edges[ck]), int(edges[ck + 1])
+                    if i1 <= i0 + 1:
+                        continue
+                    out_segs.extend(_fit_offset_adaptive(p_run[i0 : i1 + 1], t_run[i0 : i1 + 1], tol=fit_tol, max_depth=6))
+            return out_segs
 
-    left_cubics = _fit_smooth_runs(pts_l, tans_l)
-    right_cubics = _fit_smooth_runs(pts_r, tans_r)
+        left_cubics = _fit_smooth_runs(pts_l, tans_l)
+        right_cubics = _fit_smooth_runs(pts_r, tans_r)
 
     if stroke.closed:
-        # Reverse inner contour so nonzero/evenodd winding punches the clean hole!
         right_rev = [CubicSeg(s.p3, s.p2, s.p1, s.p0, is_line=s.is_line) for s in reversed(right_cubics)]
-        # Ensure exact closure
         if left_cubics:
             left_cubics[-1] = CubicSeg(left_cubics[-1].p0, left_cubics[-1].p1, left_cubics[-1].p2, left_cubics[0].p0, left_cubics[-1].is_line)
         if right_rev:
@@ -584,6 +759,67 @@ def expand_stroke(
         arc_s=s_all,
         closed=stroke.closed,
     )
+
+
+def verify_stroke_export_bounds(stroke: StrokeSpec, pen: PenSpec) -> dict[str, dict[str, float]]:
+    """Verify position, tangent, and curvature export error bounds of ``expand_stroke`` on spine & both edges."""
+    spine_segs, c_all, T_all, kappa_all, s_all, hl_safe, hr_safe, dhl_ds, dhr_ds = _sample_spine_widths_and_derivs(
+        stroke, pen, samples_per_seg=29
+    )
+    N_L = 1j * T_all
+    pts_l = c_all + N_L * hl_safe
+    pts_r = c_all - N_L * hr_safe
+    dL_ds = (1.0 - kappa_all * hl_safe) * T_all + np.clip(dhl_ds, -3.0, 3.0) * N_L
+    dR_ds = (1.0 + kappa_all * hr_safe) * T_all - np.clip(dhr_ds, -3.0, 3.0) * N_L
+    tans_l = np.where(np.abs(dL_ds) > 1e-7, dL_ds / np.maximum(np.abs(dL_ds), 1e-7), T_all)
+    tans_r = np.where(np.abs(dR_ds) > 1e-7, dR_ds / np.maximum(np.abs(dR_ds), 1e-7), T_all)
+    kl = _compute_offset_curvature(pts_l, tans_l)
+    kr = _compute_offset_curvature(pts_r, tans_r)
+
+    left_segs = _fit_curve_curvature_aware(pts_l, tans_l, kl, pos_tol=0.06, tan_tol_deg=1.0, curv_rel_tol=0.14, max_depth=9)
+    right_segs = _fit_curve_curvature_aware(pts_r, tans_r, kr, pos_tol=0.06, tan_tol_deg=1.0, curv_rel_tol=0.14, max_depth=9)
+
+    def _measure(segs: list[CubicSeg], pts: np.ndarray, tans: np.ndarray, kappas: np.ndarray) -> dict[str, float]:
+        ts_e = np.linspace(0.0, 1.0, 16)
+        pc_list, tc_list, kc_list = [], [], []
+        for idx_s, sg in enumerate(segs):
+            pp = sg.points_vec(ts_e)
+            dd = sg.deriv_vec(ts_e)
+            tt = dd / np.maximum(np.abs(dd), 1e-9)
+            kk = sg.curvature_vec(ts_e)
+            if idx_s > 0:
+                pp, tt, kk = pp[1:], tt[1:], kk[1:]
+            pc_list.append(pp); tc_list.append(tt); kc_list.append(kk)
+        pc = np.concatenate(pc_list)
+        tc = np.concatenate(tc_list)
+        kc = np.concatenate(kc_list)
+        sc = np.concatenate([[0.0], np.cumsum(np.abs(np.diff(pc)))])
+        uc = sc / max(float(sc[-1]), 1e-9)
+        sr = np.concatenate([[0.0], np.cumsum(np.abs(np.diff(pts)))])
+        ur = sr / max(float(sr[-1]), 1e-9)
+
+        px = np.interp(ur, uc, pc.real); py = np.interp(ur, uc, pc.imag)
+        tx = np.interp(ur, uc, tc.real); ty = np.interp(ur, uc, tc.imag)
+        tm = np.maximum(np.hypot(tx, ty), 1e-9)
+        tx /= tm; ty /= tm
+        kq = np.interp(ur, uc, kc)
+        pe = np.hypot(px - pts.real, py - pts.imag)
+        te = np.degrees(np.arccos(np.clip(tx * tans.real + ty * tans.imag, -1.0, 1.0)))
+        ke = np.abs(kq - kappas)
+        return {
+            "n_cubics": len(segs),
+            "pos_max_px": round(float(pe.max()), 4),
+            "pos_p95_px": round(float(np.percentile(pe, 95)), 4),
+            "tan_max_deg": round(float(te.max()), 3),
+            "tan_p95_deg": round(float(np.percentile(te, 95)), 3),
+            "kappa_p95_err": round(float(np.percentile(ke, 95)), 5),
+        }
+
+    return {
+        "spine": _measure(spine_segs, c_all, T_all, kappa_all),
+        "left_edge": _measure(left_segs, pts_l, tans_l, kl),
+        "right_edge": _measure(right_segs, pts_r, tans_r, kr),
+    }
 
 
 def cubics_to_svg_d(contours: Sequence[Sequence[CubicSeg]], closed: bool = True) -> str:

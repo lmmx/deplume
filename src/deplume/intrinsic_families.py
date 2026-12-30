@@ -49,10 +49,22 @@ from .intrinsic_curve import (
     integrate_intrinsic_curve,
     intrinsic_curve_to_stroke_spec,
     segment_loops_by_crossings_and_turns,
+    separate_width_model_to_spec,
 )
+from .intrinsic_eval import eval_von_mises_loop_waveform
 from .procedural import materialize_strokes
 from .render import render_document_alpha
-from .schema import CanvasSpec, DeplumeDocument, KnotSpec, PenSpec, StrokeSpec, TerminalSpec, WidthSample
+from .schema import (
+    CanvasSpec,
+    ContinuousWidthSpec,
+    DeplumeDocument,
+    IntrinsicSpineSpec,
+    KnotSpec,
+    PenSpec,
+    StrokeSpec,
+    TerminalSpec,
+    WidthSample,
+)
 from .stroke import sample_stroke_spine_and_widths
 
 
@@ -289,11 +301,15 @@ def fit_compact_whorl_to_spine(
 class CompactLoopTrainCurvatureParams:
     """Compact repeatable calligraphic loop-train model with exact 2*pi-per-cycle normalization.
 
-    Each cycle phi in [0, 2*pi) integrates a positive log-harmonic curvature waveform whose
-    cycle mean is locked to EXACTLY 2*pi, guaranteeing zero cumulative heading drift across
-    arbitrary loop counts ``n_loops``. Global carrier bending is controlled cleanly by
-    ``carrier_kappa`` (0 = straight diagonal, non-zero = arched or S-curved loop train),
-    while ``scale_poly`` varies loop size & spacing smoothly across the gesture.
+    Supports two waveform kinds:
+    - ``"von_mises"`` (recommended): wobble-free 2-peak wrapped von Mises waveform with strictly
+      two smooth turnaround peaks (right entry bend + left turnaround), a gentle convex arch lobe,
+      and a clean low-curvature bridge baseline — mathematically eliminating 3rd-harmonic bridge
+      oscillations.
+    - ``"fourier_log"`` (legacy): positive 4-harmonic log-Fourier waveform.
+
+    Each cycle phi in [0, 2*pi) integrates a waveform whose cycle mean is locked to EXACTLY 2*pi,
+    guaranteeing zero cumulative heading drift across arbitrary loop counts ``n_loops``.
     """
 
     x0: float
@@ -303,7 +319,7 @@ class CompactLoopTrainCurvatureParams:
     n_loops: float
     handedness: int  # -1 or +1
     phase_offset: float
-    # Log-harmonic per-loop waveform coefficients: exp(sum c_m cos(m*phi) + s_m sin(m*phi)) - bridge_offset
+    # Legacy log-harmonic per-loop waveform coefficients (used when wave_kind == "fourier_log")
     wave_cos: list[float]  # 4 harmonics
     wave_sin: list[float]  # 4 harmonics
     bridge_offset: float  # >= 0 allows near-zero or slightly inflected diagonal bridges
@@ -313,9 +329,23 @@ class CompactLoopTrainCurvatureParams:
     carrier_kappa: list[float]  # [k0, k1, k2]
     entry_frac: float = 0.25
     exit_frac: float = 0.25
+    # Waveform selector + wobble-free 2-peak wrapped von Mises parameters
+    wave_kind: str = "fourier_log"
+    vm_base: float = 0.08
+    vm_c_r: float = 1.6
+    vm_beta_r: float = 4.0
+    vm_phi_r: float = 0.0
+    vm_c_l: float = 2.0
+    vm_beta_l: float = 5.0
+    vm_phi_l: float = math.pi
+    vm_c_arch: float = 0.3
+    vm_beta_arch: float = 1.2
+    vm_phi_arch: float = 0.5 * math.pi
 
     @property
     def n_params(self) -> int:
+        if self.wave_kind == "von_mises":
+            return 10 + 1 + len(self.scale_poly) + len(self.carrier_kappa) + 3
         return len(self.wave_cos) + len(self.wave_sin) + 1 + len(self.scale_poly) + len(self.carrier_kappa) + 3
 
     def to_dict(self) -> dict[str, Any]:
@@ -331,7 +361,6 @@ def _eval_normalized_loop_waveform(
     bridge_offset: float,
 ) -> np.ndarray:
     """Evaluate positive log-harmonic loop waveform normalized to exact 2*pi cycle mean."""
-    # Compute exact cycle mean on a fine 256-point periodic grid
     grid = np.linspace(0.0, 2.0 * math.pi, 256, endpoint=False)
 
     def _raw(ang: np.ndarray) -> np.ndarray:
@@ -343,7 +372,6 @@ def _eval_normalized_loop_waveform(
 
     raw_grid = _raw(grid)
     mean_raw = float(np.mean(raw_grid))
-    # Guarantee positive mean so normalization is well-conditioned
     if mean_raw < 0.05:
         shift = 0.05 - mean_raw
         raw_vals = _raw(phi) + shift
@@ -376,7 +404,23 @@ def eval_compact_loop_train(
     phi = 2.0 * math.pi * (cyc - float(params.entry_frac)) + float(params.phase_offset)
 
     # Exact 2*pi-mean-locked per-cycle curvature waveform!
-    wave = _eval_normalized_loop_waveform(phi, params.wave_cos, params.wave_sin, params.bridge_offset)
+    if params.wave_kind == "von_mises":
+        wave = eval_von_mises_loop_waveform(
+            phi,
+            vm_base=params.vm_base,
+            vm_c_r=params.vm_c_r,
+            vm_beta_r=params.vm_beta_r,
+            vm_phi_r=params.vm_phi_r,
+            vm_c_l=params.vm_c_l,
+            vm_beta_l=params.vm_beta_l,
+            vm_phi_l=params.vm_phi_l,
+            vm_c_arch=params.vm_c_arch,
+            vm_beta_arch=params.vm_beta_arch,
+            vm_phi_arch=params.vm_phi_arch,
+            bridge_offset=params.bridge_offset,
+        )
+    else:
+        wave = _eval_normalized_loop_waveform(phi, params.wave_cos, params.wave_sin, params.bridge_offset)
 
     carrier = np.zeros_like(u)
     for p_i, ck in enumerate(params.carrier_kappa):
@@ -535,6 +579,207 @@ def fit_compact_loop_train_to_spine(
         + [3.0, 4.0, 6.0]
         + [1.2, 1.2, 0.25, 0.05]
     )
+    best_z0 = np.clip(best_z0, np.asarray(lb) + 1e-4, np.asarray(ub) - 1e-4)
+    res = least_squares(residual, best_z0, bounds=(lb, ub), method="trf", max_nfev=max_nfev)
+    return _unpack(res.x)
+
+
+def fit_von_mises_loop_train_to_spine(
+    ref: OrderedSpine,
+    *,
+    max_nfev: int = 420,
+) -> CompactLoopTrainCurvatureParams:
+    """Fit a wobble-free, strictly 2-peak wrapped von Mises loop-train curvature model.
+
+    Each cycle consists of strictly two smooth turnaround peaks (right entry bend at ``vm_phi_r``
+    and left turnaround at ``vm_phi_l``), a broad convex arch lobe (``vm_beta_arch <= 2.0`` so it
+    cannot form a spurious 3rd peak), and a clean low-curvature bridge baseline. Eliminates the
+    spurious 3rd-harmonic bridge oscillations found in unconstrained 4-harmonic Fourier fits.
+    """
+    u = ref.u
+    du = float(u[1] - u[0])
+    sqrt_du = math.sqrt(du)
+    S = ref.bbox_diag
+    dtheta_ref = float(ref.theta[-1] - ref.theta[0])
+    handedness = +1 if dtheta_ref >= 0 else -1
+
+    seg = segment_loops_by_crossings_and_turns(ref.xy, ref.u, ref.theta, ref.kappa_norm, ref.length)
+    n_loops = float(max(seg["n_loops"], round(abs(dtheta_ref) / (2.0 * math.pi))))
+
+    if seg["n_loops"] >= 3:
+        loops = seg["loops"]
+        u_mids = np.array([lp["u_mid"] for lp in loops])
+        r_maj = np.array([lp["major_radius"] for lp in loops])
+        log_r = np.log(np.maximum(r_maj, 1.0))
+        log_r -= float(np.mean(log_r))
+        um = u_mids - 0.5
+        sp0, *_ = np.linalg.lstsq(np.column_stack([um, um**2, um**3]), log_r, rcond=None)
+        total_turns = abs(dtheta_ref) / (2.0 * math.pi)
+        extra = max(0.1, total_turns - n_loops)
+        entry_f = float(np.clip(extra * 0.5, 0.05, 0.7))
+        exit_f = float(np.clip(extra - entry_f, 0.05, 0.7))
+    else:
+        sp0 = np.zeros(3)
+        entry_f, exit_f = 0.25, 0.25
+
+    # Phase-fold reference per-cycle curvature onto [0, 2*pi) to locate the 2 turnaround peaks
+    poly0 = sp0[0] * (u - 0.5) + sp0[1] * ((u - 0.5) ** 2) + sp0[2] * ((u - 0.5) ** 3)
+    inv_s0 = np.exp(-np.clip(poly0, -1.4, 1.4))
+    cyc_raw = _cumtrapz_uniform(inv_s0, du)
+    cyc_tot = n_loops + entry_f + exit_f
+    cyc0 = cyc_raw / max(float(cyc_raw[-1]), 1e-9) * cyc_tot
+    dcyc0 = (inv_s0 / max(float(cyc_raw[-1]), 1e-9)) * cyc_tot
+    phi0 = np.mod(2.0 * math.pi * (cyc0 - entry_f), 2.0 * math.pi)
+    k_cyc = (handedness * ref.kappa_norm) / np.maximum(dcyc0, 0.5)
+
+    n_bins = 64
+    bins = np.linspace(0.0, 2.0 * math.pi, n_bins + 1)
+    bin_c = 0.5 * (bins[:-1] + bins[1:])
+    prof_k = np.zeros(n_bins)
+    for bi in range(n_bins):
+        m = (phi0 >= bins[bi]) & (phi0 < bins[bi + 1])
+        prof_k[bi] = float(np.median(k_cyc[m])) if np.any(m) else 0.0
+
+    # Find highest peak (peak 1) and highest secondary peak at least 0.45*pi away on the circle
+    i1 = int(np.argmax(prof_k))
+    p1 = float(bin_c[i1])
+    ang_dist = np.abs(np.arctan2(np.sin(bin_c - p1), np.cos(bin_c - p1)))
+    far_mask = ang_dist > 0.45 * math.pi
+    i2 = int(np.argmax(np.where(far_mask, prof_k, -1e9)))
+    p2 = float(bin_c[i2])
+
+    # Set vm_phi_r = 0 by absorbing p1 into phase_offset; delta_phi = wrapped (p2 - p1) in [0.45*pi, 1.55*pi]
+    dphi0 = float((p2 - p1) % (2.0 * math.pi))
+    if dphi0 < 0.45 * math.pi or dphi0 > 1.55 * math.pi:
+        dphi0 = math.pi
+    ph_off0 = float(-p1)
+    # Place gentle arch lobe midway along the shorter arc between the two bends
+    phi_arch0 = 0.5 * dphi0
+
+    # Parameter vector:
+    # [0] ph_off, [1] vm_base, [2] vm_c_r, [3] vm_beta_r,
+    # [4] vm_c_l, [5] vm_beta_l, [6] dphi_l (vm_phi_l = dphi_l, vm_phi_r = 0.0),
+    # [7] vm_c_arch, [8] vm_beta_arch, [9] vm_phi_arch, [10] bridge_offset,
+    # [11..13] scale_poly, [14..16] carrier_kappa, [17] entry_f, [18] exit_f, [19] dth, [20] dlogL
+    def _unpack(z: np.ndarray) -> CompactLoopTrainCurvatureParams:
+        return CompactLoopTrainCurvatureParams(
+            x0=float(ref.xy[0, 0]),
+            y0=float(ref.xy[0, 1]),
+            theta0=float(ref.theta[0]) + float(z[19]),
+            length=float(ref.length) * math.exp(float(np.clip(z[20], -0.05, 0.05))),
+            n_loops=n_loops,
+            handedness=handedness,
+            phase_offset=float(z[0]),
+            wave_cos=[],
+            wave_sin=[],
+            bridge_offset=float(z[10]),
+            scale_poly=[float(z[11]), float(z[12]), float(z[13])],
+            carrier_kappa=[float(z[14]), float(z[15]), float(z[16])],
+            entry_frac=float(z[17]),
+            exit_frac=float(z[18]),
+            wave_kind="von_mises",
+            vm_base=float(z[1]),
+            vm_c_r=float(z[2]),
+            vm_beta_r=float(z[3]),
+            vm_phi_r=0.0,
+            vm_c_l=float(z[4]),
+            vm_beta_l=float(z[5]),
+            vm_phi_l=float(z[6]),
+            vm_c_arch=float(z[7]),
+            vm_beta_arch=float(z[8]),
+            vm_phi_arch=float(z[9]),
+        )
+
+    z0 = np.array(
+        [
+            ph_off0,
+            0.12,
+            2.2,
+            6.5,
+            2.6,
+            7.5,
+            dphi0,
+            0.25,
+            1.1,
+            phi_arch0,
+            0.05,
+            float(np.clip(sp0[0], -2.0, 2.0)),
+            float(np.clip(sp0[1], -2.0, 2.0)),
+            float(np.clip(sp0[2], -2.0, 2.0)),
+            0.0,
+            0.0,
+            0.0,
+            entry_f,
+            exit_f,
+            0.0,
+            0.0,
+        ],
+        dtype=np.float64,
+    )
+
+    # Scan phase_offset & dphi_l briefly for global loop registry
+    best_z0 = z0.copy()
+    best_loss = 1e18
+    for ph in np.linspace(-math.pi, math.pi, 24, endpoint=False):
+        zc = z0.copy()
+        zc[0] = float(ph)
+        ev = eval_compact_loop_train(_unpack(zc), n_samples=len(u))
+        loss = float(np.mean(np.sum((ev["xy"] - ref.xy) ** 2, axis=1))) / (S**2) + 0.15 * float(
+            np.mean((ev["theta"] - ref.theta) ** 2)
+        )
+        if loss < best_loss:
+            best_loss = loss
+            best_z0 = zc
+
+    sig_k = max(float(np.sqrt(np.mean(ref.kappa_norm**2))), 1.0)
+
+    def residual(z: np.ndarray) -> np.ndarray:
+        pr = _unpack(z)
+        ev = eval_compact_loop_train(pr, n_samples=len(u))
+        return np.concatenate(
+            [
+                (10.0 / S) * sqrt_du * (ev["xy"][:, 0] - ref.xy[:, 0]),
+                (10.0 / S) * sqrt_du * (ev["xy"][:, 1] - ref.xy[:, 1]),
+                np.array([(12.0 / S) * (ev["xy"][-1, 0] - ref.xy[-1, 0]), (12.0 / S) * (ev["xy"][-1, 1] - ref.xy[-1, 1])]),
+                1.8 * sqrt_du * (ev["theta"] - ref.theta),
+                np.array([4.0 * ((ev["theta"][-1] - ev["theta"][0]) - dtheta_ref)]),
+                (0.22 / sig_k) * sqrt_du * (ev["kappa_norm"] - ref.kappa_norm),
+                np.array([z[19] / 0.08, z[20] / 0.03]),
+            ]
+        )
+
+    lb = [
+        -2.0 * math.pi,  # ph_off
+        0.02,            # vm_base
+        0.4,             # vm_c_r
+        1.2,             # vm_beta_r
+        0.4,             # vm_c_l
+        1.2,             # vm_beta_l
+        0.45 * math.pi,  # dphi_l (strictly distinct opposite turnaround!)
+        0.0,             # vm_c_arch
+        0.5,             # vm_beta_arch (broad arch lobe — cannot form a sharp 3rd peak!)
+        0.15 * math.pi,  # vm_phi_arch
+        0.0,             # bridge_offset
+        -2.5, -3.5, -5.0,
+        -3.0, -4.0, -6.0,
+        0.02, 0.02, -0.25, -0.05,
+    ]
+    ub = [
+        2.0 * math.pi,
+        1.5,
+        12.0,
+        24.0,
+        12.0,
+        24.0,
+        1.55 * math.pi,
+        1.4,
+        2.0,
+        1.85 * math.pi,
+        0.35,
+        2.5, 3.5, 5.0,
+        3.0, 4.0, 6.0,
+        1.2, 1.2, 0.25, 0.05,
+    ]
     best_z0 = np.clip(best_z0, np.asarray(lb) + 1e-4, np.asarray(ub) - 1e-4)
     res = least_squares(residual, best_z0, bounds=(lb, ub), method="trf", max_nfev=max_nfev)
     return _unpack(res.x)
@@ -1312,5 +1557,135 @@ def compact_eval_to_document(
         width_profile=width_profile,
         start_terminal=TerminalSpec(kind="taper", length=0.04, min_width_ratio=0.15),
         end_terminal=TerminalSpec(kind="taper", length=0.04, min_width_ratio=0.15),
+    )
+    return DeplumeDocument(canvas=canvas, pens=[pen_obj], strokes=[st], metadata=metadata or {})
+
+
+def compact_whorl_to_spine_spec(
+    params: CompactWhorlCurvatureParams,
+    *,
+    scale: float = 1.0,
+    sample_density_per_turn: int = 180,
+) -> IntrinsicSpineSpec:
+    """Convert ``CompactWhorlCurvatureParams`` directly into a first-class ``IntrinsicSpineSpec``."""
+    return IntrinsicSpineSpec(
+        kind="compact_whorl",
+        x0=round(float(params.x0), 4),
+        y0=round(float(params.y0), 4),
+        theta0_rad=round(float(params.theta0), 6),
+        length=round(float(params.length), 4),
+        scale=round(float(scale), 6),
+        handedness=int(params.handedness),
+        a0=round(float(params.a0), 6),
+        a1=round(float(params.a1), 6),
+        a2=round(float(params.a2), 6),
+        amp1_0=round(float(params.amp1_0), 6),
+        amp1_1=round(float(params.amp1_1), 6),
+        phi1=round(float(params.phi1), 6),
+        amp2_0=round(float(params.amp2_0), 6),
+        amp2_1=round(float(params.amp2_1), 6),
+        phi2=round(float(params.phi2), 6),
+        omega2=round(float(params.omega2), 6),
+        inf_bias=round(float(params.inf_bias), 6),
+        u_inf=round(float(params.u_inf), 6),
+        sample_density_per_turn=int(sample_density_per_turn),
+    )
+
+
+def compact_loop_train_to_spine_spec(
+    params: CompactLoopTrainCurvatureParams,
+    *,
+    scale: float = 1.0,
+    sample_density_per_turn: int = 180,
+) -> IntrinsicSpineSpec:
+    """Convert ``CompactLoopTrainCurvatureParams`` directly into a first-class ``IntrinsicSpineSpec``."""
+    return IntrinsicSpineSpec(
+        kind="compact_loop_train",
+        x0=round(float(params.x0), 4),
+        y0=round(float(params.y0), 4),
+        theta0_rad=round(float(params.theta0), 6),
+        length=round(float(params.length), 4),
+        scale=round(float(scale), 6),
+        handedness=int(params.handedness),
+        n_loops=round(float(params.n_loops), 4),
+        phase_offset=round(float(params.phase_offset), 6),
+        wave_kind="von_mises" if params.wave_kind == "von_mises" else "fourier_log",
+        wave_cos=[round(float(v), 6) for v in params.wave_cos],
+        wave_sin=[round(float(v), 6) for v in params.wave_sin],
+        vm_base=round(float(params.vm_base), 6),
+        vm_c_r=round(float(params.vm_c_r), 6),
+        vm_beta_r=round(float(params.vm_beta_r), 6),
+        vm_phi_r=round(float(params.vm_phi_r), 6),
+        vm_c_l=round(float(params.vm_c_l), 6),
+        vm_beta_l=round(float(params.vm_beta_l), 6),
+        vm_phi_l=round(float(params.vm_phi_l), 6),
+        vm_c_arch=round(float(params.vm_c_arch), 6),
+        vm_beta_arch=round(float(params.vm_beta_arch), 6),
+        vm_phi_arch=round(float(params.vm_phi_arch), 6),
+        bridge_offset=round(float(params.bridge_offset), 6),
+        scale_poly=[round(float(v), 6) for v in params.scale_poly],
+        carrier_kappa=[round(float(v), 6) for v in params.carrier_kappa],
+        entry_frac=round(float(params.entry_frac), 6),
+        exit_frac=round(float(params.exit_frac), 6),
+        sample_density_per_turn=int(sample_density_per_turn),
+    )
+
+
+def compact_whorl_to_document(
+    params: CompactWhorlCurvatureParams,
+    canvas: CanvasSpec,
+    *,
+    width_model: SeparateWidthModel | ContinuousWidthSpec | None = None,
+    scale: float = 1.0,
+    pen: PenSpec | None = None,
+    stroke_id: str = "whorl",
+    terminal_length: float = 0.03,
+    metadata: dict[str, Any] | None = None,
+) -> DeplumeDocument:
+    """Materialize ``CompactWhorlCurvatureParams`` as a first-class editable intrinsic ``DeplumeDocument``."""
+    pen_obj = pen or PenSpec(id="default", kind="pointed_flex", min_width=0.35, max_width=16.0, nib_angle_deg=55.0)
+    c_width = (
+        width_model
+        if isinstance(width_model, ContinuousWidthSpec)
+        else (separate_width_model_to_spec(width_model) if isinstance(width_model, SeparateWidthModel) else ContinuousWidthSpec(regime="hairline", w_hair=1.4))
+    )
+    st = StrokeSpec(
+        id=stroke_id,
+        pen_id=pen_obj.id,
+        intrinsic_spine=compact_whorl_to_spine_spec(params, scale=scale),
+        continuous_width=c_width,
+        closed=False,
+        start_terminal=TerminalSpec(kind="taper", length=terminal_length, min_width_ratio=0.15),
+        end_terminal=TerminalSpec(kind="taper", length=terminal_length, min_width_ratio=0.15),
+    )
+    return DeplumeDocument(canvas=canvas, pens=[pen_obj], strokes=[st], metadata=metadata or {})
+
+
+def compact_loop_train_to_document(
+    params: CompactLoopTrainCurvatureParams,
+    canvas: CanvasSpec,
+    *,
+    width_model: SeparateWidthModel | ContinuousWidthSpec | None = None,
+    scale: float = 1.0,
+    pen: PenSpec | None = None,
+    stroke_id: str = "loop_train",
+    terminal_length: float = 0.02,
+    metadata: dict[str, Any] | None = None,
+) -> DeplumeDocument:
+    """Materialize ``CompactLoopTrainCurvatureParams`` as a first-class editable intrinsic ``DeplumeDocument``."""
+    pen_obj = pen or PenSpec(id="default", kind="pointed_flex", min_width=0.35, max_width=16.0, nib_angle_deg=55.0)
+    c_width = (
+        width_model
+        if isinstance(width_model, ContinuousWidthSpec)
+        else (separate_width_model_to_spec(width_model) if isinstance(width_model, SeparateWidthModel) else ContinuousWidthSpec(regime="hairline", w_hair=1.2))
+    )
+    st = StrokeSpec(
+        id=stroke_id,
+        pen_id=pen_obj.id,
+        intrinsic_spine=compact_loop_train_to_spine_spec(params, scale=scale),
+        continuous_width=c_width,
+        closed=False,
+        start_terminal=TerminalSpec(kind="taper", length=terminal_length, min_width_ratio=0.15),
+        end_terminal=TerminalSpec(kind="taper", length=terminal_length, min_width_ratio=0.15),
     )
     return DeplumeDocument(canvas=canvas, pens=[pen_obj], strokes=[st], metadata=metadata or {})
