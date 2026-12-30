@@ -6,7 +6,12 @@ from .complete import (
     estimate_surviving_motif_stats,
     evaluate_blind_completion_against_original,
     extract_boundary_stubs,
+    extract_boundary_stubs_with_context,
+    extract_region_gt_topology_from_alpha,
+    extract_region_gt_topology_from_doc,
     mask_alpha_with_regions,
+    split_strokes_at_boundary_kinks,
+    summarize_top1_vs_oracle,
 )
 from .evaluate import compare_alphas, evaluate_recovery_against_gt, verify_independent_editability
 from .geometry import CubicSeg, fit_ellipse_pca, solve_hobby_spline
@@ -77,7 +82,10 @@ __all__ = [
     "evaluate_recovery_against_gt",
     "expand_document",
     "extract_boundary_stubs",
+    "extract_boundary_stubs_with_context",
     "extract_procedural_rules",
+    "extract_region_gt_topology_from_alpha",
+    "extract_region_gt_topology_from_doc",
     "fit_ellipse_pca",
     "infer_continuous_coils",
     "make_contact_sheet",
@@ -88,5 +96,7 @@ __all__ = [
     "render_document_alpha",
     "render_document_rgb",
     "solve_hobby_spline",
+    "split_strokes_at_boundary_kinks",
+    "summarize_top1_vs_oracle",
     "verify_independent_editability",
 ]

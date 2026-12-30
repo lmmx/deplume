@@ -918,7 +918,7 @@ def _fit_hobby_knots_to_polyline(
         ]
 
     # Decoupled compact C2 width profile along normalized arc length u in [0, 1]
-    n_w = int(np.clip(round(tot / 22.0) + 1, 5, 18))
+    n_w = int(np.clip(round(tot / 22.0) + 1, 5, 64))
     u_w = np.linspace(0.0, 1.0, n_w)
     s_w = u_w * tot
     wl_w = np.maximum(0.35, np.interp(s_w, s, wl_s))
@@ -937,13 +937,15 @@ def _fit_hobby_knots_to_polyline(
     return knots, width_profile
 
 
-def _infer_terminal(widths: np.ndarray, at_start: bool) -> TerminalSpec:
+def _infer_terminal(widths: np.ndarray, at_start: bool, stroke_length_px: float = 100.0) -> TerminalSpec:
     if len(widths) < 4:
         return TerminalSpec(kind="round")
     tip = float(widths[0] if at_start else widths[-1])
     inner = float(np.median(widths[: min(8, len(widths))] if at_start else widths[max(0, len(widths) - 8) :]))
     if tip < 1.3 or tip < 0.65 * inner:
-        return TerminalSpec(kind="taper", tip_radius=max(0.28, tip * 0.45), taper_fraction=0.06)
+        # Cap taper zone in physical pixels (~14 px) so ultra-long strokes never taper over >100 px
+        taper_frac = min(0.06, 14.0 / max(stroke_length_px, 1.0))
+        return TerminalSpec(kind="taper", tip_radius=max(0.28, tip * 0.45), taper_fraction=round(taper_frac, 4))
     return TerminalSpec(kind="round")
 
 
@@ -1006,8 +1008,8 @@ def thread_strokes_from_crossings(
             knots=knots,
             closed=closed,
             width_profile=wp,
-            start_terminal=TerminalSpec(kind="round") if closed else _infer_terminal(full_w, at_start=True),
-            end_terminal=TerminalSpec(kind="round") if closed else _infer_terminal(full_w, at_start=False),
+            start_terminal=TerminalSpec(kind="round") if closed else _infer_terminal(full_w, at_start=True, stroke_length_px=L),
+            end_terminal=TerminalSpec(kind="round") if closed else _infer_terminal(full_w, at_start=False, stroke_length_px=L),
             metadata={"crossing_ids": sorted(set(crossing_ids)), "arc_length_px": round(L, 2)},
         )
         strokes.append(st)

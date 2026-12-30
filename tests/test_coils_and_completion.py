@@ -115,3 +115,169 @@ def test_cli_complete_end_to_end(tmp_path: Path) -> None:
     assert cli_main(["complete", str(rec_p), "--regions", str(reg_p), "-o", str(comp_p), "--render-dir", str(rdir)]) == 0
     assert comp_p.exists()
     assert len(list(rdir.glob("*.svg"))) >= 4
+
+
+def test_exterior_parallel_stroke_break_rejected_as_hole_stub() -> None:
+    """Exterior stroke breaks running parallel outside a hole must NOT be extracted as hole stubs."""
+    from deplume import CanvasSpec, DeplumeDocument, KnotSpec, PenSpec, StrokeSpec, extract_boundary_stubs
+
+    doc = DeplumeDocument(
+        name="ext_break",
+        canvas=CanvasSpec(width=300.0, height=240.0),
+        pens=[PenSpec(id="v", kind="variable_width")],
+        strokes=[
+            # Broken exterior horizontal stroke 16 px below the hole polygon (y=186 vs hole y in [80..170])
+            StrokeSpec(
+                id="ext_left",
+                pen_id="v",
+                knots=[KnotSpec(x=40.0, y=186.0, pressure=2.0), KnotSpec(x=140.0, y=186.0, pressure=2.0)],
+            ),
+            StrokeSpec(
+                id="ext_right",
+                pen_id="v",
+                knots=[KnotSpec(x=152.0, y=186.0, pressure=2.0), KnotSpec(x=250.0, y=186.0, pressure=2.0)],
+            ),
+        ],
+    )
+    hole = MissingRegionSpec(
+        id="h0",
+        polygon=[(90.0, 80.0), (210.0, 80.0), (210.0, 170.0), (90.0, 170.0)],
+        kind="hole",
+    )
+    stubs = extract_boundary_stubs(doc, [hole], boundary_margin_px=24.0)
+    assert stubs == []
+
+
+def test_boundary_kink_split_and_competing_hole_pairings() -> None:
+    """Rim-crossing degree-2 corner must split into 2 stubs, recover 3/3 continuations at Top-1,
+    and enumerate distinct competing pairings for kind='hole' (never forcing rank 0)."""
+    from deplume import (
+        CanvasSpec,
+        DeplumeDocument,
+        KnotSpec,
+        PenSpec,
+        StrokeSpec,
+        TerminalSpec,
+        WidthSample,
+        summarize_top1_vs_oracle,
+    )
+
+    gt = DeplumeDocument(
+        name="rim_cross_hole",
+        canvas=CanvasSpec(width=420.0, height=340.0),
+        pens=[PenSpec(id="var", kind="variable_width")],
+        strokes=[
+            StrokeSpec(
+                id="cA",
+                pen_id="var",
+                knots=[
+                    KnotSpec(x=35.0, y=108.0),
+                    KnotSpec(x=140.0, y=125.0),
+                    KnotSpec(x=215.0, y=132.0),
+                    KnotSpec(x=290.0, y=122.0),
+                    KnotSpec(x=385.0, y=95.0),
+                ],
+                width_profile=[WidthSample(u=0.0, wl=1.2, wr=1.2), WidthSample(u=1.0, wl=1.2, wr=1.2)],
+                start_terminal=TerminalSpec(kind="taper"),
+                end_terminal=TerminalSpec(kind="taper"),
+            ),
+            StrokeSpec(
+                id="cB",
+                pen_id="var",
+                knots=[
+                    KnotSpec(x=118.0, y=35.0),
+                    KnotSpec(x=140.0, y=125.0),
+                    KnotSpec(x=200.0, y=188.0),
+                    KnotSpec(x=295.0, y=218.0),
+                    KnotSpec(x=388.0, y=212.0),
+                ],
+                width_profile=[WidthSample(u=0.0, wl=2.4, wr=2.4), WidthSample(u=1.0, wl=2.4, wr=2.4)],
+                start_terminal=TerminalSpec(kind="taper"),
+                end_terminal=TerminalSpec(kind="taper"),
+            ),
+            StrokeSpec(
+                id="cC",
+                pen_id="var",
+                knots=[
+                    KnotSpec(x=285.0, y=40.0),
+                    KnotSpec(x=242.0, y=118.0),
+                    KnotSpec(x=198.0, y=186.0),
+                    KnotSpec(x=136.0, y=245.0),
+                    KnotSpec(x=52.0, y=296.0),
+                ],
+                width_profile=[WidthSample(u=0.0, wl=2.8, wr=2.8), WidthSample(u=1.0, wl=2.8, wr=2.8)],
+                start_terminal=TerminalSpec(kind="taper"),
+                end_terminal=TerminalSpec(kind="taper"),
+            ),
+        ],
+    )
+    hole = MissingRegionSpec(
+        id="syn_hole",
+        polygon=[(139.0, 124.0), (262.0, 114.0), (274.0, 224.0), (144.0, 236.0)],
+        kind="hole",
+    )
+    alpha = render_document_alpha(gt)
+    masked_a, _ = mask_alpha_with_regions(alpha, [hole])
+    rec = recover_from_alpha(masked_a, name="rec_rim", cfg=RecoveryConfig(supersample=2)).document
+    comp = complete_missing_regions(rec, [hole], boundary_margin_px=18.0, max_alt_pairings=3)
+
+    # 1. Must split the rim-crossing kink and recover all 6 stubs with 0 false positives
+    assert len(comp.metadata["completion_summary"]["boundary_kink_splits"]) >= 1
+    assert len(comp.boundary_stubs) == 6
+
+    # 2. Must enumerate multiple DISTINCT pairings for kind="hole" (no rank-0 lock!)
+    distinct_hole_pairings = {
+        tuple(sorted(tuple(sorted(p)) for p in h.region_pairings.get("syn_hole", [])))
+        for h in comp.completion_hypotheses
+    }
+    assert len(distinct_hole_pairings) >= 3
+
+    # 3. Evaluate all hypotheses against exact vector GT: Top-1 must get 3/3 continuations & 0 crossing confusions
+    scores = [
+        evaluate_blind_completion_against_original(alpha, gt, comp, hole, i)
+        for i in range(len(comp.completion_hypotheses))
+    ]
+    summ = summarize_top1_vs_oracle(scores)
+    top1 = summ["top1"]
+    assert top1["stub_precision"] == 1.0
+    assert top1["stub_recall"] == 1.0
+    assert top1["continuation_precision"] == 1.0
+    assert top1["continuation_recall"] == 1.0
+    assert top1["continuation_f1"] == 1.0
+    assert top1["crossing_confusion_count"] == 0
+    assert top1["missed_stroke_coverage"] < 0.15
+
+
+def test_per_region_evaluator_penalizes_crossing_confusion() -> None:
+    """Connecting two strokes that merely CROSS inside a hole must score 0.0 continuation F1
+    and record crossing_confusion_count == 2 (not false 100% from whole-image connected components!)."""
+    import copy
+
+    gt = build_specimen("thick_crosses_hairline")
+    hole = MissingRegionSpec(
+        id="center_x_hole",
+        polygon=[(210.0, 145.0), (310.0, 145.0), (310.0, 235.0), (210.0, 235.0)],
+        kind="hole",
+    )
+    alpha = render_document_alpha(gt)
+    masked_a, _ = mask_alpha_with_regions(alpha, [hole])
+    rec = recover_from_alpha(masked_a, name="rec_x", cfg=RecoveryConfig(supersample=2)).document
+    comp = complete_missing_regions(rec, [hole], boundary_margin_px=18.0, max_alt_pairings=3)
+
+    # Top-1 should recover 2/2 true continuations cleanly
+    top1_sc = evaluate_blind_completion_against_original(alpha, gt, comp, hole, 0)
+    assert top1_sc["continuation_f1"] == 1.0
+    assert top1_sc["crossing_confusion_count"] == 0
+
+    # Deliberately construct a crossing-confused hypothesis by swapping the two pairs
+    bad_doc = copy.deepcopy(comp)
+    p0, p1 = bad_doc.completion_hypotheses[0].region_pairings["center_x_hole"][:2]
+    swapped = [(p0[0], p1[0]), (p0[1], p1[1])]
+    bad_doc.completion_hypotheses[0].pairings = swapped
+    bad_doc.completion_hypotheses[0].region_pairings["center_x_hole"] = swapped
+    bad_sc = evaluate_blind_completion_against_original(alpha, gt, bad_doc, hole, 0)
+    assert bad_sc["continuation_precision"] == 0.0
+    assert bad_sc["continuation_recall"] == 0.0
+    assert bad_sc["continuation_f1"] == 0.0
+    assert bad_sc["crossing_confusion_count"] == 2
+

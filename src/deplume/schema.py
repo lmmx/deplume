@@ -303,6 +303,8 @@ class CompletionHypothesis(BaseModel):
     description: str = ""
     pairings: list[tuple[str, str]] = Field(default_factory=list)
     unpaired_stubs: list[str] = Field(default_factory=list)
+    region_pairings: dict[str, list[tuple[str, str]]] = Field(default_factory=dict)
+    ambiguous_assignments: list[dict[str, Any]] = Field(default_factory=list)
     strokes: list[StrokeSpec] = Field(default_factory=list)
     rules: list[ProceduralRule] = Field(default_factory=list)
     cost_total: float = 0.0

@@ -87,7 +87,7 @@ Documents recovered from damaged or partially masked specimens store damaged reg
 
 - `missing_regions`: list of `MissingRegionSpec` polygons (`id`, `label`, `polygon`, `kind` such as `"torn_corner"`, `"paper_hole"`, or `"synthetic_mask"`).
 - `boundary_stubs`: list of `BoundaryStub` records detected where surviving strokes terminate on a missing-region boundary (`stub_id`, `stroke_id`, `end`, `point`, `tangent_deg`, `curvature`, `width_px`, `width_slope`, `region_id`, `group`).
-- `completion_hypotheses`: ordered list of `CompletionHypothesis` objects (`id`, `label`, `strategy`, `probability`, `cost_total`, `cost_breakdown`, `pairings`, `unpaired_stubs`, `strokes`, `rules`, `inferred_loop_count`, `notes`).
+- `completion_hypotheses`: ordered list of `CompletionHypothesis` objects (`id`, `label`, `strategy`, `probability`, `cost_total`, `cost_breakdown`, `pairings`, `unpaired_stubs`, `region_pairings`, `ambiguous_assignments`, `strokes`, `rules`, `inferred_loop_count`).
 - `selected_completion`: optional integer index selecting which hypothesis is materialized alongside surviving ink during rendering or variation (`null` renders surviving ink only).
 
 ## 6. Protected Groups (`protected_groups`)

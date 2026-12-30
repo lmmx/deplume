@@ -1,0 +1,167 @@
+{
+  "region_id": "ll_interior_hole",
+  "working_resolution_px": [1600, 1029],
+  "source_drawing_uri": "https://id.rijksmuseum.nl/200614227",
+  "aligned_engraving_uri": "https://id.rijksmuseum.nl/200649474",
+  "adjudication_basis": "Visual pixel-level adjudication on 4x-zoomed 1605 drawing (200614227) and surviving-ink-registered 1605 engraving (200649474). Strictly diagnostic (post-unblinding); never used as input to blind completion.",
+  "hole_polygon": [
+    [258.0, 692.0],
+    [346.0, 680.0],
+    [358.0, 745.0],
+    [384.0, 762.0],
+    [315.0, 795.0],
+    [256.0, 788.0],
+    [275.0, 738.0]
+  ],
+  "gt_stubs": [
+    {
+      "gt_id": "G1",
+      "label": "NW West-horizontal entry",
+      "point": [258.0, 691.5],
+      "tangent_deg": 10.0,
+      "width_px": 2.8,
+      "frozen_stub_id": null,
+      "frozen_status": "MISSED",
+      "root_cause_stage": "skeleton_contraction+stub_extraction",
+      "root_cause_detail": "Crosses G2 right on NW hole vertex (257, 691). Masking removed both interior arms, turning an X-crossing into a sharp ~135 deg degree-2 corner that _prune_spurs_and_contract fused into one continuous stroke (s066), leaving zero endpoints for extract_boundary_stubs."
+    },
+    {
+      "gt_id": "G2",
+      "label": "NW North-steep entry",
+      "point": [259.5, 694.5],
+      "tangent_deg": 53.0,
+      "width_px": 3.2,
+      "frozen_stub_id": null,
+      "frozen_status": "MISSED",
+      "root_cause_stage": "skeleton_contraction+stub_extraction",
+      "root_cause_detail": "Fused with G1 into boomerang stroke s066 at the boundary-truncated crossing (257, 691)."
+    },
+    {
+      "gt_id": "G3",
+      "label": "NE bold V-stem entry",
+      "point": [336.0, 681.5],
+      "tangent_deg": 122.0,
+      "width_px": 4.2,
+      "frozen_stub_id": "stub_003",
+      "frozen_status": "RECOVERED (width underestimated: 1.90px vs ~4.2px)",
+      "root_cause_stage": "expansion",
+      "root_cause_detail": "Recovered cleanly as s033:end, but s033 (len=2409px) had width_profile capped at 18 samples (1 per 142px) and taper_fraction=0.06 (tapering the last 144px), shrinking measured stub width from ~4.2px to 1.90px."
+    },
+    {
+      "gt_id": "G4",
+      "label": "ENE horizontal exit",
+      "point": [348.5, 689.5],
+      "tangent_deg": -168.0,
+      "width_px": 2.4,
+      "frozen_stub_id": "stub_007",
+      "frozen_status": "RECOVERED_BUT_UNPAIRED",
+      "root_cause_stage": "matching (downstream of missing G1)",
+      "root_cause_detail": "Recovered at (357.8, 689.2) (d=9.9px due to narrow paper tear extending east), but left unpaired because its true partner G1 was erased by s066 corner collapse."
+    },
+    {
+      "gt_id": "G5",
+      "label": "SE thick horizontal exit",
+      "point": [381.0, 761.0],
+      "tangent_deg": -172.0,
+      "width_px": 3.5,
+      "frozen_stub_id": "stub_002",
+      "frozen_status": "RECOVERED_BUT_UNPAIRED",
+      "root_cause_stage": "matching (downstream of missing G2)",
+      "root_cause_detail": "Recovered cleanly as s021:end at (388.2, 763.2), but left unpaired because its true partner G2 was erased by s066 corner collapse."
+    },
+    {
+      "gt_id": "G6",
+      "label": "SW bold V-stem exit",
+      "point": [257.0, 786.0],
+      "tangent_deg": -48.0,
+      "width_px": 3.6,
+      "frozen_stub_id": "stub_011",
+      "frozen_status": "RECOVERED",
+      "root_cause_stage": "none",
+      "root_cause_detail": "Recovered cleanly as s098:start and paired correctly with G3 (stub_003)."
+    }
+  ],
+  "gt_continuations": [
+    {
+      "id": "C_A",
+      "pair": ["G1", "G4"],
+      "label": "Upper horizontal arc across north rim",
+      "interior_waypoints": [[258.0, 691.5], [295.0, 694.5], [326.0, 692.0], [348.5, 689.5]],
+      "frozen_recovered": false,
+      "root_cause_stages": ["skeleton_contraction", "stub_extraction"]
+    },
+    {
+      "id": "C_B",
+      "pair": ["G2", "G5"],
+      "label": "Sweeping concave-up diagonal-to-horizontal curve",
+      "interior_waypoints": [[259.5, 694.5], [279.0, 718.0], [301.0, 736.0], [338.0, 753.0], [381.0, 761.0]],
+      "frozen_recovered": false,
+      "root_cause_stages": ["skeleton_contraction", "stub_extraction"]
+    },
+    {
+      "id": "C_C",
+      "pair": ["G3", "G6"],
+      "label": "Bold shaded diagonal V-stem",
+      "interior_waypoints": [[336.0, 681.5], [326.0, 696.0], [301.0, 736.0], [277.0, 764.0], [257.0, 786.0]],
+      "frozen_recovered": true,
+      "root_cause_stages": ["expansion (width shrinkage)"]
+    }
+  ],
+  "gt_crossings": [
+    {
+      "id": "X0",
+      "point": [257.5, 691.5],
+      "continuations": ["C_A", "C_B"],
+      "location": "on_nw_boundary",
+      "note": "G1 and G2 cross right on the NW hole rim; masking collapsed this X-crossing into a degree-2 corner."
+    },
+    {
+      "id": "X1",
+      "point": [328.0, 691.5],
+      "continuations": ["C_A", "C_C"],
+      "location": "inside_hole",
+      "note": "Upper horizontal arc (G1-G4) crosses bold V-stem (G3-G6); these strokes CROSS, they do NOT connect."
+    },
+    {
+      "id": "X2",
+      "point": [301.0, 736.0],
+      "continuations": ["C_B", "C_C"],
+      "location": "inside_hole",
+      "note": "Sweeping curve (G2-G5) crosses bold V-stem (G3-G6) at hole center; these strokes CROSS, they do NOT connect."
+    }
+  ],
+  "frozen_false_positive_stubs": [
+    {
+      "stub_id": "stub_010",
+      "stroke_end": "s097:end",
+      "point": [277.75, 807.25],
+      "d_hole_px": 16.6,
+      "root_cause_stage": "thresholding+stub_extraction",
+      "detail": "Exterior lower hairline break 16.6px south of hole; parallel tangent never pierces hole."
+    },
+    {
+      "stub_id": "stub_014",
+      "stroke_end": "s100:end",
+      "point": [289.25, 807.25],
+      "d_hole_px": 15.2,
+      "root_cause_stage": "thresholding+stub_extraction",
+      "detail": "Matching side of exterior 11.5px hairline break 15.2px south of hole; parallel tangent never pierces hole."
+    },
+    {
+      "stub_id": "stub_013",
+      "stroke_end": "s100:start",
+      "point": [352.25, 797.25],
+      "d_hole_px": 18.1,
+      "root_cause_stage": "thresholding+stub_extraction",
+      "detail": "1.6px exterior faint-hairline break 18.1px south of hole; tangent aims below hole."
+    },
+    {
+      "stub_id": "stub_008",
+      "stroke_end": "s070:end",
+      "point": [353.75, 796.75],
+      "d_hole_px": 18.3,
+      "root_cause_stage": "thresholding+stub_extraction",
+      "detail": "Matching side of 1.6px exterior break 18.3px south of hole; tangent aims down-left away from hole."
+    }
+  ]
+}
