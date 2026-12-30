@@ -38,7 +38,7 @@ from .geometry import fit_ellipse_pca, sample_spine_uniform, solve_hobby_spline,
 from .ipm import DetectedLoop, detect_elliptical_loops, extract_procedural_rules
 from .procedural import materialize_strokes
 from .schema import DeplumeDocument, PenSpec, StrokeSpec
-from .stroke import expand_stroke
+from .stroke import sample_stroke_spine_and_widths
 
 
 def _safe_pearson(x: np.ndarray, y: np.ndarray) -> tuple[float, float, float, float]:
@@ -156,44 +156,21 @@ def sample_stroke_kinematics(
     smooth_sigma: float = 1.5,
 ) -> tuple[StrokeKinematics, StrokeSamples] | None:
     """Measure full scale-normalized kinematics and width/asymmetry dynamics for one stroke."""
-    exp = expand_stroke(stroke, pen, samples_per_seg=25)
-    if len(exp.spine_pts) < 6 or not exp.spine_segs:
+    spine_segs, spine_pts, t_raw, k_raw, s_raw, hl_raw, hr_raw = sample_stroke_spine_and_widths(
+        stroke, pen, samples_per_seg=21
+    )
+    if len(spine_pts) < 6 or not spine_segs:
         return None
 
-    tot_len = float(exp.arc_s[-1])
+    tot_len = float(s_raw[-1])
     if tot_len < 4.0:
-        return None
-
-    # Exact cubic curvature sampled on the same parameter grid as expand_stroke
-    k_list: list[np.ndarray] = []
-    t_list: list[np.ndarray] = []
-    for idx, seg in enumerate(exp.spine_segs):
-        ts = np.linspace(0.0, 1.0, 25)
-        kv = seg.curvature_vec(ts)
-        d1 = seg.deriv_vec(ts)
-        sp = np.maximum(np.abs(d1), 1e-9)
-        tv = d1 / sp
-        if abs(d1[0]) < 1e-7:
-            tv[0] = seg.unit_tangent(0.0)
-        if abs(d1[-1]) < 1e-7:
-            tv[-1] = seg.unit_tangent(1.0)
-        if idx > 0:
-            kv = kv[1:]
-            tv = tv[1:]
-        k_list.append(kv)
-        t_list.append(tv)
-
-    k_raw = np.concatenate(k_list)
-    t_raw = np.concatenate(t_list)
-    s_raw = exp.arc_s
-    if len(k_raw) != len(s_raw):
         return None
 
     # Interpolate onto uniform arc-length grid u in [0, 1]
     u_grid = np.linspace(0.0, 1.0, n_samples)
     s_grid = u_grid * tot_len
-    px = np.interp(s_grid, s_raw, exp.spine_pts.real)
-    py = np.interp(s_grid, s_raw, exp.spine_pts.imag)
+    px = np.interp(s_grid, s_raw, spine_pts.real)
+    py = np.interp(s_grid, s_raw, spine_pts.imag)
     tx = np.interp(s_grid, s_raw, t_raw.real)
     ty = np.interp(s_grid, s_raw, t_raw.imag)
     tm = np.maximum(np.hypot(tx, ty), 1e-9)
@@ -248,8 +225,8 @@ def sample_stroke_kinematics(
             last_sign = cur_sign
 
     # Widths & asymmetric expansion
-    wl = np.interp(s_grid, s_raw, exp.half_widths_l)
-    wr = np.interp(s_grid, s_raw, exp.half_widths_r)
+    wl = np.interp(s_grid, s_raw, hl_raw)
+    wr = np.interp(s_grid, s_raw, hr_raw)
     w_full = np.maximum(wl + wr, 1e-4)
     asym = (wl - wr) / w_full
 
@@ -425,6 +402,14 @@ def fit_nib_kinematic_coupling(samples_list: Sequence[StrokeSamples]) -> dict[st
     # Normalize relative width robustly (log-ratio above hairline for scale invariance across crops!)
     w_hair = float(np.percentile(w_all, 15))
     w_peak = float(np.percentile(w_all, 95))
+    # Compute expressive shaded-stroke contrast on substantial strokes (excluding micro-fragments)
+    shaded_contrasts = []
+    for sp in samples_list:
+        if sp.length_px >= 40.0:
+            c = float(np.percentile(sp.width_px, 95) / max(float(np.percentile(sp.width_px, 10)), 0.3))
+            if c >= 1.8:
+                shaded_contrasts.append(c)
+    expressive_contrast = float(np.median(shaded_contrasts)) if shaded_contrasts else float(w_peak / max(w_hair, 0.25))
     w_rel = np.clip(wn_all, 0.25, 25.0)
     log_w_rel = np.log1p(np.maximum(w_rel - 1.0, 0.0))
 
@@ -487,6 +472,7 @@ def fit_nib_kinematic_coupling(samples_list: Sequence[StrokeSamples]) -> dict[st
         "hairline_width_px": round(w_hair, 3),
         "peak_width_px": round(w_peak, 3),
         "contrast_ratio": round(w_peak / max(w_hair, 0.25), 4),
+        "expressive_contrast_ratio": round(expressive_contrast, 4),
         "width_vs_nib_angle": {
             "pearson_r": round(r_dir, 4),
             "r2": round(r2_dir, 4),
@@ -571,23 +557,25 @@ def _detect_loops_broad(doc: DeplumeDocument) -> list[DetectedLoop]:
         pens=doc.pens,
         strokes=materialize_strokes(doc),
     )
-    loops = detect_elliptical_loops(mat, max_residual=0.30)
-    seen = {lp.stroke_id for lp in loops}
-
     pens = mat.pen_map()
+    loops: list[DetectedLoop] = []
     for st in mat.strokes:
-        if st.id in seen or st.closed:
-            continue
         pen = pens.get(st.pen_id, pens["default"])
-        exp = expand_stroke(st, pen, samples_per_seg=17)
-        if len(exp.spine_pts) < 16:
+        _, spine_pts, _, _, _, hl, hr = sample_stroke_spine_and_widths(st, pen, samples_per_seg=15)
+        if len(spine_pts) < 12:
             continue
-        pts_xy = np.column_stack([exp.spine_pts.real, exp.spine_pts.imag])
-        full_w = exp.half_widths_l + exp.half_widths_r
+        pts_xy = np.column_stack([spine_pts.real, spine_pts.imag])
+        full_w = hl + hr
+        if st.closed:
+            lp = _fit_loop_from_slice(st.id, pts_xy, full_w, max_residual=0.30)
+            if lp is not None:
+                loops.append(lp)
+            continue
+        if len(spine_pts) < 16:
+            continue
         dxy = np.diff(pts_xy, axis=0)
         seg_l = np.hypot(dxy[:, 0], dxy[:, 1])
-        keep = seg_l > 1e-5
-        if int(np.sum(keep)) < 10:
+        if int(np.sum(seg_l > 1e-5)) < 10:
             continue
         angs = np.arctan2(dxy[:, 1], dxy[:, 0])
         d_ang = np.array([wrap_pi(float(a)) for a in np.diff(angs)], dtype=np.float64)
@@ -615,7 +603,6 @@ def _detect_loops_broad(doc: DeplumeDocument) -> list[DetectedLoop]:
 
         # Case 2: Single open oval loop (>= 185 deg consistent-sign turn)
         if net_turn_deg >= 185.0 and sign_dom >= 0.72:
-            # If slightly over 360 deg, trim to core 360 deg turn for cleaner ellipse fit
             if net_turn_deg > 390.0:
                 abs_cum = np.abs(cum_turn_deg)
                 i1 = int(np.searchsorted(abs_cum, 360.0))
@@ -629,14 +616,11 @@ def _detect_loops_broad(doc: DeplumeDocument) -> list[DetectedLoop]:
 
 def measure_loop_train_metrics(doc: DeplumeDocument) -> list[dict[str, Any]]:
     """Measure loop eccentricity, pitch, overlap, tilt, center drift, growth/decay, and width scaling."""
-    ipm_doc = extract_procedural_rules(
-        DeplumeDocument(name=doc.name, canvas=doc.canvas, pens=doc.pens, strokes=materialize_strokes(doc))
-    )
+    loop_rules = [r for r in doc.rules if r.kind == "loop_train"]
     loops = _detect_loops_broad(doc)
     results: list[dict[str, Any]] = []
 
-    # 1. Measure directly from inferred or explicit LoopTrainRules
-    loop_rules = [r for r in (list(doc.rules) + list(ipm_doc.rules)) if r.kind == "loop_train"]
+    # 1. Measure directly from explicit LoopTrainRules
     seen_rule_ids: set[str] = set()
     for rule in loop_rules:
         if rule.id in seen_rule_ids:
@@ -707,8 +691,14 @@ def measure_loop_train_metrics(doc: DeplumeDocument) -> list[dict[str, Any]]:
             ecc = np.sqrt(np.clip(1.0 - (r_min / np.maximum(r_maj, 1e-4)) ** 2, 0.0, 0.999))
             aspect = r_maj / np.maximum(r_min, 1e-4)
             pair_r = 0.5 * (r_maj[:-1] + r_maj[1:])
-            p_over_r = step_dists / np.maximum(pair_r, 1e-4)
-            overlap = 1.0 - step_dists / np.maximum(2.0 * pair_r, 1e-4)
+            p_over_r_all = step_dists / np.maximum(pair_r, 1e-4)
+            # Exclude multi-loop gaps caused by missed intermediate detections
+            adj_mask = p_over_r_all <= 2.3
+            if not np.any(adj_mask):
+                adj_mask = np.ones_like(p_over_r_all, dtype=bool)
+            p_over_r = p_over_r_all[adj_mask]
+            adj_steps = step_dists[adj_mask]
+            overlap = 1.0 - adj_steps / np.maximum(2.0 * pair_r[adj_mask], 1e-4)
             # Smooth quadratic/Hobby carrier through centers to measure center drift & relative tilt
             n_ck = min(4, len(seq))
             s_c = np.concatenate([[0.0], np.cumsum(step_dists)])
@@ -732,6 +722,9 @@ def measure_loop_train_metrics(doc: DeplumeDocument) -> list[dict[str, Any]]:
                 tang_deg = math.degrees(math.atan2(float(c_tans[ni].imag), float(c_tans[ni].real)))
                 rel_tilts.append(_wrap_signed_90_deg(lp.angle_deg - tang_deg))
 
+            # Axial (mod 180 deg) circular mean of relative tilts so +-75 deg transverse tilts do not cancel near 0
+            rt_rad2 = np.radians(2.0 * np.asarray(rel_tilts, dtype=np.float64))
+            rt_circ_deg = 0.5 * math.degrees(math.atan2(float(np.mean(np.sin(rt_rad2))), float(np.mean(np.cos(rt_rad2)))))
             growth_steps = r_maj[1:] / np.maximum(r_maj[:-1], 1e-4)
             results.append(
                 {
@@ -743,10 +736,10 @@ def measure_loop_train_metrics(doc: DeplumeDocument) -> list[dict[str, Any]]:
                     "eccentricity_mean": round(float(np.mean(ecc)), 4),
                     "eccentricity_std": round(float(np.std(ecc)), 4),
                     "aspect_ratio_mean": round(float(np.mean(aspect)), 4),
-                    "pitch_px": round(float(np.median(step_dists)), 3),
+                    "pitch_px": round(float(np.median(adj_steps)), 3),
                     "pitch_over_rx": round(float(np.median(p_over_r)), 4),
                     "overlap_ratio": round(float(np.median(overlap)), 4),
-                    "relative_tilt_deg_mean": round(float(np.mean(rel_tilts)), 2),
+                    "relative_tilt_deg_mean": round(rt_circ_deg, 2),
                     "tilt_progression_deg": round(float(rel_tilts[-1] - rel_tilts[0]), 2),
                     "center_drift_over_rx": round(float(np.mean(drifts)), 4),
                     "growth_decay_step": round(float(np.median(growth_steps)), 4),
@@ -861,16 +854,16 @@ def measure_feather_fan_metrics(doc: DeplumeDocument) -> list[dict[str, Any]]:
         if st.closed:
             continue
         pen = pens.get(st.pen_id, pens["default"])
-        exp = expand_stroke(st, pen, samples_per_seg=17)
-        if len(exp.spine_pts) < 8:
+        _, spine_pts, _, _, arc_s, hl, hr = sample_stroke_spine_and_widths(st, pen, samples_per_seg=15)
+        if len(spine_pts) < 8:
             continue
-        tot_len = float(exp.arc_s[-1])
-        pts = np.column_stack([exp.spine_pts.real, exp.spine_pts.imag])
+        tot_len = float(arc_s[-1])
+        pts = np.column_stack([spine_pts.real, spine_pts.imag])
         chord = pts[-1] - pts[0]
         clen = float(np.linalg.norm(chord))
         if clen < 22.0 or clen / max(tot_len, 1e-6) < 0.45:
             continue
-        full_w = exp.half_widths_l + exp.half_widths_r
+        full_w = hl + hr
         peak_i = int(np.argmax(full_w))
         peak_u = peak_i / max(len(full_w) - 1, 1)
         if peak_u > 0.55:
@@ -900,13 +893,22 @@ def measure_feather_fan_metrics(doc: DeplumeDocument) -> list[dict[str, Any]]:
     if len(plumes) < 3:
         return []
 
+    # Filter to substantial primary plumes (excluding short background hairlines/stippling)
+    if len(plumes) >= 6:
+        len_q45 = float(np.percentile([p.length_px for p in plumes], 45))
+        w_q40 = float(np.percentile([p.peak_width_px for p in plumes], 40))
+        primary = [p for p in plumes if p.length_px >= max(36.0, len_q45) and p.peak_width_px >= max(1.4, w_q40)]
+        if len(primary) >= 3:
+            plumes = primary
+
     # Sort plumes by unwrapped chord orientation to capture fan ordering
-    # Use circular mean angle as reference
+    # Use length-weighted circular mean angle as reference
     ang_rads = np.array([math.radians(p.angle_deg) for p in plumes], dtype=np.float64)
-    mean_ang = math.atan2(float(np.mean(np.sin(ang_rads))), float(np.mean(np.cos(ang_rads))))
+    w_ang = np.array([p.length_px * p.peak_width_px for p in plumes], dtype=np.float64)
+    mean_ang = math.atan2(float(np.sum(w_ang * np.sin(ang_rads))), float(np.sum(w_ang * np.cos(ang_rads))))
     rel_angs = np.array([math.degrees(wrap_pi(a - mean_ang)) for a in ang_rads], dtype=np.float64)
-    # Keep dominant angular cluster within +-65 deg of circular mean
-    keep = np.abs(rel_angs) <= 65.0
+    # Keep dominant angular cluster within +-55 deg of weighted circular mean
+    keep = np.abs(rel_angs) <= 55.0
     if int(np.sum(keep)) < 3:
         return []
     sub = [plumes[i] for i in np.where(keep)[0]]
@@ -967,20 +969,20 @@ def measure_crossings_and_transitions(doc: DeplumeDocument) -> dict[str, Any]:
 
     for st in mat_strokes:
         pen = pens.get(st.pen_id, pens["default"])
-        exp = expand_stroke(st, pen, samples_per_seg=13)
-        if len(exp.spine_pts) < 4:
+        _, spine_pts, _, _, arc_s, hl, hr = sample_stroke_spine_and_widths(st, pen, samples_per_seg=11)
+        if len(spine_pts) < 4:
             continue
-        pts = np.column_stack([exp.spine_pts.real, exp.spine_pts.imag])
+        pts = np.column_stack([spine_pts.real, spine_pts.imag])
         dxy = np.gradient(pts, axis=0)
         dm = np.maximum(np.hypot(dxy[:, 0], dxy[:, 1]), 1e-8)
         tans = dxy / dm[:, None]
-        ws = exp.half_widths_l + exp.half_widths_r
+        ws = hl + hr
         expanded.append(st)
         lines.append(LineString(pts))
         pts_list.append(pts)
         tans_list.append(tans)
         widths_list.append(ws)
-        lengths_list.append(float(exp.arc_s[-1]))
+        lengths_list.append(float(arc_s[-1]))
 
     crossing_angles: list[float] = []
     crossing_contrasts: list[float] = []

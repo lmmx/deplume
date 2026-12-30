@@ -458,12 +458,20 @@ def fit_style_profile(
             lt_rx_w.extend(rxs)
             lt_w_pair.extend(ws)
 
+    raw_tilts = [float(r["relative_tilt_deg_mean"]) for r in lt_records]
+    if raw_tilts:
+        t2 = np.radians(2.0 * np.asarray(raw_tilts, dtype=np.float64))
+        t_ref = 0.5 * math.degrees(math.atan2(float(np.mean(np.sin(t2))), float(np.mean(np.cos(t2)))))
+        unwrapped_tilts = [t_ref + (((t - t_ref + 90.0) % 180.0) - 90.0) for t in raw_tilts]
+    else:
+        unwrapped_tilts = []
+
     loop_prof = LoopTrainFamilyProfile(
         eccentricity=UncertainParam.from_values([r["eccentricity_mean"] for r in lt_records], default=0.78),
         aspect_ratio=UncertainParam.from_values([r["aspect_ratio_mean"] for r in lt_records], default=1.65),
         pitch_over_rx=UncertainParam.from_values([r["pitch_over_rx"] for r in lt_records], default=0.85),
         overlap_ratio=UncertainParam.from_values([r["overlap_ratio"] for r in lt_records], default=0.55),
-        relative_tilt_deg=UncertainParam.from_values([r["relative_tilt_deg_mean"] for r in lt_records], default=-45.0),
+        relative_tilt_deg=UncertainParam.from_values(unwrapped_tilts, default=-55.0),
         center_drift_over_rx=UncertainParam.from_values([r["center_drift_over_rx"] for r in lt_records], default=0.08),
         growth_decay_step=UncertainParam.from_values([r["growth_decay_step"] for r in lt_records], default=0.92),
         pressure_phase_deg=UncertainParam.from_values([r["pressure_phase_deg"] for r in lt_records], default=110.0),

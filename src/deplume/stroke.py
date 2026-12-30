@@ -295,32 +295,31 @@ def _apply_taper_envelope(
     return np.maximum(out, 0.18)
 
 
-def expand_stroke(
+def sample_stroke_spine_and_widths(
     stroke: StrokeSpec,
     pen: PenSpec,
     *,
-    fit_tol: float = 0.16,
-    samples_per_seg: int = 29,
-) -> ExpandedStroke:
-    """Expand a StrokeSpec into smooth cubic contour(s) + dense sampled spine."""
+    samples_per_seg: int = 21,
+) -> tuple[list[CubicSeg], np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Fast spine, tangent, curvature, arc-length, and asymmetric half-width sampling without contour fitting.
+
+    Returns ``(spine_segs, spine_pts, unit_tangents, kappa, arc_s, half_widths_l, half_widths_r)``.
+    """
     spine_segs = solve_hobby_spline(stroke.knots, closed=stroke.closed)
+    empty_c = np.empty(0, dtype=np.complex128)
+    empty_f = np.empty(0, dtype=np.float64)
     if not spine_segs:
-        empty = np.empty(0, dtype=np.complex128)
-        empty_f = np.empty(0, dtype=np.float64)
-        return ExpandedStroke(stroke.id, stroke.group, stroke.rule_id, [], [], empty, empty_f, empty_f, empty_f, stroke.closed)
+        return [], empty_c, empty_c, empty_f, empty_f, empty_f, empty_f
 
     seg_lens = [max(s.length(), 1e-6) for s in spine_segs]
     knot_s = np.concatenate([[0.0], np.cumsum(seg_lens)])
     tot_len = float(knot_s[-1])
     if tot_len < 1e-5:
-        empty = np.empty(0, dtype=np.complex128)
-        empty_f = np.empty(0, dtype=np.float64)
-        return ExpandedStroke(stroke.id, stroke.group, stroke.rule_id, spine_segs, [], empty, empty_f, empty_f, empty_f, stroke.closed)
+        return spine_segs, empty_c, empty_c, empty_f, empty_f, empty_f, empty_f
 
-    # Sample full spine
     c_list, T_list, k_list, s_list = [], [], [], []
+    ts = np.linspace(0.0, 1.0, samples_per_seg)
     for idx, seg in enumerate(spine_segs):
-        ts = np.linspace(0.0, 1.0, samples_per_seg)
         c_pts = seg.points_vec(ts)
         c_d1 = seg.deriv_vec(ts)
         sp = np.maximum(np.abs(c_d1), 1e-9)
@@ -343,11 +342,9 @@ def expand_stroke(
     c_all = np.concatenate(c_list)
     T_all = np.concatenate(T_list)
     kappa_all = np.concatenate(k_list)
-    s_all = np.concatenate(s_list)
-    s_all = s_all + np.linspace(0.0, 1e-6, len(s_all))
+    s_all = np.concatenate(s_list) + np.linspace(0.0, 1e-6, sum(len(x) for x in s_list))
     u_all = np.clip(s_all / max(float(s_all[-1]), 1e-9), 0.0, 1.0)
 
-    # Compute continuous half-widths (hl, hr)
     if stroke.width_profile:
         u_wp = np.array([wp.u for wp in stroke.width_profile], dtype=np.float64)
         wl_wp = np.array([wp.wl for wp in stroke.width_profile], dtype=np.float64)
@@ -360,7 +357,6 @@ def expand_stroke(
         p_knots = np.array([k.pressure for k in knots_for_s], dtype=np.float64)
         p_eval = np.clip(_eval_c2_scalar(knot_s, p_knots, s_all, closed=stroke.closed), 0.0, 2.5)
         hl, hr = eval_pen_half_widths(pen, T_all, p_eval, width_scale=stroke.width_scale)
-        # Optional explicit knot wl/wr overrides
         if any(k.wl is not None for k in stroke.knots):
             wl_k = np.array([k.wl if k.wl is not None else 1.0 for k in knots_for_s], dtype=np.float64)
             if pen.kind == "variable_width":
@@ -378,12 +374,29 @@ def expand_stroke(
         hl = _apply_taper_envelope(u_all, hl, stroke.start_terminal, stroke.end_terminal)
         hr = _apply_taper_envelope(u_all, hr, stroke.start_terminal, stroke.end_terminal)
 
-    # Inner-offset curvature cusp protection: prevent self-intersecting inner bowties
-    # Left normal is N_L = +1j * T. Curvature > 0 bends toward N_L; curvature < 0 bends toward -N_L.
     max_inner_l = np.where(kappa_all > 1e-4, 0.88 / np.maximum(kappa_all, 1e-4), 1e6)
     max_inner_r = np.where(kappa_all < -1e-4, 0.88 / np.maximum(-kappa_all, 1e-4), 1e6)
     hl_safe = np.minimum(hl, max_inner_l)
     hr_safe = np.minimum(hr, max_inner_r)
+    return spine_segs, c_all, T_all, kappa_all, s_all, hl_safe, hr_safe
+
+
+def expand_stroke(
+    stroke: StrokeSpec,
+    pen: PenSpec,
+    *,
+    fit_tol: float = 0.16,
+    samples_per_seg: int = 29,
+) -> ExpandedStroke:
+    """Expand a StrokeSpec into smooth cubic contour(s) + dense sampled spine."""
+    spine_segs, c_all, T_all, kappa_all, s_all, hl_safe, hr_safe = sample_stroke_spine_and_widths(
+        stroke, pen, samples_per_seg=samples_per_seg
+    )
+    if len(c_all) == 0:
+        empty = np.empty(0, dtype=np.complex128)
+        empty_f = np.empty(0, dtype=np.float64)
+        return ExpandedStroke(stroke.id, stroke.group, stroke.rule_id, spine_segs, [], empty, empty_f, empty_f, empty_f, stroke.closed)
+    tot_len = float(s_all[-1])
 
     N_L = 1j * T_all
     pts_l = c_all + N_L * hl_safe

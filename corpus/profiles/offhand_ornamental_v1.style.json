@@ -1,0 +1,681 @@
+{
+  "schema_version": "deplume.style_profile.v1",
+  "name": "offhand_ornamental_v1",
+  "version": "1.0.0",
+  "description": "Versioned style profile fitted strictly on QC-accepted training motifs across four 19th-century off-hand ornamental penmanship specimens (W. E. Dennis 1896 swan, W. E. Dennis bird plume fan, American E Pluribus Unum eagle, and cream-paper lattice swan).",
+  "provenance": {
+    "corpus_sources_manifest": "corpus/sources/manifest.json",
+    "corpus_motifs_manifest": "corpus/annotations/motifs.json",
+    "qc_audit": "corpus/annotations/qc_audit.json",
+    "train_motif_ids": [
+      "d1896_whorl_breast",
+      "d1896_loops_wing_outer",
+      "d1896_fan_tail",
+      "d1896_sweeps_wing_top",
+      "d1896_interconn_left_plume",
+      "dbird_fan_lower",
+      "dbird_terminals_right",
+      "eagle_loops_right_wing",
+      "eagle_loops_left_wing",
+      "eagle_fan_tail",
+      "eagle_sweep_left_spine",
+      "swan_whorl_breast"
+    ],
+    "heldout_motif_ids": [
+      "d1896_loops_wing_inner",
+      "dbird_fan_upper",
+      "dbird_sweeps_body",
+      "eagle_whorl_breast",
+      "swan_fan_right_wing"
+    ],
+    "excluded_motif_ids": [
+      "swan_interconn_neck_body"
+    ],
+    "fit_motif_ids": [
+      "d1896_whorl_breast",
+      "d1896_loops_wing_outer",
+      "d1896_fan_tail",
+      "d1896_sweeps_wing_top",
+      "d1896_interconn_left_plume",
+      "dbird_fan_lower",
+      "dbird_terminals_right",
+      "eagle_loops_right_wing",
+      "eagle_loops_left_wing",
+      "eagle_fan_tail",
+      "eagle_sweep_left_spine",
+      "swan_whorl_breast"
+    ],
+    "fit_stroke_count": 463,
+    "fit_sample_count": 14357
+  },
+  "kinematics": {
+    "kappa_norm_rms": {
+      "mean": 2.84831,
+      "std": 3.02801,
+      "median": 1.728,
+      "q10": 0.23366,
+      "q90": 7.1835,
+      "ci95_low": 2.57249,
+      "ci95_high": 3.12413,
+      "n": 463
+    },
+    "kappa_norm_p90": {
+      "mean": 4.12706,
+      "std": 4.65307,
+      "median": 2.6095,
+      "q10": 0.2417,
+      "q90": 9.90046,
+      "ci95_low": 3.70322,
+      "ci95_high": 4.55091,
+      "n": 463
+    },
+    "kappa_norm_max": {
+      "mean": 9.49624,
+      "std": 12.52473,
+      "median": 3.7869,
+      "q10": 0.2609,
+      "q90": 26.7716,
+      "ci95_low": 8.35538,
+      "ci95_high": 10.63711,
+      "n": 463
+    },
+    "dkappa_norm_rms": {
+      "mean": 59.13546,
+      "std": 91.81843,
+      "median": 16.5341,
+      "q10": 0.0,
+      "q90": 197.73352,
+      "ci95_low": 50.77182,
+      "ci95_high": 67.49911,
+      "n": 463
+    },
+    "log_mvc_energy": {
+      "mean": 2.3233,
+      "std": 1.65006,
+      "median": 2.428,
+      "q10": 0.0,
+      "q90": 4.5308,
+      "ci95_low": 2.173,
+      "ci95_high": 2.4736,
+      "n": 463
+    },
+    "elastica_energy": {
+      "mean": 16.37804,
+      "std": 37.1998,
+      "median": 2.8646,
+      "q10": 0.05296,
+      "q90": 48.8914,
+      "ci95_low": 12.98955,
+      "ci95_high": 19.76653,
+      "n": 463
+    },
+    "total_turning_deg": {
+      "mean": 117.18933,
+      "std": 122.19937,
+      "median": 78.95,
+      "q10": 12.678,
+      "q90": 262.342,
+      "ci95_low": 106.05832,
+      "ci95_high": 128.32034,
+      "n": 463
+    },
+    "inflections_per_stroke": {
+      "mean": 1.57883,
+      "std": 1.95228,
+      "median": 1.0,
+      "q10": 0.0,
+      "q90": 4.0,
+      "ci95_low": 1.401,
+      "ci95_high": 1.75667,
+      "n": 463
+    },
+    "chord_to_arc_ratio": {
+      "mean": 0.84248,
+      "std": 0.25865,
+      "median": 0.9677,
+      "q10": 0.35656,
+      "q90": 0.99818,
+      "ci95_low": 0.81892,
+      "ci95_high": 0.86604,
+      "n": 463
+    },
+    "kappa_vs_dkappa_log": {
+      "x_name": "log1p_kappa_norm_rms",
+      "y_name": "log1p_dkappa_norm_rms",
+      "slope": 2.42054,
+      "intercept": 0.10264,
+      "pearson_r": 0.8987,
+      "r2": 0.8076,
+      "residual_std": 0.81838,
+      "n": 463
+    },
+    "joint_mean": [
+      1.09644,
+      2.75663
+    ],
+    "joint_cov_inv": [
+      [
+        7.30354,
+        -2.40916
+      ],
+      [
+        -2.40916,
+        1.07809
+      ]
+    ],
+    "mahalanobis_q95": 2.2
+  },
+  "nib_dynamics": {
+    "nib_angle_deg": {
+      "mean": -79.95833,
+      "std": 35.11245,
+      "median": -82.0,
+      "q10": -111.85,
+      "q90": -32.2,
+      "ci95_low": -99.82507,
+      "ci95_high": -60.09159,
+      "n": 12
+    },
+    "swell_axis_deg": 10.5,
+    "nib_exponent": 2.2,
+    "contrast_ratio": {
+      "mean": 2.53635,
+      "std": 1.26603,
+      "median": 2.1139,
+      "q10": 1.40588,
+      "q90": 4.4989,
+      "ci95_low": 2.42103,
+      "ci95_high": 2.65168,
+      "n": 463
+    },
+    "hairline_over_length": {
+      "mean": 0.02713,
+      "std": 0.02734,
+      "median": 0.01759,
+      "q10": 0.00572,
+      "q90": 0.06061,
+      "ci95_low": 0.02464,
+      "ci95_high": 0.02962,
+      "n": 463
+    },
+    "peak_width_u": {
+      "mean": 0.49452,
+      "std": 0.29725,
+      "median": 0.4724,
+      "q10": 0.1181,
+      "q90": 0.94016,
+      "ci95_low": 0.46733,
+      "ci95_high": 0.52172,
+      "n": 459
+    },
+    "swell_fwhm_u": {
+      "mean": 0.58073,
+      "std": 0.20686,
+      "median": 0.5859,
+      "q10": 0.29534,
+      "q90": 0.86096,
+      "ci95_low": 0.56181,
+      "ci95_high": 0.59966,
+      "n": 459
+    },
+    "swell_skewness": {
+      "mean": -0.00548,
+      "std": 0.29725,
+      "median": -0.0276,
+      "q10": -0.3819,
+      "q90": 0.44016,
+      "ci95_low": -0.03267,
+      "ci95_high": 0.02172,
+      "n": 459
+    },
+    "start_taper_fraction": {
+      "mean": 0.13885,
+      "std": 0.15913,
+      "median": 0.0787,
+      "q10": 0.0,
+      "q90": 0.3701,
+      "ci95_low": 0.12429,
+      "ci95_high": 0.15341,
+      "n": 459
+    },
+    "end_taper_fraction": {
+      "mean": 0.16137,
+      "std": 0.19752,
+      "median": 0.0709,
+      "q10": 0.0,
+      "q90": 0.47398,
+      "ci95_low": 0.1433,
+      "ci95_high": 0.17944,
+      "n": 459
+    },
+    "start_tip_ratio": {
+      "mean": 0.44815,
+      "std": 0.27458,
+      "median": 0.3782,
+      "q10": 0.14128,
+      "q90": 0.9119,
+      "ci95_low": 0.42303,
+      "ci95_high": 0.47327,
+      "n": 459
+    },
+    "end_tip_ratio": {
+      "mean": 0.50229,
+      "std": 0.30516,
+      "median": 0.4297,
+      "q10": 0.15862,
+      "q90": 0.99014,
+      "ci95_low": 0.47438,
+      "ci95_high": 0.53021,
+      "n": 459
+    },
+    "asymmetry_abs_mean": {
+      "mean": 0.12878,
+      "std": 0.07666,
+      "median": 0.1143,
+      "q10": 0.04404,
+      "q90": 0.23656,
+      "ci95_low": 0.12179,
+      "ci95_high": 0.13576,
+      "n": 463
+    },
+    "width_vs_nib_angle": {
+      "x_name": "sin_theta_minus_nib_pow_gamma",
+      "y_name": "log1p_width_ratio_excess",
+      "slope": 0.0956,
+      "intercept": 0.3125,
+      "pearson_r": 0.0842,
+      "r2": 0.0071,
+      "residual_std": 0.37,
+      "n": 14357
+    },
+    "width_vs_abs_kappa": {
+      "x_name": "log1p_abs_kappa_norm",
+      "y_name": "log1p_width_ratio_excess",
+      "slope": -0.0005,
+      "intercept": 0.3726,
+      "pearson_r": -0.0009,
+      "r2": 0.0,
+      "residual_std": 0.3713,
+      "n": 14357
+    },
+    "width_vs_dkappa": {
+      "x_name": "log1p_abs_dkappa_norm",
+      "y_name": "log1p_width_ratio_excess",
+      "slope": 0.0152,
+      "intercept": 0.3493,
+      "pearson_r": 0.0703,
+      "r2": 0.0049,
+      "residual_std": 0.3704,
+      "n": 14357
+    },
+    "asymmetry_vs_signed_kappa": {
+      "x_name": "signed_kappa_norm",
+      "y_name": "width_asymmetry_l_minus_r",
+      "slope": 0.00718,
+      "intercept": 0.007,
+      "pearson_r": 0.1333,
+      "r2": 0.0178,
+      "residual_std": 0.1926,
+      "n": 14357
+    },
+    "two_factor_width_law": {
+      "intercept": 0.3066,
+      "coef_dir": 0.0973,
+      "coef_log_kappa": 0.0061,
+      "r2_direction_only": 0.0071,
+      "r2_joint": 0.0072,
+      "residual_std": 0.37
+    }
+  },
+  "loop_train": {
+    "eccentricity": {
+      "mean": 0.77323,
+      "std": 0.0896,
+      "median": 0.759,
+      "q10": 0.70508,
+      "q90": 0.84708,
+      "ci95_low": 0.67184,
+      "ci95_high": 0.87463,
+      "n": 3
+    },
+    "aspect_ratio": {
+      "mean": 2.2749,
+      "std": 0.78343,
+      "median": 2.0724,
+      "q10": 1.70456,
+      "q90": 2.92624,
+      "ci95_low": 1.38836,
+      "ci95_high": 3.16144,
+      "n": 3
+    },
+    "pitch_over_rx": {
+      "mean": 1.7597,
+      "std": 0.23333,
+      "median": 1.7666,
+      "q10": 1.57172,
+      "q90": 1.94492,
+      "ci95_low": 1.49567,
+      "ci95_high": 2.02373,
+      "n": 3
+    },
+    "overlap_ratio": {
+      "mean": 0.12013,
+      "std": 0.11669,
+      "median": 0.1167,
+      "q10": 0.0275,
+      "q90": 0.21414,
+      "ci95_low": -0.01191,
+      "ci95_high": 0.25218,
+      "n": 3
+    },
+    "relative_tilt_deg": {
+      "mean": 12.97333,
+      "std": 52.73023,
+      "median": 4.86,
+      "q10": -27.212,
+      "q90": 56.404,
+      "ci95_low": -46.69654,
+      "ci95_high": 72.64321,
+      "n": 3
+    },
+    "center_drift_over_rx": {
+      "mean": 0.31037,
+      "std": 0.36881,
+      "median": 0.1363,
+      "q10": 0.0759,
+      "q90": 0.61446,
+      "ci95_low": -0.10699,
+      "ci95_high": 0.72772,
+      "n": 3
+    },
+    "growth_decay_step": {
+      "mean": 0.84153,
+      "std": 0.08857,
+      "median": 0.8183,
+      "q10": 0.77718,
+      "q90": 0.91518,
+      "ci95_low": 0.74131,
+      "ci95_high": 0.94175,
+      "n": 3
+    },
+    "pressure_phase_deg": {
+      "mean": 80.99333,
+      "std": 40.97068,
+      "median": 80.72,
+      "q10": 48.272,
+      "q90": 113.824,
+      "ci95_low": 34.63064,
+      "ci95_high": 127.35603,
+      "n": 3
+    },
+    "pitch_vs_rx": {
+      "x_name": "mean_loop_rx_px",
+      "y_name": "pitch_px",
+      "slope": 0.88924,
+      "intercept": 33.02225,
+      "pearson_r": 0.7408,
+      "r2": 0.5488,
+      "residual_std": 11.87063,
+      "n": 10
+    },
+    "width_vs_rx": {
+      "x_name": "loop_rx_px",
+      "y_name": "loop_peak_width_px",
+      "slope": 0.03248,
+      "intercept": 1.85632,
+      "pearson_r": 0.3145,
+      "r2": 0.0989,
+      "residual_std": 1.53703,
+      "n": 13
+    },
+    "sample_trains": 3
+  },
+  "nested_whorl": {
+    "eccentricity": {
+      "mean": 0.8432,
+      "std": 0.03889,
+      "median": 0.8432,
+      "q10": 0.8212,
+      "q90": 0.8652,
+      "ci95_low": 0.7893,
+      "ci95_high": 0.8971,
+      "n": 2
+    },
+    "aspect_ratio": {
+      "mean": 1.9581,
+      "std": 0.15471,
+      "median": 1.9581,
+      "q10": 1.87058,
+      "q90": 2.04562,
+      "ci95_low": 1.74368,
+      "ci95_high": 2.17252,
+      "n": 2
+    },
+    "scale_step": {
+      "mean": 0.65455,
+      "std": 0.01252,
+      "median": 0.65455,
+      "q10": 0.64747,
+      "q90": 0.66163,
+      "ci95_low": 0.6372,
+      "ci95_high": 0.6719,
+      "n": 2
+    },
+    "drift_x_over_rx": {
+      "mean": -0.1475,
+      "std": 0.23773,
+      "median": -0.1475,
+      "q10": -0.28198,
+      "q90": -0.01302,
+      "ci95_low": -0.47698,
+      "ci95_high": 0.18198,
+      "n": 2
+    },
+    "drift_y_over_rx": {
+      "mean": 0.00255,
+      "std": 0.01506,
+      "median": 0.00255,
+      "q10": -0.00597,
+      "q90": 0.01107,
+      "ci95_low": -0.01832,
+      "ci95_high": 0.02342,
+      "n": 2
+    },
+    "drift_mag_over_rx": {
+      "mean": 0.17005,
+      "std": 0.20598,
+      "median": 0.17005,
+      "q10": 0.05353,
+      "q90": 0.28657,
+      "ci95_low": -0.11542,
+      "ci95_high": 0.45552,
+      "n": 2
+    },
+    "rotation_drift_deg": {
+      "mean": -3.305,
+      "std": 9.94899,
+      "median": -3.305,
+      "q10": -8.933,
+      "q90": 2.323,
+      "ci95_low": -17.0936,
+      "ci95_high": 10.4836,
+      "n": 2
+    },
+    "width_decay_step": {
+      "mean": 0.86755,
+      "std": 0.14913,
+      "median": 0.86755,
+      "q10": 0.78319,
+      "q90": 0.95191,
+      "ci95_low": 0.66087,
+      "ci95_high": 1.07423,
+      "n": 2
+    },
+    "pressure_phase_deg": {
+      "mean": -18.595,
+      "std": 86.07611,
+      "median": -18.595,
+      "q10": -67.287,
+      "q90": 30.097,
+      "ci95_low": -137.8904,
+      "ci95_high": 100.7004,
+      "n": 2
+    },
+    "drift_vs_scale_step": {
+      "x_name": "scale_step",
+      "y_name": "drift_mag_over_rx",
+      "slope": 0.0,
+      "intercept": 0.17005,
+      "pearson_r": 0.0,
+      "r2": 0.0,
+      "residual_std": 0.14565,
+      "n": 2
+    },
+    "sample_whorls": 2
+  },
+  "feather_fan": {
+    "divergence_deg_per_stroke": {
+      "mean": 8.91767,
+      "std": 5.61639,
+      "median": 8.585,
+      "q10": 4.497,
+      "q90": 13.4714,
+      "ci95_low": 2.56212,
+      "ci95_high": 15.27321,
+      "n": 3
+    },
+    "total_spread_deg": {
+      "mean": 53.63667,
+      "std": 33.7768,
+      "median": 67.18,
+      "q10": 25.588,
+      "q90": 76.268,
+      "ci95_low": 15.41462,
+      "ci95_high": 91.85871,
+      "n": 3
+    },
+    "length_step_ratio": {
+      "mean": 1.0651,
+      "std": 0.19821,
+      "median": 0.9924,
+      "q10": 0.92928,
+      "q90": 1.23,
+      "ci95_low": 0.8408,
+      "ci95_high": 1.2894,
+      "n": 3
+    },
+    "arch_over_length": {
+      "mean": 0.11203,
+      "std": 0.03094,
+      "median": 0.1009,
+      "q10": 0.09074,
+      "q90": 0.13778,
+      "ci95_low": 0.07702,
+      "ci95_high": 0.14705,
+      "n": 3
+    },
+    "anchor_spacing_over_length": {
+      "mean": 0.6061,
+      "std": 0.07974,
+      "median": 0.6338,
+      "q10": 0.53972,
+      "q90": 0.6614,
+      "ci95_low": 0.51586,
+      "ci95_high": 0.69634,
+      "n": 3
+    },
+    "peak_width_u": {
+      "mean": 0.3037,
+      "std": 0.08341,
+      "median": 0.3171,
+      "q10": 0.23494,
+      "q90": 0.3671,
+      "ci95_low": 0.20931,
+      "ci95_high": 0.39809,
+      "n": 3
+    },
+    "arch_vs_length": {
+      "x_name": "feather_length_px",
+      "y_name": "feather_arch_px",
+      "slope": 0.051,
+      "intercept": 11.80573,
+      "pearson_r": 0.4185,
+      "r2": 0.1751,
+      "residual_std": 14.02754,
+      "n": 19
+    },
+    "width_vs_length": {
+      "x_name": "feather_length_px",
+      "y_name": "feather_peak_width_px",
+      "slope": 0.0325,
+      "intercept": -0.80649,
+      "pearson_r": 0.927,
+      "r2": 0.8594,
+      "residual_std": 1.66613,
+      "n": 19
+    },
+    "sample_fans": 3
+  },
+  "crossings": {
+    "crossing_angle_deg": {
+      "mean": 64.3295,
+      "std": 17.81342,
+      "median": 65.92,
+      "q10": 41.73,
+      "q90": 86.6,
+      "ci95_low": 60.8554,
+      "ci95_high": 67.80361,
+      "n": 101
+    },
+    "crossing_width_contrast": {
+      "mean": 2.14292,
+      "std": 1.75264,
+      "median": 1.516,
+      "q10": 1.075,
+      "q90": 3.713,
+      "ci95_low": 1.80111,
+      "ci95_high": 2.48473,
+      "n": 101
+    },
+    "crossing_angle_vs_contrast": {
+      "x_name": "crossing_angle_deg",
+      "y_name": "crossing_width_contrast",
+      "slope": 0.00668,
+      "intercept": 1.71308,
+      "pearson_r": 0.0679,
+      "r2": 0.0046,
+      "residual_std": 1.73992,
+      "n": 101
+    },
+    "join_tangent_diff_deg": {
+      "mean": 91.58015,
+      "std": 62.16797,
+      "median": 91.1,
+      "q10": 8.15,
+      "q90": 172.575,
+      "ci95_low": 86.54661,
+      "ci95_high": 96.6137,
+      "n": 586
+    },
+    "join_width_ratio": {
+      "mean": 2.16842,
+      "std": 1.52843,
+      "median": 1.674,
+      "q10": 1.0865,
+      "q90": 3.6225,
+      "ci95_low": 2.04467,
+      "ci95_high": 2.29217,
+      "n": 586
+    },
+    "join_length_ratio": {
+      "mean": 3.77187,
+      "std": 4.04892,
+      "median": 2.3945,
+      "q10": 1.171,
+      "q90": 7.81,
+      "ci95_low": 3.44404,
+      "ci95_high": 4.09969,
+      "n": 586
+    }
+  }
+}

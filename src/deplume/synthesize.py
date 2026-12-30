@@ -179,22 +179,25 @@ def apply_profile_nib_dynamics(
         return stroke.model_copy(deep=True)
     kin, smp = res
 
-    # Scale hairline proportionally to motif scale while keeping crisp print/screen legibility
+    # Scale hairline proportionally to motif scale while keeping razor-sharp calligraphic hairlines
     eff_scale = max(40.0, 0.5 * base_scale_px + 0.5 * kin.length_px)
-    hairline = float(np.clip(nd.hairline_over_length.median * eff_scale, 0.85, 2.8))
-    max_contrast = float(np.clip(nd.contrast_ratio.q90 * 1.1, 2.2, 12.0))
+    hairline = float(np.clip(nd.hairline_over_length.q10 * eff_scale * 1.15, 0.72, 1.85))
+    target_contrast = float(np.clip(max(nd.contrast_ratio.q90, nd.contrast_ratio.median * 1.55), 3.2, 9.5))
+    max_contrast = float(np.clip(target_contrast * 1.45, 4.0, 12.5))
     nib_deg = float(nd.nib_angle_deg.median)
     gamma = float(nd.nib_exponent)
     law = nd.two_factor_width_law
+    # Weight empirical two-factor regression proportionally to its actual explained variance R^2
+    r2_weight = float(np.clip(law.r2_joint * 1.5, 0.0, 0.65))
 
     # Choose uniform sample points u in [0, 1] for C2 WidthSample profile
     us = np.linspace(0.0, 1.0, max(8, n_width_samples))
     idx = np.clip(np.round(us * (len(smp.u) - 1)).astype(int), 0, len(smp.u) - 1)
 
     is_open = (envelope_mode == "open_swell") or (envelope_mode == "auto" and not stroke.closed)
-    peak_u = float(np.clip(nd.peak_width_u.median, 0.25, 0.72))
-    fwhm = float(np.clip(nd.swell_fwhm_u.median, 0.22, 0.65))
-    sigma_env = max(0.14, fwhm / 2.355)
+    peak_u = float(np.clip(nd.peak_width_u.median, 0.28, 0.68))
+    fwhm = float(np.clip(nd.swell_fwhm_u.median, 0.25, 0.62))
+    sigma_env = max(0.16, fwhm / 2.355)
 
     # Fitted asymmetry-vs-curvature slope (clamped to physically reasonable pen-tine range)
     asym_slope = float(np.clip(nd.asymmetry_vs_signed_kappa.slope, -0.025, 0.025))
@@ -204,25 +207,22 @@ def apply_profile_nib_dynamics(
     for u_val, i_s in zip(us, idx):
         th = float(smp.theta_rad[i_s])
         kn = float(smp.kappa_norm[i_s])
-        # Predict base relative width from the fitted two-factor motion-width law
-        w_ratio = law.predict_width_ratio(th, kn, nib_deg, gamma)
-        # Ensure strong directional modulation even when pooled R^2 is moderate
+        # Predict directional pointed-flex swell modulated by fitted nib axis and exponent
         dir_f = abs(math.sin(th - math.radians(nib_deg))) ** gamma
-        target_contrast = float(np.clip(nd.contrast_ratio.median, 2.0, 9.5))
         dir_ratio = 1.0 + (target_contrast - 1.0) * dir_f
-        # Blend empirical two-factor law with directional nib contrast
-        blend = float(np.clip(0.55 + 0.45 * abs(nd.width_vs_nib_angle.pearson_r), 0.55, 0.90))
-        combined_ratio = (blend * w_ratio + (1.0 - blend) * dir_ratio)
+        # Couple curvature modulation via fitted two-factor law (weighted by explained variance)
+        w_ratio_law = law.predict_width_ratio(th, kn, nib_deg, gamma)
+        combined_ratio = r2_weight * w_ratio_law + (1.0 - r2_weight) * dir_ratio
         combined_ratio = 1.0 + (combined_ratio - 1.0) * emphasis
 
         if is_open:
-            # Macro pressure swell envelope + terminal fade matching corpus swell FWHM & peak_u
-            env_gauss = math.exp(-0.5 * ((float(u_val) - peak_u) / max(sigma_env * 1.25, 0.15)) ** 2)
-            env_ends = math.sin(math.pi * float(u_val)) ** 0.45
-            macro_env = 0.25 * env_ends + 0.75 * env_gauss * env_ends
+            # Macro pressure swell envelope + smooth hairline entry/exit fade
+            env_gauss = math.exp(-0.5 * ((float(u_val) - peak_u) / max(sigma_env * 1.15, 0.16)) ** 2)
+            env_ends = math.sin(math.pi * float(u_val)) ** 0.55
+            macro_env = 0.18 * env_ends + 0.82 * env_gauss * env_ends
             combined_ratio = 1.0 + (combined_ratio - 1.0) * macro_env
 
-        combined_ratio = float(np.clip(combined_ratio, 0.85, max_contrast))
+        combined_ratio = float(np.clip(combined_ratio, 0.90, max_contrast))
         full_w = hairline * combined_ratio
 
         # Direction-invariant asymmetric expansion coupled to signed curvature
@@ -567,13 +567,16 @@ def regenerate_motif_with_profile(
                 KnotSpec(x=round(float(np.interp(v, s, c_xy[:, 0])), 2), y=round(float(np.interp(v, s, c_xy[:, 1])), 2))
                 for v in sk
             ]
+            # Infer target loop count from carrier length and profile pitch/radius law
+            med_rx = float(np.median([lp.rx for lp in seq]))
+            target_pitch = max(8.0, med_rx * float(np.clip(profile.loop_train.pitch_over_rx.median, 0.65, 1.55)))
+            est_count = int(np.clip(round(tot / target_pitch) + 1, max(4, len(seq)), 14))
             rule, sts = synthesize_loop_train_from_profile(
-                ck, profile, loop_count=len(seq), pen_id=pen.id
+                ck, profile, loop_count=est_count, pen_id=pen.id
             )
             rules_out.append(rule)
             strokes_out.extend(sts)
         elif lts:
-            # Fallback using canvas diagonal scaffold
             ck = [
                 KnotSpec(x=doc.canvas.width * 0.15, y=doc.canvas.height * 0.75),
                 KnotSpec(x=doc.canvas.width * 0.50, y=doc.canvas.height * 0.50),
@@ -588,13 +591,13 @@ def regenerate_motif_with_profile(
         pens_src = doc.pen_map()
         if ffs:
             ff0 = ffs[0]
-            # Extract minimal macro anchor line & mean angle/arch sign from open strokes
-            roots, angles, arches = [], [], []
+            # Extract minimal macro anchor line & mean angle/arch sign from DOMINANT primary shaded plumes only
+            raw_plumes = []
             for st in mat:
                 if st.closed:
                     continue
                 exp = expand_stroke(st, pens_src.get(st.pen_id, pens_src["default"]), samples_per_seg=13)
-                if len(exp.spine_pts) < 6 or float(exp.arc_s[-1]) < 24.0:
+                if len(exp.spine_pts) < 6 or float(exp.arc_s[-1]) < 36.0:
                     continue
                 pts = np.column_stack([exp.spine_pts.real, exp.spine_pts.imag])
                 fw = exp.half_widths_l + exp.half_widths_r
@@ -602,17 +605,29 @@ def regenerate_motif_with_profile(
                     pts = pts[::-1]
                 ch = pts[-1] - pts[0]
                 cl = float(np.linalg.norm(ch))
-                if cl < 20.0:
+                if cl < 30.0 or cl / max(float(exp.arc_s[-1]), 1e-6) < 0.45:
                     continue
-                roots.append(pts[0])
-                angles.append(math.atan2(ch[1], ch[0]))
                 nx, ny = -ch[1] / cl, ch[0] / cl
                 rel = pts - pts[0]
                 sa = rel[:, 0] * nx + rel[:, 1] * ny
-                arches.append(float(sa[int(np.argmax(np.abs(sa)))]))
-            if len(roots) >= 2:
-                r_arr = np.asarray(roots)
-                # Order roots along their principal axis
+                arch_v = float(sa[int(np.argmax(np.abs(sa)))])
+                raw_plumes.append((float(exp.arc_s[-1]), float(np.percentile(fw, 95)), pts[0], math.atan2(ch[1], ch[0]), arch_v))
+            if len(raw_plumes) >= 6:
+                l_q50 = float(np.percentile([p[0] for p in raw_plumes], 50))
+                w_q50 = float(np.percentile([p[1] for p in raw_plumes], 50))
+                filt = [p for p in raw_plumes if p[0] >= l_q50 and p[1] >= w_q50]
+                if len(filt) >= 3:
+                    raw_plumes = filt
+            if len(raw_plumes) >= 2:
+                w_ang = np.array([p[0] * p[1] for p in raw_plumes], dtype=np.float64)
+                angs = np.array([p[3] for p in raw_plumes], dtype=np.float64)
+                mean_ang = math.atan2(float(np.sum(w_ang * np.sin(angs))), float(np.sum(w_ang * np.cos(angs))))
+                from .geometry import wrap_pi
+
+                sub_p = [p for p in raw_plumes if abs(math.degrees(wrap_pi(p[3] - mean_ang))) <= 50.0]
+                if len(sub_p) >= 2:
+                    raw_plumes = sub_p
+                r_arr = np.asarray([p[2] for p in raw_plumes], dtype=np.float64)
                 rc = r_arr - r_arr.mean(axis=0)
                 _, _, vt = np.linalg.svd(rc, full_matrices=False)
                 ord_r = np.argsort(rc @ vt[0])
@@ -622,13 +637,15 @@ def regenerate_motif_with_profile(
                     KnotSpec(x=round(float(p_mid[0]), 2), y=round(float(p_mid[1]), 2)),
                     KnotSpec(x=round(float(p_end[0]), 2), y=round(float(p_end[1]), 2)),
                 ]
-                mean_ang_deg = math.degrees(math.atan2(float(np.mean(np.sin(angles))), float(np.mean(np.cos(angles)))))
-                arch_sgn = 1.0 if float(np.median(arches)) >= 0 else -1.0
+                mean_ang_deg = math.degrees(mean_ang)
+                arch_sgn = 1.0 if float(np.median([p[4] for p in raw_plumes])) >= 0 else -1.0
+                base_len = float(np.median([p[0] for p in raw_plumes]))
+                count_fan = int(np.clip(len(raw_plumes), 4, 12))
                 rule, sts = synthesize_feather_fan_from_profile(
                     anchor,
                     profile,
-                    count=int(ff0["fan_count"]),
-                    base_length=float(ff0["mean_length_px"]),
+                    count=count_fan,
+                    base_length=base_len,
                     base_angle_deg=mean_ang_deg,
                     arch_sign=arch_sgn,
                     pen_id=pen.id,
