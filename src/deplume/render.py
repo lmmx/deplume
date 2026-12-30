@@ -51,6 +51,8 @@ def document_to_svg(
     colored_by_identity: bool = False,
     show_spines: bool = False,
     show_crossings: bool = False,
+    show_missing_regions: bool = False,
+    completion_color: str | None = None,
     background: str | None = None,
     ink_color: str | None = None,
 ) -> str:
@@ -68,12 +70,28 @@ def document_to_svg(
     if bg and bg.lower() != "none":
         lines.append(f'  <rect width="100%" height="100%" fill="{bg}"/>')
 
+    if show_missing_regions and doc.missing_regions:
+        for reg in doc.missing_regions:
+            if len(reg.polygon) >= 3:
+                pts_str = " ".join(f"{x:.1f},{y:.1f}" for x, y in reg.polygon)
+                lines.append(
+                    f'  <polygon points="{pts_str}" fill="#fef3c7" fill-opacity="0.45" '
+                    f'stroke="#d97706" stroke-width="1.8" stroke-dasharray="6,4"/>'
+                )
+
     for idx, exp in enumerate(expanded):
         d = cubics_to_svg_d(exp.contours, closed=True)
         if not d:
             continue
-        fill = IDENTITY_PALETTE[idx % len(IDENTITY_PALETTE)] if colored_by_identity else ink
-        opacity = "0.80" if colored_by_identity else "1.0"
+        if completion_color and exp.group == "inferred_completion":
+            fill = completion_color
+            opacity = "0.92"
+        elif colored_by_identity:
+            fill = IDENTITY_PALETTE[idx % len(IDENTITY_PALETTE)]
+            opacity = "0.80"
+        else:
+            fill = ink
+            opacity = "1.0"
         lines.append(
             f'  <path id="{exp.stroke_id}" data-group="{exp.group}" d="{d}" '
             f'fill="{fill}" fill-opacity="{opacity}" fill-rule="evenodd"/>'
@@ -84,6 +102,14 @@ def document_to_svg(
             lines.append(
                 f'  <path d="{d_sp}" fill="none" stroke="{sp_col}" stroke-width="0.9" stroke-opacity="0.75"/>'
             )
+
+    if show_missing_regions and doc.boundary_stubs:
+        for sb in doc.boundary_stubs:
+            sx, sy = sb.point
+            ang = math.radians(sb.tangent_deg)
+            ex, ey = sx + 14.0 * math.cos(ang), sy + 14.0 * math.sin(ang)
+            lines.append(f'  <circle cx="{sx:.1f}" cy="{sy:.1f}" r="3.2" fill="#dc2626"/>')
+            lines.append(f'  <line x1="{sx:.1f}" y1="{sy:.1f}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="#dc2626" stroke-width="1.4"/>')
 
     if show_crossings and doc.crossings:
         for x in doc.crossings:
@@ -153,6 +179,8 @@ def render_document_rgb(
     colored_by_identity: bool = False,
     show_spines: bool = False,
     show_crossings: bool = False,
+    show_missing_regions: bool = False,
+    completion_color: str | None = None,
     background: str | None = None,
 ) -> np.ndarray:
     w = int(round(width or doc.canvas.width))
@@ -162,6 +190,8 @@ def render_document_rgb(
         colored_by_identity=colored_by_identity,
         show_spines=show_spines,
         show_crossings=show_crossings,
+        show_missing_regions=show_missing_regions,
+        completion_color=completion_color,
         background=background,
     )
     return svg_to_rgb(svg, width=w, height=h, background=background or doc.canvas.background)

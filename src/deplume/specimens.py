@@ -475,10 +475,52 @@ def make_dense_crosshatch_negative() -> DeplumeDocument:
     )
 
 
+def make_self_crossing_continuous_coil() -> DeplumeDocument:
+    """Single-pen self-crossing continuous trochoidal coil along a curved carrier spine."""
+    from .schema import ContinuousCoilRule
+
+    return DeplumeDocument(
+        name="self_crossing_continuous_coil",
+        description="Single-pen self-crossing continuous calligraphic coil (6 overlapping elliptical turns) with phase-locked downstroke shading.",
+        canvas=CanvasSpec(width=760, height=380),
+        pens=[
+            PenSpec(id="coil_quill", kind="pointed_flex", hairline_width=1.8, max_width=7.2, nib_angle_deg=-52.0, directional_strength=0.45),
+        ],
+        rules=[
+            ContinuousCoilRule(
+                id="continuous_coil_0",
+                group="coil",
+                pen_id="coil_quill",
+                carrier_knots=[
+                    KnotSpec(x=95, y=245),
+                    KnotSpec(x=310, y=165),
+                    KnotSpec(x=520, y=145),
+                    KnotSpec(x=670, y=170),
+                ],
+                turns=6.0,
+                phase_start_deg=20.0,
+                direction=1,
+                spacing=1.0,
+                start_u=0.05,
+                end_u=0.95,
+                rx_start=46.0,
+                rx_end=28.0,
+                ry_start=34.0,
+                ry_end=20.0,
+                tilt_deg=-18.0,
+                follow_tangent=True,
+                pressure=0.68,
+                pressure_phase_deg=115.0,
+            )
+        ],
+    )
+
+
 SPECIMEN_BUILDERS = {
     "thick_crosses_hairline": make_thick_crosses_hairline,
     "symmetric_ambiguous_crossing": make_symmetric_ambiguous_crossing,
     "elliptical_loop_train": make_elliptical_loop_train,
+    "self_crossing_continuous_coil": make_self_crossing_continuous_coil,
     "feather_plume_fan": make_feather_plume_fan,
     "ornamental_bird_flourish": make_ornamental_bird_flourish,
     "dense_crosshatch_negative": make_dense_crosshatch_negative,

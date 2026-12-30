@@ -1,0 +1,888 @@
+{
+  "frozen_utc": "2026-12-30T16:58:14Z",
+  "engraving_consulted": false,
+  "engraving_uri": "https://id.rijksmuseum.nl/200649474",
+  "drawing_uri": "https://id.rijksmuseum.nl/200614227",
+  "working_resolution_px": [
+    1600,
+    1029
+  ],
+  "surviving_recovery": {
+    "total_strokes": 104,
+    "protected_lettering_strokes": 35,
+    "flourish_strokes": 69,
+    "detected_crossings": 218,
+    "ambiguous_crossings": 10,
+    "silhouette_vs_extracted_ink": {
+      "iou_05": 0.5933,
+      "soft_iou": 0.5608,
+      "norm_xor": 0.5934,
+      "bd_mean_px": 2.104,
+      "bd_p95_px": 11.752
+    },
+    "ipm_summary": {
+      "detected_loops": 2,
+      "detected_self_crossing_turns": 7,
+      "detected_planar_oval_cycles": 101,
+      "inferred_whorls": 0,
+      "inferred_loop_trains": 0,
+      "inferred_continuous_coils": 11,
+      "inferred_feather_fans": 0,
+      "claimed_stroke_count": 0,
+      "remaining_explicit_strokes": 104
+    }
+  },
+  "missing_corner_completion": {
+    "boundary_stubs": [
+      {
+        "stub_id": "stub_009",
+        "stroke_id": "s097",
+        "end": "start",
+        "point": [
+          187.75,
+          783.75
+        ],
+        "tangent_deg": -154.88,
+        "curvature": 0.004879,
+        "width_px": 3.932,
+        "width_slope": -0.0493,
+        "region_id": "ll_corner_tear",
+        "group": "flourish"
+      },
+      {
+        "stub_id": "stub_002",
+        "stroke_id": "s021",
+        "end": "end",
+        "point": [
+          388.25,
+          763.25
+        ],
+        "tangent_deg": -171.5,
+        "curvature": 0.004129,
+        "width_px": 3.265,
+        "width_slope": 0.0086,
+        "region_id": "ll_interior_hole",
+        "group": "flourish"
+      },
+      {
+        "stub_id": "stub_010",
+        "stroke_id": "s097",
+        "end": "end",
+        "point": [
+          277.75,
+          807.25
+        ],
+        "tangent_deg": 6.89,
+        "curvature": -0.00202,
+        "width_px": 2.933,
+        "width_slope": -0.0224,
+        "region_id": "ll_interior_hole",
+        "group": "flourish"
+      },
+      {
+        "stub_id": "stub_005",
+        "stroke_id": "s059",
+        "end": "end",
+        "point": [
+          144.75,
+          630.25
+        ],
+        "tangent_deg": 149.9,
+        "curvature": -0.003136,
+        "width_px": 2.676,
+        "width_slope": -0.0336,
+        "region_id": "ll_corner_tear",
+        "group": "flourish"
+      },
+      {
+        "stub_id": "stub_006",
+        "stroke_id": "s066",
+        "end": "start",
+        "point": [
+          156.75,
+          658.25
+        ],
+        "tangent_deg": -144.09,
+        "curvature": 0.008127,
+        "width_px": 2.584,
+        "width_slope": -0.0218,
+        "region_id": "ll_corner_tear",
+        "group": "flourish"
+      },
+      {
+        "stub_id": "stub_011",
+        "stroke_id": "s098",
+        "end": "start",
+        "point": [
+          256.75,
+          786.25
+        ],
+        "tangent_deg": -48.03,
+        "curvature": -0.007754,
+        "width_px": 2.251,
+        "width_slope": -0.0172,
+        "region_id": "ll_interior_hole",
+        "group": "flourish"
+      },
+      {
+        "stub_id": "stub_012",
+        "stroke_id": "s098",
+        "end": "end",
+        "point": [
+          210.75,
+          822.75
+        ],
+        "tangent_deg": 148.03,
+        "curvature": 0.002683,
+        "width_px": 2.22,
+        "width_slope": -0.0426,
+        "region_id": "ll_corner_tear",
+        "group": "flourish"
+      },
+      {
+        "stub_id": "stub_014",
+        "stroke_id": "s100",
+        "end": "end",
+        "point": [
+          289.25,
+          807.25
+        ],
+        "tangent_deg": 178.44,
+        "curvature": 0.004486,
+        "width_px": 1.92,
+        "width_slope": -0.0194,
+        "region_id": "ll_interior_hole",
+        "group": "flourish"
+      },
+      {
+        "stub_id": "stub_007",
+        "stroke_id": "s069",
+        "end": "end",
+        "point": [
+          357.75,
+          689.25
+        ],
+        "tangent_deg": 169.43,
+        "curvature": 0.00417,
+        "width_px": 1.905,
+        "width_slope": -0.0009,
+        "region_id": "ll_interior_hole",
+        "group": "flourish"
+      },
+      {
+        "stub_id": "stub_003",
+        "stroke_id": "s033",
+        "end": "end",
+        "point": [
+          335.75,
+          681.25
+        ],
+        "tangent_deg": 121.53,
+        "curvature": 0.002794,
+        "width_px": 1.899,
+        "width_slope": -0.0066,
+        "region_id": "ll_interior_hole",
+        "group": "flourish"
+      },
+      {
+        "stub_id": "stub_001",
+        "stroke_id": "s019",
+        "end": "end",
+        "point": [
+          71.25,
+          450.75
+        ],
+        "tangent_deg": 107.84,
+        "curvature": -0.005251,
+        "width_px": 1.146,
+        "width_slope": -0.0036,
+        "region_id": "ll_corner_tear",
+        "group": "flourish"
+      },
+      {
+        "stub_id": "stub_013",
+        "stroke_id": "s100",
+        "end": "start",
+        "point": [
+          352.25,
+          797.25
+        ],
+        "tangent_deg": -16.46,
+        "curvature": -0.004485,
+        "width_px": 1.136,
+        "width_slope": -0.0506,
+        "region_id": "ll_interior_hole",
+        "group": "flourish"
+      },
+      {
+        "stub_id": "stub_004",
+        "stroke_id": "s036",
+        "end": "end",
+        "point": [
+          65.25,
+          486.25
+        ],
+        "tangent_deg": 95.24,
+        "curvature": -0.006756,
+        "width_px": 0.906,
+        "width_slope": -0.0103,
+        "region_id": "ll_corner_tear",
+        "group": "flourish"
+      },
+      {
+        "stub_id": "stub_008",
+        "stroke_id": "s070",
+        "end": "end",
+        "point": [
+          353.75,
+          796.75
+        ],
+        "tangent_deg": 160.14,
+        "curvature": 0.005765,
+        "width_px": 0.745,
+        "width_slope": -0.0114,
+        "region_id": "ll_interior_hole",
+        "group": "flourish"
+      },
+      {
+        "stub_id": "stub_000",
+        "stroke_id": "s003",
+        "end": "end",
+        "point": [
+          108.25,
+          539.75
+        ],
+        "tangent_deg": 119.55,
+        "curvature": -0.00465,
+        "width_px": 0.733,
+        "width_slope": -0.0107,
+        "region_id": "ll_corner_tear",
+        "group": "flourish"
+      }
+    ],
+    "hypothesis_entropy": 0.8715,
+    "hypotheses": [
+      {
+        "index": 0,
+        "id": "hyp_0_procedural_oval",
+        "label": "H1: Procedural Oval-Loop Continuation",
+        "strategy": "procedural_oval_loop",
+        "probability": 0.4281,
+        "cost_total": 25.8218,
+        "cost_breakdown": {
+          "tangent": 0.7937,
+          "curvature": 0.2982,
+          "width": 1.8317,
+          "length": 0.8483,
+          "unpaired": 22.4,
+          "motif_prior": -0.35
+        },
+        "pairings": [
+          [
+            "stub_006",
+            "stub_004"
+          ],
+          [
+            "stub_010",
+            "stub_014"
+          ],
+          [
+            "stub_011",
+            "stub_003"
+          ],
+          [
+            "stub_013",
+            "stub_008"
+          ]
+        ],
+        "unpaired_stubs": [
+          "stub_009",
+          "stub_005",
+          "stub_012",
+          "stub_001",
+          "stub_000",
+          "stub_002",
+          "stub_007"
+        ],
+        "inferred_loop_count": 0,
+        "corner_render_path": "data/vive_la_plume/frozen_renders/hyp_0_procedural_oval_corner.jpg",
+        "corner_render_sha256": "1a64caea8b39f454b10847c3d443b927bc5054819a03b8aed4c8a29564526472"
+      },
+      {
+        "index": 1,
+        "id": "hyp_1_procedural_coil",
+        "label": "H2: Procedural Continuous-Coil Continuation",
+        "strategy": "procedural_coil_continuation",
+        "probability": 0.293,
+        "cost_total": 26.3718,
+        "cost_breakdown": {
+          "tangent": 0.7937,
+          "curvature": 0.2982,
+          "width": 1.8317,
+          "length": 0.8483,
+          "unpaired": 22.4,
+          "motif_prior": 0.2
+        },
+        "pairings": [
+          [
+            "stub_006",
+            "stub_004"
+          ],
+          [
+            "stub_010",
+            "stub_014"
+          ],
+          [
+            "stub_011",
+            "stub_003"
+          ],
+          [
+            "stub_013",
+            "stub_008"
+          ]
+        ],
+        "unpaired_stubs": [
+          "stub_009",
+          "stub_005",
+          "stub_012",
+          "stub_001",
+          "stub_000",
+          "stub_002",
+          "stub_007"
+        ],
+        "inferred_loop_count": 3,
+        "corner_render_path": "data/vive_la_plume/frozen_renders/hyp_1_procedural_coil_corner.jpg",
+        "corner_render_sha256": "76180aec7dbfb2cf6c0a65934b099a028c436378b49ebc46394cb68cfe817333"
+      },
+      {
+        "index": 2,
+        "id": "hyp_3_spline_baseline",
+        "label": "H4: Minimal-Bending Spline Extrapolation (Baseline)",
+        "strategy": "spline_extrapolation",
+        "probability": 0.2302,
+        "cost_total": 26.7218,
+        "cost_breakdown": {
+          "tangent": 0.7937,
+          "curvature": 0.2982,
+          "width": 1.8317,
+          "length": 0.8483,
+          "unpaired": 22.4,
+          "motif_prior": 0.55
+        },
+        "pairings": [
+          [
+            "stub_006",
+            "stub_004"
+          ],
+          [
+            "stub_010",
+            "stub_014"
+          ],
+          [
+            "stub_011",
+            "stub_003"
+          ],
+          [
+            "stub_013",
+            "stub_008"
+          ]
+        ],
+        "unpaired_stubs": [
+          "stub_009",
+          "stub_005",
+          "stub_012",
+          "stub_001",
+          "stub_000",
+          "stub_002",
+          "stub_007"
+        ],
+        "inferred_loop_count": 0,
+        "corner_render_path": "data/vive_la_plume/frozen_renders/hyp_3_spline_baseline_corner.jpg",
+        "corner_render_sha256": "1a64caea8b39f454b10847c3d443b927bc5054819a03b8aed4c8a29564526472"
+      },
+      {
+        "index": 3,
+        "id": "hyp_2_alt_scroll",
+        "label": "H3: Alternative Pairing & Returning Scroll",
+        "strategy": "alt_pairing",
+        "probability": 0.0487,
+        "cost_total": 28.9737,
+        "cost_breakdown": {
+          "tangent": 2.9513,
+          "curvature": 1.3053,
+          "width": 1.3416,
+          "length": 0.6754,
+          "unpaired": 22.4,
+          "motif_prior": 0.3
+        },
+        "pairings": [
+          [
+            "stub_006",
+            "stub_001"
+          ],
+          [
+            "stub_010",
+            "stub_014"
+          ],
+          [
+            "stub_011",
+            "stub_003"
+          ],
+          [
+            "stub_013",
+            "stub_008"
+          ]
+        ],
+        "unpaired_stubs": [
+          "stub_009",
+          "stub_005",
+          "stub_012",
+          "stub_004",
+          "stub_000",
+          "stub_002",
+          "stub_007"
+        ],
+        "inferred_loop_count": 8,
+        "corner_render_path": "data/vive_la_plume/frozen_renders/hyp_2_alt_scroll_corner.jpg",
+        "corner_render_sha256": "5e550136c1731da37930aa0fd560566a1030d9b313f586c6d7e22f39c7b1293b"
+      }
+    ]
+  },
+  "frozen_files_sha256": {
+    "frozen_blind_predictions.deplume.json": "4deec1849963884146f51b3d440557ee47e6c994eb3929c7a044f658e27ab203",
+    "vlp_02_frozen_blind_predictions.jpg": "bfca708fd1740d0e58525150cc884cfcc299063daee1611b0543dcb34d1ad8e7",
+    "vlp_01_blind_controls.jpg": "1c081d5e9f85ebd3b982e26ede4af876a50cb58190a8aa658414144b67329836"
+  },
+  "blind_controls": {
+    "ctrl_1_upper_left_corner": {
+      "description": "Intact upper-left corner flourish (mirror counterpart to torn lower-left corner).",
+      "crop_box": [
+        0,
+        80,
+        480,
+        520
+      ],
+      "boundary_stubs": 9,
+      "hypothesis_entropy": 0.8344,
+      "all_hypotheses": [
+        {
+          "hypothesis_id": "hyp_0_procedural_oval",
+          "strategy": "procedural_oval_loop",
+          "probability": 0.4386,
+          "masked_iou": 0.0575,
+          "masked_soft_iou": 0.0592,
+          "masked_bd_mean_px": 18.347,
+          "masked_spine_chamfer_px": 16.674,
+          "masked_spine_p95_px": 85.276,
+          "masked_width_mae_px": 1.322,
+          "gt_loops_in_mask": 1,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 1,
+          "pairing_count": 3,
+          "continuation_topology_acc": 1.0
+        },
+        {
+          "hypothesis_id": "hyp_1_procedural_coil",
+          "strategy": "procedural_coil_continuation",
+          "probability": 0.3002,
+          "masked_iou": 0.0602,
+          "masked_soft_iou": 0.0627,
+          "masked_bd_mean_px": 13.574,
+          "masked_spine_chamfer_px": 14.386,
+          "masked_spine_p95_px": 43.313,
+          "masked_width_mae_px": 1.218,
+          "gt_loops_in_mask": 1,
+          "pred_loops_in_mask": 8,
+          "loop_count_abs_err": 7,
+          "pairing_count": 3,
+          "continuation_topology_acc": 1.0
+        },
+        {
+          "hypothesis_id": "hyp_3_spline_baseline",
+          "strategy": "spline_extrapolation",
+          "probability": 0.2358,
+          "masked_iou": 0.0901,
+          "masked_soft_iou": 0.0903,
+          "masked_bd_mean_px": 19.26,
+          "masked_spine_chamfer_px": 16.715,
+          "masked_spine_p95_px": 85.557,
+          "masked_width_mae_px": 1.136,
+          "gt_loops_in_mask": 1,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 1,
+          "pairing_count": 3,
+          "continuation_topology_acc": 1.0
+        },
+        {
+          "hypothesis_id": "hyp_2_alt_scroll",
+          "strategy": "alt_pairing",
+          "probability": 0.0254,
+          "masked_iou": 0.0571,
+          "masked_soft_iou": 0.0584,
+          "masked_bd_mean_px": 12.077,
+          "masked_spine_chamfer_px": 12.929,
+          "masked_spine_p95_px": 35.437,
+          "masked_width_mae_px": 1.321,
+          "gt_loops_in_mask": 1,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 1,
+          "pairing_count": 3,
+          "continuation_topology_acc": 1.0
+        }
+      ],
+      "best_procedural": {
+        "hypothesis_id": "hyp_1_procedural_coil",
+        "strategy": "procedural_coil_continuation",
+        "probability": 0.3002,
+        "masked_iou": 0.0602,
+        "masked_soft_iou": 0.0627,
+        "masked_bd_mean_px": 13.574,
+        "masked_spine_chamfer_px": 14.386,
+        "masked_spine_p95_px": 43.313,
+        "masked_width_mae_px": 1.218,
+        "gt_loops_in_mask": 1,
+        "pred_loops_in_mask": 8,
+        "loop_count_abs_err": 7,
+        "pairing_count": 3,
+        "continuation_topology_acc": 1.0
+      },
+      "spline_baseline": {
+        "hypothesis_id": "hyp_3_spline_baseline",
+        "strategy": "spline_extrapolation",
+        "probability": 0.2358,
+        "masked_iou": 0.0901,
+        "masked_soft_iou": 0.0903,
+        "masked_bd_mean_px": 19.26,
+        "masked_spine_chamfer_px": 16.715,
+        "masked_spine_p95_px": 85.557,
+        "masked_width_mae_px": 1.136,
+        "gt_loops_in_mask": 1,
+        "pred_loops_in_mask": 0,
+        "loop_count_abs_err": 1,
+        "pairing_count": 3,
+        "continuation_topology_acc": 1.0
+      }
+    },
+    "ctrl_2_lower_center_weave": {
+      "description": "Intact lower-center interwoven oval flourish loop weave.",
+      "crop_box": [
+        360,
+        540,
+        960,
+        960
+      ],
+      "boundary_stubs": 17,
+      "hypothesis_entropy": 0.7921,
+      "all_hypotheses": [
+        {
+          "hypothesis_id": "hyp_0_procedural_oval",
+          "strategy": "procedural_oval_loop",
+          "probability": 0.4471,
+          "masked_iou": 0.094,
+          "masked_soft_iou": 0.0911,
+          "masked_bd_mean_px": 11.534,
+          "masked_spine_chamfer_px": 10.8,
+          "masked_spine_p95_px": 38.083,
+          "masked_width_mae_px": 1.047,
+          "gt_loops_in_mask": 7,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 7,
+          "pairing_count": 7,
+          "continuation_topology_acc": 0.8571
+        },
+        {
+          "hypothesis_id": "hyp_1_procedural_coil",
+          "strategy": "procedural_coil_continuation",
+          "probability": 0.306,
+          "masked_iou": 0.0951,
+          "masked_soft_iou": 0.0955,
+          "masked_bd_mean_px": 9.038,
+          "masked_spine_chamfer_px": 9.264,
+          "masked_spine_p95_px": 31.333,
+          "masked_width_mae_px": 1.118,
+          "gt_loops_in_mask": 7,
+          "pred_loops_in_mask": 4,
+          "loop_count_abs_err": 3,
+          "pairing_count": 7,
+          "continuation_topology_acc": 0.8571
+        },
+        {
+          "hypothesis_id": "hyp_3_spline_baseline",
+          "strategy": "spline_extrapolation",
+          "probability": 0.2403,
+          "masked_iou": 0.094,
+          "masked_soft_iou": 0.0911,
+          "masked_bd_mean_px": 11.534,
+          "masked_spine_chamfer_px": 10.8,
+          "masked_spine_p95_px": 38.083,
+          "masked_width_mae_px": 1.047,
+          "gt_loops_in_mask": 7,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 7,
+          "pairing_count": 7,
+          "continuation_topology_acc": 0.8571
+        },
+        {
+          "hypothesis_id": "hyp_2_alt_scroll",
+          "strategy": "alt_pairing",
+          "probability": 0.0066,
+          "masked_iou": 0.113,
+          "masked_soft_iou": 0.1176,
+          "masked_bd_mean_px": 11.725,
+          "masked_spine_chamfer_px": 11.615,
+          "masked_spine_p95_px": 45.284,
+          "masked_width_mae_px": 1.084,
+          "gt_loops_in_mask": 7,
+          "pred_loops_in_mask": 2,
+          "loop_count_abs_err": 5,
+          "pairing_count": 7,
+          "continuation_topology_acc": 0.8571
+        }
+      ],
+      "best_procedural": {
+        "hypothesis_id": "hyp_1_procedural_coil",
+        "strategy": "procedural_coil_continuation",
+        "probability": 0.306,
+        "masked_iou": 0.0951,
+        "masked_soft_iou": 0.0955,
+        "masked_bd_mean_px": 9.038,
+        "masked_spine_chamfer_px": 9.264,
+        "masked_spine_p95_px": 31.333,
+        "masked_width_mae_px": 1.118,
+        "gt_loops_in_mask": 7,
+        "pred_loops_in_mask": 4,
+        "loop_count_abs_err": 3,
+        "pairing_count": 7,
+        "continuation_topology_acc": 0.8571
+      },
+      "spline_baseline": {
+        "hypothesis_id": "hyp_3_spline_baseline",
+        "strategy": "spline_extrapolation",
+        "probability": 0.2403,
+        "masked_iou": 0.094,
+        "masked_soft_iou": 0.0911,
+        "masked_bd_mean_px": 11.534,
+        "masked_spine_chamfer_px": 10.8,
+        "masked_spine_p95_px": 38.083,
+        "masked_width_mae_px": 1.047,
+        "gt_loops_in_mask": 7,
+        "pred_loops_in_mask": 0,
+        "loop_count_abs_err": 7,
+        "pairing_count": 7,
+        "continuation_topology_acc": 0.8571
+      }
+    },
+    "ctrl_3_lower_right_flourish": {
+      "description": "Intact lower-right sweeping oval flourish adjacent to Velde signature.",
+      "crop_box": [
+        840,
+        520,
+        1450,
+        960
+      ],
+      "boundary_stubs": 15,
+      "hypothesis_entropy": 0.9693,
+      "all_hypotheses": [
+        {
+          "hypothesis_id": "hyp_0_procedural_oval",
+          "strategy": "procedural_oval_loop",
+          "probability": 0.3702,
+          "masked_iou": 0.0664,
+          "masked_soft_iou": 0.0669,
+          "masked_bd_mean_px": 13.137,
+          "masked_spine_chamfer_px": 13.03,
+          "masked_spine_p95_px": 53.666,
+          "masked_width_mae_px": 0.72,
+          "gt_loops_in_mask": 3,
+          "pred_loops_in_mask": 1,
+          "loop_count_abs_err": 2,
+          "pairing_count": 7,
+          "continuation_topology_acc": 1.0
+        },
+        {
+          "hypothesis_id": "hyp_1_procedural_coil",
+          "strategy": "procedural_coil_continuation",
+          "probability": 0.2534,
+          "masked_iou": 0.0675,
+          "masked_soft_iou": 0.0703,
+          "masked_bd_mean_px": 10.85,
+          "masked_spine_chamfer_px": 11.283,
+          "masked_spine_p95_px": 44.11,
+          "masked_width_mae_px": 0.799,
+          "gt_loops_in_mask": 3,
+          "pred_loops_in_mask": 3,
+          "loop_count_abs_err": 0,
+          "pairing_count": 7,
+          "continuation_topology_acc": 1.0
+        },
+        {
+          "hypothesis_id": "hyp_3_spline_baseline",
+          "strategy": "spline_extrapolation",
+          "probability": 0.199,
+          "masked_iou": 0.0822,
+          "masked_soft_iou": 0.0831,
+          "masked_bd_mean_px": 12.733,
+          "masked_spine_chamfer_px": 12.462,
+          "masked_spine_p95_px": 54.025,
+          "masked_width_mae_px": 0.75,
+          "gt_loops_in_mask": 3,
+          "pred_loops_in_mask": 1,
+          "loop_count_abs_err": 2,
+          "pairing_count": 7,
+          "continuation_topology_acc": 1.0
+        },
+        {
+          "hypothesis_id": "hyp_2_alt_scroll",
+          "strategy": "alt_pairing",
+          "probability": 0.1774,
+          "masked_iou": 0.0651,
+          "masked_soft_iou": 0.067,
+          "masked_bd_mean_px": 14.228,
+          "masked_spine_chamfer_px": 14.23,
+          "masked_spine_p95_px": 52.202,
+          "masked_width_mae_px": 0.875,
+          "gt_loops_in_mask": 3,
+          "pred_loops_in_mask": 3,
+          "loop_count_abs_err": 0,
+          "pairing_count": 7,
+          "continuation_topology_acc": 1.0
+        }
+      ],
+      "best_procedural": {
+        "hypothesis_id": "hyp_1_procedural_coil",
+        "strategy": "procedural_coil_continuation",
+        "probability": 0.2534,
+        "masked_iou": 0.0675,
+        "masked_soft_iou": 0.0703,
+        "masked_bd_mean_px": 10.85,
+        "masked_spine_chamfer_px": 11.283,
+        "masked_spine_p95_px": 44.11,
+        "masked_width_mae_px": 0.799,
+        "gt_loops_in_mask": 3,
+        "pred_loops_in_mask": 3,
+        "loop_count_abs_err": 0,
+        "pairing_count": 7,
+        "continuation_topology_acc": 1.0
+      },
+      "spline_baseline": {
+        "hypothesis_id": "hyp_3_spline_baseline",
+        "strategy": "spline_extrapolation",
+        "probability": 0.199,
+        "masked_iou": 0.0822,
+        "masked_soft_iou": 0.0831,
+        "masked_bd_mean_px": 12.733,
+        "masked_spine_chamfer_px": 12.462,
+        "masked_spine_p95_px": 54.025,
+        "masked_width_mae_px": 0.75,
+        "gt_loops_in_mask": 3,
+        "pred_loops_in_mask": 1,
+        "loop_count_abs_err": 2,
+        "pairing_count": 7,
+        "continuation_topology_acc": 1.0
+      }
+    },
+    "ctrl_4_synthetic_coil_gap": {
+      "description": "Withheld right 2.5 turns of synthetic self-crossing continuous coil.",
+      "boundary_stubs": 1,
+      "hypothesis_entropy": 0.98,
+      "all_hypotheses": [
+        {
+          "hypothesis_id": "hyp_0_procedural_oval",
+          "strategy": "procedural_oval_loop",
+          "probability": 0.3496,
+          "masked_iou": 0.0353,
+          "masked_soft_iou": 0.0375,
+          "masked_bd_mean_px": 11.571,
+          "masked_spine_chamfer_px": 12.003,
+          "masked_spine_p95_px": 29.129,
+          "masked_width_mae_px": 0.703,
+          "gt_loops_in_mask": 2,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 2,
+          "pairing_count": 0,
+          "continuation_topology_acc": 0.0
+        },
+        {
+          "hypothesis_id": "hyp_1_procedural_coil",
+          "strategy": "procedural_coil_continuation",
+          "probability": 0.2392,
+          "masked_iou": 0.0353,
+          "masked_soft_iou": 0.0375,
+          "masked_bd_mean_px": 11.571,
+          "masked_spine_chamfer_px": 12.003,
+          "masked_spine_p95_px": 29.129,
+          "masked_width_mae_px": 0.703,
+          "gt_loops_in_mask": 2,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 2,
+          "pairing_count": 0,
+          "continuation_topology_acc": 0.0
+        },
+        {
+          "hypothesis_id": "hyp_2_alt_scroll",
+          "strategy": "scroll_closure",
+          "probability": 0.2233,
+          "masked_iou": 0.0287,
+          "masked_soft_iou": 0.0286,
+          "masked_bd_mean_px": 60.358,
+          "masked_spine_chamfer_px": 40.087,
+          "masked_spine_p95_px": 173.6,
+          "masked_width_mae_px": 0.776,
+          "gt_loops_in_mask": 2,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 2,
+          "pairing_count": 0,
+          "continuation_topology_acc": 0.0
+        },
+        {
+          "hypothesis_id": "hyp_3_spline_baseline",
+          "strategy": "spline_extrapolation",
+          "probability": 0.1879,
+          "masked_iou": 0.003,
+          "masked_soft_iou": 0.0049,
+          "masked_bd_mean_px": 83.179,
+          "masked_spine_chamfer_px": 43.966,
+          "masked_spine_p95_px": 186.864,
+          "masked_width_mae_px": 0.176,
+          "gt_loops_in_mask": 2,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 2,
+          "pairing_count": 0,
+          "continuation_topology_acc": 0.0
+        }
+      ],
+      "best_procedural": {
+        "hypothesis_id": "hyp_0_procedural_oval",
+        "strategy": "procedural_oval_loop",
+        "probability": 0.3496,
+        "masked_iou": 0.0353,
+        "masked_soft_iou": 0.0375,
+        "masked_bd_mean_px": 11.571,
+        "masked_spine_chamfer_px": 12.003,
+        "masked_spine_p95_px": 29.129,
+        "masked_width_mae_px": 0.703,
+        "gt_loops_in_mask": 2,
+        "pred_loops_in_mask": 0,
+        "loop_count_abs_err": 2,
+        "pairing_count": 0,
+        "continuation_topology_acc": 0.0
+      },
+      "spline_baseline": {
+        "hypothesis_id": "hyp_3_spline_baseline",
+        "strategy": "spline_extrapolation",
+        "probability": 0.1879,
+        "masked_iou": 0.003,
+        "masked_soft_iou": 0.0049,
+        "masked_bd_mean_px": 83.179,
+        "masked_spine_chamfer_px": 43.966,
+        "masked_spine_p95_px": 186.864,
+        "masked_width_mae_px": 0.176,
+        "gt_loops_in_mask": 2,
+        "pred_loops_in_mask": 0,
+        "loop_count_abs_err": 2,
+        "pairing_count": 0,
+        "continuation_topology_acc": 0.0
+      }
+    }
+  }
+}

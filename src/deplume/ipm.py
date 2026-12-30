@@ -481,12 +481,15 @@ def extract_procedural_rules(
     doc: DeplumeDocument,
     *,
     replace_claimed_strokes: bool = True,
+    detect_coils: bool = True,
 ) -> DeplumeDocument:
-    """Infer LoopTrainRule, NestedWhorlRule, and FeatherFanRule structures from recovered strokes.
+    """Infer LoopTrainRule, ContinuousCoilRule, NestedWhorlRule, and FeatherFanRule structures.
 
     Returns a new editable DeplumeDocument with inferred procedural rules (and any
     unclaimed explicit strokes retained intact).
     """
+    from .coils import infer_continuous_coils
+
     out = copy.deepcopy(doc)
     loops = detect_elliptical_loops(out)
 
@@ -519,31 +522,57 @@ def extract_procedural_rules(
     claimed: set[str] = set()
     whorls = _infer_nested_whorls(loops, claimed, ipm_pen_id, hairline, max_w)
     trains = _infer_loop_trains(loops, claimed, ipm_pen_id, hairline, max_w)
+    coils, coil_turns = (
+        infer_continuous_coils(out, claimed, ipm_pen_id, hairline, max_w)
+        if detect_coils
+        else ([], [])
+    )
     fans = _infer_feather_fans(out, claimed, ipm_pen_id, hairline, max_w)
 
-    inferred_rules: list[ProceduralRule] = [*whorls, *trains, *fans]
+    inferred_rules: list[ProceduralRule] = [*whorls, *trains, *coils, *fans]
     out.rules.extend(inferred_rules)
     if replace_claimed_strokes and claimed:
         out.strokes = [s for s in out.strokes if s.id not in claimed]
 
+    # Combined oval catalog (closed loops + self-crossing turns + planar cycles) for motif priors
+    all_oval_recs = [
+        {
+            "stroke_id": l.stroke_id,
+            "kind": "closed_loop",
+            "cx": round(l.cx, 2),
+            "cy": round(l.cy, 2),
+            "rx": round(l.rx, 2),
+            "ry": round(l.ry, 2),
+            "angle_deg": round(l.angle_deg, 1),
+            "residual": round(l.residual, 3),
+            "peak_width": round(l.peak_width, 2),
+        }
+        for l in loops
+    ] + [
+        {
+            "stroke_id": t.source_stroke_id,
+            "kind": t.kind,
+            "cx": round(t.cx, 2),
+            "cy": round(t.cy, 2),
+            "rx": round(t.rx, 2),
+            "ry": round(t.ry, 2),
+            "angle_deg": round(t.angle_deg, 1),
+            "residual": round(t.residual, 3),
+            "peak_width": round(t.peak_width, 2),
+        }
+        for t in coil_turns
+    ]
+
     out.metadata["ipm_summary"] = {
         "detected_loops": len(loops),
+        "detected_self_crossing_turns": sum(1 for t in coil_turns if t.kind == "self_crossing"),
+        "detected_planar_oval_cycles": sum(1 for t in coil_turns if t.kind == "planar_cycle"),
         "inferred_whorls": len(whorls),
         "inferred_loop_trains": len(trains),
+        "inferred_continuous_coils": len(coils),
         "inferred_feather_fans": len(fans),
         "claimed_stroke_count": len(claimed),
         "remaining_explicit_strokes": len(out.strokes),
-        "detected_loop_records": [
-            {
-                "stroke_id": l.stroke_id,
-                "cx": round(l.cx, 2),
-                "cy": round(l.cy, 2),
-                "rx": round(l.rx, 2),
-                "ry": round(l.ry, 2),
-                "angle_deg": round(l.angle_deg, 1),
-                "residual": round(l.residual, 3),
-            }
-            for l in loops
-        ],
+        "detected_loop_records": all_oval_recs,
     }
     return out

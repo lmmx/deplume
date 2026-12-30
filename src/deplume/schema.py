@@ -230,10 +230,85 @@ class CrossHatchRule(BaseModel):
     z_order: int = 0
 
 
+class ContinuousCoilRule(BaseModel):
+    """Single-pen self-crossing continuous coil / trochoidal ribbon along a carrier spine."""
+
+    id: str
+    kind: Literal["continuous_coil"] = "continuous_coil"
+    group: str = "coil"
+    pen_id: str = "default"
+    carrier_knots: list[KnotSpec]
+    turns: float = Field(4.0, ge=0.5, le=120.0)
+    phase_start_deg: float = 0.0
+    direction: Literal[1, -1] = 1
+    spacing: float = Field(1.0, gt=0.0)
+    start_u: float = 0.04
+    end_u: float = 0.96
+    rx_start: float = 28.0
+    rx_end: float = 16.0
+    ry_start: float = 18.0
+    ry_end: float = 10.0
+    tilt_deg: float = -25.0
+    tilt_end_deg: float | None = None
+    follow_tangent: bool = True
+    pressure: float = 0.55
+    pressure_phase_deg: float = 110.0
+    sweep_scale: float = 1.0
+    rotation_deg: float = 0.0
+    z_order: int = 0
+
+
 ProceduralRule = Annotated[
-    Union[LoopTrainRule, FeatherFanRule, NestedWhorlRule, CrossHatchRule],
+    Union[LoopTrainRule, FeatherFanRule, NestedWhorlRule, CrossHatchRule, ContinuousCoilRule],
     Field(discriminator="kind"),
 ]
+
+
+class MissingRegionSpec(BaseModel):
+    """Polygon delineating a physically missing, damaged, or synthetically masked area."""
+
+    id: str
+    polygon: list[tuple[float, float]]
+    kind: Literal["tear", "hole", "synthetic_mask"] = "tear"
+    description: str = ""
+
+
+class BoundaryStub(BaseModel):
+    """Surviving stroke endpoint truncated at a missing-region boundary."""
+
+    stub_id: str
+    stroke_id: str
+    end: Literal["start", "end"]
+    point: tuple[float, float]
+    tangent_deg: float  # pointing INTO the missing region
+    curvature: float = 0.0
+    width_px: float = 2.0
+    width_slope: float = 0.0
+    region_id: str = "missing_0"
+    group: str = "recovered"
+
+
+class CompletionHypothesis(BaseModel):
+    """One ranked plausible continuation into a missing region (preserving ambiguity)."""
+
+    id: str
+    label: str
+    strategy: Literal[
+        "spline_extrapolation",
+        "procedural_oval_loop",
+        "procedural_coil_continuation",
+        "scroll_closure",
+        "alt_pairing",
+    ]
+    description: str = ""
+    pairings: list[tuple[str, str]] = Field(default_factory=list)
+    unpaired_stubs: list[str] = Field(default_factory=list)
+    strokes: list[StrokeSpec] = Field(default_factory=list)
+    rules: list[ProceduralRule] = Field(default_factory=list)
+    cost_total: float = 0.0
+    cost_breakdown: dict[str, float] = Field(default_factory=dict)
+    probability: float = Field(0.0, ge=0.0, le=1.0)
+    inferred_loop_count: int = 0
 
 
 class DeplumeDocument(BaseModel):
@@ -245,6 +320,11 @@ class DeplumeDocument(BaseModel):
     strokes: list[StrokeSpec] = Field(default_factory=list)
     rules: list[ProceduralRule] = Field(default_factory=list)
     crossings: list[CrossingSpec] = Field(default_factory=list)
+    missing_regions: list[MissingRegionSpec] = Field(default_factory=list)
+    boundary_stubs: list[BoundaryStub] = Field(default_factory=list)
+    completion_hypotheses: list[CompletionHypothesis] = Field(default_factory=list)
+    selected_completion: int | None = None
+    protected_groups: list[str] = Field(default_factory=list)
     metadata: dict[str, Any] = Field(default_factory=dict)
 
     def pen_map(self) -> dict[str, PenSpec]:

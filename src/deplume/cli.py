@@ -9,6 +9,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from .complete import complete_missing_regions
 from .evaluate import evaluate_recovery_against_gt
 from .ipm import extract_procedural_rules
 from .preprocess import find_img2bez_binary
@@ -16,7 +17,7 @@ from .procedural import apply_variation, edit_stroke
 from .recover import RecoveryConfig, recover_from_image
 from .refs import ingest_reference_directory
 from .render import document_to_svg, render_document_rgb
-from .schema import DeplumeDocument
+from .schema import DeplumeDocument, MissingRegionSpec
 from .specimens import SPECIMEN_BUILDERS, build_specimen
 
 
@@ -27,6 +28,8 @@ def _cmd_render(args: argparse.Namespace) -> int:
         colored_by_identity=args.by_identity,
         show_spines=args.show_spines,
         show_crossings=args.show_crossings,
+        show_missing_regions=args.show_missing,
+        completion_color=args.completion_color,
     )
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -38,6 +41,8 @@ def _cmd_render(args: argparse.Namespace) -> int:
             colored_by_identity=args.by_identity,
             show_spines=args.show_spines,
             show_crossings=args.show_crossings,
+            show_missing_regions=args.show_missing,
+            completion_color=args.completion_color,
         )
         Image.fromarray(rgb, mode="RGB").save(out)
     print(f"Rendered {doc.name} -> {out}")
@@ -80,8 +85,34 @@ def _cmd_recover(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_complete(args: argparse.Namespace) -> int:
+    doc = DeplumeDocument.load(args.spec)
+    reg_raw = json.loads(Path(args.regions).read_text())
+    reg_list = reg_raw if isinstance(reg_raw, list) else reg_raw.get("missing_regions", [reg_raw])
+    regions = [MissingRegionSpec.model_validate(r) for r in reg_list]
+    completed = complete_missing_regions(doc, regions, boundary_margin_px=args.margin)
+    out = Path(args.output)
+    completed.save(out)
+    if args.render_dir:
+        rdir = Path(args.render_dir)
+        rdir.mkdir(parents=True, exist_ok=True)
+        for i, hyp in enumerate(completed.completion_hypotheses):
+            tmp = completed.model_copy(deep=True)
+            tmp.selected_completion = i
+            (rdir / f"{hyp.id}.svg").write_text(
+                document_to_svg(tmp, show_missing_regions=True, completion_color="#c2410c")
+            )
+    cs = completed.metadata.get("completion_summary", {})
+    print(
+        f"Completed {len(regions)} region(s): {cs.get('boundary_stub_count', 0)} stubs, "
+        f"{len(completed.completion_hypotheses)} hypotheses (H={cs.get('hypothesis_entropy', 0.0):.3f}) -> {out}"
+    )
+    return 0
+
+
 def _cmd_vary(args: argparse.Namespace) -> int:
     doc = DeplumeDocument.load(args.spec)
+    t_groups = [g.strip() for g in args.target_groups.split(",") if g.strip()] if args.target_groups else None
     var = apply_variation(
         doc,
         loop_count=args.loop_count,
@@ -91,6 +122,7 @@ def _cmd_vary(args: argparse.Namespace) -> int:
         pressure_scale=args.pressure,
         sweep_scale=args.sweep,
         continuous_coil=args.continuous_coil,
+        target_groups=t_groups,
         name_suffix=args.suffix,
     )
     out = Path(args.output)
@@ -190,6 +222,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_ren.add_argument("--by-identity", action="store_true", help="Color each stroke by identity.")
     p_ren.add_argument("--show-spines", action="store_true", help="Overlay Hobby G2 spines.")
     p_ren.add_argument("--show-crossings", action="store_true", help="Overlay crossing uncertainty markers.")
+    p_ren.add_argument("--show-missing", action="store_true", help="Overlay missing-region polygons and boundary stubs.")
+    p_ren.add_argument("--completion-color", default=None, help="Distinct fill color for inferred completion strokes.")
     p_ren.set_defaults(func=_cmd_render)
 
     p_rec = sub.add_parser("recover", help="Recover variable-width strokes, crossings, and optional IPM rules from an image.")
@@ -206,6 +240,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_rec.add_argument("--debug-svg", default=None, help="Optional identity+crossing debug SVG output.")
     p_rec.set_defaults(func=_cmd_recover)
 
+    p_cmp = sub.add_parser("complete", help="Infer ranked plausible continuations into missing/masked regions.")
+    p_cmp.add_argument("spec", help="Recovered .deplume.json document.")
+    p_cmp.add_argument("--regions", required=True, help="JSON file with MissingRegionSpec list.")
+    p_cmp.add_argument("-o", "--output", required=True, help="Output completed .deplume.json path.")
+    p_cmp.add_argument("--margin", type=float, default=22.0, help="Boundary stub proximity margin (px).")
+    p_cmp.add_argument("--render-dir", default=None, help="Optional directory to write one SVG per completion hypothesis.")
+    p_cmp.set_defaults(func=_cmd_complete)
+
     p_var = sub.add_parser("vary", help="Generate a controlled parametric variant of a .deplume.json document.")
     p_var.add_argument("spec", help="Input .deplume.json path.")
     p_var.add_argument("-o", "--output", required=True, help="Output variant .deplume.json path.")
@@ -216,6 +258,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_var.add_argument("--pressure", type=float, default=1.0)
     p_var.add_argument("--sweep", type=float, default=1.0)
     p_var.add_argument("--continuous-coil", action="store_true", default=None)
+    p_var.add_argument("--target-groups", default=None, help="Comma-separated editable groups (protects other groups like lettering).")
     p_var.add_argument("--suffix", default="variant")
     p_var.add_argument("--svg", default=None)
     p_var.set_defaults(func=_cmd_vary)
