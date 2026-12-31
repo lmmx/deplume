@@ -90,28 +90,95 @@ def serve(site_dir: Path):
     return server, f"http://127.0.0.1:{server.server_address[1]}/"
 
 
-def exercise_interactions(page, path: str, problems: list[str]):
+def exercise_interactions(page, path: str, problems: list[str], shot_dir: Path | None = None, theme: str = "light"):
     """Exercise interactive controls on key pages and assert state updates."""
     if path == "":
+        hero = page.locator(".dp-hero-player")
+        if hero.count() == 0:
+            problems.append("missing .dp-hero-player on homepage")
+        else:
+            page.wait_for_function("() => Boolean(document.querySelector('.dp-hero-player')._dpPlayer)", timeout=6000)
+            # Test mid-stroke state during whorl_left and bridge_sweep
+            page.evaluate("() => document.querySelector('.dp-hero-player')._dpPlayer.seekTo(1.2)")
+            page.wait_for_timeout(40)
+            st1 = page.evaluate("() => document.querySelector('.dp-hero-player')._dpPlayer.getState()")
+            if not st1["paths"][0] or st1["paths"][0] == st1["finishedPaths"][0]:
+                problems.append("hero stroke 0 did not show progressive ribbon at t=1.2s")
+            if st1["paths"][2]:
+                problems.append("hero stroke 2 started prematurely at t=1.2s")
+            if shot_dir is not None and theme == "light":
+                shot_dir.mkdir(parents=True, exist_ok=True)
+                page.screenshot(path=shot_dir / "desktop-light-midstroke-1.png", full_page=False)
+
+            page.evaluate("() => document.querySelector('.dp-hero-player')._dpPlayer.seekTo(2.9)")
+            page.wait_for_timeout(40)
+            st2 = page.evaluate("() => document.querySelector('.dp-hero-player')._dpPlayer.getState()")
+            if st2["paths"][0] != st2["finishedPaths"][0]:
+                problems.append("hero stroke 0 did not settle to exact finished_d by t=2.9s")
+            if not st2["paths"][2] or st2["paths"][2] == st2["finishedPaths"][2]:
+                problems.append("hero stroke 2 did not show progressive ribbon at t=2.9s")
+            if shot_dir is not None:
+                shot_dir.mkdir(parents=True, exist_ok=True)
+                page.screenshot(path=shot_dir / f"desktop-{theme}-midstroke-2.png", full_page=False)
+
+            # Verify Replay button starts playing, then settle cleanly at finished state
+            page.click('.dp-hero-player [data-action="replay"]')
+            page.wait_for_timeout(120)
+            st_rep = page.evaluate("() => document.querySelector('.dp-hero-player')._dpPlayer.getState()")
+            if not st_rep["isPlaying"]:
+                problems.append("hero replay button did not restart playback")
+            page.evaluate("() => document.querySelector('.dp-hero-player')._dpPlayer.showFinished()")
+            st_fin = page.evaluate("() => document.querySelector('.dp-hero-player')._dpPlayer.getState()")
+            for idx_s, (pd, fd) in enumerate(zip(st_fin["paths"], st_fin["finishedPaths"])):
+                if pd != fd:
+                    problems.append(f"hero stroke {idx_s} resting path differs from finished_d")
+
         studio = page.locator(".dp-studio")
         if studio.count() == 0:
             problems.append("missing .dp-studio on homepage")
             return
-        page.wait_for_selector('.dp-studio-stage svg path.dp-ink-path', timeout=5000)
-        page.click('.dp-studio [data-group="carrier"] button[data-value="s_ribbon"]')
-        page.click('.dp-studio [data-group="loops"] button[data-value="12"]')
+        page.wait_for_function("() => Boolean(document.querySelector('.dp-studio')._dpStudio)", timeout=6000)
+
+        # Capture a genuine mid-morph intrinsic carrier transition frame (arched -> s_ribbon)
+        if shot_dir is not None and theme == "light":
+            page.evaluate("() => document.querySelector('.dp-studio')._dpStudio.previewCarrierMorph('arched|8|1.00', 's_ribbon|8|1.00', 0.5)")
+            page.locator(".dp-studio").scroll_into_view_if_needed()
+            page.wait_for_timeout(60)
+            page.screenshot(path=shot_dir / "desktop-light-studio-morph.png", full_page=False)
+            page.evaluate("() => document.querySelector('.dp-studio')._dpStudio.previewRedraw('s_ribbon|12|1.40', 0.58)")
+            page.wait_for_timeout(60)
+            page.screenshot(path=shot_dir / "desktop-light-studio-redraw.png", full_page=False)
+            page.evaluate("() => window.scrollTo(0, 0)")
+
+        # Exercise real clicks: pressure morph, carrier morph, topology loop redraw, spine toggle
         page.click('.dp-studio [data-group="pressure"] button[data-value="1.40"]')
+        page.wait_for_timeout(50)
+        page.evaluate("() => document.querySelector('.dp-studio')._dpStudio.finishCurrent()")
+        page.click('.dp-studio [data-group="carrier"] button[data-value="s_ribbon"]')
+        page.wait_for_timeout(50)
+        page.evaluate("() => document.querySelector('.dp-studio')._dpStudio.finishCurrent()")
+        page.click('.dp-studio [data-group="loops"] button[data-value="12"]')
+        page.wait_for_timeout(50)
+        st_loop = page.evaluate("() => document.querySelector('.dp-studio')._dpStudio.getState()")
+        if st_loop["transitionMode"] != "redraw":
+            problems.append(f"studio loop-count change did not trigger redraw (got {st_loop['transitionMode']})")
+        page.evaluate("() => document.querySelector('.dp-studio')._dpStudio.finishCurrent()")
+        st_done = page.evaluate("() => document.querySelector('.dp-studio')._dpStudio.getState()")
+        if st_done["inkD"] != st_done["finishedD"]:
+            problems.append("studio did not snap to exact finished_d after redraw")
         page.click('.dp-studio [data-action="spine"]')
         metrics = page.locator(".dp-studio-metrics").inner_text()
         if "12 loops" not in metrics:
             problems.append(f"studio metrics did not update to 12 loops: {metrics}")
         if "show-spine" not in (studio.get_attribute("class") or ""):
             problems.append("studio spine toggle did not apply show-spine class")
-        # Restore clean default before screenshots if desired; let caller screenshot before/after
+        # Restore clean default for resting screenshots
         page.click('.dp-studio [data-action="spine"]')
         page.click('.dp-studio [data-group="carrier"] button[data-value="arched"]')
         page.click('.dp-studio [data-group="loops"] button[data-value="8"]')
         page.click('.dp-studio [data-group="pressure"] button[data-value="1.00"]')
+        page.evaluate("() => document.querySelector('.dp-studio')._dpStudio.finishCurrent()")
+        page.evaluate("() => window.scrollTo(0, 0)")
     elif path == "gallery/":
         page.click('.dp-filter-btn[data-filter="whorl"]')
         visible = page.locator(".dp-plate:not([hidden])").count()
@@ -139,6 +206,24 @@ def exercise_interactions(page, path: str, problems: list[str]):
         ctabs = page.locator('.dp-compare-tabs button[role="tab"]')
         ctabs.nth(2).click()
         ctabs.nth(0).click()
+
+
+def check_reduced_motion(browser, base: str):
+    """Verify prefers-reduced-motion renders exact finished hero immediately without playing."""
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900}, color_scheme="light", reduced_motion="reduce")
+    page = ctx.new_page()
+    problems = []
+    page.goto(base, wait_until="networkidle")
+    page.wait_for_function("() => Boolean(document.querySelector('.dp-hero-player')._dpPlayer)", timeout=6000)
+    page.wait_for_timeout(300)
+    st = page.evaluate("() => document.querySelector('.dp-hero-player')._dpPlayer.getState()")
+    if st["isPlaying"]:
+        problems.append("hero animated despite prefers-reduced-motion: reduce")
+    for idx_s, (pd, fd) in enumerate(zip(st["paths"], st["finishedPaths"])):
+        if pd != fd:
+            problems.append(f"hero stroke {idx_s} not finished immediately under reduced motion")
+    ctx.close()
+    return problems
 
 
 def check_one(browser, base: str, path: str, viewport: str, theme: str, out_dir: Path | None, do_interact: bool):
@@ -173,7 +258,6 @@ def check_one(browser, base: str, path: str, viewport: str, theme: str, out_dir:
     url = base + path
     page.goto(url, wait_until="networkidle")
     page.evaluate("document.fonts.ready")
-    # Ensure explicit theme toggle state aligns with requested color scheme
     page.evaluate(
         """(t) => {
             document.body.setAttribute('data-md-color-scheme', t === 'dark' ? 'slate' : 'default');
@@ -182,17 +266,30 @@ def check_one(browser, base: str, path: str, viewport: str, theme: str, out_dir:
     )
     page.wait_for_timeout(120)
 
-    if do_interact:
-        exercise_interactions(page, path, problems)
-        page.wait_for_timeout(100)
-
-    problems.extend(page.evaluate(CHECKS))
-
+    shot_dir = None
     if out_dir is not None and path in {"", "getting-started/", "gallery/", "how-it-works/", "reference/", "journal/"}:
         slug = path.strip("/").replace("/", "_") or "home"
         shot_dir = out_dir / slug
+
+    if do_interact:
+        exercise_interactions(page, path, problems, shot_dir=shot_dir if path == "" else None, theme=theme)
+        page.wait_for_timeout(100)
+    elif path == "":
+        # Still settle hero cleanly to exact finished artwork before mobile/dark resting screenshots
+        page.wait_for_function("() => Boolean(document.querySelector('.dp-hero-player')._dpPlayer)", timeout=6000)
+        page.evaluate("() => { document.querySelector('.dp-hero-player')._dpUserInteracted = true; document.querySelector('.dp-hero-player')._dpPlayer.showFinished(); }")
+        if vp_is_dark_desktop := (viewport == "desktop" and theme == "dark" and shot_dir is not None):
+            page.evaluate("() => document.querySelector('.dp-hero-player')._dpPlayer.seekTo(2.85)")
+            page.wait_for_timeout(40)
+            shot_dir.mkdir(parents=True, exist_ok=True)
+            page.screenshot(path=shot_dir / "desktop-dark-midstroke.png", full_page=False)
+            page.evaluate("() => document.querySelector('.dp-hero-player')._dpPlayer.showFinished()")
+        page.wait_for_timeout(80)
+
+    problems.extend(page.evaluate(CHECKS))
+
+    if shot_dir is not None:
         shot_dir.mkdir(parents=True, exist_ok=True)
-        # Capture above-the-fold and full-page screenshot for visual inspection
         page.screenshot(path=shot_dir / f"{viewport}-{theme}-top.png", full_page=False)
         if viewport == "desktop" or path in {"", "gallery/", "how-it-works/"}:
             page.screenshot(path=shot_dir / f"{viewport}-{theme}-full.png", full_page=True)
@@ -230,11 +327,16 @@ def main():
                         msg = f"{path or '/'} ({vp}, {theme}): {prob}"
                         print(msg)
                         failures.append(msg)
+        if "" in pages:
+            for prob in check_reduced_motion(browser, base):
+                msg = f"/ (reduced-motion): {prob}"
+                print(msg)
+                failures.append(msg)
         browser.close()
     if server:
         server.shutdown()
 
-    print(f"Checked {len(pages)} pages across {len(VIEWPORTS)} viewports x {len(THEMES)} themes: {len(failures)} problem(s).", file=sys.stderr)
+    print(f"Checked {len(pages)} pages across {len(VIEWPORTS)} viewports x {len(THEMES)} themes (+ reduced motion): {len(failures)} problem(s).", file=sys.stderr)
     sys.exit(1 if failures else 0)
 
 

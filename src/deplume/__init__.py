@@ -1,5 +1,12 @@
 """deplume: inverse procedural modelling and synthesis of ornamental penmanship."""
 
+from .animate import (
+    DocumentAnimationSpec,
+    StrokeAnimationTrack,
+    compute_calligraphic_timing,
+    export_document_animation,
+    export_document_animation_json,
+)
 from .coils import CoilTurn, detect_planar_oval_cycles, detect_self_crossing_turns, infer_continuous_coils
 from .complete import (
     complete_missing_regions,
@@ -218,6 +225,7 @@ __all__ = [
     "CrossingSpec",
     "CubicSeg",
     "DeplumeDocument",
+    "DocumentAnimationSpec",
     "FeatherFanFamilyProfile",
     "FeatherFanRule",
     "HybridConfig",
@@ -245,6 +253,7 @@ __all__ = [
     "SameStrokeTurnPrior",
     "SeparateWidthModel",
     "SeparatedMotifPrior",
+    "StrokeAnimationTrack",
     "StrokeKinematics",
     "StrokeSamples",
     "StrokeSpec",
@@ -269,6 +278,7 @@ __all__ = [
     "compare_loop_trains_individually",
     "complete_missing_regions",
     "compose_intrinsic_curve_from_guides",
+    "compute_calligraphic_timing",
     "constrain_carrier_curve",
     "detect_elliptical_loops",
     "detect_inflections",
@@ -296,6 +306,8 @@ __all__ = [
     "evaluate_ordered_trajectory_fit",
     "evaluate_recovery_against_gt",
     "expand_document",
+    "export_document_animation",
+    "export_document_animation_json",
     "extract_boundary_stubs",
     "extract_boundary_stubs_with_context",
     "extract_ordered_spine_from_stroke",
