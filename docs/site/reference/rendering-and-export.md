@@ -49,3 +49,23 @@ Across the chosen `dp` wing-plume monogram and equal-scale loop transfer sheets,
 | `render_hybrid_trajectories_rgb(...)` | `uint8` RGB array | Visualizes opposed-boundary vs. subpixel-ridge regime transitions |
 | `render_opposed_contours_rgb(...)` | `uint8` RGB array | Visualizes paired bilateral ink boundaries |
 | `make_contact_sheet(...)` | `PIL.Image` | Grids multiple renders cleanly for qualitative inspection |
+
+## Procedural stroke animation (`deplume.animation.v1`)
+
+`src/deplume/animate.py` exports any `DeplumeDocument` as a self-contained variable-width pen-drawing specification (`DocumentAnimationSpec`) derived directly from its expanded Frenet–Serret geometry—never from `stroke-dasharray` perimeter tracing on filled outlines:
+
+```python
+from deplume import DeplumeDocument, export_document_animation_json
+
+doc = DeplumeDocument.load("corpus/transfer/transfer_v2_double_cartouche_whorls.deplume.json")
+anim_json = export_document_animation_json(
+    doc,
+    target_duration_s=3.3,
+    max_samples_per_stroke=240,
+    pad_frac=0.05,
+)
+```
+
+- Each `StrokeAnimationTrack` preserves `z_order`, `polarity`, `fill_rule`, exact progressive edges `(lx, ly, rx, ry)`, centreline `(cx, cy)`, and the exact curvature-aware cubic `finished_d` silhouette swapped in upon completion.
+- `compute_calligraphic_timing` applies the human handwriting two-thirds power law (`v ∝ (1 + α|κ|)^(-1/3)`) plus nib-pressure drag so loops and tight turns pace intentionally.
+- Passing `sampling="uniform"` with `include_intrinsic=True` adds chord-length and unwrapped chord-angle arrays (`ch`, `ang`, `hl`, `hr`) for topology-preserving intrinsic curvature morphs.

@@ -47,6 +47,7 @@ from deplume import (  # noqa: E402
     eval_compact_loop_train,
     evaluate_continuous_width_spec,
     evaluate_intrinsic_spine_spec,
+    export_document_animation,
     intrinsic_curve_to_spine_spec,
     verify_stroke_export_bounds,
 )
@@ -292,11 +293,22 @@ def build_brand_assets() -> None:
 
 
 def build_hero_and_getting_started() -> None:
-    # Hero cartouche flourish (clean, zero diagnostic overlays)
+    # Hero cartouche flourish (clean, zero diagnostic overlays) + matching animation spec
     hero_doc = DeplumeDocument.model_validate_json(
         (REPO / "corpus" / "transfer" / "transfer_v2_double_cartouche_whorls.deplume.json").read_text()
     )
-    _render_doc_pair(hero_doc, GEN_DIR / "hero_cartouche", pad_frac=0.05, out_width=960)
+    hero_box = _render_doc_pair(hero_doc, GEN_DIR / "hero_cartouche", pad_frac=0.05, out_width=960)
+    hero_anim = export_document_animation(
+        hero_doc,
+        target_duration_s=3.3,
+        max_samples_per_stroke=240,
+        pad_frac=0.05,
+        fixed_box=hero_box,
+        decimals=2,
+    )
+    hero_anim_path = GEN_DIR / "hero_animation.json"
+    hero_anim_path.write_text(json.dumps(hero_anim.model_dump(exclude_none=True), separators=(",", ":")))
+    print(f"Built hero_animation.json ({hero_anim_path.stat().st_size / 1024.0:.1f} KB, {len(hero_anim.strokes)} strokes).")
 
     # First editable stroke (matches examples/first_editable_stroke.py)
     pen = PenSpec(id="default", kind="pointed_flex", hairline_width=0.8, max_width=20.0, nib_angle_deg=-52.0)
@@ -615,7 +627,15 @@ def build_pipeline_and_edits() -> None:
 
 
 def build_studio_data() -> None:
-    """Generate a compact 27-state genuine Deplume SVG matrix for the interactive Flourish Studio."""
+    """Generate a compact 27-state genuine Deplume intrinsic dataset for the live Flourish Studio.
+
+    Deduplicates the 9 shared spine geometries (carrier x loop_count) under ``spines`` and
+    stores per-state continuous half-widths, calligraphic timing, exact finished cubic paths,
+    and framing boxes under ``states``. Enables:
+    - Smooth Frenet-normal width morphs on pressure changes
+    - Smooth intrinsic chord-angle curvature morphs on carrier changes (same loop count)
+    - Intentional progressive pointed-pen ribbon redraws on loop-count topology changes
+    """
     prof = json.loads((REPO / "corpus" / "profiles" / "offhand_ornamental_v2.style.json").read_text())
     lp = prof["compact_families"]["loop_train_curvature_prior"]["compact_waveform"]
     wm = prof["compact_families"]["loop_train_curvature_prior"]["width_model"]
@@ -649,6 +669,7 @@ def build_studio_data() -> None:
         "1.40": {"label": "Bold", "scale": 1.40},
     }
 
+    spines: dict[str, dict] = {}
     states: dict[str, dict] = {}
     for c_key, c_cfg in carriers.items():
         for n_loops in loop_counts:
@@ -679,18 +700,20 @@ def build_studio_data() -> None:
                 vm_beta_arch=float(lp.get("vm_beta_arch", 1.5)),
                 vm_phi_arch=float(lp.get("vm_phi_arch", 0.8)),
             )
+            # Center each spine's bounding box around (0, 0) for seamless in-place carrier morphing
             ev0 = eval_compact_loop_train(params, n_samples=900)
             xy0 = ev0["xy"]
             xmin, ymin = xy0.min(axis=0)
             xmax, ymax = xy0.max(axis=0)
-            pad = 24.0
-            params.x0 = float(-xmin + pad)
-            params.y0 = float(-ymin + pad)
-            W = float(math.ceil(xmax - xmin + 2.0 * pad))
-            H = float(math.ceil(ymax - ymin + 2.0 * pad))
+            params.x0 = float(-0.5 * (xmin + xmax))
+            params.y0 = float(-0.5 * (ymin + ymax))
+            W = float(math.ceil(xmax - xmin + 48.0))
+            H = float(math.ceil(ymax - ymin + 48.0))
 
             d_rot = c_cfg["theta0_deg"] - math.degrees(float(lp["theta0"])) + math.degrees(0.5 * c_cfg["carrier_kappa"][0])
             ang_shade = ((float(wm["theta_shade_deg"]) + d_rot + 180.0) % 360.0) - 180.0
+            n_stations = 30 * n_loops + 1
+            spine_key = f"{c_key}|{n_loops}"
 
             for p_key, p_cfg in pressures.items():
                 sc = p_cfg["scale"]
@@ -711,54 +734,45 @@ def build_studio_data() -> None:
                     pen=pen,
                     stroke_id=f"{c_key}_{n_loops}_{p_key}",
                 )
-                st = doc.strokes[0]
-                exp = expand_stroke(st, pen)
-                # Build compact outline SVG path(s) from Deplume's exact fitted cubic contours
-                outline_paths: list[str] = []
-                n_cubics = 0
-                pts_all: list[complex] = []
-                for contour in exp.contours:
-                    if not contour:
-                        continue
-                    n_cubics += len(contour)
-                    parts = [f"M{contour[0].p0.real:.1f} {contour[0].p0.imag:.1f}"]
-                    for seg in contour:
-                        pts_all.extend([seg.p0, seg.p1, seg.p2, seg.p3])
-                        parts.append(
-                            f"C{seg.p1.real:.1f} {seg.p1.imag:.1f} "
-                            f"{seg.p2.real:.1f} {seg.p2.imag:.1f} "
-                            f"{seg.p3.real:.1f} {seg.p3.imag:.1f}"
-                        )
-                    parts.append("Z")
-                    outline_paths.append(" ".join(parts))
+                exp = expand_stroke(doc.strokes[0], pen)
+                n_cubics = sum(len(ct) for ct in exp.contours)
 
-                arr = np.asarray(pts_all, dtype=np.complex128)
-                bmin_x, bmax_x = float(arr.real.min()), float(arr.real.max())
-                bmin_y, bmax_y = float(arr.imag.min()), float(arr.imag.max())
-                bpad = max(bmax_x - bmin_x, bmax_y - bmin_y) * 0.055
-                vx, vy = bmin_x - bpad, bmin_y - bpad
-                vw, vh = (bmax_x - bmin_x) + 2.0 * bpad, (bmax_y - bmin_y) + 2.0 * bpad
-
-                sp_xy = np.column_stack([exp.spine_pts.real, exp.spine_pts.imag])
-                spine_d = _spine_path_d(sp_xy, max_pts=280)
-                max_w_px = (
-                    float((exp.half_widths_l + exp.half_widths_r).max())
-                    if len(exp.half_widths_l)
-                    else 0.0
+                anim = export_document_animation(
+                    doc,
+                    sampling="uniform",
+                    fixed_samples=n_stations,
+                    include_intrinsic=True,
+                    target_duration_s=1.05 + 0.045 * n_loops,
+                    pad_frac=0.055,
+                    decimals=1,
                 )
+                tr = anim.strokes[0]
+                if spine_key not in spines:
+                    spines[spine_key] = {
+                        "cx": tr.cx,
+                        "cy": tr.cy,
+                        "ch": [round(float(v), 2) for v in (tr.ch or [])],
+                        "ang": [round(float(v), 3) for v in (tr.ang or [])],
+                        "spine_d": tr.spine_d,
+                    }
 
                 key = f"{c_key}|{n_loops}|{p_key}"
                 states[key] = {
+                    "spine_key": spine_key,
                     "carrier": c_key,
                     "carrier_label": c_cfg["label"],
                     "loops": n_loops,
                     "pressure": p_key,
                     "pressure_label": p_cfg["label"],
-                    "viewBox": f"{vx:.1f} {vy:.1f} {vw:.1f} {vh:.1f}",
-                    "paths": outline_paths,
-                    "spine": spine_d,
+                    "vb": anim.view_box,
+                    "viewBox": " ".join(f"{v:.1f}" for v in anim.view_box),
+                    "paths": [tr.finished_d],
+                    "hl": [round(float(v), 2) for v in (tr.hl or [])],
+                    "hr": [round(float(v), 2) for v in (tr.hr or [])],
+                    "t": [round(float(v), 3) for v in tr.t],
+                    "duration_s": round(float(tr.duration_s), 3),
                     "length_px": round(float(params.length), 1),
-                    "max_width_px": round(max_w_px, 1),
+                    "max_width_px": round(float(tr.max_width_px), 1),
                     "n_cubics": n_cubics,
                     "spec": {
                         "intrinsic_spine": {
@@ -779,17 +793,19 @@ def build_studio_data() -> None:
                 }
 
     payload = {
+        "schema_version": "deplume.studio.v2",
         "source_profile": "corpus/profiles/offhand_ornamental_v2.style.json",
         "carriers": [{"id": k, "label": v["label"]} for k, v in carriers.items()],
         "loops": loop_counts,
         "pressures": [{"id": k, "label": v["label"]} for k, v in pressures.items()],
         "default_state": "arched|8|1.00",
+        "spines": spines,
         "states": states,
     }
     out_path = GEN_DIR / "studio_data.json"
     out_path.write_text(json.dumps(payload, separators=(",", ":")))
     size_kb = out_path.stat().st_size / 1024.0
-    print(f"Built interactive Flourish Studio dataset: {len(states)} states ({size_kb:.1f} KB).")
+    print(f"Built living Flourish Studio dataset: {len(spines)} spines, {len(states)} states ({size_kb:.1f} KB).")
 
 
 def build_gallery_assets() -> None:

@@ -47,7 +47,7 @@ class Links(HTMLParser):
         if tag == "meta" and (attrs.get("property") or attrs.get("name")) in PREVIEW_URLS:
             if attrs.get("content"):
                 self.links.append(attrs["content"])
-        for key in ("href", "src", "data-src"):
+        for key in ("href", "src", "data-src", "data-anim"):
             value = attrs.get(key)
             if value and not (tag == "link" and attrs.get("rel") in ("preconnect", "dns-prefetch")):
                 self.links.append(value)

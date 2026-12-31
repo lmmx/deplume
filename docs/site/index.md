@@ -24,17 +24,19 @@ Turn historical flourishes into editable signed-curvature spines, continuous ana
 
 </div>
 
-<figure class="home-art">
-  <img class="only-light" src="assets/generated/hero_cartouche_light.svg" alt="Opposed double-whorl cartouche flourish synthesized in intrinsic curvature space by Deplume" width="960" height="480">
-  <img class="only-dark" src="assets/generated/hero_cartouche_dark.svg" alt="Opposed double-whorl cartouche flourish synthesized in intrinsic curvature space by Deplume" width="960" height="480">
-  <figcaption>Opposed double-whorl cartouche · <a href="https://github.com/lmmx/deplume/blob/master/corpus/transfer/transfer_v2_double_cartouche_whorls.deplume.json">editable spec</a></figcaption>
+<figure class="home-art dp-hero-player" data-anim="assets/generated/hero_animation.json">
+  <div class="dp-hero-stage">
+    <img class="dp-hero-fallback only-light" src="assets/generated/hero_cartouche_light.svg" alt="Opposed double-whorl cartouche flourish synthesized in intrinsic curvature space by Deplume" width="960" height="480">
+    <img class="dp-hero-fallback only-dark" src="assets/generated/hero_cartouche_dark.svg" alt="Opposed double-whorl cartouche flourish synthesized in intrinsic curvature space by Deplume" width="960" height="480">
+  </div>
+  <figcaption>Opposed double-whorl cartouche <span class="dp-hero-links">· <a href="https://github.com/lmmx/deplume/blob/master/corpus/transfer/transfer_v2_double_cartouche_whorls.deplume.json">editable spec</a> · <button type="button" class="dp-replay-btn" data-action="replay" aria-label="Replay cartouche drawing animation">↺ Replay</button></span></figcaption>
 </figure>
 
 </div>
 
 ## Shape a flourish in curvature space
 
-Every combination below is generated directly by Deplume's 2-peak wrapped von Mises curvature integrator and continuous pointed-nib width model, calibrated against the public-domain 1896 W. E. Dennis corpus.
+Every combination below is generated directly by Deplume's 2-peak wrapped von Mises curvature integrator and continuous pointed-nib width model, calibrated against the public-domain 1896 W. E. Dennis corpus. Changing **Carrier** or **Shade** morphs the curve in place; changing **Loops** redraws the new topology stroke by stroke.
 
 <div class="dp-studio" data-src="assets/generated/studio_data.json">
   <div class="dp-studio-stage">
@@ -69,6 +71,7 @@ Every combination below is generated directly by Deplume's 2-peak wrapped von Mi
       </div>
     </div>
     <div class="dp-studio-actions">
+      <button type="button" class="dp-btn" data-action="redraw">Redraw</button>
       <button type="button" class="dp-btn" data-action="spine" aria-pressed="false">Show spine</button>
       <button type="button" class="dp-btn" data-action="spec" aria-pressed="false">Inspect spec</button>
       <button type="button" class="dp-btn" data-action="download">Download SVG</button>

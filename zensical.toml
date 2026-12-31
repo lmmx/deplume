@@ -7,6 +7,7 @@ extra_css = [
   "assets/stylesheets/studio.css?v=dev",
 ]
 extra_javascript = [
+  "assets/javascripts/deplume-player.js?v=dev",
   "assets/javascripts/deplume-studio.js?v=dev",
 ]
 nav = [
