@@ -1,16 +1,17 @@
 <p align="center">
-  <a href="brand/logotypes/specs/deplume_01_classic_quill.deplume.json">
+  <a href="brand/wing_plume/specs/deplume_wing_plume.deplume.json">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="brand/logotypes/svg/deplume_01_classic_quill_skate_egg_orange_transparent.svg">
-      <source media="(prefers-color-scheme: light)" srcset="brand/logotypes/svg/deplume_01_classic_quill_black_transparent.svg">
-      <img alt="deplume — procedural calligraphic logotype example" src="brand/logotypes/svg/deplume_01_classic_quill_black_transparent.svg" width="420">
+      <source media="(prefers-color-scheme: dark)" srcset="brand/wing_plume/svg/deplume_wing_plume_skate_egg_orange_transparent.svg">
+      <source media="(prefers-color-scheme: light)" srcset="brand/wing_plume/svg/deplume_wing_plume_black_transparent.svg">
+      <img alt="deplume wing-plume dp monogram" src="brand/wing_plume/svg/deplume_wing_plume_black_transparent.svg" width="240">
     </picture>
   </a>
 </p>
 
+<h1 align="center">deplume</h1>
+
 <p align="center">
-  <strong>Inverse procedural modelling and synthesis of ornamental penmanship from variable-width strokes.</strong><br>
-  <sub>Header rendered directly by Deplume (<a href="brand/logotypes/specs/deplume_01_classic_quill.deplume.json">editable spec</a>; exploratory candidate, not a finalized brand mark).</sub>
+  <strong>Inverse procedural modelling and synthesis of ornamental penmanship from variable-width strokes.</strong>
 </p>
 
 `deplume` recovers editable calligraphic construction from raster penmanship — **first-class intrinsic signed-curvature spines** (`IntrinsicSpineSpec`), **continuous analytical variable-width models** (`ContinuousWidthSpec`) with exact Frenet–Serret offset expansion, **cutout-polarity negative-space layering**, **multi-hypothesis crossing recovery**, and **recurring procedural geometric rules** — then synthesizes coherent new shapes calibrated against historical penmanship corpora.
@@ -51,22 +52,6 @@ Using the calibrated [`offhand_ornamental_v2.style.json`](corpus/profiles/offhan
 | :---: | :---: |
 | <a href="corpus/transfer/transfer_v2_radial_heraldic_crest_fan.deplume.json"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/transfer_03_heraldic_crest_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/transfer_03_heraldic_crest_light.svg"><img alt="11-plume radial heraldic crest generated from intrinsic 2D fan field" src="docs/assets/transfer_03_heraldic_crest_light.svg" width="420"></picture></a> | <a href="corpus/transfer/transfer_v2_kidney_inflected_medallion_4t.deplume.json"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/transfer_04_nested_medallion_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/transfer_04_nested_medallion_light.svg"><img alt="3.4-turn nested organic medallion generated from intrinsic whorl prior" src="docs/assets/transfer_04_nested_medallion_light.svg" width="420"></picture></a> |
 | [Editable spec](corpus/transfer/transfer_v2_radial_heraldic_crest_fan.deplume.json) · [Transfer script](scripts/run_v2_intrinsic_transfer.py) | [Editable spec](corpus/transfer/transfer_v2_kidney_inflected_medallion_4t.deplume.json) · [Transfer script](scripts/run_v2_intrinsic_transfer.py) |
-
-## Multi-Stroke Composition Example: Wing-Plume Monogram (Candidate)
-
-As a separate multi-stroke example combining four feather plumes with letter counters, this exploratory `dp` wing-plume monogram is built from 8 first-class intrinsic strokes with verified cubic export bounds (`≤ 0.08 px`) and calibrated against the historical width priors. It is preserved strictly as **candidate branding** rather than an approved final mark (see [`brand/README.md`](brand/README.md)):
-
-<p align="center">
-  <a href="brand/wing_plume/specs/deplume_wing_plume.deplume.json">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="brand/wing_plume/svg/deplume_wing_plume_skate_egg_orange_transparent.svg">
-      <source media="(prefers-color-scheme: light)" srcset="brand/wing_plume/svg/deplume_wing_plume_black_transparent.svg">
-      <img alt="Fitted 8-stroke intrinsic wing-plume dp monogram candidate" src="brand/wing_plume/svg/deplume_wing_plume_black_transparent.svg" width="280">
-    </picture>
-  </a>
-  <br>
-  <sub>8 first-class intrinsic strokes — <a href="brand/wing_plume/specs/deplume_wing_plume.deplume.json">editable spec</a> · <a href="brand/wing_plume/svg/">SVG exports</a> · <a href="brand/README.md">candidate branding notes</a>.</sub>
-</p>
 
 ## Quickstart
 
@@ -160,10 +145,10 @@ deplume synthesize --profile corpus/profiles/offhand_ornamental_v1.style.json \
 - [`src/deplume/evaluate.py`](src/deplume/evaluate.py) — Silhouette, matched spine Chamfer, curvature MAE, unoccluded/crossing-occluded/asymmetric width MAE, missed/spurious stroke & false-merge counts, crossing pairing accuracy, loop survival, and independent editability verification.
 - [`src/deplume/render.py`](src/deplume/render.py) — SVG/PNG rendering (with layered z-ordered SVG `<mask>` cutout support for transparent exports), hybrid continuous-trajectory & regime-switch overlays (`render_hybrid_trajectories_rgb`), opposed-contour overlays (`render_opposed_contours_rgb`), stroke-identity, missing-region & uncertainty overlays, and contact sheets.
 
-## Corpus, Candidate Branding & Research Journals
+## Corpus, Brand Assets & Research Journals
 
 - **Calibrated Historical Corpus (`corpus/`)**: Standalone public-domain 19th-century penmanship specimens (`corpus/sources/`), isolated intact motifs (`corpus/isolated/`), intrinsic curvature & optical ink-mass calibrations (`corpus/fits/`), versioned style profiles (`corpus/profiles/offhand_ornamental_v1.style.json`, `offhand_ornamental_v2.style.json`), and equal-scale parametric transfer sheets (`corpus/transfer/`), strictly separated from the generic `src/deplume/` library.
-- **Candidate Branding (`brand/`)**: Editable exploratory marks (including [`brand/logotypes/`](brand/logotypes/), [`brand/wing_plume/`](brand/wing_plume/), and [`brand/README.md`](brand/README.md)) preserved strictly as unapproved candidate branding — library releases and docs are independent of final logo selection.
+- **Brand Assets (`brand/`)**: Editable Deplume specification and light/dark SVGs for the chosen `dp` wing-plume mark ([`brand/wing_plume/`](brand/wing_plume/)) alongside archived earlier explorations ([`brand/README.md`](brand/README.md)).
 - **Foundations & Synthetic/Historical Benchmarks:** [`journal/2026-12-30-deplume-foundations-and-benchmarks.md`](journal/2026-12-30-deplume-foundations-and-benchmarks.md)
 - **Real Historical Blind Reconstruction (*Vive la plume*, 1605):** [`journal/2026-12-30-vive-la-plume-blind-reconstruction.md`](journal/2026-12-30-vive-la-plume-blind-reconstruction.md)
 - **Interior-Hole Continuation Audit & New Independent Blind Tests:** [`journal/2026-12-30-interior-hole-continuation-audit-and-fix.md`](journal/2026-12-30-interior-hole-continuation-audit-and-fix.md)
