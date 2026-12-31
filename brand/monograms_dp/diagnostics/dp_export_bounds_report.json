@@ -11,77 +11,77 @@
     }
   },
   "monograms": {
-    "dp_01_quill_axis": {
-      "n_strokes": 5,
+    "dp_01_medallion_whorl": {
+      "n_strokes": 10,
       "canvas": [
-        590.1,
-        590.1
+        522.6,
+        707.5
       ],
       "all_first_class_intrinsic": true,
       "editable": true,
-      "worst_spine_pos_max_px": 0.0535,
-      "worst_spine_tan_max_deg": 0.197,
-      "worst_edge_pos_max_px": 0.0563
+      "worst_spine_pos_max_px": 0.1179,
+      "worst_spine_tan_max_deg": 0.231,
+      "worst_edge_pos_max_px": 0.1147
     },
-    "dp_02_orbit": {
-      "n_strokes": 5,
+    "dp_02_offhand_plume": {
+      "n_strokes": 20,
       "canvas": [
-        689.4,
-        689.4
+        1072.7,
+        614.0
       ],
       "all_first_class_intrinsic": true,
       "editable": true,
-      "worst_spine_pos_max_px": 0.0839,
-      "worst_spine_tan_max_deg": 0.181,
-      "worst_edge_pos_max_px": 0.0916
+      "worst_spine_pos_max_px": 0.0746,
+      "worst_spine_tan_max_deg": 0.2,
+      "worst_edge_pos_max_px": 0.0811
     },
-    "dp_03_plume_crest": {
-      "n_strokes": 11,
+    "dp_03_inkdrop_feather": {
+      "n_strokes": 21,
       "canvas": [
-        648.1,
-        648.1
+        599.8,
+        882.7
       ],
       "all_first_class_intrinsic": true,
       "editable": true,
-      "worst_spine_pos_max_px": 0.0679,
-      "worst_spine_tan_max_deg": 0.185,
+      "worst_spine_pos_max_px": 0.0816,
+      "worst_spine_tan_max_deg": 0.179,
       "worst_edge_pos_max_px": 0.0695
     },
-    "dp_04_interlaced_ribbon": {
-      "n_strokes": 5,
+    "dp_04_baroque_scroll": {
+      "n_strokes": 16,
       "canvas": [
-        463.7,
-        463.7
+        650.2,
+        789.8
       ],
       "all_first_class_intrinsic": true,
       "editable": true,
-      "worst_spine_pos_max_px": 0.0738,
-      "worst_spine_tan_max_deg": 0.176,
-      "worst_edge_pos_max_px": 0.0763
+      "worst_spine_pos_max_px": 0.1021,
+      "worst_spine_tan_max_deg": 0.172,
+      "worst_edge_pos_max_px": 0.0899
     },
-    "dp_05_feather_scroll": {
-      "n_strokes": 13,
+    "dp_05_wing_plume": {
+      "n_strokes": 8,
       "canvas": [
-        640.1,
-        640.1
+        656.3,
+        608.9
       ],
       "all_first_class_intrinsic": true,
       "editable": true,
-      "worst_spine_pos_max_px": 0.0718,
-      "worst_spine_tan_max_deg": 0.355,
-      "worst_edge_pos_max_px": 0.0722
+      "worst_spine_pos_max_px": 0.0716,
+      "worst_spine_tan_max_deg": 0.174,
+      "worst_edge_pos_max_px": 0.0613
     },
-    "dp_06_crescent_quill": {
-      "n_strokes": 7,
+    "dp_06_minimal_gesture": {
+      "n_strokes": 4,
       "canvas": [
-        483.6,
-        483.6
+        521.6,
+        658.8
       ],
       "all_first_class_intrinsic": true,
       "editable": true,
-      "worst_spine_pos_max_px": 0.0552,
-      "worst_spine_tan_max_deg": 0.17,
-      "worst_edge_pos_max_px": 0.0621
+      "worst_spine_pos_max_px": 0.0779,
+      "worst_spine_tan_max_deg": 0.164,
+      "worst_edge_pos_max_px": 0.0882
     }
   }
 }
