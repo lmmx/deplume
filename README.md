@@ -1,8 +1,72 @@
-# deplume
+<p align="center">
+  <a href="brand/logotypes/specs/deplume_01_classic_quill.deplume.json">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="brand/logotypes/svg/deplume_01_classic_quill_skate_egg_orange_transparent.svg">
+      <source media="(prefers-color-scheme: light)" srcset="brand/logotypes/svg/deplume_01_classic_quill_black_transparent.svg">
+      <img alt="deplume — procedural calligraphic logotype example" src="brand/logotypes/svg/deplume_01_classic_quill_black_transparent.svg" width="420">
+    </picture>
+  </a>
+</p>
 
-Inverse procedural modelling and synthesis of ornamental penmanship from variable-width strokes.
+<p align="center">
+  <strong>Inverse procedural modelling and synthesis of ornamental penmanship from variable-width strokes.</strong><br>
+  <sub>Header rendered directly by Deplume (<a href="brand/logotypes/specs/deplume_01_classic_quill.deplume.json">editable spec</a>; exploratory candidate, not a finalized brand mark).</sub>
+</p>
 
-`deplume` recovers editable calligraphic construction — **first-class intrinsic signed-curvature spines (`IntrinsicSpineSpec`)** and **Hobby $G^2$ spines**, **continuous analytical variable-width models (`ContinuousWidthSpec`)** with exact Frenet–Serret offset derivatives and curvature-aware cubic SVG export, **cutout-polarity negative-space layering**, **terminals**, **multi-hypothesis crossings with preserved uncertainty**, and **recurring procedural geometric rules** (elliptical loop trains, feather plume fans, nested oval whorls, cross-hatch lattices) — and synthesizes coherent families of new variants calibrated against historical penmanship corpora.
+`deplume` recovers editable calligraphic construction from raster penmanship — **first-class intrinsic signed-curvature spines** (`IntrinsicSpineSpec`), **continuous analytical variable-width models** (`ContinuousWidthSpec`) with exact Frenet–Serret offset expansion, **cutout-polarity negative-space layering**, **multi-hypothesis crossing recovery**, and **recurring procedural geometric rules** — then synthesizes coherent new shapes calibrated against historical penmanship corpora.
+
+<p align="center">
+  <a href="corpus/transfer/transfer_v2_double_cartouche_whorls.deplume.json">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero_flourish_dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero_flourish_light.svg">
+      <img alt="Procedural opposed double-whorl cartouche flourish rendered by Deplume" src="docs/assets/hero_flourish_light.svg" width="780">
+    </picture>
+  </a>
+  <br>
+  <sub>Opposed double-whorl cartouche synthesized in intrinsic curvature space from <a href="corpus/profiles/offhand_ornamental_v2.style.json"><code>offhand_ornamental_v2</code></a> — <a href="corpus/transfer/transfer_v2_double_cartouche_whorls.deplume.json">editable spec</a> · <a href="scripts/run_v2_intrinsic_transfer.py">generator script</a>.</sub>
+</p>
+
+## From Historical Penmanship to Editable Synthesis
+
+Each stage below is produced directly from the public-domain 1896 W. E. Dennis penmanship specimen ([`corpus/sources/`](corpus/sources/)) and its editable `.deplume.json` specs — click any panel to open its source, spec, or runnable example:
+
+| 1. Historical reference | 2. Extracted centreline | 3. Fitted variable-width strokes | 4. Edited / generated result |
+| :---: | :---: | :---: | :---: |
+| <a href="corpus/sources/dennis_1896_swan_flourish_img7876.jpeg"><img alt="Public-domain 1896 W. E. Dennis outer-wing 8-loop train crop" src="docs/assets/pipeline_01_historical_ref.jpg" width="210"></a> | <a href="corpus/isolated/d1896_loops_wing_outer.deplume.json"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pipeline_02_extracted_centreline_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/pipeline_02_extracted_centreline_light.svg"><img alt="Extracted continuous unweighted centreline trajectory" src="docs/assets/pipeline_02_extracted_centreline_light.svg" width="210"></picture></a> | <a href="corpus/fits/hero_calibration/d1896_loops_wing_outer_intrinsic_fit.deplume.json"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pipeline_03_fitted_strokes_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/pipeline_03_fitted_strokes_light.svg"><img alt="Fitted first-class intrinsic variable-width stroke" src="docs/assets/pipeline_03_fitted_strokes_light.svg" width="210"></picture></a> | <a href="examples/end_to_end_intrinsic_workflow.py"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/pipeline_04_edited_result_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/pipeline_04_edited_result_light.svg"><img alt="Edited 10-loop arched variant produced by apply_variation" src="docs/assets/pipeline_04_edited_result_light.svg" width="210"></picture></a> |
+| [1896 Dennis scan](corpus/sources/dennis_1896_swan_flourish_img7876.jpeg) | [Isolated recovery](corpus/isolated/d1896_loops_wing_outer.deplume.json) | [Intrinsic fit spec](corpus/fits/hero_calibration/d1896_loops_wing_outer_intrinsic_fit.deplume.json) | [End-to-end example](examples/end_to_end_intrinsic_workflow.py) |
+
+*Stage 4 mutates the fitted compact loop-train model ([`d1896_loops_wing_outer_compact.deplume.json`](corpus/fits/intrinsic_corpus/d1896_loops_wing_outer_compact.deplume.json)) directly via `apply_variation` (`loop_count=10`, `pressure_scale=1.35`, arched carrier) while preserving the measured crescent swells and hairline returns ([`scripts/generate_readme_assets.py`](scripts/generate_readme_assets.py)).*
+
+## Style Transfer to New Non-Bird Shapes
+
+Using the calibrated [`offhand_ornamental_v2.style.json`](corpus/profiles/offhand_ornamental_v2.style.json) profile, Deplume transfers historical curvature and pressure relationships onto geometrically distinct non-bird forms — every shape below is rendered directly from its editable first-class `.deplume.json` spec:
+
+| 10-Loop Arched Garland | 12-Loop S-Curved Ribbon |
+| :---: | :---: |
+| <a href="examples/generate_from_intrinsic_profile.py"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/transfer_01_arched_garland_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/transfer_01_arched_garland_light.svg"><img alt="10-loop arched garland transferred from StyleProfile v2" src="docs/assets/transfer_01_arched_garland_light.svg" width="420"></picture></a> | <a href="corpus/transfer/transfer_v2_s_curved_ribbon_loops_12.deplume.json"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/transfer_02_s_curved_ribbon_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/transfer_02_s_curved_ribbon_light.svg"><img alt="12-loop S-curved ribbon transferred from StyleProfile v2" src="docs/assets/transfer_02_s_curved_ribbon_light.svg" width="420"></picture></a> |
+| [Runnable example](examples/generate_from_intrinsic_profile.py) · [Editable spec](corpus/transfer/transfer_v2_arched_botanical_loops_10.deplume.json) | [Editable spec](corpus/transfer/transfer_v2_s_curved_ribbon_loops_12.deplume.json) · [Transfer script](scripts/run_v2_intrinsic_transfer.py) |
+
+| 11-Plume Radial Heraldic Crest | 3.4-Turn Nested Organic Medallion |
+| :---: | :---: |
+| <a href="corpus/transfer/transfer_v2_radial_heraldic_crest_fan.deplume.json"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/transfer_03_heraldic_crest_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/transfer_03_heraldic_crest_light.svg"><img alt="11-plume radial heraldic crest generated from intrinsic 2D fan field" src="docs/assets/transfer_03_heraldic_crest_light.svg" width="420"></picture></a> | <a href="corpus/transfer/transfer_v2_kidney_inflected_medallion_4t.deplume.json"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/transfer_04_nested_medallion_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/transfer_04_nested_medallion_light.svg"><img alt="3.4-turn nested organic medallion generated from intrinsic whorl prior" src="docs/assets/transfer_04_nested_medallion_light.svg" width="420"></picture></a> |
+| [Editable spec](corpus/transfer/transfer_v2_radial_heraldic_crest_fan.deplume.json) · [Transfer script](scripts/run_v2_intrinsic_transfer.py) | [Editable spec](corpus/transfer/transfer_v2_kidney_inflected_medallion_4t.deplume.json) · [Transfer script](scripts/run_v2_intrinsic_transfer.py) |
+
+## Multi-Stroke Composition Example: Wing-Plume Monogram (Candidate)
+
+As a separate multi-stroke example combining four feather plumes with letter counters, this exploratory `dp` wing-plume monogram is built from 8 first-class intrinsic strokes with verified cubic export bounds (`≤ 0.08 px`) and calibrated against the historical width priors. It is preserved strictly as **candidate branding** rather than an approved final mark (see [`brand/README.md`](brand/README.md)):
+
+<p align="center">
+  <a href="brand/wing_plume/specs/deplume_wing_plume.deplume.json">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="brand/wing_plume/svg/deplume_wing_plume_skate_egg_orange_transparent.svg">
+      <source media="(prefers-color-scheme: light)" srcset="brand/wing_plume/svg/deplume_wing_plume_black_transparent.svg">
+      <img alt="Fitted 8-stroke intrinsic wing-plume dp monogram candidate" src="brand/wing_plume/svg/deplume_wing_plume_black_transparent.svg" width="280">
+    </picture>
+  </a>
+  <br>
+  <sub>8 first-class intrinsic strokes — <a href="brand/wing_plume/specs/deplume_wing_plume.deplume.json">editable spec</a> · <a href="brand/wing_plume/svg/">SVG exports</a> · <a href="brand/README.md">candidate branding notes</a>.</sub>
+</p>
 
 ## Quickstart
 
@@ -99,7 +163,7 @@ deplume synthesize --profile corpus/profiles/offhand_ornamental_v1.style.json \
 ## Corpus, Candidate Branding & Research Journals
 
 - **Calibrated Historical Corpus (`corpus/`)**: Standalone public-domain 19th-century penmanship specimens (`corpus/sources/`), isolated intact motifs (`corpus/isolated/`), intrinsic curvature & optical ink-mass calibrations (`corpus/fits/`), versioned style profiles (`corpus/profiles/offhand_ornamental_v1.style.json`, `offhand_ornamental_v2.style.json`), and equal-scale parametric transfer sheets (`corpus/transfer/`), strictly separated from the generic `src/deplume/` library.
-- **Candidate Branding (`brand/`)**: Editable exploratory marks (including [`brand/wing_plume/`](brand/wing_plume/) and [`brand/README.md`](brand/README.md)) preserved strictly as unapproved candidate branding — library releases and docs are independent of final logo selection.
+- **Candidate Branding (`brand/`)**: Editable exploratory marks (including [`brand/logotypes/`](brand/logotypes/), [`brand/wing_plume/`](brand/wing_plume/), and [`brand/README.md`](brand/README.md)) preserved strictly as unapproved candidate branding — library releases and docs are independent of final logo selection.
 - **Foundations & Synthetic/Historical Benchmarks:** [`journal/2026-12-30-deplume-foundations-and-benchmarks.md`](journal/2026-12-30-deplume-foundations-and-benchmarks.md)
 - **Real Historical Blind Reconstruction (*Vive la plume*, 1605):** [`journal/2026-12-30-vive-la-plume-blind-reconstruction.md`](journal/2026-12-30-vive-la-plume-blind-reconstruction.md)
 - **Interior-Hole Continuation Audit & New Independent Blind Tests:** [`journal/2026-12-30-interior-hole-continuation-audit-and-fix.md`](journal/2026-12-30-interior-hole-continuation-audit-and-fix.md)
@@ -109,7 +173,3 @@ deplume synthesize --profile corpus/profiles/offhand_ornamental_v1.style.json \
   - [`journal/2026-12-30-reference-corpus-and-style-profiles.md`](journal/2026-12-30-reference-corpus-and-style-profiles.md)
   - [`journal/2026-12-30-intrinsic-curvature-calibration-and-analytic-expansion.md`](journal/2026-12-30-intrinsic-curvature-calibration-and-analytic-expansion.md)
   - [`journal/2026-12-30-first-class-intrinsic-strokes-and-distortion-attribution.md`](journal/2026-12-30-first-class-intrinsic-strokes-and-distortion-attribution.md)
-
-
-
-
