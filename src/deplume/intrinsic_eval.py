@@ -99,19 +99,47 @@ def evaluate_intrinsic_spine_spec(
 
     Returns ``dict`` with keys ``u, s, xy, c, T, theta, kappa, kappa_norm``.
     """
+    if not all(
+        math.isfinite(float(v))
+        for v in (spec.x0, spec.y0, spec.theta0_rad, spec.length, spec.scale)
+    ):
+        raise ValueError("IntrinsicSpineSpec pose/length/scale parameters must be finite.")
     L_eff = max(float(spec.length) * float(spec.scale), 1e-4)
     dens = max(64, int(spec.sample_density_per_turn))
+    n_req = max(2, int(n_samples)) if n_samples is not None else None
 
     if spec.kind == "bspline_kappa":
-        est_turns = max(1.0, len(spec.coeffs) / 10.0)
-        N = int(n_samples) if n_samples is not None else max(320, min(2800, int(round(est_turns * dens))))
+        deg = int(spec.degree)
+        if deg < 0:
+            raise ValueError(f"IntrinsicSpineSpec degree must be >= 0, got {deg}.")
+        c_vec = np.asarray(spec.coeffs, dtype=np.float64)
+        if c_vec.ndim != 1 or len(c_vec) < deg + 1:
+            raise ValueError(
+                f"bspline_kappa requires at least degree + 1 = {deg + 1} coefficients, got {len(c_vec)}."
+            )
+        if not np.all(np.isfinite(c_vec)):
+            raise ValueError("IntrinsicSpineSpec.coeffs must all be finite.")
+        inner = np.asarray(
+            sorted(float(t) for t in spec.interior_knots if 1e-6 < float(t) < 1.0 - 1e-6),
+            dtype=np.float64,
+        )
+        expected_coeffs = len(inner) + deg + 1
+        if len(c_vec) != expected_coeffs:
+            raise ValueError(
+                f"bspline_kappa coefficient count ({len(c_vec)}) must equal "
+                f"len(interior_knots) + degree + 1 ({expected_coeffs})."
+            )
+        knots = np.concatenate([np.zeros(deg + 1), inner, np.ones(deg + 1)])
+        sp = BSpline(knots, c_vec, deg, extrapolate=True)
+        if spec.curvature_scale is not None and float(spec.curvature_scale) > 0.0:
+            k0 = float(spec.curvature_scale)
+            est_turn_mag = float(np.mean(k0 * np.sinh(np.clip(np.abs(c_vec), 0.0, 6.5)))) / (2.0 * math.pi)
+        else:
+            est_turn_mag = float(np.mean(np.abs(c_vec))) / (2.0 * math.pi)
+        est_turns = max(1.0, len(c_vec) / 10.0, est_turn_mag)
+        N = n_req if n_req is not None else max(320, min(2800, int(round(est_turns * dens))))
         u = np.linspace(0.0, 1.0, N)
         du = float(u[1] - u[0])
-        deg = int(spec.degree)
-        inner = np.asarray(sorted(float(t) for t in spec.interior_knots if 1e-6 < float(t) < 1.0 - 1e-6), dtype=np.float64)
-        knots = np.concatenate([np.zeros(deg + 1), inner, np.ones(deg + 1)])
-        c_vec = np.asarray(spec.coeffs, dtype=np.float64)
-        sp = BSpline(knots, c_vec, deg, extrapolate=True)
         if spec.curvature_scale is not None and float(spec.curvature_scale) > 0.0:
             k0 = float(spec.curvature_scale)
             eta = np.clip(sp(u), -6.5, 6.5)
@@ -124,7 +152,7 @@ def evaluate_intrinsic_spine_spec(
 
     elif spec.kind == "compact_whorl":
         est_turns = max(1.5, math.exp(min(4.0, float(spec.a0) + 0.5 * float(spec.a1))) / (2.0 * math.pi))
-        N = int(n_samples) if n_samples is not None else max(400, min(2400, int(round(est_turns * dens))))
+        N = n_req if n_req is not None else max(400, min(2400, int(round(est_turns * dens))))
         u = np.linspace(0.0, 1.0, N)
         du = float(u[1] - u[0])
         sgn = 1.0 if spec.handedness >= 0 else -1.0
@@ -149,14 +177,14 @@ def evaluate_intrinsic_spine_spec(
                 t_mid = spec.a0 + spec.a1 * u_mid + spec.a2 * (u_mid**2)
                 a1_m = spec.amp1_0 + spec.amp1_1 * u_mid
                 a2_m = spec.amp2_0 + spec.amp2_1 * u_mid
-                inf_m = float(spec.inf_bias) * math.exp(-(((u_mid - float(spec.u_inf)) / 0.14) ** 2))
+                inf_m = float(spec.inf_bias) * np.exp(-(((u_mid - float(spec.u_inf)) / 0.14) ** 2))
                 arg_m = t_mid + a1_m * math.cos(th_mid + p1) + a2_m * math.cos(2.0 * th_mid + p2 + om2 * u_mid)
                 th_cur += du * (sgn * (math.exp(min(6.0, max(-3.0, arg_m))) - inf_m))
         theta = float(spec.theta0_rad) + th_rel
 
     elif spec.kind == "compact_loop_train":
         n_lp = max(1.0, float(spec.n_loops))
-        N = int(n_samples) if n_samples is not None else max(480, min(3600, int(round((n_lp + 1.0) * dens))))
+        N = n_req if n_req is not None else max(480, min(3600, int(round((n_lp + 1.0) * dens))))
         u = np.linspace(0.0, 1.0, N)
         du = float(u[1] - u[0])
         sgn = 1.0 if spec.handedness >= 0 else -1.0
@@ -230,6 +258,10 @@ def evaluate_continuous_width_spec(
     """Evaluate continuous asymmetric half-widths ``(hl, hr)`` directly on grid ``u`` (zero resampling cap)."""
     uu = np.clip(np.asarray(u, dtype=np.float64), 0.0, 1.0)
     ec = np.asarray(spec.env_coeffs, dtype=np.float64)
+    if ec.size > 0 and not np.all(np.isfinite(ec)):
+        raise ValueError("ContinuousWidthSpec.env_coeffs must all be finite.")
+    if not (math.isfinite(float(spec.w_hair)) and math.isfinite(float(width_scale))):
+        raise ValueError("ContinuousWidthSpec.w_hair and width_scale must be finite.")
     if len(ec) <= 1:
         amp = np.full_like(uu, max(0.0, float(ec[0]) if len(ec) == 1 else 0.0))
     else:

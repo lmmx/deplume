@@ -382,15 +382,6 @@ def _resample_polyline_to_ordered_spine(
     theta = np.unwrap(np.arctan2(dy, dx))
     kappa = (dx * ddy - dy * ddx) / (speed**3)
 
-    # Also compute unsmoothed start/end tangent over ~6px chord to avoid boundary smoothing bias
-    k_end = max(2, min(len(u) // 20, int(round(6.0 / ds))))
-    th0_local = math.atan2(y[k_end] - y[0], x[k_end] - x[0])
-    # Align theta offset by multiples of 2*pi to match local start heading
-    shift0 = wrap_pi(th0_local - theta[0])
-    if abs(shift0) < 0.6:
-        # Blend smoothly at the first few samples if needed, keeping unwrapped continuity
-        pass
-
     return OrderedSpine(
         u=u,
         s=s,
@@ -1186,7 +1177,7 @@ def _solve_fixed_knots_curvature(
         if allow_pose_micro_adjust:
             c = z[:K]
             th0 = th0_ref + float(z[K])
-            L = L_ref * math.exp(float(np.clip(z[K + 1], -0.05, 0.05)))
+            L = L_ref * math.exp(float(z[K + 1]))
         else:
             c = z
             th0 = th0_ref
@@ -1196,7 +1187,8 @@ def _solve_fixed_knots_curvature(
     def residual(z: np.ndarray) -> np.ndarray:
         c, th0, L = _unpack(z)
         if use_sinh:
-            eta = np.clip(B @ c, -6.5, 6.5)
+            eta_raw = B @ c
+            eta = np.clip(eta_raw, -6.5, 6.5)
             kn = k0 * np.sinh(eta)
             th = th0 + _cumtrapz_uniform(kn, du)
             field_diff = eta - eta_ref
@@ -1228,13 +1220,17 @@ def _solve_fixed_knots_curvature(
     def jacobian(z: np.ndarray) -> np.ndarray:
         c, th0, L = _unpack(z)
         if use_sinh:
-            eta = np.clip(B @ c, -6.5, 6.5)
+            eta_raw = B @ c
+            active = (np.abs(eta_raw) < 6.5).astype(np.float64)
+            eta = np.clip(eta_raw, -6.5, 6.5)
             kn = k0 * np.sinh(eta)
-            dkn_deta = k0 * np.cosh(eta)
+            dkn_deta = k0 * np.cosh(eta) * active
+            B_eff = active[:, None] * B
             # d(theta)/dc_j = cumtrapz(dkn_deta * B[:, j], du)
             J_thc = _cumtrapz_uniform(dkn_deta[:, None] * B, du)
             th = th0 + _cumtrapz_uniform(kn, du)
         else:
+            B_eff = B
             J_thc = I
             th = th0 + I @ c
         cos_t = np.cos(th)
@@ -1252,7 +1248,7 @@ def _solve_fixed_knots_curvature(
             c_end * np.vstack([J_xc[-1:], J_yc[-1:]]),
             c_th * J_thc,
             c_dt * (J_thc[-1:] - J_thc[:1]),
-            c_kap * B,
+            c_kap * B_eff,
             c_r1 * D1,
             c_r2 * D2,
         ]
@@ -1282,10 +1278,18 @@ def _solve_fixed_knots_curvature(
         J_full[:, K:] = J_extra
         return J_full
 
+    if allow_pose_micro_adjust:
+        lb = np.concatenate([np.full(K, -np.inf), [-np.inf, -0.05]])
+        ub = np.concatenate([np.full(K, np.inf), [np.inf, 0.05]])
+        bounds_arg: tuple[Any, Any] = (lb, ub)
+    else:
+        bounds_arg = (-np.inf, np.inf)
+
     res = least_squares(
         residual,
         z0,
         jac=jacobian,
+        bounds=bounds_arg,
         method="trf",
         max_nfev=max_nfev,
         ftol=1e-7,
@@ -1293,12 +1297,13 @@ def _solve_fixed_knots_curvature(
         gtol=1e-7,
     )
     c_opt, th0_opt, L_opt = _unpack(res.x)
+    clean_inner = [float(t) for t in sorted(interior_knots) if 1e-6 < float(t) < 1.0 - 1e-6]
     return IntrinsicCurvatureCurve(
         x0=x0_ref,
         y0=y0_ref,
         theta0=th0_opt,
         length=L_opt,
-        interior_knots=[float(t) for t in sorted(interior_knots)],
+        interior_knots=clean_inner,
         coeffs=[float(v) for v in c_opt],
         degree=degree,
         curvature_scale=float(curvature_scale) if use_sinh else None,
@@ -1924,8 +1929,8 @@ def intrinsic_curve_to_stroke_spec(
             continuous_width=c_width,
             width_profile=width_profile,
             closed=False,
-            start_terminal=TerminalSpec(kind="taper", length=0.03, min_width_ratio=0.15),
-            end_terminal=TerminalSpec(kind="taper", length=0.03, min_width_ratio=0.15),
+            start_terminal=TerminalSpec(kind="taper", taper_fraction=0.03, tip_radius=0.15),
+            end_terminal=TerminalSpec(kind="taper", taper_fraction=0.03, tip_radius=0.15),
         )
 
     ev = integrate_intrinsic_curve(curve, n_samples=n_eval)
@@ -1998,8 +2003,8 @@ def intrinsic_curve_to_stroke_spec(
         knots=knots,
         closed=False,
         width_profile=width_profile,
-        start_terminal=TerminalSpec(kind="taper", length=0.04, min_width_ratio=0.15),
-        end_terminal=TerminalSpec(kind="taper", length=0.04, min_width_ratio=0.15),
+        start_terminal=TerminalSpec(kind="taper", taper_fraction=0.04, tip_radius=0.15),
+        end_terminal=TerminalSpec(kind="taper", taper_fraction=0.04, tip_radius=0.15),
     )
 
 
@@ -2016,7 +2021,7 @@ def intrinsic_curve_to_document(
     legacy_hobby: bool = False,
 ) -> DeplumeDocument:
     """Wrap an ``IntrinsicCurvatureCurve`` as a complete editable first-class ``DeplumeDocument``."""
-    pen_obj = pen or PenSpec(id="default", kind="pointed_flex", min_width=0.4, max_width=16.0, nib_angle_deg=55.0)
+    pen_obj = pen or PenSpec(id="default", kind="pointed_flex", hairline_width=0.4, max_width=16.0, nib_angle_deg=55.0)
     st = intrinsic_curve_to_stroke_spec(
         curve,
         wl=wl,
@@ -2071,26 +2076,35 @@ def compose_intrinsic_curve_from_guides(
     for j in range(1, len(pts) - 1):
         pt_th[j] = 0.5 * (float(seg_th_unw[j - 1]) + float(seg_th_unw[j]))
 
-    fix_th0 = theta0_deg is not None
-    th0_init = math.radians(float(theta0_deg)) if fix_th0 else float(pt_th[0])
+    # Honor guide_tangents_deg[0] cleanly when explicit theta0_deg is omitted
+    eff_theta0_deg = theta0_deg
+    if eff_theta0_deg is None and guide_tangents_deg and 0 in guide_tangents_deg:
+        eff_theta0_deg = float(guide_tangents_deg[0])
+
+    fix_th0 = eff_theta0_deg is not None
+    th0_init = math.radians(float(eff_theta0_deg)) if fix_th0 else float(pt_th[0])
     # Shift unwrapped guide angles so pt_th[0] aligns with th0_init
     shift0 = round((pt_th[0] - th0_init) / (2.0 * math.pi)) * 2.0 * math.pi
     pt_th = pt_th - shift0
     if fix_th0:
         pt_th[0] = th0_init
 
-    tan_constraints: list[tuple[int, float]] = []
+    tan_map: dict[int, float] = {}
     if guide_tangents_deg:
         for idx_g, deg_val in guide_tangents_deg.items():
-            if 0 < idx_g < len(pts):
+            ig = int(idx_g)
+            if 0 < ig < len(pts):
                 raw = math.radians(float(deg_val))
-                unw = raw + 2.0 * math.pi * round((pt_th[int(idx_g)] - raw) / (2.0 * math.pi))
-                tan_constraints.append((int(idx_g), unw))
+                unw = raw + 2.0 * math.pi * round((pt_th[ig] - raw) / (2.0 * math.pi))
+                tan_map[ig] = unw
     th1_unw: float | None = None
     if theta1_deg is not None:
         raw1 = math.radians(float(theta1_deg))
         th1_unw = raw1 + 2.0 * math.pi * round((pt_th[-1] - raw1) / (2.0 * math.pi))
-        tan_constraints.append((len(pts) - 1, th1_unw))
+        tan_map[len(pts) - 1] = th1_unw
+    elif (len(pts) - 1) in tan_map:
+        th1_unw = tan_map[len(pts) - 1]
+    tan_constraints = sorted(tan_map.items())
 
     # Build cubic B-spline curvature basis on uniform arclength grid
     K = max(4, int(n_coeffs))
@@ -2128,7 +2142,7 @@ def compose_intrinsic_curve_from_guides(
 
     def _unpack(z: np.ndarray) -> tuple[np.ndarray, float, float]:
         c = z[:K]
-        L = L0 * math.exp(float(np.clip(z[K], -0.45, 0.65)))
+        L = L0 * math.exp(float(z[K]))
         th0 = th0_init if fix_th0 else (th0_init + float(z[K + 1]))
         return c, L, th0
 
@@ -2205,7 +2219,10 @@ def compose_intrinsic_curve_from_guides(
         J_r2[:, :K] = c_r2 * D2
         return np.vstack([J_top, J_r1, J_r2])
 
-    res = least_squares(residual, z0, jac=jacobian, method="trf", max_nfev=max_nfev)
+    lb_g = np.full(len(z0), -np.inf, dtype=np.float64)
+    ub_g = np.full(len(z0), np.inf, dtype=np.float64)
+    lb_g[K], ub_g[K] = -0.45, 0.65
+    res = least_squares(residual, z0, jac=jacobian, bounds=(lb_g, ub_g), method="trf", max_nfev=max_nfev)
     c_opt, L_opt, th0_opt = _unpack(res.x)
     return IntrinsicCurvatureCurve(
         x0=float(pts[0, 0]),
