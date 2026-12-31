@@ -383,3 +383,73 @@ def test_legacy_hobby_cusp_and_crossing_preserved() -> None:
         exp = expand_stroke(st, doc.pen_map()[st.pen_id])
         assert len(exp.contours) >= 1
 
+
+def test_compose_intrinsic_curve_from_guides_open_and_looped() -> None:
+    """compose_intrinsic_curve_from_guides must preserve smooth open arcs, full 360-degree
+    loop winding (without modulo-2pi collapse), and strict curvature-aware export bounds."""
+    from deplume import (
+        ContinuousWidthSpec,
+        compose_intrinsic_curve_from_guides,
+        intrinsic_curve_to_spine_spec,
+        verify_stroke_export_bounds,
+    )
+
+    # 1. Open smooth S-curve with prescribed start/end tangents
+    open_guides = [(0.0, 0.0), (50.0, -28.0), (110.0, 12.0), (170.0, -18.0)]
+    cv_open = compose_intrinsic_curve_from_guides(
+        open_guides,
+        theta0_deg=-35.0,
+        theta1_deg=-25.0,
+        n_coeffs=8,
+        reg_d1=0.01,
+        reg_d2=0.004,
+    )
+    ev_open = integrate_intrinsic_curve(cv_open, n_samples=160)
+    assert float(np.linalg.norm(ev_open["xy"][0] - np.array(open_guides[0]))) < 1e-3
+    assert float(np.linalg.norm(ev_open["xy"][-1] - np.array(open_guides[-1]))) < 1.5
+    assert abs(math.degrees(float(ev_open["theta"][-1])) - (-25.0)) < 2.5
+
+    # 2. Full 360-degree loop (like a cursive 'e' or calligraphic oval) must NOT collapse to 0 net turn
+    loop_guides = [
+        (0.0, 0.0),
+        (28.0, -24.0),
+        (34.0, -56.0),
+        (14.0, -64.0),
+        (-2.0, -32.0),
+        (2.0, 0.0),
+        (28.0, 12.0),
+        (64.0, -12.0),
+    ]
+    cv_loop = compose_intrinsic_curve_from_guides(
+        loop_guides,
+        theta0_deg=-35.0,
+        theta1_deg=-30.0,  # wrapped principal value matching start, yet polyline turns ~ -360 deg!
+        n_coeffs=12,
+        reg_d1=0.01,
+        reg_d2=0.004,
+    )
+    ev_loop = integrate_intrinsic_curve(cv_loop, n_samples=200)
+    net_turn_deg = math.degrees(float(ev_loop["theta"][-1] - ev_loop["theta"][0]))
+    assert abs(net_turn_deg) > 250.0, f"Loop collapsed instead of preserving 360° winding: net_turn={net_turn_deg:.1f}°"
+    assert float(np.linalg.norm(ev_loop["xy"][-1] - np.array(loop_guides[-1]))) < 0.025 * cv_loop.length
+
+    # First-class stroke wrapping & verified curvature-aware SVG export bounds
+    pen = PenSpec(id="default", kind="pointed_flex", hairline_width=1.2, max_width=14.0, nib_angle_deg=55.0)
+    st = StrokeSpec(
+        id="guided_loop",
+        pen_id="default",
+        intrinsic_spine=intrinsic_curve_to_spine_spec(cv_loop, sample_density_per_turn=180),
+        continuous_width=ContinuousWidthSpec(
+            regime="cyclic_nib",
+            w_hair=1.3,
+            theta_shade_deg=125.0,
+            nib_exponent=2.4,
+            env_coeffs=[7.5],
+        ),
+    )
+    bounds = verify_stroke_export_bounds(st, pen)
+    assert bounds["spine"]["pos_max_px"] < 0.15
+    assert bounds["left_edge"]["pos_max_px"] < 0.25
+    assert bounds["right_edge"]["pos_max_px"] < 0.25
+
+

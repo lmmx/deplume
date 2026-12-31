@@ -2027,3 +2027,194 @@ def intrinsic_curve_to_document(
         legacy_hobby=legacy_hobby,
     )
     return DeplumeDocument(canvas=canvas, pens=[pen_obj], strokes=[st], metadata=metadata or {})
+
+
+def compose_intrinsic_curve_from_guides(
+    guides: Sequence[tuple[float, float]],
+    *,
+    theta0_deg: float | None = None,
+    theta1_deg: float | None = None,
+    guide_tangents_deg: dict[int, float] | None = None,
+    guide_u: Sequence[float] | None = None,
+    n_coeffs: int = 8,
+    reg_d1: float = 0.08,
+    reg_d2: float = 0.03,
+    n_grid: int = 180,
+    max_nfev: int = 140,
+) -> IntrinsicCurvatureCurve:
+    """Compose a minimum-bending-energy cubic B-spline ``IntrinsicCurvatureCurve`` directly
+    in signed-curvature space through ordered 2D calligraphic guide waypoints and optional
+    unwrapped tangent constraints (in degrees).
+
+    Minimizes ``integral((kappa')^2 + (kappa'')^2)`` subject to exact start/end/guide
+    positions and tangents using exact analytic Jacobians, producing smooth Euler-elastica-like
+    first-class intrinsic strokes with zero Hobby refit.
+    """
+    pts = np.asarray(guides, dtype=np.float64)
+    if len(pts) < 2:
+        raise ValueError("Need at least 2 guide points")
+
+    seg_d = np.hypot(np.diff(pts[:, 0]), np.diff(pts[:, 1]))
+    s_g = np.concatenate([[0.0], np.cumsum(seg_d)])
+    chord_L = max(float(s_g[-1]), 1.0)
+    if guide_u is not None:
+        ug = np.clip(np.asarray(guide_u, dtype=np.float64), 0.0, 1.0)
+    else:
+        ug = s_g / chord_L
+
+    # Estimate unwrapped chord tangents for smooth warm-starting
+    seg_th = np.arctan2(np.diff(pts[:, 1]), np.diff(pts[:, 0]))
+    seg_th_unw = np.unwrap(seg_th)
+    pt_th = np.empty(len(pts), dtype=np.float64)
+    pt_th[0] = float(seg_th_unw[0])
+    pt_th[-1] = float(seg_th_unw[-1])
+    for j in range(1, len(pts) - 1):
+        pt_th[j] = 0.5 * (float(seg_th_unw[j - 1]) + float(seg_th_unw[j]))
+
+    fix_th0 = theta0_deg is not None
+    th0_init = math.radians(float(theta0_deg)) if fix_th0 else float(pt_th[0])
+    # Shift unwrapped guide angles so pt_th[0] aligns with th0_init
+    shift0 = round((pt_th[0] - th0_init) / (2.0 * math.pi)) * 2.0 * math.pi
+    pt_th = pt_th - shift0
+    if fix_th0:
+        pt_th[0] = th0_init
+
+    tan_constraints: list[tuple[int, float]] = []
+    if guide_tangents_deg:
+        for idx_g, deg_val in guide_tangents_deg.items():
+            if 0 < idx_g < len(pts):
+                raw = math.radians(float(deg_val))
+                unw = raw + 2.0 * math.pi * round((pt_th[int(idx_g)] - raw) / (2.0 * math.pi))
+                tan_constraints.append((int(idx_g), unw))
+    th1_unw: float | None = None
+    if theta1_deg is not None:
+        raw1 = math.radians(float(theta1_deg))
+        th1_unw = raw1 + 2.0 * math.pi * round((pt_th[-1] - raw1) / (2.0 * math.pi))
+        tan_constraints.append((len(pts) - 1, th1_unw))
+
+    # Build cubic B-spline curvature basis on uniform arclength grid
+    K = max(4, int(n_coeffs))
+    n_inner = max(0, K - 4)
+    inner = list(np.linspace(0.0, 1.0, n_inner + 2)[1:-1]) if n_inner > 0 else []
+    u = np.linspace(0.0, 1.0, max(64, int(n_grid)))
+    du = float(u[1] - u[0])
+    sqrt_du = math.sqrt(du)
+    _, B, I, D1, D2 = _build_bspline_matrices(u, inner, degree=3)
+
+    # Map each guide fraction ug[j] to linear interpolation weights on grid u
+    g_idx = []
+    for uv in ug:
+        pos = uv * (len(u) - 1)
+        i0 = min(len(u) - 2, max(0, int(math.floor(pos))))
+        fr = float(pos - i0)
+        g_idx.append((i0, fr))
+
+    # Warm-start B-spline curvature coefficients from unwrapped guide tangents
+    th_warm_u = np.interp(u, ug, pt_th) - th0_init
+    if th1_unw is not None:
+        th_warm_u = th_warm_u + u * ((th1_unw - th0_init) - float(th_warm_u[-1]))
+    A_w = np.vstack([I * sqrt_du, 0.05 * D1 * sqrt_du, 0.02 * D2 * sqrt_du])
+    b_w = np.concatenate([th_warm_u * sqrt_du, np.zeros(len(u)), np.zeros(len(u))])
+    c0, *_ = np.linalg.lstsq(A_w, b_w, rcond=None)
+
+    L0 = chord_L * 1.06
+    scale_ref = max(chord_L, 20.0)
+    z0 = np.concatenate([c0, [0.0]]) if fix_th0 else np.concatenate([c0, [0.0, 0.0]])
+    w_pos = 18.0 / scale_ref
+    w_end = 28.0 / scale_ref
+    w_tan = 4.5
+    c_r1 = float(reg_d1) * sqrt_du
+    c_r2 = float(reg_d2) * sqrt_du
+
+    def _unpack(z: np.ndarray) -> tuple[np.ndarray, float, float]:
+        c = z[:K]
+        L = L0 * math.exp(float(np.clip(z[K], -0.45, 0.65)))
+        th0 = th0_init if fix_th0 else (th0_init + float(z[K + 1]))
+        return c, L, th0
+
+    def _interp_grid(arr: np.ndarray, i0: int, fr: float) -> float:
+        return float((1.0 - fr) * arr[i0] + fr * arr[i0 + 1])
+
+    def _interp_rows(mat: np.ndarray, i0: int, fr: float) -> np.ndarray:
+        return (1.0 - fr) * mat[i0] + fr * mat[i0 + 1]
+
+    def residual(z: np.ndarray) -> np.ndarray:
+        c, L, th0 = _unpack(z)
+        th = th0 + I @ c
+        cos_t = np.cos(th)
+        sin_t = np.sin(th)
+        dx_int = _cumtrapz_uniform(cos_t, du)
+        dy_int = _cumtrapz_uniform(sin_t, du)
+        x = float(pts[0, 0]) + L * dx_int
+        y = float(pts[0, 1]) + L * dy_int
+
+        res_list: list[float] = []
+        for j in range(1, len(pts)):
+            i0, fr = g_idx[j]
+            wj = w_end if j == len(pts) - 1 else w_pos
+            res_list.append(wj * (_interp_grid(x, i0, fr) - float(pts[j, 0])))
+            res_list.append(wj * (_interp_grid(y, i0, fr) - float(pts[j, 1])))
+        for j_t, th_targ in tan_constraints:
+            i0, fr = g_idx[j_t]
+            th_val = _interp_grid(th, i0, fr)
+            res_list.append(w_tan * (th_val - th_targ))
+
+        return np.concatenate([np.asarray(res_list, dtype=np.float64), c_r1 * (D1 @ c), c_r2 * (D2 @ c)])
+
+    def jacobian(z: np.ndarray) -> np.ndarray:
+        c, L, th0 = _unpack(z)
+        th = th0 + I @ c
+        cos_t = np.cos(th)
+        sin_t = np.sin(th)
+        dx_int = _cumtrapz_uniform(cos_t, du)
+        dy_int = _cumtrapz_uniform(sin_t, du)
+        J_xc = -L * _cumtrapz_uniform(sin_t[:, None] * I, du)
+        J_yc = +L * _cumtrapz_uniform(cos_t[:, None] * I, du)
+        dx_dth0 = -L * dy_int
+        dy_dth0 = +L * dx_int
+
+        n_p = len(z)
+        rows = []
+        for j in range(1, len(pts)):
+            i0, fr = g_idx[j]
+            wj = w_end if j == len(pts) - 1 else w_pos
+            rx = np.zeros(n_p, dtype=np.float64)
+            ry = np.zeros(n_p, dtype=np.float64)
+            rx[:K] = wj * _interp_rows(J_xc, i0, fr)
+            ry[:K] = wj * _interp_rows(J_yc, i0, fr)
+            rx[K] = wj * L * _interp_grid(dx_int, i0, fr)
+            ry[K] = wj * L * _interp_grid(dy_int, i0, fr)
+            if not fix_th0:
+                rx[K + 1] = wj * _interp_grid(dx_dth0, i0, fr)
+                ry[K + 1] = wj * _interp_grid(dy_dth0, i0, fr)
+            rows.append(rx)
+            rows.append(ry)
+
+        for j_t, _ in tan_constraints:
+            i0, fr = g_idx[j_t]
+            rt = np.zeros(n_p, dtype=np.float64)
+            rt[:K] = w_tan * _interp_rows(I, i0, fr)
+            if not fix_th0:
+                rt[K + 1] = w_tan
+            rows.append(rt)
+
+        J_top = np.vstack(rows)
+        J_r1 = np.zeros((len(u), n_p), dtype=np.float64)
+        J_r2 = np.zeros((len(u), n_p), dtype=np.float64)
+        J_r1[:, :K] = c_r1 * D1
+        J_r2[:, :K] = c_r2 * D2
+        return np.vstack([J_top, J_r1, J_r2])
+
+    res = least_squares(residual, z0, jac=jacobian, method="trf", max_nfev=max_nfev)
+    c_opt, L_opt, th0_opt = _unpack(res.x)
+    return IntrinsicCurvatureCurve(
+        x0=float(pts[0, 0]),
+        y0=float(pts[0, 1]),
+        theta0=float(th0_opt),
+        length=float(L_opt),
+        interior_knots=[float(t) for t in inner],
+        coeffs=[float(v) for v in c_opt],
+        degree=3,
+        curvature_scale=None,
+    )
+
