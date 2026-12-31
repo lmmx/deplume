@@ -665,7 +665,10 @@ def expand_stroke(
     if len(c_all) == 0:
         empty = np.empty(0, dtype=np.complex128)
         empty_f = np.empty(0, dtype=np.float64)
-        return ExpandedStroke(stroke.id, stroke.group, stroke.rule_id, spine_segs, [], empty, empty_f, empty_f, empty_f, stroke.closed)
+        return ExpandedStroke(
+            stroke.id, stroke.group, stroke.rule_id, spine_segs, [], empty, empty_f, empty_f, empty_f,
+            stroke.closed, stroke.polarity,
+        )
     tot_len = float(s_all[-1])
 
     N_L = 1j * T_all
@@ -768,6 +771,10 @@ def verify_stroke_export_bounds(stroke: StrokeSpec, pen: PenSpec) -> dict[str, d
     spine_segs, c_all, T_all, kappa_all, s_all, hl_safe, hr_safe, dhl_ds, dhr_ds = _sample_spine_widths_and_derivs(
         stroke, pen, samples_per_seg=29
     )
+    if len(c_all) < 2 or not spine_segs:
+        zero = {"n_cubics": 0, "pos_max_px": 0.0, "pos_p95_px": 0.0, "tan_max_deg": 0.0, "tan_p95_deg": 0.0, "kappa_p95_err": 0.0}
+        return {"spine": dict(zero), "left_edge": dict(zero), "right_edge": dict(zero)}
+
     N_L = 1j * T_all
     pts_l = c_all + N_L * hl_safe
     pts_r = c_all - N_L * hr_safe
@@ -778,10 +785,16 @@ def verify_stroke_export_bounds(stroke: StrokeSpec, pen: PenSpec) -> dict[str, d
     kl = _compute_offset_curvature(pts_l, tans_l)
     kr = _compute_offset_curvature(pts_r, tans_r)
 
-    left_segs = _fit_curve_curvature_aware(pts_l, tans_l, kl, pos_tol=0.06, tan_tol_deg=1.0, curv_rel_tol=0.14, max_depth=9)
-    right_segs = _fit_curve_curvature_aware(pts_r, tans_r, kr, pos_tol=0.06, tan_tol_deg=1.0, curv_rel_tol=0.14, max_depth=9)
+    if stroke.intrinsic_spine is not None:
+        left_segs = _fit_curve_curvature_aware(pts_l, tans_l, kl, pos_tol=0.06, tan_tol_deg=1.0, curv_rel_tol=0.14, max_depth=9)
+        right_segs = _fit_curve_curvature_aware(pts_r, tans_r, kr, pos_tol=0.06, tan_tol_deg=1.0, curv_rel_tol=0.14, max_depth=9)
+    else:
+        left_segs = _fit_offset_adaptive(pts_l, tans_l, tol=0.22, max_depth=6)
+        right_segs = _fit_offset_adaptive(pts_r, tans_r, tol=0.22, max_depth=6)
 
     def _measure(segs: list[CubicSeg], pts: np.ndarray, tans: np.ndarray, kappas: np.ndarray) -> dict[str, float]:
+        if not segs:
+            return {"n_cubics": 0, "pos_max_px": 0.0, "pos_p95_px": 0.0, "tan_max_deg": 0.0, "tan_p95_deg": 0.0, "kappa_p95_err": 0.0}
         ts_e = np.linspace(0.0, 1.0, 16)
         pc_list, tc_list, kc_list = [], [], []
         for idx_s, sg in enumerate(segs):

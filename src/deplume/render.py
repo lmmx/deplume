@@ -83,34 +83,10 @@ def document_to_svg(
     has_cutouts = (not colored_by_identity) and any(exp.polarity == "cutout" for exp in expanded)
     use_svg_mask = has_cutouts and is_transparent_bg
 
-    if use_svg_mask:
-        lines.append("  <defs>")
-        lines.append(
-            f'    <mask id="deplume-cutout-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="{w:.2f}" height="{h:.2f}">'
-        )
-        lines.append('      <rect width="100%" height="100%" fill="#ffffff"/>')
-        for exp in expanded:
-            if exp.polarity != "cutout":
-                continue
-            d = cubics_to_svg_d(exp.contours, closed=True)
-            if not d:
-                continue
-            fill_rule = "evenodd" if exp.closed else "nonzero"
-            lines.append(
-                f'      <path id="{exp.stroke_id}" data-group="{exp.group}" data-polarity="cutout" '
-                f'd="{d}" fill="#000000" fill-rule="{fill_rule}"/>'
-            )
-        lines.append("    </mask>")
-        lines.append("  </defs>")
-        lines.append('  <g mask="url(#deplume-cutout-mask)">')
-
-    indent = "    " if use_svg_mask else "  "
-    for idx, exp in enumerate(expanded):
-        if use_svg_mask and exp.polarity == "cutout":
-            continue
+    def _emit_ink_path(exp: ExpandedStroke, idx: int, ind: str) -> str | None:
         d = cubics_to_svg_d(exp.contours, closed=True)
         if not d:
-            continue
+            return None
         if completion_color and exp.group == "inferred_completion":
             fill = completion_color
             opacity = "0.92"
@@ -125,19 +101,76 @@ def document_to_svg(
             opacity = "1.0"
         fill_rule = "evenodd" if exp.closed else "nonzero"
         pol_attr = ' data-polarity="cutout"' if exp.polarity == "cutout" else ""
-        lines.append(
-            f'{indent}<path id="{exp.stroke_id}" data-group="{exp.group}"{pol_attr} d="{d}" '
+        return (
+            f'{ind}<path id="{exp.stroke_id}" data-group="{exp.group}"{pol_attr} d="{d}" '
             f'fill="{fill}" fill-opacity="{opacity}" fill-rule="{fill_rule}"/>'
         )
-        if show_spines and exp.spine_segs:
-            d_sp = cubics_to_svg_d([exp.spine_segs], closed=exp.closed)
-            sp_col = "#111111" if colored_by_identity else "#e11d48"
-            lines.append(
-                f'{indent}<path d="{d_sp}" fill="none" stroke="{sp_col}" stroke-width="0.9" stroke-opacity="0.75"/>'
-            )
 
     if use_svg_mask:
-        lines.append("  </g>")
+        import hashlib
+
+        # Build z-ordered layers: each contiguous cutout run masks all ink rendered BEFORE it,
+        # while subsequent ink layers remain unmasked above it (exact painter's z_order).
+        sig_src = "|".join(f"{e.stroke_id}:{e.polarity}:{len(e.contours)}" for e in expanded)
+        mask_prefix = f"deplume-cutout-{hashlib.sha1(sig_src.encode('utf-8')).hexdigest()[:8]}"
+        defs_lines: list[str] = []
+        body_lines: list[str] = []
+        mask_idx = 0
+
+        i = 0
+        while i < len(expanded):
+            if expanded[i].polarity == "cutout":
+                cut_paths: list[str] = []
+                while i < len(expanded) and expanded[i].polarity == "cutout":
+                    exp = expanded[i]
+                    d = cubics_to_svg_d(exp.contours, closed=True)
+                    if d:
+                        fill_rule = "evenodd" if exp.closed else "nonzero"
+                        cut_paths.append(
+                            f'      <path id="{exp.stroke_id}" data-group="{exp.group}" data-polarity="cutout" '
+                            f'd="{d}" fill="#000000" fill-rule="{fill_rule}"/>'
+                        )
+                    i += 1
+                if cut_paths and body_lines:
+                    mid = f"{mask_prefix}-{mask_idx}"
+                    mask_idx += 1
+                    defs_lines.append(
+                        f'    <mask id="{mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="{w:.2f}" height="{h:.2f}">'
+                    )
+                    defs_lines.append('      <rect width="100%" height="100%" fill="#ffffff"/>')
+                    defs_lines.extend(cut_paths)
+                    defs_lines.append("    </mask>")
+                    body_lines = (
+                        [f'  <g mask="url(#{mid})">']
+                        + [f"  {ln}" for ln in body_lines]
+                        + ["  </g>"]
+                    )
+            else:
+                el = _emit_ink_path(expanded[i], i, "  ")
+                if el is not None:
+                    body_lines.append(el)
+                i += 1
+
+        if defs_lines:
+            lines.append("  <defs>")
+            lines.extend(defs_lines)
+            lines.append("  </defs>")
+        lines.extend(body_lines)
+    else:
+        for idx, exp in enumerate(expanded):
+            el = _emit_ink_path(exp, idx, "  ")
+            if el is not None:
+                lines.append(el)
+
+    # Render debug spines unmasked so cutout masks never hide trajectory overlays
+    if show_spines:
+        sp_col = "#111111" if colored_by_identity else "#e11d48"
+        for exp in expanded:
+            if exp.spine_segs:
+                d_sp = cubics_to_svg_d([exp.spine_segs], closed=exp.closed)
+                lines.append(
+                    f'  <path d="{d_sp}" fill="none" stroke="{sp_col}" stroke-width="0.9" stroke-opacity="0.75"/>'
+                )
 
     if show_missing_regions and doc.boundary_stubs:
         for sb in doc.boundary_stubs:
@@ -221,6 +254,10 @@ def render_document_rgb(
 ) -> np.ndarray:
     w = int(round(width or doc.canvas.width))
     h = int(round(height or doc.canvas.height))
+    raw_bg = background if background is not None else doc.canvas.background
+    # CairoSVG ignores SVG <mask>; since RGB output composites onto an opaque surface,
+    # resolve transparent ("none"/"") backgrounds to "#ffffff" so z-ordered cutouts rasterize accurately.
+    eff_bg = "#ffffff" if (not raw_bg or raw_bg.lower() == "none") else raw_bg
     svg = document_to_svg(
         doc,
         colored_by_identity=colored_by_identity,
@@ -228,9 +265,9 @@ def render_document_rgb(
         show_crossings=show_crossings,
         show_missing_regions=show_missing_regions,
         completion_color=completion_color,
-        background=background,
+        background=eff_bg,
     )
-    return svg_to_rgb(svg, width=w, height=h, background=background or doc.canvas.background)
+    return svg_to_rgb(svg, width=w, height=h, background=eff_bg)
 
 
 def render_opposed_contours_rgb(
@@ -247,10 +284,11 @@ def render_opposed_contours_rgb(
     w = int(round(width or doc.canvas.width))
     h = int(round(height or doc.canvas.height))
     expanded = expand_document(doc)
+    bg_eff = doc.canvas.background if (doc.canvas.background and doc.canvas.background.lower() != "none") else "#ffffff"
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {doc.canvas.width:.2f} {doc.canvas.height:.2f}">',
-        f'  <rect width="100%" height="100%" fill="{doc.canvas.background}"/>',
+        f'  <rect width="100%" height="100%" fill="{bg_eff}"/>',
     ]
     if show_missing_regions and doc.missing_regions:
         for reg in doc.missing_regions:
@@ -262,7 +300,10 @@ def render_opposed_contours_rgb(
     for exp in expanded:
         d = cubics_to_svg_d(exp.contours, closed=True)
         if d:
-            lines.append(f'  <path d="{d}" fill="#94a3b8" fill-opacity="0.22" fill-rule="evenodd"/>')
+            fill_rule = "evenodd" if exp.closed else "nonzero"
+            fill = bg_eff if exp.polarity == "cutout" else "#94a3b8"
+            op = "1.0" if exp.polarity == "cutout" else "0.22"
+            lines.append(f'  <path d="{d}" fill="{fill}" fill-opacity="{op}" fill-rule="{fill_rule}"/>')
 
     stroke_meta = {s.id: s.metadata for s in doc.strokes}
     for idx, exp in enumerate(expanded):
@@ -350,14 +391,20 @@ def render_hybrid_trajectories_rgb(
 
     stroke_meta = {s.id: s.metadata for s in doc.strokes}
     # 1. Faithful variable-width filled trajectories colored by stroke identity
+    bg_eff = doc.canvas.background if (doc.canvas.background and doc.canvas.background.lower() != "none") else "#ffffff"
     for idx, exp in enumerate(expanded):
         d = cubics_to_svg_d(exp.contours, closed=True)
         if not d:
             continue
         is_comp = exp.group.startswith("inferred_completion")
-        fill = (completion_color or "#0f766e") if is_comp else IDENTITY_PALETTE[idx % len(IDENTITY_PALETTE)]
-        opacity = "0.86" if not is_comp else "0.90"
-        lines.append(f'  <path d="{d}" fill="{fill}" fill-opacity="{opacity}" fill-rule="evenodd"/>')
+        if exp.polarity == "cutout":
+            fill = bg_eff
+            opacity = "1.0"
+        else:
+            fill = (completion_color or "#0f766e") if is_comp else IDENTITY_PALETTE[idx % len(IDENTITY_PALETTE)]
+            opacity = "0.86" if not is_comp else "0.90"
+        fill_rule = "evenodd" if exp.closed else "nonzero"
+        lines.append(f'  <path d="{d}" fill="{fill}" fill-opacity="{opacity}" fill-rule="{fill_rule}"/>')
 
     # 2. Evidence-regime overlay directly along each continuous trajectory
     if show_regime_switches:

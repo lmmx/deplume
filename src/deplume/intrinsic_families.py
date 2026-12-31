@@ -361,7 +361,7 @@ def _eval_normalized_loop_waveform(
     bridge_offset: float,
 ) -> np.ndarray:
     """Evaluate positive log-harmonic loop waveform normalized to exact 2*pi cycle mean."""
-    grid = np.linspace(0.0, 2.0 * math.pi, 256, endpoint=False)
+    grid = np.linspace(0.0, 2.0 * math.pi, 512, endpoint=False)
 
     def _raw(ang: np.ndarray) -> np.ndarray:
         arg = np.zeros_like(ang, dtype=np.float64)
@@ -398,7 +398,7 @@ def eval_compact_loop_train(
 
     inv_scale = 1.0 / scale_u
     cyc_raw = _cumtrapz_uniform(inv_scale, du)
-    cyc_total = float(params.n_loops) + float(params.entry_frac) + float(params.exit_frac)
+    cyc_total = max(1.0, float(params.n_loops)) + float(params.entry_frac) + float(params.exit_frac)
     cyc = cyc_raw / max(float(cyc_raw[-1]), 1e-9) * cyc_total
     dcyc_du = (inv_scale / max(float(cyc_raw[-1]), 1e-9)) * cyc_total
     phi = 2.0 * math.pi * (cyc - float(params.entry_frac)) + float(params.phase_offset)
@@ -1012,7 +1012,11 @@ def fit_fan_specimen_adaptive(
         total_dof += cv.n_coeffs
 
     # Separately fit Regime-2 width across all plumes!
+    if not plumes:
+        raise ValueError("fit_fan_specimen_adaptive requires at least one plume.")
     u = plumes[0].u
+    if any(len(p.u) != len(u) for p in plumes):
+        raise ValueError("All plumes passed to fit_fan_specimen_adaptive must share a uniform u grid length.")
     w_all = np.concatenate([p.w_total for p in plumes])
     w_hair_0 = float(np.percentile(w_all, 10))
     sw_obs = np.array([max(0.2, float(np.percentile(p.w_total, 95) - w_hair_0)) for p in plumes])
@@ -1170,8 +1174,12 @@ def fit_intrinsic_fan_field(
 ) -> tuple[IntrinsicFanFieldParams, list[dict[str, np.ndarray]]]:
     """Fit a coordinated ``IntrinsicFanFieldParams`` directly to oriented ordered plumes."""
     N = len(plumes)
+    if N == 0:
+        raise ValueError("fit_intrinsic_fan_field requires at least one plume.")
     v_vals = np.linspace(0.0, 1.0, N) if N > 1 else np.array([0.5])
     u = plumes[0].u
+    if any(len(p.u) != len(u) for p in plumes):
+        raise ValueError("All plumes passed to fit_intrinsic_fan_field must share a uniform u grid length.")
     du = float(u[1] - u[0])
     sqrt_du = math.sqrt(du)
     K_u = max(2, int(k_u))
@@ -1366,7 +1374,7 @@ def fan_evals_to_document(
     metadata: dict[str, Any] | None = None,
 ) -> DeplumeDocument:
     """Convert per-plume ``IntrinsicCurvatureCurve`` + width evals to an editable ``DeplumeDocument``."""
-    pen_obj = pen or PenSpec(id="default", kind="pointed_flex", min_width=0.4, max_width=16.0, nib_angle_deg=55.0)
+    pen_obj = pen or PenSpec(id="default", kind="pointed_flex", hairline_width=0.4, max_width=16.0, nib_angle_deg=55.0)
     strokes = [
         intrinsic_curve_to_stroke_spec(
             cv,
@@ -1391,7 +1399,7 @@ def fan_field_to_document(
     metadata: dict[str, Any] | None = None,
 ) -> DeplumeDocument:
     """Convert an ``IntrinsicFanFieldParams`` into an editable multi-stroke ``DeplumeDocument``."""
-    pen_obj = pen or PenSpec(id="default", kind="pointed_flex", min_width=0.4, max_width=16.0, nib_angle_deg=55.0)
+    pen_obj = pen or PenSpec(id="default", kind="pointed_flex", hairline_width=0.4, max_width=16.0, nib_angle_deg=55.0)
     evals = eval_intrinsic_fan_field(params, n_samples=160)
     deg_u = min(3, params.k_u - 1)
     in_u = [float(t) for t in np.linspace(0.0, 1.0, max(0, params.k_u - deg_u - 1) + 2)[1:-1]] if params.k_u > deg_u + 1 else []
@@ -1491,7 +1499,7 @@ def compact_eval_to_document(
     xy = ev["xy"]
     kn = ev["kappa_norm"]
     th = ev["theta"]
-    pen_obj = pen or PenSpec(id="default", kind="pointed_flex", min_width=0.4, max_width=16.0, nib_angle_deg=55.0)
+    pen_obj = pen or PenSpec(id="default", kind="pointed_flex", hairline_width=0.4, max_width=16.0, nib_angle_deg=55.0)
     cand_u = [0.0, 1.0]
     cand_u += [e["u"] for e in detect_turning_extrema(u, kn, prominence_frac=0.08, min_u_sep=0.012)]
     cand_u += detect_inflections(u, kn, min_amp_frac=0.05, min_u_sep=0.012)
@@ -1555,8 +1563,8 @@ def compact_eval_to_document(
         knots=knots,
         closed=False,
         width_profile=width_profile,
-        start_terminal=TerminalSpec(kind="taper", length=0.04, min_width_ratio=0.15),
-        end_terminal=TerminalSpec(kind="taper", length=0.04, min_width_ratio=0.15),
+        start_terminal=TerminalSpec(kind="taper", taper_fraction=0.04, tip_radius=0.15),
+        end_terminal=TerminalSpec(kind="taper", taper_fraction=0.04, tip_radius=0.15),
     )
     return DeplumeDocument(canvas=canvas, pens=[pen_obj], strokes=[st], metadata=metadata or {})
 
@@ -1643,7 +1651,7 @@ def compact_whorl_to_document(
     metadata: dict[str, Any] | None = None,
 ) -> DeplumeDocument:
     """Materialize ``CompactWhorlCurvatureParams`` as a first-class editable intrinsic ``DeplumeDocument``."""
-    pen_obj = pen or PenSpec(id="default", kind="pointed_flex", min_width=0.35, max_width=16.0, nib_angle_deg=55.0)
+    pen_obj = pen or PenSpec(id="default", kind="pointed_flex", hairline_width=0.35, max_width=16.0, nib_angle_deg=55.0)
     c_width = (
         width_model
         if isinstance(width_model, ContinuousWidthSpec)
@@ -1655,8 +1663,8 @@ def compact_whorl_to_document(
         intrinsic_spine=compact_whorl_to_spine_spec(params, scale=scale),
         continuous_width=c_width,
         closed=False,
-        start_terminal=TerminalSpec(kind="taper", length=terminal_length, min_width_ratio=0.15),
-        end_terminal=TerminalSpec(kind="taper", length=terminal_length, min_width_ratio=0.15),
+        start_terminal=TerminalSpec(kind="taper", taper_fraction=terminal_length, tip_radius=0.15),
+        end_terminal=TerminalSpec(kind="taper", taper_fraction=terminal_length, tip_radius=0.15),
     )
     return DeplumeDocument(canvas=canvas, pens=[pen_obj], strokes=[st], metadata=metadata or {})
 
@@ -1673,7 +1681,7 @@ def compact_loop_train_to_document(
     metadata: dict[str, Any] | None = None,
 ) -> DeplumeDocument:
     """Materialize ``CompactLoopTrainCurvatureParams`` as a first-class editable intrinsic ``DeplumeDocument``."""
-    pen_obj = pen or PenSpec(id="default", kind="pointed_flex", min_width=0.35, max_width=16.0, nib_angle_deg=55.0)
+    pen_obj = pen or PenSpec(id="default", kind="pointed_flex", hairline_width=0.35, max_width=16.0, nib_angle_deg=55.0)
     c_width = (
         width_model
         if isinstance(width_model, ContinuousWidthSpec)
@@ -1685,7 +1693,7 @@ def compact_loop_train_to_document(
         intrinsic_spine=compact_loop_train_to_spine_spec(params, scale=scale),
         continuous_width=c_width,
         closed=False,
-        start_terminal=TerminalSpec(kind="taper", length=terminal_length, min_width_ratio=0.15),
-        end_terminal=TerminalSpec(kind="taper", length=terminal_length, min_width_ratio=0.15),
+        start_terminal=TerminalSpec(kind="taper", taper_fraction=terminal_length, tip_radius=0.15),
+        end_terminal=TerminalSpec(kind="taper", taper_fraction=terminal_length, tip_radius=0.15),
     )
     return DeplumeDocument(canvas=canvas, pens=[pen_obj], strokes=[st], metadata=metadata or {})
