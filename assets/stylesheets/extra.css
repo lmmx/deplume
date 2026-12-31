@@ -437,11 +437,19 @@ body[data-md-color-scheme] {
   color: var(--ink);
 }
 
-.home-art {
+.md-typeset figure.home-art {
   margin: 0;
-  padding: 1.1rem 1.2rem;
+  padding: 0.6rem 0.6rem 0.6rem 1.2rem;
+  width: 100%;
+  max-width: none;
   display: grid;
-  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+}
+.md-typeset figure.home-art .dp-hero-stage {
+  width: 100%;
+  max-width: 38rem;
 }
 .home-art img {
   width: 100%;

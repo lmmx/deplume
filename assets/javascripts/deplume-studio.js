@@ -1,8 +1,71 @@
-/* Zero-dependency progressive enhancements for Deplume's documentation cabinet. */
+/* Zero-dependency progressive enhancements for Deplume's living documentation cabinet. */
 (function () {
   "use strict";
 
   const SVG_NS = "http://www.w3.org/2000/svg";
+  const REDUCED_MOTION_MQ = window.matchMedia
+    ? window.matchMedia("(prefers-reduced-motion: reduce)")
+    : { matches: false };
+
+  function prefersReducedMotion() {
+    return Boolean(REDUCED_MOTION_MQ && REDUCED_MOTION_MQ.matches);
+  }
+
+  function initHero(root) {
+    if (root.dataset.dpReady === "1") return;
+    root.dataset.dpReady = "1";
+
+    const animUrl = root.dataset.anim;
+    const stage = root.querySelector(".dp-hero-stage");
+    const replayBtn = root.querySelector('[data-action="replay"]');
+    if (!animUrl || !stage || !window.DeplumePlayer) return;
+
+    fetch(animUrl)
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to load hero_animation.json");
+        return res.json();
+      })
+      .then((animSpec) => {
+        const player = window.DeplumePlayer.mountDocumentPlayer(stage, animSpec, {
+          svgClass: "dp-hero-svg",
+          ariaLabel: "Opposed double-whorl cartouche flourish drawn along its intrinsic centreline by Deplume",
+          onStateChange(status) {
+            root.dataset.animState = status;
+            if (replayBtn) {
+              replayBtn.setAttribute("aria-disabled", "false");
+              replayBtn.dataset.state = status;
+            }
+          },
+        });
+        root._dpPlayer = player;
+        root.classList.add("is-hydrated");
+
+        if (prefersReducedMotion()) {
+          player.showFinished();
+        } else {
+          // Subtle initial settle beat on arrival, draw once, then rest as finished artwork
+          setTimeout(() => {
+            if (!root._dpUserInteracted && document.contains(stage)) {
+              player.play();
+            }
+          }, 160);
+        }
+
+        if (replayBtn) {
+          replayBtn.addEventListener("click", () => {
+            root._dpUserInteracted = true;
+            if (prefersReducedMotion()) {
+              player.showFinished();
+            } else {
+              player.play();
+            }
+          });
+        }
+      })
+      .catch((err) => {
+        console.warn("Deplume hero static fallback active:", err);
+      });
+  }
 
   function initStudio(root) {
     if (root.dataset.dpReady === "1") return;
@@ -23,12 +86,14 @@
   }
 
   function mountStudio(root, data) {
+    const P = window.DeplumePlayer;
     const stage = root.querySelector(".dp-studio-stage");
     const carrierGroup = root.querySelector('[data-group="carrier"]');
     const loopsGroup = root.querySelector('[data-group="loops"]');
     const pressureGroup = root.querySelector('[data-group="pressure"]');
     const spineBtn = root.querySelector('[data-action="spine"]');
     const specBtn = root.querySelector('[data-action="spec"]');
+    const redrawBtn = root.querySelector('[data-action="redraw"]');
     const dlBtn = root.querySelector('[data-action="download"]');
     const metricsEl = root.querySelector(".dp-studio-metrics");
     const specEl = root.querySelector(".dp-studio-spec");
@@ -45,6 +110,37 @@
     svg.setAttribute("aria-label", "Interactive calligraphic flourish rendered by Deplume");
     svg.setAttribute("xmlns", SVG_NS);
 
+    const inkPath = document.createElementNS(SVG_NS, "path");
+    inkPath.setAttribute("class", "dp-ink-path");
+    inkPath.setAttribute("fill-rule", "nonzero");
+    svg.appendChild(inkPath);
+
+    const spinePath = document.createElementNS(SVG_NS, "path");
+    spinePath.setAttribute("class", "dp-spine-path");
+    svg.appendChild(spinePath);
+
+    const nibDot = document.createElementNS(SVG_NS, "circle");
+    nibDot.setAttribute("class", "dp-nib-dot");
+    nibDot.setAttribute("r", "3.2");
+    nibDot.setAttribute("opacity", "0");
+    svg.appendChild(nibDot);
+
+    if (stage) stage.replaceChildren(svg);
+
+    let rafId = 0;
+    let activeKey = null;
+    let transitionMode = "idle";
+
+    function cancelAnim() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      nibDot.setAttribute("opacity", "0");
+      transitionMode = "idle";
+      root.dataset.studioState = "idle";
+    }
+
     function syncPressed(group, activeValue) {
       if (!group) return;
       group.querySelectorAll("button").forEach((btn) => {
@@ -53,30 +149,27 @@
       });
     }
 
-    function render() {
-      const key = `${state.carrier}|${state.loops}|${state.pressure}`;
-      const entry = data.states[key];
-      if (!entry) return;
+    function getStateEntry(key) {
+      return data.states[key] || null;
+    }
 
+    function getSpineEntry(entry) {
+      if (!entry || !data.spines) return null;
+      return data.spines[entry.spine_key] || null;
+    }
+
+    function applyFinished(entry) {
+      const sp = getSpineEntry(entry);
       svg.setAttribute("viewBox", entry.viewBox);
-      svg.replaceChildren();
-      (entry.paths || []).forEach((d) => {
-        const p = document.createElementNS(SVG_NS, "path");
-        p.setAttribute("d", d);
-        p.setAttribute("class", "dp-ink-path");
-        p.setAttribute("fill-rule", "nonzero");
-        svg.appendChild(p);
-      });
-      if (entry.spine) {
-        const sp = document.createElementNS(SVG_NS, "path");
-        sp.setAttribute("d", entry.spine);
-        sp.setAttribute("class", "dp-spine-path");
-        svg.appendChild(sp);
-      }
+      inkPath.setAttribute("d", (entry.paths && entry.paths[0]) || "");
+      const spineD = sp ? sp.spine_d : entry.spine || "";
+      spinePath.setAttribute("d", spineD);
+      nibDot.setAttribute("opacity", "0");
+      const nibR = Math.max(2.2, Math.min(4.0, (entry.vb ? entry.vb[2] : 500) * 0.0052));
+      nibDot.setAttribute("r", nibR.toFixed(2));
+    }
 
-      if (stage) {
-        stage.replaceChildren(svg);
-      }
+    function updateMeta(entry) {
       syncPressed(carrierGroup, state.carrier);
       syncPressed(loopsGroup, state.loops);
       syncPressed(pressureGroup, state.pressure);
@@ -93,12 +186,171 @@
       }
     }
 
+    function computeRibbonCoords(spine, entry) {
+      const cx = spine.cx;
+      const cy = spine.cy;
+      const ang = spine.ang;
+      const hl = entry.hl;
+      const hr = entry.hr;
+      const n = cx.length;
+      const nSeg = ang.length;
+      const lx = new Float64Array(n);
+      const ly = new Float64Array(n);
+      const rx = new Float64Array(n);
+      const ry = new Float64Array(n);
+      for (let i = 0; i < n; i++) {
+        const aPrev = i > 0 ? ang[i - 1] : ang[0];
+        const aNext = i < nSeg ? ang[i] : ang[nSeg - 1];
+        const aTan = 0.5 * (aPrev + aNext);
+        const nx = -Math.sin(aTan);
+        const ny = Math.cos(aTan);
+        lx[i] = cx[i] + nx * hl[i];
+        ly[i] = cy[i] + ny * hl[i];
+        rx[i] = cx[i] - nx * hr[i];
+        ry[i] = cy[i] - ny * hr[i];
+      }
+      return { lx, ly, rx, ry, cx, cy };
+    }
+
+    function animatePressureMorph(fromEntry, toEntry) {
+      const spine = getSpineEntry(toEntry);
+      if (!P || !spine || !fromEntry.hl || !toEntry.hl) {
+        applyFinished(toEntry);
+        return;
+      }
+      cancelAnim();
+      transitionMode = "pressure_morph";
+      root.dataset.studioState = "morphing-pressure";
+      svg.setAttribute("viewBox", toEntry.viewBox);
+      spinePath.setAttribute("d", spine.spine_d);
+      const durMs = 360;
+      let startTs = 0;
+
+      function frame(ts) {
+        if (!startTs) startTs = ts;
+        const u = P.clamp((ts - startTs) / durMs, 0, 1);
+        const e = P.easeInOutCubic(u);
+        if (u >= 1) {
+          applyFinished(toEntry);
+          rafId = 0;
+          transitionMode = "idle";
+          root.dataset.studioState = "idle";
+          return;
+        }
+        const d = P.buildWidthMorph(spine, fromEntry.hl, fromEntry.hr, toEntry.hl, toEntry.hr, e);
+        inkPath.setAttribute("d", d);
+        rafId = requestAnimationFrame(frame);
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+
+    function animateCarrierMorph(fromEntry, toEntry) {
+      const spineA = getSpineEntry(fromEntry);
+      const spineB = getSpineEntry(toEntry);
+      if (!P || !spineA || !spineB || !spineA.ch || !spineB.ch) {
+        applyFinished(toEntry);
+        return;
+      }
+      cancelAnim();
+      transitionMode = "carrier_morph";
+      root.dataset.studioState = "morphing-carrier";
+      const durMs = 520;
+      let startTs = 0;
+
+      function frame(ts) {
+        if (!startTs) startTs = ts;
+        const u = P.clamp((ts - startTs) / durMs, 0, 1);
+        const e = P.easeInOutCubic(u);
+        if (u >= 1) {
+          applyFinished(toEntry);
+          rafId = 0;
+          transitionMode = "idle";
+          root.dataset.studioState = "idle";
+          return;
+        }
+        const m = P.integrateIntrinsicMorph(spineA, fromEntry, spineB, toEntry, e);
+        svg.setAttribute("viewBox", m.viewBox);
+        inkPath.setAttribute("d", m.inkD);
+        spinePath.setAttribute("d", m.spineD);
+        rafId = requestAnimationFrame(frame);
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+
+    function animateRedraw(entry) {
+      const spine = getSpineEntry(entry);
+      if (!P || !spine || !entry.hl || !entry.t) {
+        applyFinished(entry);
+        return;
+      }
+      cancelAnim();
+      transitionMode = "redraw";
+      root.dataset.studioState = "redrawing";
+      svg.setAttribute("viewBox", entry.viewBox);
+      spinePath.setAttribute("d", spine.spine_d);
+      inkPath.setAttribute("d", "");
+
+      const coords = computeRibbonCoords(spine, entry);
+      const nibR = Math.max(2.2, Math.min(4.0, (entry.vb ? entry.vb[2] : 500) * 0.0052));
+      nibDot.setAttribute("r", nibR.toFixed(2));
+      const durMs = Math.max(950, (entry.duration_s || 1.25) * 1000);
+      let startTs = 0;
+
+      function frame(ts) {
+        if (!startTs) startTs = ts;
+        const u = P.clamp((ts - startTs) / durMs, 0, 1);
+        if (u >= 1) {
+          applyFinished(entry);
+          rafId = 0;
+          transitionMode = "idle";
+          root.dataset.studioState = "idle";
+          return;
+        }
+        const p = P.timeToProgress(entry.t, u);
+        const res = P.buildRibbonPath(coords.lx, coords.ly, coords.rx, coords.ry, coords.cx, coords.cy, p);
+        inkPath.setAttribute("d", res.d);
+        if (res.d) {
+          nibDot.setAttribute("cx", res.tipX.toFixed(2));
+          nibDot.setAttribute("cy", res.tipY.toFixed(2));
+          const op = u < 0.06 ? u / 0.06 : u > 0.93 ? (1 - u) / 0.07 : 0.92;
+          nibDot.setAttribute("opacity", op.toFixed(2));
+        }
+        rafId = requestAnimationFrame(frame);
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+
+    function transitionTo(nextKey, forceRedraw) {
+      const nextEntry = getStateEntry(nextKey);
+      if (!nextEntry) return;
+      const prevEntry = activeKey ? getStateEntry(activeKey) : null;
+      activeKey = nextKey;
+      updateMeta(nextEntry);
+
+      if (!prevEntry || prefersReducedMotion()) {
+        cancelAnim();
+        applyFinished(nextEntry);
+        return;
+      }
+
+      if (forceRedraw || prevEntry.loops !== nextEntry.loops) {
+        animateRedraw(nextEntry);
+      } else if (prevEntry.carrier !== nextEntry.carrier) {
+        animateCarrierMorph(prevEntry, nextEntry);
+      } else if (prevEntry.pressure !== nextEntry.pressure) {
+        animatePressureMorph(prevEntry, nextEntry);
+      } else {
+        cancelAnim();
+        applyFinished(nextEntry);
+      }
+    }
+
     function bindGroup(group, key, transform) {
       if (!group) return;
       group.querySelectorAll("button").forEach((btn) => {
         btn.addEventListener("click", () => {
           state[key] = transform ? transform(btn.dataset.value) : btn.dataset.value;
-          render();
+          transitionTo(`${state.carrier}|${state.loops}|${state.pressure}`, false);
         });
       });
     }
@@ -122,10 +374,15 @@
         specBtn.setAttribute("aria-pressed", willShow ? "true" : "false");
       });
     }
+    if (redrawBtn) {
+      redrawBtn.addEventListener("click", () => {
+        if (!activeKey) return;
+        transitionTo(activeKey, true);
+      });
+    }
     if (dlBtn) {
       dlBtn.addEventListener("click", () => {
-        const key = `${state.carrier}|${state.loops}|${state.pressure}`;
-        const entry = data.states[key];
+        const entry = getStateEntry(`${state.carrier}|${state.loops}|${state.pressure}`);
         if (!entry) return;
         const isDark = document.body.getAttribute("data-md-color-scheme") === "slate";
         const ink = isDark ? "#FAF7F0" : "#141316";
@@ -147,7 +404,52 @@
       });
     }
 
-    render();
+    // Initial render rests cleanly in the finished default state
+    transitionTo(`${state.carrier}|${state.loops}|${state.pressure}`, false);
+
+    // Verification & debugging handle
+    root._dpStudio = {
+      getState() {
+        return {
+          activeKey,
+          transitionMode,
+          viewBox: svg.getAttribute("viewBox"),
+          inkD: inkPath.getAttribute("d") || "",
+          spineD: spinePath.getAttribute("d") || "",
+          finishedD: activeKey && data.states[activeKey] ? data.states[activeKey].paths[0] : "",
+        };
+      },
+      previewCarrierMorph(fromKey, toKey, tau) {
+        cancelAnim();
+        const a = getStateEntry(fromKey);
+        const b = getStateEntry(toKey);
+        if (!a || !b || !P) return;
+        const m = P.integrateIntrinsicMorph(getSpineEntry(a), a, getSpineEntry(b), b, tau);
+        svg.setAttribute("viewBox", m.viewBox);
+        inkPath.setAttribute("d", m.inkD);
+        spinePath.setAttribute("d", m.spineD);
+      },
+      previewRedraw(key, u) {
+        cancelAnim();
+        const entry = getStateEntry(key);
+        const sp = getSpineEntry(entry);
+        if (!entry || !sp || !P) return;
+        const coords = computeRibbonCoords(sp, entry);
+        const p = P.timeToProgress(entry.t, u);
+        const res = P.buildRibbonPath(coords.lx, coords.ly, coords.rx, coords.ry, coords.cx, coords.cy, p);
+        svg.setAttribute("viewBox", entry.viewBox);
+        inkPath.setAttribute("d", res.d);
+        spinePath.setAttribute("d", sp.spine_d);
+        nibDot.setAttribute("cx", res.tipX.toFixed(2));
+        nibDot.setAttribute("cy", res.tipY.toFixed(2));
+        nibDot.setAttribute("opacity", "0.92");
+      },
+      finishCurrent() {
+        if (!activeKey) return;
+        cancelAnim();
+        applyFinished(getStateEntry(activeKey));
+      },
+    };
   }
 
   function initPipeline(root) {
@@ -258,6 +560,7 @@
   }
 
   function boot() {
+    document.querySelectorAll(".dp-hero-player").forEach(initHero);
     document.querySelectorAll(".dp-studio").forEach(initStudio);
     document.querySelectorAll(".dp-pipeline").forEach(initPipeline);
     document.querySelectorAll(".dp-compare").forEach(initCompare);

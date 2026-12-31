@@ -58,9 +58,9 @@
       
     
     
-      <link rel="stylesheet" href="./assets/stylesheets/extra.css?v=eaa750978570">
+      <link rel="stylesheet" href="./assets/stylesheets/extra.css?v=044bf3fcd1ec">
     
-      <link rel="stylesheet" href="./assets/stylesheets/studio.css?v=eaa750978570">
+      <link rel="stylesheet" href="./assets/stylesheets/studio.css?v=044bf3fcd1ec">
     
     <script>__md_scope=new URL(".",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
@@ -1089,14 +1089,16 @@
 <p class="home-actions"><a class="start" href="getting-started/">Get started</a>
 <a href="gallery/">Explore gallery</a></p>
 </div>
-<figure class="home-art">
-  <img class="only-light" src="assets/generated/hero_cartouche_light.svg" alt="Opposed double-whorl cartouche flourish synthesized in intrinsic curvature space by Deplume" width="960" height="480">
-  <img class="only-dark" src="assets/generated/hero_cartouche_dark.svg" alt="Opposed double-whorl cartouche flourish synthesized in intrinsic curvature space by Deplume" width="960" height="480">
-  <figcaption>Opposed double-whorl cartouche · <a href="https://github.com/lmmx/deplume/blob/master/corpus/transfer/transfer_v2_double_cartouche_whorls.deplume.json">editable spec</a></figcaption>
+<figure class="home-art dp-hero-player" data-anim="assets/generated/hero_animation.json">
+<div class="dp-hero-stage">
+    <img class="dp-hero-fallback only-light" src="assets/generated/hero_cartouche_light.svg" alt="Opposed double-whorl cartouche flourish synthesized in intrinsic curvature space by Deplume" width="960" height="480">
+    <img class="dp-hero-fallback only-dark" src="assets/generated/hero_cartouche_dark.svg" alt="Opposed double-whorl cartouche flourish synthesized in intrinsic curvature space by Deplume" width="960" height="480">
+  </div>
+<figcaption>Opposed double-whorl cartouche <span class="dp-hero-links">· <a href="https://github.com/lmmx/deplume/blob/master/corpus/transfer/transfer_v2_double_cartouche_whorls.deplume.json">editable spec</a> · <button type="button" class="dp-replay-btn" data-action="replay" aria-label="Replay cartouche drawing animation">↺ Replay</button></span></figcaption>
 </figure>
 </div>
 <h2 id="shape-a-flourish-in-curvature-space">Shape a flourish in curvature space<a class="headerlink" href="#shape-a-flourish-in-curvature-space" title="Permanent link">&para;</a></h2>
-<p>Every combination below is generated directly by Deplume's 2-peak wrapped von Mises curvature integrator and continuous pointed-nib width model, calibrated against the public-domain 1896 W. E. Dennis corpus.</p>
+<p>Every combination below is generated directly by Deplume's 2-peak wrapped von Mises curvature integrator and continuous pointed-nib width model, calibrated against the public-domain 1896 W. E. Dennis corpus. Changing <strong>Carrier</strong> or <strong>Shade</strong> morphs the curve in place; changing <strong>Loops</strong> redraws the new topology stroke by stroke.</p>
 <div class="dp-studio" data-src="assets/generated/studio_data.json">
   <div class="dp-studio-stage">
     <img class="only-light" src="assets/generated/transfer_01_arched_garland_light.svg" alt="10-loop arched garland synthesized by Deplume" width="720" height="450">
@@ -1130,6 +1132,7 @@
       </div>
     </div>
     <div class="dp-studio-actions">
+      <button type="button" class="dp-btn" data-action="redraw">Redraw</button>
       <button type="button" class="dp-btn" data-action="spine" aria-pressed="false">Show spine</button>
       <button type="button" class="dp-btn" data-action="spec" aria-pressed="false">Inspect spec</button>
       <button type="button" class="dp-btn" data-action="download">Download SVG</button>
@@ -1339,7 +1342,9 @@
     
       <script src="./assets/javascripts/bundle.a2388154.min.js"></script>
       
-        <script src="./assets/javascripts/deplume-studio.js?v=eaa750978570"></script>
+        <script src="./assets/javascripts/deplume-player.js?v=044bf3fcd1ec"></script>
+      
+        <script src="./assets/javascripts/deplume-studio.js?v=044bf3fcd1ec"></script>
       
     
   </body>

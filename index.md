@@ -8,11 +8,11 @@ Turn historical flourishes into editable signed-curvature spines, continuous ana
 
 [Get started](<https://lmmx.github.io/deplume/getting-started/index.md>) [Explore gallery](<https://lmmx.github.io/deplume/gallery/index.md>)
 
-Opposed double-whorl cartouche · [editable spec](<https://github.com/lmmx/deplume/blob/master/corpus/transfer/transfer_v2_double_cartouche_whorls.deplume.json>)
+Opposed double-whorl cartouche · [editable spec](<https://github.com/lmmx/deplume/blob/master/corpus/transfer/transfer_v2_double_cartouche_whorls.deplume.json>) · ↺ Replay
 
 ## Shape a flourish in curvature space
 
-Every combination below is generated directly by Deplume's 2-peak wrapped von Mises curvature integrator and continuous pointed-nib width model, calibrated against the public-domain 1896 W. E. Dennis corpus.
+Every combination below is generated directly by Deplume's 2-peak wrapped von Mises curvature integrator and continuous pointed-nib width model, calibrated against the public-domain 1896 W. E. Dennis corpus. Changing **Carrier** or **Shade** morphs the curve in place; changing **Loops** redraws the new topology stroke by stroke.
 
 Carrier
 
@@ -26,7 +26,7 @@ Shade
 
 Hairline Classic Bold
 
-Show spine Inspect spec Download SVG
+Redraw Show spine Inspect spec Download SVG
 
 Generated from `offhand_ornamental_v2.style.json`
 
