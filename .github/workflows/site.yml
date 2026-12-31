@@ -1,0 +1,207 @@
+name: Documentation site
+
+# Builds Deplume's Zensical documentation site (docs/site/, zensical.toml) after running
+# all public-facing examples, verifies internal links, Markdown rendering, and live Chromium
+# layout across desktop and mobile viewports (light and dark), and deploys to GitHub Pages
+# from the gh-pages branch.
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+    paths:
+      - ".github/workflows/site.yml"
+      - "zensical.toml"
+      - "docs/**"
+      - "examples/**"
+      - "brand/wing_plume/**"
+      - "corpus/**"
+      - "src/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOCS_WITH: --with zensical==0.0.71
+  LOOK_WITH: --with playwright==1.56.0
+  PAGES_URL: https://lmmx.github.io/deplume/
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    permissions:
+      pages: read
+    outputs:
+      build_type: ${{ steps.pages.outputs.build_type }}
+    steps:
+      - id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          build_type=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>/dev/null || true)
+          case "${build_type}" in
+            legacy | workflow) ;;
+            *) build_type=unknown ;;
+          esac
+          echo "Pages build type: ${build_type}"
+          echo "build_type=${build_type}" >> "$GITHUB_OUTPUT"
+
+  build:
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install Cairo system library for SVG rasterization
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libcairo2
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: pyproject.toml
+
+      - name: Install deplume with dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - uses: astral-sh/setup-uv@v8.1.0
+
+      - name: Guard against accidental private references
+        run: |
+          ! git grep -nE "/home/[^/]+/upload" -- src/ tests/ docs/ examples/ corpus/ brand/ scripts/
+          test -z "$(git ls-files journal/private-references journal/private-renders data/private)"
+
+      - name: Run all public-facing examples end-to-end
+        run: |
+          python examples/first_editable_stroke.py
+          python examples/end_to_end_intrinsic_workflow.py
+          python examples/generate_from_intrinsic_profile.py
+          python examples/generate_from_style_profile.py
+
+      - name: Rebuild procedural site assets from Deplume specs
+        run: python docs/scripts/build_site_assets.py
+
+      - name: Version the site's own assets
+        run: sed -i "s|?v=dev\"|?v=${GITHUB_SHA::12}\"|" zensical.toml
+
+      - name: Point the site at its preview path
+        if: github.event_name == 'pull_request'
+        env:
+          PREVIEW_URL: ${{ env.PAGES_URL }}pr-preview/pr-${{ github.event.pull_request.number }}/
+        run: sed -i "s|^site_url = .*|site_url = \"${PREVIEW_URL}\"|" zensical.toml
+
+      - name: Build site with Zensical (--strict)
+        run: uv run --no-project -p 3.12 ${DOCS_WITH} zensical build --clean --strict
+
+      - name: Check nav, internal links, llms.txt, and private-path guard
+        run: python docs/scripts/check_site.py
+
+      - name: Check rendered HTML for Markdown/LaTeX leaks and headings
+        run: python docs/scripts/check_render.py
+
+      - name: Verify desktop and mobile rendering in Chromium (light & dark)
+        run: |
+          uv run --no-project -p 3.12 ${LOOK_WITH} \
+            python docs/scripts/look_pages.py --all --no-shots --chromium "$(command -v google-chrome)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site
+          retention-days: 7
+
+  deploy-branch:
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.event_name == 'workflow_dispatch')
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: gh-pages-production
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+      - run: touch site/.nojekyll
+      - uses: JamesIves/github-pages-deploy-action@v4.7.4
+        with:
+          branch: gh-pages
+          folder: site
+          clean: true
+          clean-exclude: pr-preview/
+          force: false
+          commit-message: Deploy the documentation site from ${{ github.sha }}
+
+  preview:
+    if: >-
+      !cancelled()
+      && github.event_name == 'pull_request'
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && needs.pages.outputs.build_type == 'legacy'
+      && (needs.build.result == 'success' || github.event.action == 'closed')
+    needs: [pages, build]
+    runs-on: ubuntu-latest
+    concurrency:
+      group: gh-pages-preview-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pages: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - if: github.event.action != 'closed'
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+      - uses: rossjrw/pr-preview-action@v1.8.1
+        with:
+          source-dir: site
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+          qr-code: "false"
+          wait-for-pages-deployment: false
+
+  deployed:
+    if: >-
+      !cancelled()
+      && github.event.action != 'closed'
+      && (needs.deploy-branch.result == 'success' || needs.preview.result == 'success')
+      && needs.pages.outputs.build_type == 'legacy'
+    needs: [pages, deploy-branch, preview]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v8.1.0
+      - name: Wait for GitHub Pages and verify live rendering
+        env:
+          URL: ${{ env.PAGES_URL }}${{ github.event_name == 'pull_request' && format('pr-preview/pr-{0}/', github.event.pull_request.number) || '' }}
+        run: |
+          want="?v=${GITHUB_SHA::12}\""
+          for i in $(seq 1 40); do
+            if curl -fsS "${URL}?run=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${i}" | grep -qF "${want}"; then
+              echo "Live site serves commit ${GITHUB_SHA}: ${URL}"
+              break
+            fi
+            sleep 15
+          done
+          uv run --no-project -p 3.12 ${LOOK_WITH} \
+            python docs/scripts/look_pages.py --all --no-shots --base-url "${URL}" --chromium "$(command -v google-chrome)"

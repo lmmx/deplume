@@ -12,6 +12,8 @@
 
 <p align="center">
   <strong>Inverse procedural modelling and synthesis of ornamental penmanship from variable-width strokes.</strong>
+  <br>
+  <a href="https://lmmx.github.io/deplume/">Documentation &amp; Gallery</a> · <a href="https://lmmx.github.io/deplume/getting-started/">Get started</a> · <a href="https://lmmx.github.io/deplume/how-it-works/">How it works</a> · <a href="https://lmmx.github.io/deplume/reference/">Reference</a>
 </p>
 
 `deplume` recovers editable calligraphic construction from raster penmanship — **first-class intrinsic signed-curvature spines** (`IntrinsicSpineSpec`), **continuous analytical variable-width models** (`ContinuousWidthSpec`) with exact Frenet–Serret offset expansion, **cutout-polarity negative-space layering**, **multi-hypothesis crossing recovery**, and **recurring procedural geometric rules** — then synthesizes coherent new shapes calibrated against historical penmanship corpora.
@@ -65,6 +67,9 @@ pytest
 ### Runnable Public Examples
 
 ```bash
+# Compose and directly edit a first intrinsic calligraphic plume with verified SVG bounds
+python examples/first_editable_stroke.py
+
 # End-to-end workflow: raster extraction -> intrinsic curvature & width fitting -> direct editing -> SVG/PNG re-render
 python examples/end_to_end_intrinsic_workflow.py
 

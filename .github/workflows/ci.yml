@@ -40,6 +40,7 @@ jobs:
 
       - name: Run public-facing examples end-to-end
         run: |
+          python examples/first_editable_stroke.py
           python examples/end_to_end_intrinsic_workflow.py
           python examples/generate_from_intrinsic_profile.py
           python examples/generate_from_style_profile.py
