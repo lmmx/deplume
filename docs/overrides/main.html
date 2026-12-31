@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  <meta name="format-detection" content="telephone=no">
+  {{ super() }}
+  {%- set og_title = page.meta.title if (page.meta and page.meta.title) else ((page.title | striptags) if (page.title and not (page.is_homepage or page.url in ['', '.', './'])) else config.site_name) %}
+  {%- set og_description = page.meta.description if (page.meta and page.meta.description) else config.site_description %}
+  {%- set og_image = page.meta.image if (page.meta and page.meta.image) else "" %}
+  <meta property="og:type" content="{{ 'article' if (page.meta and page.meta.image) else 'website' }}">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ og_title }}">
+  <meta property="og:description" content="{{ og_description }}">
+  {%- if page.canonical_url %}
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  {%- endif %}
+  {%- if og_image %}
+  <meta property="og:image" content="{{ config.site_url }}{{ og_image }}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="{{ og_title }}">
+  {%- endif %}
+  <meta name="twitter:card" content="{{ 'summary_large_image' if og_image else 'summary' }}">
+  <meta name="twitter:title" content="{{ og_title }}">
+  <meta name="twitter:description" content="{{ og_description }}">
+  {%- if og_image %}
+  <meta name="twitter:image" content="{{ config.site_url }}{{ og_image }}">
+  <meta name="twitter:image:alt" content="{{ og_title }}">
+  {%- endif %}
+{% endblock %}
+
+{% block content %}
+  {%- if page.url and page.url is startingwith("reference/") %}
+  {%- set tabs = [
+    ("reference/", "API overview", "Public modules & CLI map"),
+    ("reference/document-format/", "Document format", "deplume.v1 JSON schema"),
+    ("reference/pens-and-width/", "Pens & width", "Nib laws & optical envelopes"),
+    ("reference/intrinsic-families/", "Intrinsic families", "Curvature spines & rules"),
+    ("reference/fitting-and-variations/", "Fitting & edits", "Recovery, variation & transfer"),
+    ("reference/rendering-and-export/", "Render & export", "Frenet offsets & SVG bounds"),
+  ] %}
+  <nav class="section-nav section-nav--6{% if page.url == 'reference/' %} section-nav--landing{% endif %}" aria-label="Reference">
+    {%- for url, label, what in tabs %}
+    <a href="{{ url | url }}"{% if page.url == url %} aria-current="page"{% endif %}><b>{{ label }}</b><span>{{ what }}</span></a>
+    {%- endfor %}
+  </nav>
+  {%- elif page.url and page.url is startingwith("journal/") %}
+  {%- set tabs = [
+    ("journal/", "Journal overview", "Provenance & raw records"),
+    ("journal/hybrid-recovery-and-blind-completion/", "Hybrid & 1605 blind", "Contiguous recovery & audits"),
+    ("journal/corpus-calibration-and-intrinsic-curvature/", "Corpus calibration", "Width regimes & StyleProfile v2"),
+    ("journal/first-class-strokes-and-distortion-attribution/", "Intrinsic strokes", "Distortion & SVG export bounds"),
+  ] %}
+  <nav class="section-nav section-nav--4{% if page.url == 'journal/' %} section-nav--landing{% endif %}" aria-label="Research journal">
+    {%- for url, label, what in tabs %}
+    <a href="{{ url | url }}"{% if page.url == url %} aria-current="page"{% endif %}><b>{{ label }}</b><span>{{ what }}</span></a>
+    {%- endfor %}
+  </nav>
+  {%- endif %}
+  {{ super() }}
+{% endblock %}

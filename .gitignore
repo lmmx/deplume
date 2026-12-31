@@ -22,3 +22,7 @@ examples/output/
 
 # High-res raw museum downloads (reproducible via IIIF URLs in provenance.json)
 data/raw/
+
+# Built documentation site and Playwright screenshot verification output
+/site/
+/site-shots/
