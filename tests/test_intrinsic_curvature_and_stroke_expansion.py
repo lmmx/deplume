@@ -453,3 +453,39 @@ def test_compose_intrinsic_curve_from_guides_open_and_looped() -> None:
     assert bounds["right_edge"]["pos_max_px"] < 0.25
 
 
+def test_cutout_polarity_renders_negative_space_mask() -> None:
+    """Cutout-polarity strokes must carve true SVG mask holes and reduce rendered ink alpha."""
+    from deplume import ContinuousWidthSpec, compose_intrinsic_curve_from_guides, intrinsic_curve_to_spine_spec
+
+    pen = PenSpec(id="default", kind="pointed_flex", hairline_width=1.2, max_width=48.0, nib_angle_deg=55.0)
+    cv_body = compose_intrinsic_curve_from_guides([(30.0, 90.0), (100.0, 80.0), (170.0, 90.0)], n_coeffs=6)
+    cv_hole = compose_intrinsic_curve_from_guides([(65.0, 86.0), (100.0, 83.0), (135.0, 86.0)], n_coeffs=6)
+
+    s_ink = StrokeSpec(
+        id="ink_body",
+        pen_id="default",
+        intrinsic_spine=intrinsic_curve_to_spine_spec(cv_body),
+        continuous_width=ContinuousWidthSpec(regime="open_envelope", w_hair=4.0, env_coeffs=[38.0], u_peak=0.5, sig_l=0.35, sig_r=0.35, dir_blend=0.0),
+    )
+    s_cut = StrokeSpec(
+        id="negative_cut",
+        pen_id="default",
+        polarity="cutout",
+        intrinsic_spine=intrinsic_curve_to_spine_spec(cv_hole),
+        continuous_width=ContinuousWidthSpec(regime="open_envelope", w_hair=2.0, env_coeffs=[12.0], u_peak=0.5, sig_l=0.3, sig_r=0.3, dir_blend=0.0),
+    )
+    doc_solid = DeplumeDocument(canvas=CanvasSpec(width=200, height=180), pens=[pen], strokes=[s_ink])
+    doc_carved = DeplumeDocument(canvas=CanvasSpec(width=200, height=180), pens=[pen], strokes=[s_ink, s_cut])
+
+    svg_opaque = document_to_svg(doc_carved)
+    assert 'data-polarity="cutout"' in svg_opaque
+    svg_transparent = document_to_svg(doc_carved, background="none")
+    assert "<mask" in svg_transparent and 'data-polarity="cutout"' in svg_transparent
+    a_solid = render_document_alpha(doc_solid)
+    a_carved = render_document_alpha(doc_carved)
+    assert float(a_carved.sum()) < float(a_solid.sum()) - 300.0
+    # Center of cutout stroke should be carved down near zero ink!
+    assert float(a_carved[83, 100]) < 0.15
+
+
+

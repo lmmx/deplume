@@ -179,6 +179,7 @@ class StrokeSpec(BaseModel):
     start_terminal: TerminalSpec = Field(default_factory=TerminalSpec)
     end_terminal: TerminalSpec = Field(default_factory=TerminalSpec)
     width_scale: float = 1.0
+    polarity: Literal["ink", "cutout"] = "ink"
     z_order: int = 0
     rule_id: str | None = None
     rule_index: int | None = None

@@ -30,6 +30,7 @@ class ExpandedStroke:
     half_widths_r: np.ndarray
     arc_s: np.ndarray
     closed: bool = False
+    polarity: str = "ink"
 
 
 def _ellipse_point_and_tangent(
@@ -758,6 +759,7 @@ def expand_stroke(
         half_widths_r=hr_safe,
         arc_s=s_all,
         closed=stroke.closed,
+        polarity=stroke.polarity,
     )
 
 

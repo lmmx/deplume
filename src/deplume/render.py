@@ -79,7 +79,35 @@ def document_to_svg(
                     f'stroke="#d97706" stroke-width="1.8" stroke-dasharray="6,4"/>'
                 )
 
+    is_transparent_bg = not bg or bg.lower() == "none"
+    has_cutouts = (not colored_by_identity) and any(exp.polarity == "cutout" for exp in expanded)
+    use_svg_mask = has_cutouts and is_transparent_bg
+
+    if use_svg_mask:
+        lines.append("  <defs>")
+        lines.append(
+            f'    <mask id="deplume-cutout-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="{w:.2f}" height="{h:.2f}">'
+        )
+        lines.append('      <rect width="100%" height="100%" fill="#ffffff"/>')
+        for exp in expanded:
+            if exp.polarity != "cutout":
+                continue
+            d = cubics_to_svg_d(exp.contours, closed=True)
+            if not d:
+                continue
+            fill_rule = "evenodd" if exp.closed else "nonzero"
+            lines.append(
+                f'      <path id="{exp.stroke_id}" data-group="{exp.group}" data-polarity="cutout" '
+                f'd="{d}" fill="#000000" fill-rule="{fill_rule}"/>'
+            )
+        lines.append("    </mask>")
+        lines.append("  </defs>")
+        lines.append('  <g mask="url(#deplume-cutout-mask)">')
+
+    indent = "    " if use_svg_mask else "  "
     for idx, exp in enumerate(expanded):
+        if use_svg_mask and exp.polarity == "cutout":
+            continue
         d = cubics_to_svg_d(exp.contours, closed=True)
         if not d:
             continue
@@ -89,20 +117,27 @@ def document_to_svg(
         elif colored_by_identity:
             fill = IDENTITY_PALETTE[idx % len(IDENTITY_PALETTE)]
             opacity = "0.80"
+        elif exp.polarity == "cutout":
+            fill = bg
+            opacity = "1.0"
         else:
             fill = ink
             opacity = "1.0"
         fill_rule = "evenodd" if exp.closed else "nonzero"
+        pol_attr = ' data-polarity="cutout"' if exp.polarity == "cutout" else ""
         lines.append(
-            f'  <path id="{exp.stroke_id}" data-group="{exp.group}" d="{d}" '
+            f'{indent}<path id="{exp.stroke_id}" data-group="{exp.group}"{pol_attr} d="{d}" '
             f'fill="{fill}" fill-opacity="{opacity}" fill-rule="{fill_rule}"/>'
         )
         if show_spines and exp.spine_segs:
             d_sp = cubics_to_svg_d([exp.spine_segs], closed=exp.closed)
             sp_col = "#111111" if colored_by_identity else "#e11d48"
             lines.append(
-                f'  <path d="{d_sp}" fill="none" stroke="{sp_col}" stroke-width="0.9" stroke-opacity="0.75"/>'
+                f'{indent}<path d="{d_sp}" fill="none" stroke="{sp_col}" stroke-width="0.9" stroke-opacity="0.75"/>'
             )
+
+    if use_svg_mask:
+        lines.append("  </g>")
 
     if show_missing_regions and doc.boundary_stubs:
         for sb in doc.boundary_stubs:
