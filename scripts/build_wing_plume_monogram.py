@@ -61,10 +61,7 @@ from deplume import (
 
 REPO = Path(__file__).resolve().parent.parent
 PROFILE_PATH = REPO / "corpus" / "profiles" / "offhand_ornamental_v2.style.json"
-
-LINE_REF_PATH = Path("/home/antigravity/upload/334f185e-cb9c-44e6-b050-a746931e9607/BB1F40F5-4BDA-423B-8C83-4DCDD53E84A8.png")
-SHADED_REF_PATH = Path("/home/antigravity/upload/334f185e-cb9c-44e6-b050-a746931e9607/0091FA89-4105-4DBA-861F-1FECF6FACEB5.png")
-ORIG_CONCEPT_PATH = Path("/home/antigravity/upload/1421cd16-2e2a-4322-b6e5-aacd1d382714/39C1BD22-B681-4292-96AB-A4E4937DDE02.png")
+PRIVATE_RENDERS_DIR = REPO / "journal" / "private-renders"
 
 OUT_DIR = REPO / "brand" / "wing_plume"
 SVG_DIR = OUT_DIR / "svg"
@@ -387,13 +384,16 @@ def fit_smooth_open_crescent_to_measurements(
 # 3. Document builder & full calibration
 # ---------------------------------------------------------------------------
 
-def build_fitted_wing_plume_document() -> tuple[DeplumeDocument, dict[str, Any]]:
+def build_fitted_wing_plume_document(
+    line_ref_path: Path,
+    shaded_ref_path: Path,
+) -> tuple[DeplumeDocument, dict[str, Any]]:
     prof = json.loads(PROFILE_PATH.read_text())
     reg2 = prof["width_regimes"]["regime_2_open_pressure_envelope"]
     dennis_env_power = float(reg2["env_power"]["median"])
 
-    im_line = np.array(Image.open(LINE_REF_PATH).convert("L"), dtype=np.float64)
-    im_shaded = np.array(Image.open(SHADED_REF_PATH).convert("L"), dtype=np.float64)
+    im_line = np.array(Image.open(line_ref_path).convert("L"), dtype=np.float64)
+    im_shaded = np.array(Image.open(shaded_ref_path).convert("L"), dtype=np.float64)
     H, W = im_line.shape
     ink_shaded = np.clip((255.0 - im_shaded) / 255.0, 0.0, 1.0)
 
@@ -566,16 +566,13 @@ def build_fitted_wing_plume_document() -> tuple[DeplumeDocument, dict[str, Any]]
 
     # Keep exact coordinate frame of the supplied 1287x1222 reference drawing (tightly cropped canvas
     # with clean margins, translated cleanly so x0/y0 sit inside [0, canvas_w] x [0, canvas_h]).
-    # Compute tight ink bbox on native 1287x1222 coordinate system first so overlays are 1:1 pixel-exact!
     doc = DeplumeDocument(
         name="deplume_wing_plume_monogram",
         canvas=CanvasSpec(width=float(W), height=float(H), background=WARM_WHITE, ink_color=RICH_BLACK_INK),
-        pens=[PenSpec(id="default", min_width=0.9, max_width=65.0)],
+        pens=[PenSpec(id="default", hairline_width=0.9, max_width=65.0)],
         strokes=strokes,
         metadata={
-            "source_line_drawing": LINE_REF_PATH.name,
-            "source_shaded_reference": SHADED_REF_PATH.name,
-            "source_concept_sheet": ORIG_CONCEPT_PATH.name,
+            "status": "candidate_branding",
             "calibrated_profile": "corpus/profiles/offhand_ornamental_v2.style.json",
             "representation": "first_class_intrinsic_curvature_and_continuous_width",
         },
@@ -621,7 +618,7 @@ def build_fitted_wing_plume_document() -> tuple[DeplumeDocument, dict[str, Any]]
 
 
 # ---------------------------------------------------------------------------
-# 4. Clean exports + large-scale visual comparison & zoom audit sheets
+# 4. Clean exports + public-safe Deplume-only diagnostics
 # ---------------------------------------------------------------------------
 
 def render_with_palette(doc: DeplumeDocument, ink_hex: str, bg_hex: str | None) -> tuple[str, np.ndarray | None]:
@@ -638,7 +635,66 @@ def render_with_palette(doc: DeplumeDocument, ink_hex: str, bg_hex: str | None) 
     return svg_txt, rgb
 
 
-def save_outputs_and_diagnostics(doc: DeplumeDocument, report: dict[str, Any]) -> None:
+def save_public_intrinsic_diagnostics(doc: DeplumeDocument, rgb_bw: np.ndarray) -> None:
+    """Emit a 100% self-contained Deplume-only diagnostic sheet (zero private reference bitmaps)."""
+    x0, x1, y0, y1 = 55, 1245, 55, 1215
+    pal = ["#D9381E", "#1F77B4", "#2CA02C", "#9467BD", "#E377C2", "#FF7F0E", "#B8860B", "#17BECF"]
+    fig, axes = plt.subplots(2, 3, figsize=(18, 11.2), dpi=135)
+    fig.patch.set_facecolor("white")
+
+    # Panel 1: Unweighted intrinsic spines (color-coded by stroke ID)
+    axes[0, 0].set_facecolor(WARM_WHITE)
+    for idx, st in enumerate(doc.strokes):
+        assert st.intrinsic_spine is not None
+        ev = evaluate_intrinsic_spine_spec(st.intrinsic_spine, n_samples=320)
+        axes[0, 0].plot(ev["xy"][:, 0], ev["xy"][:, 1], color=pal[idx % len(pal)], lw=1.6, label=st.id)
+    axes[0, 0].set_xlim(x0, x1); axes[0, 0].set_ylim(y1, y0); axes[0, 0].set_aspect("equal")
+    axes[0, 0].legend(fontsize=8, loc="upper left", framealpha=0.9)
+    axes[0, 0].set_title("Unweighted Intrinsic Spines (8 first-class strokes)", fontsize=10.5, fontweight="bold")
+    axes[0, 0].set_xticks([]); axes[0, 0].set_yticks([])
+
+    # Panel 2: Scale-normalized signed curvature kappa_norm(u)
+    for idx, st in enumerate(doc.strokes):
+        assert st.intrinsic_spine is not None
+        ev = evaluate_intrinsic_spine_spec(st.intrinsic_spine, n_samples=240)
+        axes[0, 1].plot(ev["u"], ev["kappa_norm"], color=pal[idx % len(pal)], lw=1.5, label=st.id)
+    axes[0, 1].axhline(0.0, color="#94a3b8", lw=0.8, ls="--")
+    axes[0, 1].set_xlabel("Normalized arclength u"); axes[0, 1].set_ylabel(r"Signed curvature $L \cdot \kappa(u)$")
+    axes[0, 1].set_title("Signed Curvature Profiles", fontsize=10.5, fontweight="bold")
+    axes[0, 1].grid(alpha=0.22)
+
+    # Panel 3: Calibrated continuous total width w(u) = hl(u) + hr(u)
+    for idx, st in enumerate(doc.strokes):
+        assert st.intrinsic_spine is not None and st.continuous_width is not None
+        ev = evaluate_intrinsic_spine_spec(st.intrinsic_spine, n_samples=240)
+        hl, hr = evaluate_continuous_width_spec(st.continuous_width, ev["u"], ev["theta"], ev["kappa_norm"], width_scale=st.width_scale)
+        axes[0, 2].plot(ev["u"], hl + hr, color=pal[idx % len(pal)], lw=1.5, label=st.id)
+    axes[0, 2].set_xlabel("Normalized arclength u"); axes[0, 2].set_ylabel("Stroke width (px)")
+    axes[0, 2].set_title("Continuous-Width Profiles (Dennis Corpus Prior)", fontsize=10.5, fontweight="bold")
+    axes[0, 2].grid(alpha=0.22)
+
+    # Row 1: 3x magnified zooms of Deplume's own rendered geometry (quill base, p arch/tail, plume tips)
+    zooms = [
+        ("3x Zoom — Quill Base & d/p Junction", (170, 590, 600, 970)),
+        ("3x Zoom — p Arch, Bowl & Tail Departure", (260, 840, 710, 970)),
+        ("3x Zoom — Four Upturned Plume Tips", (740, 1185, 115, 700)),
+    ]
+    for ci, (title, (cx0, cx1, cy0, cy1)) in enumerate(zooms):
+        axes[1, ci].imshow(rgb_bw[cy0:cy1, cx0:cx1])
+        axes[1, ci].set_title(title, fontsize=10.5, fontweight="bold")
+        axes[1, ci].axis("off")
+
+    fig.tight_layout(pad=0.9)
+    fig.savefig(DIAG_DIR / "wing_plume_intrinsic_diagnostics.png")
+    plt.close(fig)
+
+
+def save_outputs_and_diagnostics(
+    doc: DeplumeDocument,
+    report: dict[str, Any] | None = None,
+    *,
+    orig_concept_path: Path | None = None,
+) -> None:
     # 1. Editable first-class .deplume.json spec
     spec_path = SPEC_DIR / "deplume_wing_plume.deplume.json"
     spec_path.write_text(doc.model_dump_json(indent=2))
@@ -656,137 +712,107 @@ def save_outputs_and_diagnostics(doc: DeplumeDocument, report: dict[str, Any]) -
 
     # Save standalone large-scale text-free PNG renders (tightly framed with generous even breathing room)
     assert rgb_bw is not None and rgb_ob is not None
-    # Crop to symmetric margins around artwork bbox (x=[145..1160], y=[135..1165]) -> [50..1245] x [50..1210]
     x0, x1, y0, y1 = 55, 1245, 55, 1215
     Image.fromarray(rgb_bw[y0:y1, x0:x1]).save(OUT_DIR / "deplume_wing_plume_black_on_warm_white.png")
     Image.fromarray(rgb_ob[y0:y1, x0:x1]).save(OUT_DIR / "deplume_wing_plume_skate_egg_orange_on_black.png")
-
-    # Side-by-side clean text-free dual-palette hero sheet
     dual = np.concatenate([rgb_bw[y0:y1, x0:x1], rgb_ob[y0:y1, x0:x1]], axis=1)
     Image.fromarray(dual).save(OUT_DIR / "deplume_wing_plume_dual_palette.png")
 
-    # 3. Large-scale 4-panel direct visual audit against all references:
-    #    [Ref Line Drawing | Our Unweighted Intrinsic Spines | Ref Shaded Original | Our Calibrated Inked Render]
-    #    plus Row 2: [Original Shaded Concept Sheet | Spine-on-Line Overlay | Silhouette Diff Overlay | Width Profiles]
-    im_line = report["im_line"]
-    im_shaded = report["im_shaded"]
-    alpha_fit = report["alpha_fit"]
-    fitted_evals = report["fitted_evals"]
+    # 3. Public-safe Deplume-only diagnostics (zero private reference bitmaps!)
+    save_public_intrinsic_diagnostics(doc, rgb_bw)
 
-    im_orig = np.array(Image.open(ORIG_CONCEPT_PATH).convert("RGB"))
-    Ho, Wo = im_orig.shape[:2]
-    orig_bm = im_orig[int(Ho * 0.50) : int(Ho * 0.96), int(Wo * 0.34) : int(Wo * 0.66)]
+    if report is None:
+        return
 
-    fig, axes = plt.subplots(2, 4, figsize=(22, 11.2), dpi=140)
-    fig.patch.set_facecolor("white")
-
-    # Row 0, Col 0: Reference line drawing
-    axes[0, 0].imshow(im_line[y0:y1, x0:x1], cmap="gray", vmin=0, vmax=255)
-    axes[0, 0].set_title("1. Reference Line Drawing", fontsize=11, fontweight="bold")
-    axes[0, 0].axis("off")
-
-    # Row 0, Col 1: Our unweighted intrinsic curvature spines (constant hairline)
-    axes[0, 1].set_facecolor(WARM_WHITE)
-    for st_name, ev in fitted_evals.items():
-        col = "#141316"
-        axes[0, 1].plot(ev["xy"][:, 0], ev["xy"][:, 1], color=col, lw=1.35)
-    axes[0, 1].set_xlim(x0, x1)
-    axes[0, 1].set_ylim(y1, y0)
-    axes[0, 1].set_aspect("equal")
-    axes[0, 1].set_title("2. Fitted Unweighted Intrinsic Spines (8 strokes)", fontsize=11, fontweight="bold")
-    axes[0, 1].set_xticks([]); axes[0, 1].set_yticks([])
-
-    # Row 0, Col 2: Pixel-registered shaded reference
-    axes[0, 2].imshow(im_shaded[y0:y1, x0:x1], cmap="gray", vmin=0, vmax=255)
-    axes[0, 2].set_title("3. Reference Shaded Ink", fontsize=11, fontweight="bold")
-    axes[0, 2].axis("off")
-
-    # Row 0, Col 3: Our calibrated continuous-width Deplume render
-    axes[0, 3].imshow(rgb_bw[y0:y1, x0:x1])
-    axes[0, 3].set_title(f"4. Deplume Intrinsic Render (IoU={report['silhouette_iou_vs_shaded_ref']:.3f})", fontsize=11, fontweight="bold")
-    axes[0, 3].axis("off")
-
-    # Row 1, Col 0: Original shaded concept sheet bottom-middle
-    axes[1, 0].imshow(orig_bm)
-    axes[1, 0].set_title("5. Original Shaded Concept Sheet", fontsize=11, fontweight="bold")
-    axes[1, 0].axis("off")
-
-    # Row 1, Col 1: Direct spine-on-line-drawing overlay (color-coded)
-    axes[1, 1].imshow(im_line[y0:y1, x0:x1], cmap="gray", alpha=0.55, vmin=0, vmax=255)
-    pal = ["#D9381E", "#1F77B4", "#2CA02C", "#9467BD", "#E377C2", "#FF7F0E", "#B8860B", "#17BECF"]
-    for idx, (st_name, ev) in enumerate(fitted_evals.items()):
-        rm = report["strokes"][st_name]["ordered_pos_rms_px"]
-        axes[1, 1].plot(ev["xy"][:, 0] - x0, ev["xy"][:, 1] - y0, color=pal[idx], lw=1.45, label=f"{st_name} ({rm:.2f}px)")
-    axes[1, 1].legend(fontsize=7.5, loc="upper left", framealpha=0.88)
-    axes[1, 1].set_title("6. Intrinsic Spines over Line Drawing", fontsize=11, fontweight="bold")
-    axes[1, 1].axis("off")
-
-    # Row 1, Col 2: Direct silhouette overlay (Black=both, Cyan=shaded ref only, Coral=ours only)
-    ref_ink = np.clip((255.0 - im_shaded[y0:y1, x0:x1]) / 255.0, 0.0, 1.0)
-    fit_ink = alpha_fit[y0:y1, x0:x1]
-    ov = np.full((y1 - y0, x1 - x0, 3), 250.0, dtype=np.float64)
-    both = np.minimum(ref_ink, fit_ink)
-    only_ref = np.maximum(0.0, ref_ink - fit_ink)
-    only_fit = np.maximum(0.0, fit_ink - ref_ink)
-    ov -= both[:, :, None] * np.array([230.0, 230.0, 230.0])
-    ov -= only_ref[:, :, None] * np.array([180.0, 50.0, 15.0])  # blue-cyan for ref-only
-    ov -= only_fit[:, :, None] * np.array([15.0, 165.0, 180.0])  # coral-red for ours-only
-    axes[1, 2].imshow(np.clip(ov, 0, 255).astype(np.uint8))
-    axes[1, 2].set_title("7. Silhouette Overlay (Black=Match, Blue=Ref, Red=Ours)", fontsize=10.5, fontweight="bold")
-    axes[1, 2].axis("off")
-
-    # Row 1, Col 3: Skate-egg orange on black preview
-    axes[1, 3].imshow(rgb_ob[y0:y1, x0:x1])
-    axes[1, 3].set_title("8. Skate-Egg Orange on Black", fontsize=11, fontweight="bold")
-    axes[1, 3].axis("off")
-
-    fig.tight_layout(pad=0.9)
-    fig.savefig(DIAG_DIR / "wing_plume_full_audit.png")
-    plt.close(fig)
-
-    # 4. 3x MAGNIFIED JUNCTION & TIP AUDIT (check for angular joins, triangular spikes, smooth tapers!)
-    crops = [
-        ("Quill Base & d/p Junction (3x Zoom)", (170, 590, 600, 970)),
-        ("p Arch, Bowl & Tail Departure (3x Zoom)", (260, 840, 710, 970)),
-        ("Four Upturned Plume Tips (3x Zoom)", (740, 1185, 115, 700)),
-    ]
-    fig2, axes2 = plt.subplots(2, 3, figsize=(18, 11.5), dpi=140)
-    fig2.patch.set_facecolor("white")
-    for ci, (title, (cx0, cx1, cy0, cy1)) in enumerate(crops):
-        axes2[0, ci].imshow(im_shaded[cy0:cy1, cx0:cx1], cmap="gray", vmin=0, vmax=255)
-        axes2[0, ci].set_title(f"Ref Shaded — {title}", fontsize=10.5, fontweight="bold")
-        axes2[0, ci].axis("off")
-
-        axes2[1, ci].imshow(rgb_bw[cy0:cy1, cx0:cx1])
-        axes2[1, ci].set_title(f"Deplume Intrinsic — {title}", fontsize=10.5, fontweight="bold")
-        axes2[1, ci].axis("off")
-
-    fig2.tight_layout(pad=0.8)
-    fig2.savefig(DIAG_DIR / "wing_plume_3x_junction_and_tip_zooms.png")
-    plt.close(fig2)
-
-    # 5. Save JSON report (strip numpy arrays)
+    # 4. Save quantitative JSON report (strip numpy arrays)
     json_report = {k: v for k, v in report.items() if k not in ("fitted_evals", "measured_widths", "im_line", "im_shaded", "alpha_fit")}
     (DIAG_DIR / "wing_plume_calibration_report.json").write_text(json.dumps(json_report, indent=2))
 
+    # 5. Optional private-reference visual overlays written STRICTLY to gitignored journal/private-renders/
+    if "im_line" in report and "im_shaded" in report:
+        PRIVATE_RENDERS_DIR.mkdir(parents=True, exist_ok=True)
+        im_line = report["im_line"]
+        im_shaded = report["im_shaded"]
+        alpha_fit = report["alpha_fit"]
+        fitted_evals = report["fitted_evals"]
+
+        fig, axes = plt.subplots(2, 4, figsize=(22, 11.2), dpi=140)
+        fig.patch.set_facecolor("white")
+        axes[0, 0].imshow(im_line[y0:y1, x0:x1], cmap="gray", vmin=0, vmax=255)
+        axes[0, 0].set_title("1. Reference Line Drawing", fontsize=11, fontweight="bold"); axes[0, 0].axis("off")
+
+        axes[0, 1].set_facecolor(WARM_WHITE)
+        for ev in fitted_evals.values():
+            axes[0, 1].plot(ev["xy"][:, 0], ev["xy"][:, 1], color="#141316", lw=1.35)
+        axes[0, 1].set_xlim(x0, x1); axes[0, 1].set_ylim(y1, y0); axes[0, 1].set_aspect("equal")
+        axes[0, 1].set_title("2. Fitted Unweighted Intrinsic Spines", fontsize=11, fontweight="bold")
+        axes[0, 1].set_xticks([]); axes[0, 1].set_yticks([])
+
+        axes[0, 2].imshow(im_shaded[y0:y1, x0:x1], cmap="gray", vmin=0, vmax=255)
+        axes[0, 2].set_title("3. Reference Shaded Ink", fontsize=11, fontweight="bold"); axes[0, 2].axis("off")
+
+        axes[0, 3].imshow(rgb_bw[y0:y1, x0:x1])
+        axes[0, 3].set_title(f"4. Deplume Intrinsic Render (IoU={report['silhouette_iou_vs_shaded_ref']:.3f})", fontsize=11, fontweight="bold")
+        axes[0, 3].axis("off")
+
+        if orig_concept_path is not None and orig_concept_path.exists():
+            im_orig = np.array(Image.open(orig_concept_path).convert("RGB"))
+            Ho, Wo = im_orig.shape[:2]
+            axes[1, 0].imshow(im_orig[int(Ho * 0.50) : int(Ho * 0.96), int(Wo * 0.34) : int(Wo * 0.66)])
+            axes[1, 0].set_title("5. Original Shaded Concept Sheet", fontsize=11, fontweight="bold")
+        axes[1, 0].axis("off")
+
+        axes[1, 1].imshow(im_line[y0:y1, x0:x1], cmap="gray", alpha=0.55, vmin=0, vmax=255)
+        pal = ["#D9381E", "#1F77B4", "#2CA02C", "#9467BD", "#E377C2", "#FF7F0E", "#B8860B", "#17BECF"]
+        for idx, (st_name, ev) in enumerate(fitted_evals.items()):
+            rm = report["strokes"][st_name]["ordered_pos_rms_px"]
+            axes[1, 1].plot(ev["xy"][:, 0] - x0, ev["xy"][:, 1] - y0, color=pal[idx], lw=1.45, label=f"{st_name} ({rm:.2f}px)")
+        axes[1, 1].legend(fontsize=7.5, loc="upper left", framealpha=0.88)
+        axes[1, 1].set_title("6. Intrinsic Spines over Line Drawing", fontsize=11, fontweight="bold"); axes[1, 1].axis("off")
+
+        ref_ink = np.clip((255.0 - im_shaded[y0:y1, x0:x1]) / 255.0, 0.0, 1.0)
+        fit_ink = alpha_fit[y0:y1, x0:x1]
+        ov = np.full((y1 - y0, x1 - x0, 3), 250.0, dtype=np.float64)
+        ov -= np.minimum(ref_ink, fit_ink)[:, :, None] * np.array([230.0, 230.0, 230.0])
+        ov -= np.maximum(0.0, ref_ink - fit_ink)[:, :, None] * np.array([180.0, 50.0, 15.0])
+        ov -= np.maximum(0.0, fit_ink - ref_ink)[:, :, None] * np.array([15.0, 165.0, 180.0])
+        axes[1, 2].imshow(np.clip(ov, 0, 255).astype(np.uint8))
+        axes[1, 2].set_title("7. Silhouette Overlay", fontsize=10.5, fontweight="bold"); axes[1, 2].axis("off")
+
+        axes[1, 3].imshow(rgb_ob[y0:y1, x0:x1])
+        axes[1, 3].set_title("8. Skate-Egg Orange on Black", fontsize=11, fontweight="bold"); axes[1, 3].axis("off")
+        fig.tight_layout(pad=0.9)
+        fig.savefig(PRIVATE_RENDERS_DIR / "wing_plume_private_reference_audit.png")
+        plt.close(fig)
+
 
 def main() -> None:
-    print("=== FITTING WING-PLUME 'dp' MONOGRAM IN INTRINSIC CURVATURE SPACE ===")
-    doc, report = build_fitted_wing_plume_document()
-    for name, info in report["strokes"].items():
-        print(
-            f"  {name:10s} | L={info['length_px']:6.1f}px | K={info['n_curvature_coeffs']:2d} "
-            f"| rms={info['ordered_pos_rms_px']:.2f}px max={info['ordered_pos_max_px']:.2f}px tan={info['ordered_tangent_mae_deg']:.2f}° "
-            f"| w_pk={info['width_peak_px']:5.1f}px u_pk={info['u_peak']:.2f} asym={info['asym_swell_bias']:+.2f} w_mae={info['width_mae_vs_shaded_px']:.2f}px"
-        )
-    print(
-        f"\n  first_class={report['first_class_intrinsic']} | editable={report['editable_verified']} "
-        f"| worst_export: spine={report['worst_export_spine_pos_px']:.4f}px/{report['worst_export_spine_tan_deg']:.2f}° "
-        f"edge={report['worst_export_edge_pos_px']:.4f}px | IoU_vs_shaded={report['silhouette_iou_vs_shaded_ref']:.4f}"
-    )
-    save_outputs_and_diagnostics(doc, report)
-    print(f"Saved editable spec, clean SVGs, and visual audit sheets to {OUT_DIR}")
+    import argparse
+
+    ap = argparse.ArgumentParser(description="Fit or re-export the candidate wing-plume dp monogram.")
+    ap.add_argument("--line-ref", type=Path, default=None, help="Optional private line-drawing PNG for re-fitting.")
+    ap.add_argument("--shaded-ref", type=Path, default=None, help="Optional private shaded reference PNG for re-fitting.")
+    ap.add_argument("--concept-sheet", type=Path, default=None, help="Optional private concept sheet PNG (local audit only).")
+    args = ap.parse_args()
+
+    if args.line_ref is not None and args.shaded_ref is not None:
+        print("=== FITTING WING-PLUME 'dp' MONOGRAM IN INTRINSIC CURVATURE SPACE ===")
+        doc, report = build_fitted_wing_plume_document(args.line_ref, args.shaded_ref)
+        for name, info in report["strokes"].items():
+            print(
+                f"  {name:10s} | L={info['length_px']:6.1f}px | K={info['n_curvature_coeffs']:2d} "
+                f"| rms={info['ordered_pos_rms_px']:.2f}px max={info['ordered_pos_max_px']:.2f}px tan={info['ordered_tangent_mae_deg']:.2f}° "
+                f"| w_pk={info['width_peak_px']:5.1f}px u_pk={info['u_peak']:.2f} asym={info['asym_swell_bias']:+.2f} w_mae={info['width_mae_vs_shaded_px']:.2f}px"
+            )
+        save_outputs_and_diagnostics(doc, report, orig_concept_path=args.concept_sheet)
+    else:
+        spec_path = SPEC_DIR / "deplume_wing_plume.deplume.json"
+        print(f"=== RE-EXPORTING CANDIDATE WING-PLUME SPEC FROM {spec_path} ===")
+        doc = DeplumeDocument.model_validate_json(spec_path.read_text())
+        save_outputs_and_diagnostics(doc, report=None)
+    print(f"Saved candidate spec, clean SVGs, and public-safe diagnostics to {OUT_DIR}")
 
 
 if __name__ == "__main__":
     main()
+

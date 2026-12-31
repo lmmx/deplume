@@ -1120,9 +1120,7 @@
   "selected_completion": null,
   "protected_groups": [],
   "metadata": {
-    "source_line_drawing": "BB1F40F5-4BDA-423B-8C83-4DCDD53E84A8.png",
-    "source_shaded_reference": "0091FA89-4105-4DBA-861F-1FECF6FACEB5.png",
-    "source_concept_sheet": "39C1BD22-B681-4292-96AB-A4E4937DDE02.png",
+    "status": "candidate_branding",
     "calibrated_profile": "corpus/profiles/offhand_ornamental_v2.style.json",
     "representation": "first_class_intrinsic_curvature_and_continuous_width"
   }

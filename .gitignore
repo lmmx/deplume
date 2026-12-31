@@ -16,6 +16,7 @@ data/private/
 
 # Local scratch outputs
 tmp/
+examples/output/
 *.tmp
 .DS_Store
 

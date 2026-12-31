@@ -65,8 +65,7 @@ from deplume import (
 
 REPO = Path(__file__).resolve().parent.parent
 PROFILE_PATH = REPO / "corpus" / "profiles" / "offhand_ornamental_v2.style.json"
-REF_SHADED_PATH = Path("/home/antigravity/upload/1421cd16-2e2a-4322-b6e5-aacd1d382714/39C1BD22-B681-4292-96AB-A4E4937DDE02.png")
-REF_TRAJ_PATH = Path("/home/antigravity/upload/301c563b-4d60-486e-9299-1a39ca35f870/image.png")
+PRIVATE_RENDERS_DIR = REPO / "journal" / "private-renders"
 
 OUT_DIR = REPO / "brand" / "monograms_dp"
 SVG_DIR = OUT_DIR / "svg"
@@ -1144,13 +1143,20 @@ def _compose_text_free_2x3_sheet(
     return canvas
 
 
-def _render_direct_reference_comparison(docs: dict[str, DeplumeDocument]) -> None:
-    """4-column direct audit sheet comparing Reference Trajectories | Our Unweighted Spines |
-    Reference Shaded Ink | Our Inked Continuous-Width Render for every one of the 6 marks."""
-    ref_t = np.asarray(Image.open(REF_TRAJ_PATH).convert("RGB")) if REF_TRAJ_PATH.exists() else None
-    ref_s = np.asarray(Image.open(REF_SHADED_PATH).convert("RGB")) if REF_SHADED_PATH.exists() else None
+def _render_direct_reference_comparison(
+    docs: dict[str, DeplumeDocument],
+    *,
+    ref_traj_path: Path | None = None,
+    ref_shaded_path: Path | None = None,
+) -> None:
+    """Optional local-only 4-column comparison written strictly to gitignored journal/private-renders/."""
+    if ref_traj_path is None or ref_shaded_path is None:
+        return
+    if not (ref_traj_path.exists() and ref_shaded_path.exists()):
+        return
+    ref_t = np.asarray(Image.open(ref_traj_path).convert("RGB"))
+    ref_s = np.asarray(Image.open(ref_shaded_path).convert("RGB"))
 
-    # Exact bounding boxes on the 1536x1024 reference sheets for each of the 6 compositions
     crops = {
         "dp_01_medallion_whorl": (0, 445, 0, 465),
         "dp_02_offhand_plume": (410, 1185, 25, 455),
@@ -1165,8 +1171,7 @@ def _render_direct_reference_comparison(docs: dict[str, DeplumeDocument]) -> Non
         x0, x1, y0, y1 = crops[key]
         ax_rt, ax_os, ax_rs, ax_oi = axes[row]
 
-        if ref_t is not None:
-            ax_rt.imshow(ref_t[y0:y1, x0:x1])
+        ax_rt.imshow(ref_t[y0:y1, x0:x1])
         ax_rt.set_title(f"{key} — Ref Pen Trajectories", fontsize=9.5, fontweight="bold")
         ax_rt.axis("off")
 
@@ -1191,8 +1196,7 @@ def _render_direct_reference_comparison(docs: dict[str, DeplumeDocument]) -> Non
         ax_os.set_title(f"Our Unweighted Intrinsic Spines ({len(doc.strokes)})", fontsize=9.5, fontweight="bold")
         ax_os.grid(alpha=0.14)
 
-        if ref_s is not None:
-            ax_rs.imshow(ref_s[y0:y1, x0:x1])
+        ax_rs.imshow(ref_s[y0:y1, x0:x1])
         ax_rs.set_title("Ref Shaded Ink", fontsize=9.5, fontweight="bold")
         ax_rs.axis("off")
 
@@ -1200,8 +1204,9 @@ def _render_direct_reference_comparison(docs: dict[str, DeplumeDocument]) -> Non
         ax_oi.set_title("Our Continuous-Width Ink Render", fontsize=9.5, fontweight="bold")
         ax_oi.axis("off")
 
+    PRIVATE_RENDERS_DIR.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
-    fig.savefig(DIAG_DIR / "reference_vs_intrinsic_4col_audit.png", bbox_inches="tight")
+    fig.savefig(PRIVATE_RENDERS_DIR / "dp_reference_vs_intrinsic_4col_audit.png", bbox_inches="tight")
     plt.close(fig)
 
 
