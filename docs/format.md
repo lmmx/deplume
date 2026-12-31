@@ -33,14 +33,19 @@ Three complementary calligraphic pen models are supported:
 - **`variable_width`** (direct inverse recovery):
   - Stroke half-widths are read directly from `width_profile` (`wl`, `wr` in px) or knot `pressure`.
 
-## 2. Spines, Continuous Width, and Terminals (`strokes`)
+## 2. Spines, Continuous Width, Polarity, and Terminals (`strokes`)
 
-Each `StrokeSpec` stores:
-- `knots`: compact John Hobby (1986) $G^2$ cubic spline knots `(x, y, pressure, wl, wr, point_type, in_angle_deg, out_angle_deg, tension_in, tension_out)`.
-- `closed`: when `true`, solves Hobby's cyclic tridiagonal $G^2$ system directly for seamless closed loops (emitting outer + reversed inner contours).
-- `width_profile`: optional decoupled list of `{u, wl, wr}` samples (`u ∈ [0, 1]`) interpolated via $C^2$ natural (or periodic) cubic splines so pressure swells are independent of spine geometry knots.
-- `start_terminal`, `end_terminal`: `"taper"` (smooth pointed hairline entry/exit), `"round"`, `"flat"`, or `"teardrop"` (integrated $G^1$ tangent-blended elliptical bulb).
-- Inner-offset curvature clamping automatically prevents self-intersecting bowties on tight loops where offset radius approaches radius of curvature $R = 1/|\kappa|$.
+Each `StrokeSpec` supports either **legacy Hobby $G^2$ spline geometry** or **first-class intrinsic signed-curvature geometry**:
+
+- **Legacy Hobby $G^2$ spines (`knots`)**: compact John Hobby (1986) $G^2$ cubic spline knots `(x, y, pressure, wl, wr, point_type, in_angle_deg, out_angle_deg, tension_in, tension_out)` with optional decoupled `width_profile` (`{u, wl, wr}` samples interpolated via $C^2$ cubic splines).
+- **First-class intrinsic spines (`intrinsic_spine`: `IntrinsicSpineSpec`)**: exact arclength-parameterized signed curvature $\tilde{\kappa}(u) = L \cdot \kappa(u L)$ integrated directly from `(x0, y0, theta0_rad, length, scale)` with zero lossy point-only Hobby refits:
+  - `kind: "bspline_kappa"` — adaptive cubic B-spline signed curvature (linear or signed-log `k0 * sinh(eta(u))` via `curvature_scale`).
+  - `kind: "compact_whorl"` — low-DOF nested oval whorl curvature family (`a0..a2`, harmonic eccentricity `amp1/amp2`, inflection bias).
+  - `kind: "compact_loop_train"` — wobble-free, $2\pi$-mean-locked 2-peak wrapped von Mises (`wave_kind: "von_mises"`) or log-Fourier per-loop curvature waveform with smooth scale progression `scale_poly` and carrier curvature `carrier_kappa`.
+- **First-class continuous width (`continuous_width`: `ContinuousWidthSpec`)**: analytical variable-width evaluation directly on the integration grid with zero global sample caps, supporting `regime: "hairline"`, `"cyclic_nib"` (pointed-nib directional shade with B-spline amplitude `env_coeffs` and curvature release), and `"open_envelope"` (asymmetric pressure crescent `u_peak, sig_l, sig_r, env_power, asym_swell_bias`).
+- **Analytic offset expansion & curvature-aware SVG export**: exact Frenet–Serret offset tangents $(1 \mp \kappa h)\mathbf{T} \pm h'\mathbf{N}_L$, smooth $C^2$ curvature-radius capping, and adaptive curvature-aware cubic fitting (`verify_stroke_export_bounds`) verifying position, tangent, and curvature tolerances on the spine and both offset edges.
+- **Layering & negative-space cutouts (`polarity`, `z_order`)**: `polarity: "ink" | "cutout"` and integer `z_order` allow non-destructive negative-space carving (rendered in painter's `z_order` on concrete backgrounds and via layered z-ordered SVG `<mask>` groups on transparent backgrounds).
+- **Terminals (`start_terminal`, `end_terminal`)**: `"taper"` (`taper_fraction`, `tip_radius`), `"round"`, `"flat"`, or `"teardrop"` (integrated $G^1$ tangent-blended elliptical bulb).
 
 ## 3. Crossings & Uncertainty Preservation (`crossings`)
 
@@ -94,11 +99,10 @@ Documents recovered from damaged or partially masked specimens store damaged reg
 
 `protected_groups` lists stroke/rule group names (for example `["lettering"]`) that must remain invariant during parametric edits (`apply_variation` / `deplume vary`). Combined with `target_groups` (`--target-groups inferred_completion`), users can edit reconstructed flourish loop count, spacing, pressure, or sweep with `0.000 px` deformation of adjacent lettering.
 
-## 7. Style Profiles (`deplume.style_profile.v1`)
+## 7. Style Profiles (`deplume.style_profile.v1` / `v2`)
 
-Reusable penmanship construction constraints are serialized separately from individual drawings as `.style.json` files (`StyleProfile` in `src/deplume/style_profile.py`):
+Reusable penmanship construction constraints are serialized separately from individual drawings as `.style.json` files (`StyleProfile` in `src/deplume/style_profile.py`, with calibrated corpus profiles under `corpus/profiles/offhand_ornamental_v1.style.json` and `offhand_ornamental_v2.style.json`):
 
 - **`kinematics`**: Scale-normalized permissible trajectory bounds ($\tilde{\kappa}_{\mathrm{rms}}$, $\tilde{\kappa}'_{\mathrm{rms}}$, $\log(1+E_{\mathrm{MVC}})$, Elastica energy, turning angles, inflection rates, $\log \tilde{\kappa}$ vs $\log \tilde{\kappa}'$ regression, and 2D Mahalanobis 95% envelope).
-- **`nib_dynamics`**: Direction-invariant nib-axis angle $\theta_{\mathrm{nib}}$ (with uncertainty), swell exponent $\gamma$, dynamic contrast ratio, pressure envelope shape (`peak_width_u`, `swell_fwhm_u`, `swell_skewness`), terminal tapers, two-factor motion-width law (direction + curvature), and direction-invariant asymmetry-vs-signed-curvature regression.
-- **`loop_train`**, **`nested_whorl`**, **`feather_fan`**: Fitted procedural family parameter distributions (`UncertainParam` with mean, std, median, `q10`/`q90`, 95% CI, and sample count `n`) plus cross-parameter `CorrelatedLaw` regressions (`pitch_vs_rx`, `width_vs_rx`, `drift_vs_scale_step`, `arch_vs_length`, `width_vs_length`).
-- **`crossings`**: Inter-stroke crossing angle distribution, crossing width contrast, and near-endpoint transition continuity.
+- **`nib_dynamics` / `width_regimes`**: Three separated width regimes calibrated against optical ink-mass contours (`regime_1_cyclic_pointed_nib`, `regime_2_open_pressure_envelope`, `regime_3_hairline`), direction-invariant nib-axis angle $\theta_{\mathrm{nib}}$, swell exponent $\gamma$, pressure envelope shape, and curvature-asymmetry coupling.
+- **`compact_families` (`v2`)**: Compact transferable intrinsic curvature & continuous-width priors (`whorl_curvature_prior`, `loop_train_curvature_prior` with wobble-free 2-peak wrapped von Mises waveform, and `feather_fan_field_prior`) plus v1 geometric family regressions (`loop_train`, `nested_whorl`, `feather_fan`, `crossings`).

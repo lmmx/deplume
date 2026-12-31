@@ -2,7 +2,7 @@
 
 Inverse procedural modelling and synthesis of ornamental penmanship from variable-width strokes.
 
-`deplume` recovers editable calligraphic construction — **Hobby $G^2$ spines**, **continuous $C^2$ variable width & pointed-pen models**, **terminals**, **multi-hypothesis crossings with preserved uncertainty**, and **recurring procedural geometric rules** (elliptical loop trains, feather plume fans, nested oval whorls, cross-hatch lattices) — and synthesizes coherent families of new variants by varying loop count, spacing, rotation, pressure, and sweep.
+`deplume` recovers editable calligraphic construction — **first-class intrinsic signed-curvature spines (`IntrinsicSpineSpec`)** and **Hobby $G^2$ spines**, **continuous analytical variable-width models (`ContinuousWidthSpec`)** with exact Frenet–Serret offset derivatives and curvature-aware cubic SVG export, **cutout-polarity negative-space layering**, **terminals**, **multi-hypothesis crossings with preserved uncertainty**, and **recurring procedural geometric rules** (elliptical loop trains, feather plume fans, nested oval whorls, cross-hatch lattices) — and synthesizes coherent families of new variants calibrated against historical penmanship corpora.
 
 ## Quickstart
 
@@ -11,6 +11,19 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 pytest
+```
+
+### Runnable Public Examples
+
+```bash
+# End-to-end workflow: raster extraction -> intrinsic curvature & width fitting -> direct editing -> SVG/PNG re-render
+python examples/end_to_end_intrinsic_workflow.py
+
+# Synthesize a new first-class editable 10-loop arched garland from StyleProfile v2
+python examples/generate_from_intrinsic_profile.py
+
+# Synthesize a novel flourish constrained by StyleProfile v1
+python examples/generate_from_style_profile.py
 ```
 
 ### CLI Usage
@@ -35,7 +48,7 @@ deplume recover bird.png -o recovered_hy.deplume.json --method hybrid
 # Optional direct img2bez cubic-outline front end (when img2bez is installed)
 deplume recover thick_hair.png -o recovered_i2b.deplume.json --method contour_first --frontend img2bez
 
-# Independently edit a single recovered stroke (e.g. thick sweep crossing hairline)
+# Independently edit a single recovered stroke (both Hobby and first-class intrinsic strokes)
 deplume edit-stroke recovered.deplume.json --stroke s001 --dx 20 --dy -24 --pressure 1.4 -o edited.deplume.json
 
 # Generate controlled parametric variants (optionally targeting specific flourish groups while keeping protected lettering locked)
@@ -48,7 +61,7 @@ deplume complete damaged.deplume.json --regions missing_regions.json --ranker jo
 # Evaluate recovery against known-trajectory ground truth (beyond silhouette overlap)
 deplume evaluate bird.deplume.json recovered.deplume.json -o report.json
 
-# Standardize private reference images to compact 4:4:4 progressive JPEG
+# Standardize private reference images to compact 4:4:4 progressive JPEG (stored locally under gitignored journal/private-references/)
 deplume ingest-refs path/to/raw_refs -o journal/private-references
 
 # Validate a recovered or generated flourish against a versioned StyleProfile
@@ -61,10 +74,13 @@ deplume synthesize --profile corpus/profiles/offhand_ornamental_v1.style.json \
 
 ## Architecture
 
-- [`src/deplume/schema.py`](src/deplume/schema.py) — Versioned editable `.deplume.json` (`deplume.v1`) Pydantic v2 schema ([format documentation](docs/format.md)), including `ContinuousCoilRule`, `MissingRegionSpec`, `CompletionHypothesis`, and `protected_groups`.
+- [`src/deplume/schema.py`](src/deplume/schema.py) — Versioned editable `.deplume.json` (`deplume.v1`) Pydantic v2 schema ([format documentation](docs/format.md)), including first-class `IntrinsicSpineSpec`, `ContinuousWidthSpec`, stroke `polarity` (`"ink"` / `"cutout"`), `z_order`, `ContinuousCoilRule`, `MissingRegionSpec`, `CompletionHypothesis`, and `protected_groups`.
+- [`src/deplume/intrinsic_eval.py`](src/deplume/intrinsic_eval.py) — Leaf evaluator integrating first-class `IntrinsicSpineSpec` (`bspline_kappa`, `compact_whorl`, `compact_loop_train` with wobble-free 2-peak wrapped von Mises waveform) and `ContinuousWidthSpec` directly on high-resolution grids with zero global resampling caps.
+- [`src/deplume/intrinsic_curve.py`](src/deplume/intrinsic_curve.py) — Adaptive signed-curvature B-spline trajectory fitting (`fit_adaptive_curvature_curve`), curvature-space guide composer (`compose_intrinsic_curve_from_guides`), PSF-invariant optical ink-mass opposed-contour width measurement (`measure_opposed_ink_widths_along_spine`), decoupled width-profile fitting (`fit_width_profile_separately`), and ordered trajectory / loop-by-loop evaluation.
+- [`src/deplume/intrinsic_families.py`](src/deplume/intrinsic_families.py) — Compact transferable intrinsic curvature families (`CompactWhorlCurvatureParams`, `CompactLoopTrainCurvatureParams`, `IntrinsicFanFieldParams`) and direct first-class document materializers.
 - [`src/deplume/geometry.py`](src/deplume/geometry.py) — Exact John Hobby (1986) $G^2$ spline solver for both open chains and closed cyclic loops, pointed flexible steel-nib & broad-nib models, and rotated ellipse fitting.
-- [`src/deplume/stroke.py`](src/deplume/stroke.py) — $C^2$ continuous asymmetric width expansion, inner-offset curvature cusp clamping, hairline taper / round / flat / integrated $G^1$ teardrop terminals.
-- [`src/deplume/procedural.py`](src/deplume/procedural.py) — Forward procedural synthesis (`LoopTrainRule`, `ContinuousCoilRule`, `FeatherFanRule`, `NestedWhorlRule`, `CrossHatchRule`), protected-group coherent parametric variation, and independent stroke editing.
+- [`src/deplume/stroke.py`](src/deplume/stroke.py) — Analytic Frenet–Serret offset expansion, smooth $C^2$ curvature-radius capping, curvature-aware adaptive cubic SVG export with verified position/tangent/curvature error bounds (`verify_stroke_export_bounds`), and hairline taper / round / flat / integrated $G^1$ teardrop terminals.
+- [`src/deplume/procedural.py`](src/deplume/procedural.py) — Forward procedural synthesis (`LoopTrainRule`, `ContinuousCoilRule`, `FeatherFanRule`, `NestedWhorlRule`, `CrossHatchRule`), protected-group coherent parametric variation (`apply_variation`), and independent stroke editing (`edit_stroke`) across both Hobby and first-class intrinsic strokes.
 - [`src/deplume/analysis.py`](src/deplume/analysis.py) — Generic scale-normalized kinematic analysis ($\tilde{\kappa}$, $\tilde{\kappa}'$, MVC/Elastica energy, inflections, turning angles), direction-invariant nib-axis & two-factor motion-width coupling, curvature-asymmetry coupling, terminal taper, and motif-family geometric relations.
 - [`src/deplume/style_profile.py`](src/deplume/style_profile.py) — Versioned `deplume.style_profile.v1` schema (`StyleProfile`), corpus profile fitting (`fit_style_profile`), loader, and constraint conformance checker (`check_profile_constraints`).
 - [`src/deplume/synthesize.py`](src/deplume/synthesize.py) — Generic profile-constrained procedural synthesis & transfer operators (`generate_carrier_trajectory`, `constrain_carrier_curve`, `apply_profile_nib_dynamics`, `synthesize_*_from_profile`, `regenerate_motif_with_profile`, `fit_unconstrained_spline_baseline`).
@@ -78,19 +94,22 @@ deplume synthesize --profile corpus/profiles/offhand_ornamental_v1.style.json \
 - [`src/deplume/ipm.py`](src/deplume/ipm.py) — Inverse procedural rule inference for loop trains, self-crossing continuous coils, nested whorls, and feather fans.
 - [`src/deplume/complete.py`](src/deplume/complete.py) — Reusable ambiguity-preserving missing-region boundary stub extraction, multi-hypothesis continuation solver (`ranker="v1"` or `"joint"`, procedural oval, macro-oval sweep, continuous coil, alternate scroll, and spline baseline), oracle-stub ablation support, and masked blind-control evaluator.
 - [`src/deplume/evaluate.py`](src/deplume/evaluate.py) — Silhouette, matched spine Chamfer, curvature MAE, unoccluded/crossing-occluded/asymmetric width MAE, missed/spurious stroke & false-merge counts, crossing pairing accuracy, loop survival, and independent editability verification.
-- [`src/deplume/render.py`](src/deplume/render.py) — SVG/PNG rendering, hybrid continuous-trajectory & regime-switch overlays (`render_hybrid_trajectories_rgb`), opposed-contour overlays (`render_opposed_contours_rgb`), stroke-identity, missing-region & uncertainty overlays, and contact sheets.
+- [`src/deplume/render.py`](src/deplume/render.py) — SVG/PNG rendering (with layered z-ordered SVG `<mask>` cutout support for transparent exports), hybrid continuous-trajectory & regime-switch overlays (`render_hybrid_trajectories_rgb`), opposed-contour overlays (`render_opposed_contours_rgb`), stroke-identity, missing-region & uncertainty overlays, and contact sheets.
 
-## Highlights & Evidence
+## Corpus, Candidate Branding & Research Journals
 
-- **Foundations & Synthetic/Historical Benchmarks:** [`journal/2026-12-30-deplume-foundations-and-benchmarks.md`](journal/2026-12-30-deplume-foundations-and-benchmarks.md) — external tool comparisons (`img2bez`, `StrokeStyles`, `LineDrawer`/`SketchKit`, `centerline-fonts`, `potrace`, `vtracer`), retained rejected models, negative cases, and visual contact sheets:
-  - **Thick sweep crossing fine hairline:** `IoU = 0.943`, `2/2` strokes recovered, `100%` crossing pairing, `0.28 px` occluded-crossing width MAE, and `0.000 px` partner drift under independent stroke editing.
-  - **Substantial ornamental bird flourish:** `IoU = 0.912`, `32/32` strokes, `0.68 px` mean spine error, `93%` crossing pairing, `100%` loop survival, and automatic IPM recovery of all 4 procedural rules (`1 LoopTrainRule`, `1 NestedWhorlRule`, `2 FeatherFanRules`).
-- **Real Historical Blind Reconstruction (*Vive la plume*, 1605):** [`journal/2026-12-30-vive-la-plume-blind-reconstruction.md`](journal/2026-12-30-vive-la-plume-blind-reconstruction.md) — blind missing-corner recovery on Jan van de Velde's 1605 Rijksmuseum pen drawing (`200614227`), frozen at commit `5b2c2b3` before consulting Simon Frisius's engraving (`200649474`).
-- **Interior-Hole Continuation Audit, Global-Trajectory Fix & New Independent Blind Tests:** [`journal/2026-12-30-interior-hole-continuation-audit-and-fix.md`](journal/2026-12-30-interior-hole-continuation-audit-and-fix.md) — forensic audit of `ll_interior_hole` (`G1`–`G6` adjudicated GT), boundary-kink splitting, global-trajectory ranking, per-region evaluation, and 6 blind interior-hole benchmarks.
-- **Contour-First Recovery, Separated Motif Priors & 4-Way Fresh Blind Historical Ablation:** [`journal/2026-12-30-contour-first-recovery-and-ablation.md`](journal/2026-12-30-contour-first-recovery-and-ablation.md) — competing zero-skeletonization contour-first engine (`contour_first.py`), separated motif priors (`motif.py`, `-38%` Chamfer on diagnostic `ll_corner_tear`), upstream rim-crossing prevention, and strictly frozen 5-region fresh blind ablation (`60b6bea`).
-- **Hybrid Inverse Pen-Stroke Model, Joint Whole-Trajectory Ranking & Two-Sheet 2×2 Blind Ablation:** [`journal/2026-12-30-hybrid-pen-model-and-joint-ranking.md`](journal/2026-12-30-hybrid-pen-model-and-joint-ranking.md) — unified opposed-boundary + Steger subpixel intensity-ridge latent trajectory model (`hybrid.py`, `7/7` synthetic including faded multi-regime hairline `1.12 px` Chamfer vs `20.6–21.1 px` failure, `0` false merges, `0.000 px` editability drift), independent joint whole-trajectory ranker (`ranking.py`, lifting diagnostic `F2` from Rank 4 to Rank 1), and a strictly frozen 36-prediction 2×2 blind ablation (`2caa27d`) across TWO 1605 master drawings (*Vive la plume* `200614227` + *Alle goede gifte* `200614254`): `ranker="joint"` improves Top-1 F1 across all extractors with `0` crossing confusions (`0.643 → 0.751` native skeleton, `0.538 → 0.621` hybrid, `0.734 → 0.807` oracle stubs), and `hybrid × joint` leads all non-oracle methods on unseen *Alle goede gifte* (`F1 = 0.909`, `stR = 0.97`, `2.29 px` Chamfer vs `0.867`/`3.85 px` native skeleton) while transparently documenting why degraded dense letter-curl tangles (`vlp_h1..h3`) justify preserving the skeleton baseline as default.
-- **Historical Penmanship Reference Corpus, Quantitative Construction Constraints, Style Profiles & Cross-Shape Transfer:** [`journal/2026-12-30-reference-corpus-and-style-profiles.md`](journal/2026-12-30-reference-corpus-and-style-profiles.md) — standalone historical penmanship corpus (`corpus/sources/`), 18-motif recovery & visual QC audit (`corpus/recoveries/`), scale-normalized kinematic envelope ($\log(1+\tilde{\kappa}_{\mathrm{rms}})$ vs $\log(1+\tilde{\kappa}'_{\mathrm{rms}})$ $r = 0.90$), direction-invariant curvature-asymmetry coupling ($r = +0.133$, $n = 14{,}357$), versioned `deplume.style_profile.v1` profile (`corpus/profiles/offhand_ornamental_v1.style.json`), held-out motif validation vs unconstrained splines, cross-shape transfer across 6 novel non-bird geometries + 3×3 parametric matrix (`100%` profile conformance), and runnable example (`examples/generate_from_style_profile.py`).
-- **Reproducible benchmarks & corpus scripts:** `python scripts/run_benchmarks.py`, `python scripts/run_vlp_blind_experiment.py`, `python scripts/run_vlp_unblinded_comparison.py`, `python scripts/run_vlp_hole_audit_and_blind_eval.py`, `python scripts/run_contour_first_synthetic_and_diag.py`, `python scripts/run_contour_first_new_blind.py --phase {freeze,uncover}`, `python scripts/run_hybrid_synthetic_and_diag.py`, `python scripts/run_hybrid_two_sheet_blind.py --phase {freeze,uncover}`, `python scripts/run_corpus_recovery.py`, `python scripts/run_corpus_analysis_and_validation.py`, `python scripts/run_transfer_synthesis.py`, and `python examples/generate_from_style_profile.py`.
+- **Calibrated Historical Corpus (`corpus/`)**: Standalone public-domain 19th-century penmanship specimens (`corpus/sources/`), isolated intact motifs (`corpus/isolated/`), intrinsic curvature & optical ink-mass calibrations (`corpus/fits/`), versioned style profiles (`corpus/profiles/offhand_ornamental_v1.style.json`, `offhand_ornamental_v2.style.json`), and equal-scale parametric transfer sheets (`corpus/transfer/`), strictly separated from the generic `src/deplume/` library.
+- **Candidate Branding (`brand/`)**: Editable exploratory marks (including [`brand/wing_plume/`](brand/wing_plume/) and [`brand/README.md`](brand/README.md)) preserved strictly as unapproved candidate branding — library releases and docs are independent of final logo selection.
+- **Foundations & Synthetic/Historical Benchmarks:** [`journal/2026-12-30-deplume-foundations-and-benchmarks.md`](journal/2026-12-30-deplume-foundations-and-benchmarks.md)
+- **Real Historical Blind Reconstruction (*Vive la plume*, 1605):** [`journal/2026-12-30-vive-la-plume-blind-reconstruction.md`](journal/2026-12-30-vive-la-plume-blind-reconstruction.md)
+- **Interior-Hole Continuation Audit & New Independent Blind Tests:** [`journal/2026-12-30-interior-hole-continuation-audit-and-fix.md`](journal/2026-12-30-interior-hole-continuation-audit-and-fix.md)
+- **Contour-First Recovery & 4-Way Fresh Blind Historical Ablation:** [`journal/2026-12-30-contour-first-recovery-and-ablation.md`](journal/2026-12-30-contour-first-recovery-and-ablation.md)
+- **Hybrid Inverse Pen-Stroke Model & Two-Sheet 2×2 Blind Ablation:** [`journal/2026-12-30-hybrid-pen-model-and-joint-ranking.md`](journal/2026-12-30-hybrid-pen-model-and-joint-ranking.md)
+- **Reference Corpus, Intrinsic Curvature Calibration & First-Class Export Attribution:**
+  - [`journal/2026-12-30-reference-corpus-and-style-profiles.md`](journal/2026-12-30-reference-corpus-and-style-profiles.md)
+  - [`journal/2026-12-30-intrinsic-curvature-calibration-and-analytic-expansion.md`](journal/2026-12-30-intrinsic-curvature-calibration-and-analytic-expansion.md)
+  - [`journal/2026-12-30-first-class-intrinsic-strokes-and-distortion-attribution.md`](journal/2026-12-30-first-class-intrinsic-strokes-and-distortion-attribution.md)
+
 
 
 
