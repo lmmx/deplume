@@ -1,0 +1,333 @@
+{
+  "frozen_utc": "2026-12-30T18:51:41Z",
+  "withheld_masks_uncovered": false,
+  "regions": {
+    "fresh_1_upper_left_arch": {
+      "description": "Upper-left bold crossing oval arches between ctrl_1 (x<=265) and blind_new_1 (x>=450).",
+      "crop_box": [
+        215,
+        70,
+        475,
+        315
+      ],
+      "polygon_working": [
+        [
+          288.0,
+          138.0
+        ],
+        [
+          402.0,
+          138.0
+        ],
+        [
+          402.0,
+          245.0
+        ],
+        [
+          288.0,
+          245.0
+        ]
+      ],
+      "methods": {
+        "skeleton_baseline": {
+          "path": "data/contour_first/frozen_new_blind_preds/fresh_1_upper_left_arch__skeleton_baseline.deplume.json",
+          "sha256": "5a8d99c78c58c6a42c04484932ed2ed6edd1d81a10e71564fb3e4eda9c6d335a",
+          "stub_count": 6,
+          "hypothesis_count": 6,
+          "entropy": 0.627,
+          "ambiguous_stubs": 4
+        },
+        "skeleton_native_ctrl": {
+          "path": "data/contour_first/frozen_new_blind_preds/fresh_1_upper_left_arch__skeleton_native_ctrl.deplume.json",
+          "sha256": "b3c5537c2c705ccd9d83d4fde42b3f5b19612d6c74c1fbd020f0c9d8f0288bc6",
+          "stub_count": 6,
+          "hypothesis_count": 6,
+          "entropy": 0.2273,
+          "ambiguous_stubs": 0
+        },
+        "contour_first_native": {
+          "path": "data/contour_first/frozen_new_blind_preds/fresh_1_upper_left_arch__contour_first_native.deplume.json",
+          "sha256": "5c58939225c6ddcfa81cb5bb1e993c70e6f5b1933c82df090715b9ea7b0e61c9",
+          "stub_count": 5,
+          "hypothesis_count": 6,
+          "entropy": 0.4711,
+          "ambiguous_stubs": 3
+        },
+        "contour_first_working": {
+          "path": "data/contour_first/frozen_new_blind_preds/fresh_1_upper_left_arch__contour_first_working.deplume.json",
+          "sha256": "ec22bcdce6da04739d1089c19642823e6fdadd2a331fadc163ce33988dd4cb84",
+          "stub_count": 5,
+          "hypothesis_count": 6,
+          "entropy": 0.2296,
+          "ambiguous_stubs": 0
+        }
+      }
+    },
+    "fresh_2_mid_left_V_junction": {
+      "description": "Mid-left V-crossbar, vertical stem, and looping flourish crossings (untouched band).",
+      "crop_box": [
+        350,
+        275,
+        610,
+        525
+      ],
+      "polygon_working": [
+        [
+          422.0,
+          348.0
+        ],
+        [
+          534.0,
+          348.0
+        ],
+        [
+          534.0,
+          452.0
+        ],
+        [
+          422.0,
+          452.0
+        ]
+      ],
+      "methods": {
+        "skeleton_baseline": {
+          "path": "data/contour_first/frozen_new_blind_preds/fresh_2_mid_left_V_junction__skeleton_baseline.deplume.json",
+          "sha256": "d343cc4a36c86861462e536bf271dc9a1ffa748dfdd42fa3662f739bf9179db0",
+          "stub_count": 9,
+          "hypothesis_count": 6,
+          "entropy": 0.825,
+          "ambiguous_stubs": 5
+        },
+        "skeleton_native_ctrl": {
+          "path": "data/contour_first/frozen_new_blind_preds/fresh_2_mid_left_V_junction__skeleton_native_ctrl.deplume.json",
+          "sha256": "46b013343f7a724d2c76dc6a3ecdfa6513ac5ebaf32ed052d3b58a3322aeee3d",
+          "stub_count": 9,
+          "hypothesis_count": 6,
+          "entropy": 0.704,
+          "ambiguous_stubs": 6
+        },
+        "contour_first_native": {
+          "path": "data/contour_first/frozen_new_blind_preds/fresh_2_mid_left_V_junction__contour_first_native.deplume.json",
+          "sha256": "a90ac0e56090bcb952d5515ef4cecaccf448ec24072b60e843963b20ff2778b0",
+          "stub_count": 7,
+          "hypothesis_count": 6,
+          "entropy": 0.8833,
+          "ambiguous_stubs": 7
+        },
+        "contour_first_working": {
+          "path": "data/contour_first/frozen_new_blind_preds/fresh_2_mid_left_V_junction__contour_first_working.deplume.json",
+          "sha256": "5b906efa6c7757ce316d6efe64384e03772d1f49347c39a7ca5dc6620af82f36",
+          "stub_count": 7,
+          "hypothesis_count": 6,
+          "entropy": 0.8384,
+          "ambiguous_stubs": 6
+        }
+      }
+    },
+    "fresh_3_center_LA_loops": {
+      "description": "Center multi-crossing oval loops between blind_new_4 (x<=800) and blind_new_2 (x>=1070).",
+      "crop_box": [
+        765,
+        175,
+        1025,
+        425
+      ],
+      "polygon_working": [
+        [
+          838.0,
+          248.0
+        ],
+        [
+          952.0,
+          248.0
+        ],
+        [
+          952.0,
+          354.0
+        ],
+        [
+          838.0,
+          354.0
+        ]
+      ],
+      "methods": {
+        "skeleton_baseline": {
+          "path": "data/contour_first/frozen_new_blind_preds/fresh_3_center_LA_loops__skeleton_baseline.deplume.json",
+          "sha256": "b7fa944aa46e8b780a8e6b3c03c352721abfcb50380da614e0c9387380207bbd",
+          "stub_count": 13,
+          "hypothesis_count": 6,
+          "entropy": 0.8959,
+          "ambiguous_stubs": 7
+        },
+        "skeleton_native_ctrl": {
+          "path": "data/contour_first/frozen_new_blind_preds/fresh_3_center_LA_loops__skeleton_native_ctrl.deplume.json",
+          "sha256": "97bc2a7b0d44455e0625427b370aaec0f8d8f4d359874fa019b347a3db7fde13",
+          "stub_count": 13,
+          "hypothesis_count": 6,
+          "entropy": 0.9666,
+          "ambiguous_stubs": 10
+        },
+        "contour_first_native": {
+          "path": "data/contour_first/frozen_new_blind_preds/fresh_3_center_LA_loops__contour_first_native.deplume.json",
+          "sha256": "2e6908221114f9e8e61b1c156e0be2407e09b09e02df10b8bf477a8cdb5a5e33",
+          "stub_count": 12,
+          "hypothesis_count": 6,
+          "entropy": 0.8073,
+          "ambiguous_stubs": 7
+        },
+        "contour_first_working": {
+          "path": "data/contour_first/frozen_new_blind_preds/fresh_3_center_LA_loops__contour_first_working.deplume.json",
+          "sha256": "666335a07a8294dc6ad52b8939ecd7c3506b45cd0664fa8a29142aa56ef02f5a",
+          "stub_count": 10,
+          "hypothesis_count": 6,
+          "entropy": 0.8701,
+          "ambiguous_stubs": 6
+        }
+      }
+    },
+    "fresh_4_lower_mid_right_weave": {
+      "description": "Lower-mid-right sweeping crossings between ctrl_2 (x<=820) and ctrl_3 (x>=950).",
+      "crop_box": [
+        760,
+        485,
+        1020,
+        735
+      ],
+      "polygon_working": [
+        [
+          836.0,
+          556.0
+        ],
+        [
+          942.0,
+          556.0
+        ],
+        [
+          942.0,
+          660.0
+        ],
+        [
+          836.0,
+          660.0
+        ]
+      ],
+      "methods": {
+        "skeleton_baseline": {
+          "path": "data/contour_first/frozen_new_blind_preds/fresh_4_lower_mid_right_weave__skeleton_baseline.deplume.json",
+          "sha256": "55c72cdcbd453801ecd8b28425ac110656dcf92c7e4f6aedbd90860736c222e6",
+          "stub_count": 8,
+          "hypothesis_count": 6,
+          "entropy": 0.1988,
+          "ambiguous_stubs": 0
+        },
+        "skeleton_native_ctrl": {
+          "path": "data/contour_first/frozen_new_blind_preds/fresh_4_lower_mid_right_weave__skeleton_native_ctrl.deplume.json",
+          "sha256": "2012a40e84142fa9461b52eb262970990caecbbfc52b6a12c9b9e0a84092c1d0",
+          "stub_count": 8,
+          "hypothesis_count": 6,
+          "entropy": 0.1031,
+          "ambiguous_stubs": 0
+        },
+        "contour_first_native": {
+          "path": "data/contour_first/frozen_new_blind_preds/fresh_4_lower_mid_right_weave__contour_first_native.deplume.json",
+          "sha256": "1db63cda7a281ccfa4e87d0c29227826fe619b368b4338c589426048023d1645",
+          "stub_count": 7,
+          "hypothesis_count": 6,
+          "entropy": 0.4108,
+          "ambiguous_stubs": 3
+        },
+        "contour_first_working": {
+          "path": "data/contour_first/frozen_new_blind_preds/fresh_4_lower_mid_right_weave__contour_first_working.deplume.json",
+          "sha256": "d8125381c6cb8ae802f2fb7b6f0d27d3669726e19b8dc5aece58f5b0a4971982",
+          "stub_count": 6,
+          "hypothesis_count": 6,
+          "entropy": 0.2467,
+          "ambiguous_stubs": 0
+        }
+      }
+    },
+    "fresh_5_mid_right_M_arch": {
+      "description": "Mid-right M-flourish variable-width sweeps below blind_new_2 (y<=295) and above ctrl_3 (y>=610).",
+      "crop_box": [
+        1095,
+        385,
+        1355,
+        635
+      ],
+      "polygon_working": [
+        [
+          1168.0,
+          458.0
+        ],
+        [
+          1282.0,
+          458.0
+        ],
+        [
+          1282.0,
+          562.0
+        ],
+        [
+          1168.0,
+          562.0
+        ]
+      ],
+      "methods": {
+        "skeleton_baseline": {
+          "path": "data/contour_first/frozen_new_blind_preds/fresh_5_mid_right_M_arch__skeleton_baseline.deplume.json",
+          "sha256": "0c08ef97e3b691c65a5423b4ac825a4529abd69dc6b51d1187b224dd50aa18a4",
+          "stub_count": 6,
+          "hypothesis_count": 6,
+          "entropy": 0.7425,
+          "ambiguous_stubs": 4
+        },
+        "skeleton_native_ctrl": {
+          "path": "data/contour_first/frozen_new_blind_preds/fresh_5_mid_right_M_arch__skeleton_native_ctrl.deplume.json",
+          "sha256": "56b6cc30cd261f95e1abe8cd4690988b77785a839caff333b2a41f8f63795008",
+          "stub_count": 6,
+          "hypothesis_count": 6,
+          "entropy": 0.4398,
+          "ambiguous_stubs": 4
+        },
+        "contour_first_native": {
+          "path": "data/contour_first/frozen_new_blind_preds/fresh_5_mid_right_M_arch__contour_first_native.deplume.json",
+          "sha256": "e3622533d34d33749f70c036593a1e893b754a1fd26ed253f984636d52b13ad8",
+          "stub_count": 6,
+          "hypothesis_count": 6,
+          "entropy": 0.2275,
+          "ambiguous_stubs": 0
+        },
+        "contour_first_working": {
+          "path": "data/contour_first/frozen_new_blind_preds/fresh_5_mid_right_M_arch__contour_first_working.deplume.json",
+          "sha256": "34717a4c7e1671522b61a312df2a74a8b269364360274c7d39f768b6cde81421",
+          "stub_count": 5,
+          "hypothesis_count": 6,
+          "entropy": 0.251,
+          "ambiguous_stubs": 0
+        }
+      }
+    }
+  },
+  "frozen_files_sha256": {
+    "data/contour_first/frozen_new_blind_preds/fresh_1_upper_left_arch__skeleton_baseline.deplume.json": "5a8d99c78c58c6a42c04484932ed2ed6edd1d81a10e71564fb3e4eda9c6d335a",
+    "data/contour_first/frozen_new_blind_preds/fresh_1_upper_left_arch__skeleton_native_ctrl.deplume.json": "b3c5537c2c705ccd9d83d4fde42b3f5b19612d6c74c1fbd020f0c9d8f0288bc6",
+    "data/contour_first/frozen_new_blind_preds/fresh_1_upper_left_arch__contour_first_native.deplume.json": "5c58939225c6ddcfa81cb5bb1e993c70e6f5b1933c82df090715b9ea7b0e61c9",
+    "data/contour_first/frozen_new_blind_preds/fresh_1_upper_left_arch__contour_first_working.deplume.json": "ec22bcdce6da04739d1089c19642823e6fdadd2a331fadc163ce33988dd4cb84",
+    "data/contour_first/frozen_new_blind_preds/fresh_2_mid_left_V_junction__skeleton_baseline.deplume.json": "d343cc4a36c86861462e536bf271dc9a1ffa748dfdd42fa3662f739bf9179db0",
+    "data/contour_first/frozen_new_blind_preds/fresh_2_mid_left_V_junction__skeleton_native_ctrl.deplume.json": "46b013343f7a724d2c76dc6a3ecdfa6513ac5ebaf32ed052d3b58a3322aeee3d",
+    "data/contour_first/frozen_new_blind_preds/fresh_2_mid_left_V_junction__contour_first_native.deplume.json": "a90ac0e56090bcb952d5515ef4cecaccf448ec24072b60e843963b20ff2778b0",
+    "data/contour_first/frozen_new_blind_preds/fresh_2_mid_left_V_junction__contour_first_working.deplume.json": "5b906efa6c7757ce316d6efe64384e03772d1f49347c39a7ca5dc6620af82f36",
+    "data/contour_first/frozen_new_blind_preds/fresh_3_center_LA_loops__skeleton_baseline.deplume.json": "b7fa944aa46e8b780a8e6b3c03c352721abfcb50380da614e0c9387380207bbd",
+    "data/contour_first/frozen_new_blind_preds/fresh_3_center_LA_loops__skeleton_native_ctrl.deplume.json": "97bc2a7b0d44455e0625427b370aaec0f8d8f4d359874fa019b347a3db7fde13",
+    "data/contour_first/frozen_new_blind_preds/fresh_3_center_LA_loops__contour_first_native.deplume.json": "2e6908221114f9e8e61b1c156e0be2407e09b09e02df10b8bf477a8cdb5a5e33",
+    "data/contour_first/frozen_new_blind_preds/fresh_3_center_LA_loops__contour_first_working.deplume.json": "666335a07a8294dc6ad52b8939ecd7c3506b45cd0664fa8a29142aa56ef02f5a",
+    "data/contour_first/frozen_new_blind_preds/fresh_4_lower_mid_right_weave__skeleton_baseline.deplume.json": "55c72cdcbd453801ecd8b28425ac110656dcf92c7e4f6aedbd90860736c222e6",
+    "data/contour_first/frozen_new_blind_preds/fresh_4_lower_mid_right_weave__skeleton_native_ctrl.deplume.json": "2012a40e84142fa9461b52eb262970990caecbbfc52b6a12c9b9e0a84092c1d0",
+    "data/contour_first/frozen_new_blind_preds/fresh_4_lower_mid_right_weave__contour_first_native.deplume.json": "1db63cda7a281ccfa4e87d0c29227826fe619b368b4338c589426048023d1645",
+    "data/contour_first/frozen_new_blind_preds/fresh_4_lower_mid_right_weave__contour_first_working.deplume.json": "d8125381c6cb8ae802f2fb7b6f0d27d3669726e19b8dc5aece58f5b0a4971982",
+    "data/contour_first/frozen_new_blind_preds/fresh_5_mid_right_M_arch__skeleton_baseline.deplume.json": "0c08ef97e3b691c65a5423b4ac825a4529abd69dc6b51d1187b224dd50aa18a4",
+    "data/contour_first/frozen_new_blind_preds/fresh_5_mid_right_M_arch__skeleton_native_ctrl.deplume.json": "56b6cc30cd261f95e1abe8cd4690988b77785a839caff333b2a41f8f63795008",
+    "data/contour_first/frozen_new_blind_preds/fresh_5_mid_right_M_arch__contour_first_native.deplume.json": "e3622533d34d33749f70c036593a1e893b754a1fd26ed253f984636d52b13ad8",
+    "data/contour_first/frozen_new_blind_preds/fresh_5_mid_right_M_arch__contour_first_working.deplume.json": "34717a4c7e1671522b61a312df2a74a8b269364360274c7d39f768b6cde81421"
+  }
+}

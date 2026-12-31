@@ -1,0 +1,578 @@
+{
+  "frozen_utc": "2026-12-30T19:36:23Z",
+  "withheld_masks_uncovered": false,
+  "regions": {
+    "vlp_h1_right_E_weak_hairlines": {
+      "sheet": "vive_la_plume_200614227",
+      "description": "VLP far-right E-spiral weak hairlines & tight crossings (disjoint from blind_new_3/5 & fresh_5).",
+      "crop_box": [
+        1295,
+        340,
+        1555,
+        595
+      ],
+      "polygon_working": [
+        [
+          1370.0,
+          415.0
+        ],
+        [
+          1480.0,
+          415.0
+        ],
+        [
+          1480.0,
+          520.0
+        ],
+        [
+          1370.0,
+          520.0
+        ]
+      ],
+      "hybrid_regime_stats": {
+        "boundary_ribbon_count": 81,
+        "ridge_span_count": 16,
+        "unified_span_count": 95,
+        "recovered_stroke_count": 28,
+        "multi_regime_stroke_count": 5,
+        "regime_switch_count": 11,
+        "opposed_boundary_fraction": 0.9598,
+        "transition_fraction": 0.0033,
+        "subpixel_ridge_fraction": 0.0369
+      },
+      "methods": {
+        "skeleton_native__v1": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/vlp_h1_right_E_weak_hairlines__skeleton_native__v1.deplume.json",
+          "sha256": "2af1d23ec21fe91a2b0d47df15d142124fe4ace55f6ae3278a6d963124f64f91",
+          "stub_count": 12,
+          "hypothesis_count": 5,
+          "entropy": 0.9076,
+          "ambiguous_stubs": 0
+        },
+        "skeleton_native__joint": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/vlp_h1_right_E_weak_hairlines__skeleton_native__joint.deplume.json",
+          "sha256": "786f2915108de15ad65c15f65dd9a8412775a1132e85628f5c43fd3dde1f2db8",
+          "stub_count": 12,
+          "hypothesis_count": 5,
+          "entropy": 0.6061,
+          "ambiguous_stubs": 0
+        },
+        "contour_first__v1": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/vlp_h1_right_E_weak_hairlines__contour_first__v1.deplume.json",
+          "sha256": "8b391e39a471efcdae23b8b072f0a8868b74b4cc844a49ad7af81050a3eb3779",
+          "stub_count": 11,
+          "hypothesis_count": 5,
+          "entropy": 0.7334,
+          "ambiguous_stubs": 0
+        },
+        "contour_first__joint": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/vlp_h1_right_E_weak_hairlines__contour_first__joint.deplume.json",
+          "sha256": "d15da6697cc52e84f7cac48046c50b34834ae24fa1e1f7972e9e61737f38defa",
+          "stub_count": 11,
+          "hypothesis_count": 5,
+          "entropy": 0.8151,
+          "ambiguous_stubs": 0
+        },
+        "hybrid__v1": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/vlp_h1_right_E_weak_hairlines__hybrid__v1.deplume.json",
+          "sha256": "e84d5d0ca5369b5e32d8bb24f5cd123207a84d6223f2d2368a999b3604c0465e",
+          "stub_count": 13,
+          "hypothesis_count": 5,
+          "entropy": 0.7584,
+          "ambiguous_stubs": 0
+        },
+        "hybrid__joint": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/vlp_h1_right_E_weak_hairlines__hybrid__joint.deplume.json",
+          "sha256": "a563ba90fdb86a520a8bd2e34fb581c5642826e5a2b8a706fcdb92fce33cd552",
+          "stub_count": 13,
+          "hypothesis_count": 5,
+          "entropy": 0.5193,
+          "ambiguous_stubs": 0
+        }
+      }
+    },
+    "vlp_h2_mid_V_hairline_cusp": {
+      "sheet": "vive_la_plume_200614227",
+      "description": "VLP mid-left delicate hairline loops, sharp serif reversal & oblique crossings.",
+      "crop_box": [
+        490,
+        285,
+        750,
+        540
+      ],
+      "polygon_working": [
+        [
+          565.0,
+          360.0
+        ],
+        [
+          675.0,
+          360.0
+        ],
+        [
+          675.0,
+          465.0
+        ],
+        [
+          565.0,
+          465.0
+        ]
+      ],
+      "hybrid_regime_stats": {
+        "boundary_ribbon_count": 100,
+        "ridge_span_count": 21,
+        "unified_span_count": 119,
+        "recovered_stroke_count": 34,
+        "multi_regime_stroke_count": 4,
+        "regime_switch_count": 15,
+        "opposed_boundary_fraction": 0.94,
+        "transition_fraction": 0.0039,
+        "subpixel_ridge_fraction": 0.0562
+      },
+      "methods": {
+        "skeleton_native__v1": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/vlp_h2_mid_V_hairline_cusp__skeleton_native__v1.deplume.json",
+          "sha256": "83903fed828e076f59bf879def11ff0e13d4ee55e8e28fc7798233ed542de1fd",
+          "stub_count": 10,
+          "hypothesis_count": 5,
+          "entropy": 0.6098,
+          "ambiguous_stubs": 0
+        },
+        "skeleton_native__joint": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/vlp_h2_mid_V_hairline_cusp__skeleton_native__joint.deplume.json",
+          "sha256": "28cbf93ab77419e9854b5cb7a0fffc3f7dd65ddd844ad6ac25f190447d5c1333",
+          "stub_count": 10,
+          "hypothesis_count": 5,
+          "entropy": 0.7318,
+          "ambiguous_stubs": 0
+        },
+        "contour_first__v1": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/vlp_h2_mid_V_hairline_cusp__contour_first__v1.deplume.json",
+          "sha256": "8b32b7d345b960058d802fca0f4adac2f0b45d8923da21133b7ea725ce665c29",
+          "stub_count": 9,
+          "hypothesis_count": 5,
+          "entropy": 0.7546,
+          "ambiguous_stubs": 0
+        },
+        "contour_first__joint": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/vlp_h2_mid_V_hairline_cusp__contour_first__joint.deplume.json",
+          "sha256": "bb2e92f0e02ecb9c8aeaa1c7e26dd108555a639211b46dfcb9ff7b1e5b9cfa81",
+          "stub_count": 9,
+          "hypothesis_count": 5,
+          "entropy": 0.6219,
+          "ambiguous_stubs": 0
+        },
+        "hybrid__v1": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/vlp_h2_mid_V_hairline_cusp__hybrid__v1.deplume.json",
+          "sha256": "13c91a35f1d269b996c5d564affdd8c6a8cd4aa59f331370792e934af283afbe",
+          "stub_count": 11,
+          "hypothesis_count": 5,
+          "entropy": 0.5373,
+          "ambiguous_stubs": 0
+        },
+        "hybrid__joint": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/vlp_h2_mid_V_hairline_cusp__hybrid__joint.deplume.json",
+          "sha256": "eae12fd29120f6f294208c1c7650a2e0d8d14921c0063000175563112cfcd11c",
+          "stub_count": 11,
+          "hypothesis_count": 5,
+          "entropy": 0.556,
+          "ambiguous_stubs": 0
+        }
+      }
+    },
+    "vlp_h3_center_PL_dense_cross": {
+      "sheet": "vive_la_plume_200614227",
+      "description": "VLP center-right dense variable-width crossings & loops (strictly disjoint band).",
+      "crop_box": [
+        895,
+        320,
+        1155,
+        575
+      ],
+      "polygon_working": [
+        [
+          970.0,
+          395.0
+        ],
+        [
+          1080.0,
+          395.0
+        ],
+        [
+          1080.0,
+          500.0
+        ],
+        [
+          970.0,
+          500.0
+        ]
+      ],
+      "hybrid_regime_stats": {
+        "boundary_ribbon_count": 114,
+        "ridge_span_count": 48,
+        "unified_span_count": 159,
+        "recovered_stroke_count": 47,
+        "multi_regime_stroke_count": 6,
+        "regime_switch_count": 13,
+        "opposed_boundary_fraction": 0.8814,
+        "transition_fraction": 0.0035,
+        "subpixel_ridge_fraction": 0.1151
+      },
+      "methods": {
+        "skeleton_native__v1": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/vlp_h3_center_PL_dense_cross__skeleton_native__v1.deplume.json",
+          "sha256": "8768a724056f75cd705180cfb1f3c2cfc5137f314a8b73aaef6bdad74ccf6923",
+          "stub_count": 13,
+          "hypothesis_count": 5,
+          "entropy": 0.6683,
+          "ambiguous_stubs": 0
+        },
+        "skeleton_native__joint": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/vlp_h3_center_PL_dense_cross__skeleton_native__joint.deplume.json",
+          "sha256": "69747e4885915fc5e90c3258781ef43aa239f698937285dda825c2b6a33fd5e8",
+          "stub_count": 13,
+          "hypothesis_count": 5,
+          "entropy": 0.6525,
+          "ambiguous_stubs": 0
+        },
+        "contour_first__v1": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/vlp_h3_center_PL_dense_cross__contour_first__v1.deplume.json",
+          "sha256": "c4f60f66a600d1af21f9e1eb06fc98ab3fb7bc0aa3f196a77b9de23ac7e41eba",
+          "stub_count": 11,
+          "hypothesis_count": 5,
+          "entropy": 0.6148,
+          "ambiguous_stubs": 0
+        },
+        "contour_first__joint": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/vlp_h3_center_PL_dense_cross__contour_first__joint.deplume.json",
+          "sha256": "36ac8b76f7d099068fb009db2cf788e200d65fe4a5f6edb6a9dad95d81811402",
+          "stub_count": 11,
+          "hypothesis_count": 5,
+          "entropy": 0.6691,
+          "ambiguous_stubs": 0
+        },
+        "hybrid__v1": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/vlp_h3_center_PL_dense_cross__hybrid__v1.deplume.json",
+          "sha256": "4c5dd14634266fb922274dea8efd84e70294604844f4d2b558877e404323f983",
+          "stub_count": 10,
+          "hypothesis_count": 5,
+          "entropy": 0.766,
+          "ambiguous_stubs": 0
+        },
+        "hybrid__joint": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/vlp_h3_center_PL_dense_cross__hybrid__joint.deplume.json",
+          "sha256": "75be38055bd0578190d4c9531faad4cec05738234a24f77acffcd2f38993e131",
+          "stub_count": 10,
+          "hypothesis_count": 5,
+          "entropy": 0.1895,
+          "ambiguous_stubs": 0
+        }
+      }
+    },
+    "agg_h4_top_bold_wave_weave": {
+      "sheet": "alle_goede_gifte_200614254",
+      "description": "Alle goede gifte top border: bold diagonal wave crossing delicate sub-pixel oval hairlines.",
+      "crop_box": [
+        730,
+        30,
+        990,
+        285
+      ],
+      "polygon_working": [
+        [
+          805.0,
+          105.0
+        ],
+        [
+          915.0,
+          105.0
+        ],
+        [
+          915.0,
+          210.0
+        ],
+        [
+          805.0,
+          210.0
+        ]
+      ],
+      "hybrid_regime_stats": {
+        "boundary_ribbon_count": 98,
+        "ridge_span_count": 8,
+        "unified_span_count": 105,
+        "recovered_stroke_count": 26,
+        "multi_regime_stroke_count": 0,
+        "regime_switch_count": 0,
+        "opposed_boundary_fraction": 0.9806,
+        "transition_fraction": 0.0,
+        "subpixel_ridge_fraction": 0.0194
+      },
+      "methods": {
+        "skeleton_native__v1": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/agg_h4_top_bold_wave_weave__skeleton_native__v1.deplume.json",
+          "sha256": "a1eeba47c36352534589c65c8ebe07efae5e5f57c2a5ab25b318e5433486837b",
+          "stub_count": 9,
+          "hypothesis_count": 5,
+          "entropy": 0.3525,
+          "ambiguous_stubs": 0
+        },
+        "skeleton_native__joint": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/agg_h4_top_bold_wave_weave__skeleton_native__joint.deplume.json",
+          "sha256": "7db728ea3897082a0d024c22d8c04733c3c1a819bb4b5a4dd47ae3e452e561ef",
+          "stub_count": 9,
+          "hypothesis_count": 5,
+          "entropy": 0.3711,
+          "ambiguous_stubs": 0
+        },
+        "contour_first__v1": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/agg_h4_top_bold_wave_weave__contour_first__v1.deplume.json",
+          "sha256": "a451f4db6702ba6df0e0273703e585e101095992730e7aa4758d48675e62cbe2",
+          "stub_count": 6,
+          "hypothesis_count": 5,
+          "entropy": 0.4555,
+          "ambiguous_stubs": 0
+        },
+        "contour_first__joint": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/agg_h4_top_bold_wave_weave__contour_first__joint.deplume.json",
+          "sha256": "ba072be375d281b87f87cb5ea67b22211a1ad97e5b978db60e2cf9ead97e2bd7",
+          "stub_count": 6,
+          "hypothesis_count": 5,
+          "entropy": 0.458,
+          "ambiguous_stubs": 0
+        },
+        "hybrid__v1": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/agg_h4_top_bold_wave_weave__hybrid__v1.deplume.json",
+          "sha256": "5e61e05855c20937ccaa1bd47fd2bfd3b2420fed8b47bce7f04042d9ce57b52f",
+          "stub_count": 8,
+          "hypothesis_count": 5,
+          "entropy": 0.4616,
+          "ambiguous_stubs": 0
+        },
+        "hybrid__joint": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/agg_h4_top_bold_wave_weave__hybrid__joint.deplume.json",
+          "sha256": "34837ac70a3decd0504b0ae692dadb93bb977317aba4d8bd26ac0115f4d0da41",
+          "stub_count": 8,
+          "hypothesis_count": 5,
+          "entropy": 0.4515,
+          "ambiguous_stubs": 0
+        }
+      }
+    },
+    "agg_h5_bottom_figure8_sweep": {
+      "sheet": "alle_goede_gifte_200614254",
+      "description": "Alle goede gifte bottom border: broad-to-hairline figure-eight nested macro-oval weave.",
+      "crop_box": [
+        760,
+        690,
+        1020,
+        945
+      ],
+      "polygon_working": [
+        [
+          835.0,
+          765.0
+        ],
+        [
+          945.0,
+          765.0
+        ],
+        [
+          945.0,
+          870.0
+        ],
+        [
+          835.0,
+          870.0
+        ]
+      ],
+      "hybrid_regime_stats": {
+        "boundary_ribbon_count": 101,
+        "ridge_span_count": 19,
+        "unified_span_count": 117,
+        "recovered_stroke_count": 42,
+        "multi_regime_stroke_count": 1,
+        "regime_switch_count": 2,
+        "opposed_boundary_fraction": 0.9543,
+        "transition_fraction": 0.0005,
+        "subpixel_ridge_fraction": 0.0452
+      },
+      "methods": {
+        "skeleton_native__v1": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/agg_h5_bottom_figure8_sweep__skeleton_native__v1.deplume.json",
+          "sha256": "3b58f7892100c9e337fb4e783e4432bc643e84a3f979f6db25b04195a7463e99",
+          "stub_count": 8,
+          "hypothesis_count": 5,
+          "entropy": 0.8115,
+          "ambiguous_stubs": 0
+        },
+        "skeleton_native__joint": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/agg_h5_bottom_figure8_sweep__skeleton_native__joint.deplume.json",
+          "sha256": "2cedfb97b0d04662c069988793ce635ef7d50f20c98fa3a84225a48a88f41922",
+          "stub_count": 8,
+          "hypothesis_count": 5,
+          "entropy": 0.6751,
+          "ambiguous_stubs": 0
+        },
+        "contour_first__v1": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/agg_h5_bottom_figure8_sweep__contour_first__v1.deplume.json",
+          "sha256": "34bb0df380d2c5eb964393e2fd09c278a2cd586fcab745a6bcbf87168cf4028a",
+          "stub_count": 8,
+          "hypothesis_count": 5,
+          "entropy": 0.1329,
+          "ambiguous_stubs": 0
+        },
+        "contour_first__joint": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/agg_h5_bottom_figure8_sweep__contour_first__joint.deplume.json",
+          "sha256": "7fd990dfa34d2cd3a1e6403ce5333801162f7a99a7f0d33a399699d7f1c79db5",
+          "stub_count": 8,
+          "hypothesis_count": 5,
+          "entropy": 0.1262,
+          "ambiguous_stubs": 0
+        },
+        "hybrid__v1": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/agg_h5_bottom_figure8_sweep__hybrid__v1.deplume.json",
+          "sha256": "43ccc297289e20a1d00147d511452575b34ec215c03822bbccfa0b485bc417fa",
+          "stub_count": 8,
+          "hypothesis_count": 5,
+          "entropy": 0.1254,
+          "ambiguous_stubs": 0
+        },
+        "hybrid__joint": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/agg_h5_bottom_figure8_sweep__hybrid__joint.deplume.json",
+          "sha256": "92a53eadbb0cbc254a0af8b54e0e024f670637e994d636dcd9df548b66d7cc54",
+          "stub_count": 8,
+          "hypothesis_count": 5,
+          "entropy": 0.1284,
+          "ambiguous_stubs": 0
+        }
+      }
+    },
+    "agg_h6_bottom_right_dense_loops": {
+      "sheet": "alle_goede_gifte_200614254",
+      "description": "Alle goede gifte bottom-right: dense interlocking oval coils, weak hairlines & cusped reversals.",
+      "crop_box": [
+        1180,
+        685,
+        1440,
+        940
+      ],
+      "polygon_working": [
+        [
+          1255.0,
+          760.0
+        ],
+        [
+          1365.0,
+          760.0
+        ],
+        [
+          1365.0,
+          865.0
+        ],
+        [
+          1255.0,
+          865.0
+        ]
+      ],
+      "hybrid_regime_stats": {
+        "boundary_ribbon_count": 94,
+        "ridge_span_count": 17,
+        "unified_span_count": 111,
+        "recovered_stroke_count": 35,
+        "multi_regime_stroke_count": 1,
+        "regime_switch_count": 2,
+        "opposed_boundary_fraction": 0.9617,
+        "transition_fraction": 0.0004,
+        "subpixel_ridge_fraction": 0.0379
+      },
+      "methods": {
+        "skeleton_native__v1": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/agg_h6_bottom_right_dense_loops__skeleton_native__v1.deplume.json",
+          "sha256": "8243feb24ce3ec7dd9f87aa2b3b586b7639b79b1fa4873df88c12376d8cf88ea",
+          "stub_count": 11,
+          "hypothesis_count": 5,
+          "entropy": 0.7159,
+          "ambiguous_stubs": 0
+        },
+        "skeleton_native__joint": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/agg_h6_bottom_right_dense_loops__skeleton_native__joint.deplume.json",
+          "sha256": "c23b9b21cc5fbad12eefcbf0228df2d5e0f2ffaf9d86d871fcf41892cfedb388",
+          "stub_count": 11,
+          "hypothesis_count": 5,
+          "entropy": 0.7139,
+          "ambiguous_stubs": 0
+        },
+        "contour_first__v1": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/agg_h6_bottom_right_dense_loops__contour_first__v1.deplume.json",
+          "sha256": "0d2287ebc1ef0e9285f420e76f86d11a4a81d53c6a99592bc628c695cebe7ed1",
+          "stub_count": 13,
+          "hypothesis_count": 5,
+          "entropy": 0.6888,
+          "ambiguous_stubs": 0
+        },
+        "contour_first__joint": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/agg_h6_bottom_right_dense_loops__contour_first__joint.deplume.json",
+          "sha256": "e3cb25689790eacb75912f810e27a46eca4bc140ce586daecbef3537af967962",
+          "stub_count": 13,
+          "hypothesis_count": 5,
+          "entropy": 0.44,
+          "ambiguous_stubs": 0
+        },
+        "hybrid__v1": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/agg_h6_bottom_right_dense_loops__hybrid__v1.deplume.json",
+          "sha256": "fef1a244452bcdc5d074ce67836b5d631b1525bab392043f338a3b3799dac970",
+          "stub_count": 15,
+          "hypothesis_count": 5,
+          "entropy": 0.581,
+          "ambiguous_stubs": 0
+        },
+        "hybrid__joint": {
+          "path": "data/hybrid/frozen_two_sheet_blind_preds/agg_h6_bottom_right_dense_loops__hybrid__joint.deplume.json",
+          "sha256": "627edd9837aab61ce8f229eddce95c9b0877ea8bb32b7728329cc6f8157e1127",
+          "stub_count": 15,
+          "hypothesis_count": 5,
+          "entropy": 0.5258,
+          "ambiguous_stubs": 0
+        }
+      }
+    }
+  },
+  "frozen_files_sha256": {
+    "data/hybrid/frozen_two_sheet_blind_preds/vlp_h1_right_E_weak_hairlines__skeleton_native__v1.deplume.json": "2af1d23ec21fe91a2b0d47df15d142124fe4ace55f6ae3278a6d963124f64f91",
+    "data/hybrid/frozen_two_sheet_blind_preds/vlp_h1_right_E_weak_hairlines__skeleton_native__joint.deplume.json": "786f2915108de15ad65c15f65dd9a8412775a1132e85628f5c43fd3dde1f2db8",
+    "data/hybrid/frozen_two_sheet_blind_preds/vlp_h1_right_E_weak_hairlines__contour_first__v1.deplume.json": "8b391e39a471efcdae23b8b072f0a8868b74b4cc844a49ad7af81050a3eb3779",
+    "data/hybrid/frozen_two_sheet_blind_preds/vlp_h1_right_E_weak_hairlines__contour_first__joint.deplume.json": "d15da6697cc52e84f7cac48046c50b34834ae24fa1e1f7972e9e61737f38defa",
+    "data/hybrid/frozen_two_sheet_blind_preds/vlp_h1_right_E_weak_hairlines__hybrid__v1.deplume.json": "e84d5d0ca5369b5e32d8bb24f5cd123207a84d6223f2d2368a999b3604c0465e",
+    "data/hybrid/frozen_two_sheet_blind_preds/vlp_h1_right_E_weak_hairlines__hybrid__joint.deplume.json": "a563ba90fdb86a520a8bd2e34fb581c5642826e5a2b8a706fcdb92fce33cd552",
+    "data/hybrid/frozen_two_sheet_blind_preds/vlp_h2_mid_V_hairline_cusp__skeleton_native__v1.deplume.json": "83903fed828e076f59bf879def11ff0e13d4ee55e8e28fc7798233ed542de1fd",
+    "data/hybrid/frozen_two_sheet_blind_preds/vlp_h2_mid_V_hairline_cusp__skeleton_native__joint.deplume.json": "28cbf93ab77419e9854b5cb7a0fffc3f7dd65ddd844ad6ac25f190447d5c1333",
+    "data/hybrid/frozen_two_sheet_blind_preds/vlp_h2_mid_V_hairline_cusp__contour_first__v1.deplume.json": "8b32b7d345b960058d802fca0f4adac2f0b45d8923da21133b7ea725ce665c29",
+    "data/hybrid/frozen_two_sheet_blind_preds/vlp_h2_mid_V_hairline_cusp__contour_first__joint.deplume.json": "bb2e92f0e02ecb9c8aeaa1c7e26dd108555a639211b46dfcb9ff7b1e5b9cfa81",
+    "data/hybrid/frozen_two_sheet_blind_preds/vlp_h2_mid_V_hairline_cusp__hybrid__v1.deplume.json": "13c91a35f1d269b996c5d564affdd8c6a8cd4aa59f331370792e934af283afbe",
+    "data/hybrid/frozen_two_sheet_blind_preds/vlp_h2_mid_V_hairline_cusp__hybrid__joint.deplume.json": "eae12fd29120f6f294208c1c7650a2e0d8d14921c0063000175563112cfcd11c",
+    "data/hybrid/frozen_two_sheet_blind_preds/vlp_h3_center_PL_dense_cross__skeleton_native__v1.deplume.json": "8768a724056f75cd705180cfb1f3c2cfc5137f314a8b73aaef6bdad74ccf6923",
+    "data/hybrid/frozen_two_sheet_blind_preds/vlp_h3_center_PL_dense_cross__skeleton_native__joint.deplume.json": "69747e4885915fc5e90c3258781ef43aa239f698937285dda825c2b6a33fd5e8",
+    "data/hybrid/frozen_two_sheet_blind_preds/vlp_h3_center_PL_dense_cross__contour_first__v1.deplume.json": "c4f60f66a600d1af21f9e1eb06fc98ab3fb7bc0aa3f196a77b9de23ac7e41eba",
+    "data/hybrid/frozen_two_sheet_blind_preds/vlp_h3_center_PL_dense_cross__contour_first__joint.deplume.json": "36ac8b76f7d099068fb009db2cf788e200d65fe4a5f6edb6a9dad95d81811402",
+    "data/hybrid/frozen_two_sheet_blind_preds/vlp_h3_center_PL_dense_cross__hybrid__v1.deplume.json": "4c5dd14634266fb922274dea8efd84e70294604844f4d2b558877e404323f983",
+    "data/hybrid/frozen_two_sheet_blind_preds/vlp_h3_center_PL_dense_cross__hybrid__joint.deplume.json": "75be38055bd0578190d4c9531faad4cec05738234a24f77acffcd2f38993e131",
+    "data/hybrid/frozen_two_sheet_blind_preds/agg_h4_top_bold_wave_weave__skeleton_native__v1.deplume.json": "a1eeba47c36352534589c65c8ebe07efae5e5f57c2a5ab25b318e5433486837b",
+    "data/hybrid/frozen_two_sheet_blind_preds/agg_h4_top_bold_wave_weave__skeleton_native__joint.deplume.json": "7db728ea3897082a0d024c22d8c04733c3c1a819bb4b5a4dd47ae3e452e561ef",
+    "data/hybrid/frozen_two_sheet_blind_preds/agg_h4_top_bold_wave_weave__contour_first__v1.deplume.json": "a451f4db6702ba6df0e0273703e585e101095992730e7aa4758d48675e62cbe2",
+    "data/hybrid/frozen_two_sheet_blind_preds/agg_h4_top_bold_wave_weave__contour_first__joint.deplume.json": "ba072be375d281b87f87cb5ea67b22211a1ad97e5b978db60e2cf9ead97e2bd7",
+    "data/hybrid/frozen_two_sheet_blind_preds/agg_h4_top_bold_wave_weave__hybrid__v1.deplume.json": "5e61e05855c20937ccaa1bd47fd2bfd3b2420fed8b47bce7f04042d9ce57b52f",
+    "data/hybrid/frozen_two_sheet_blind_preds/agg_h4_top_bold_wave_weave__hybrid__joint.deplume.json": "34837ac70a3decd0504b0ae692dadb93bb977317aba4d8bd26ac0115f4d0da41",
+    "data/hybrid/frozen_two_sheet_blind_preds/agg_h5_bottom_figure8_sweep__skeleton_native__v1.deplume.json": "3b58f7892100c9e337fb4e783e4432bc643e84a3f979f6db25b04195a7463e99",
+    "data/hybrid/frozen_two_sheet_blind_preds/agg_h5_bottom_figure8_sweep__skeleton_native__joint.deplume.json": "2cedfb97b0d04662c069988793ce635ef7d50f20c98fa3a84225a48a88f41922",
+    "data/hybrid/frozen_two_sheet_blind_preds/agg_h5_bottom_figure8_sweep__contour_first__v1.deplume.json": "34bb0df380d2c5eb964393e2fd09c278a2cd586fcab745a6bcbf87168cf4028a",
+    "data/hybrid/frozen_two_sheet_blind_preds/agg_h5_bottom_figure8_sweep__contour_first__joint.deplume.json": "7fd990dfa34d2cd3a1e6403ce5333801162f7a99a7f0d33a399699d7f1c79db5",
+    "data/hybrid/frozen_two_sheet_blind_preds/agg_h5_bottom_figure8_sweep__hybrid__v1.deplume.json": "43ccc297289e20a1d00147d511452575b34ec215c03822bbccfa0b485bc417fa",
+    "data/hybrid/frozen_two_sheet_blind_preds/agg_h5_bottom_figure8_sweep__hybrid__joint.deplume.json": "92a53eadbb0cbc254a0af8b54e0e024f670637e994d636dcd9df548b66d7cc54",
+    "data/hybrid/frozen_two_sheet_blind_preds/agg_h6_bottom_right_dense_loops__skeleton_native__v1.deplume.json": "8243feb24ce3ec7dd9f87aa2b3b586b7639b79b1fa4873df88c12376d8cf88ea",
+    "data/hybrid/frozen_two_sheet_blind_preds/agg_h6_bottom_right_dense_loops__skeleton_native__joint.deplume.json": "c23b9b21cc5fbad12eefcbf0228df2d5e0f2ffaf9d86d871fcf41892cfedb388",
+    "data/hybrid/frozen_two_sheet_blind_preds/agg_h6_bottom_right_dense_loops__contour_first__v1.deplume.json": "0d2287ebc1ef0e9285f420e76f86d11a4a81d53c6a99592bc628c695cebe7ed1",
+    "data/hybrid/frozen_two_sheet_blind_preds/agg_h6_bottom_right_dense_loops__contour_first__joint.deplume.json": "e3cb25689790eacb75912f810e27a46eca4bc140ce586daecbef3537af967962",
+    "data/hybrid/frozen_two_sheet_blind_preds/agg_h6_bottom_right_dense_loops__hybrid__v1.deplume.json": "fef1a244452bcdc5d074ce67836b5d631b1525bab392043f338a3b3799dac970",
+    "data/hybrid/frozen_two_sheet_blind_preds/agg_h6_bottom_right_dense_loops__hybrid__joint.deplume.json": "627edd9837aab61ce8f229eddce95c9b0877ea8bb32b7728329cc6f8157e1127"
+  }
+}

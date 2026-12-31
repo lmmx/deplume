@@ -1,0 +1,504 @@
+{
+  "schema_version": "deplume.transfer_synthesis_report.v1",
+  "profile_path": "corpus/profiles/offhand_ornamental_v1.style.json",
+  "profile_name": "offhand_ornamental_v1",
+  "novel_shapes": [
+    {
+      "name": "transfer_01_s_curve_ribbon",
+      "description": "Novel S-curve ornamental ribbon combining profile-constrained sweep, loop train, and terminal plume fan.",
+      "stroke_count": 15,
+      "conformance_score": 1.0,
+      "passed": true,
+      "nib_angle_est_deg": -84.0,
+      "nib_r": 0.6925,
+      "contrast_ratio": 3.5187,
+      "checks": [
+        {
+          "name": "kinematic_envelope_inlier_rate",
+          "status": "pass",
+          "observed": 1.0,
+          "expected_range": [
+            0.7,
+            1.0
+          ],
+          "score": 1.0,
+          "detail": "median Mahalanobis=1.74 vs q95=2.20"
+        },
+        {
+          "name": "log_mvc_energy",
+          "status": "pass",
+          "observed": 3.9116,
+          "expected_range": [
+            0.0,
+            5.0308
+          ],
+          "score": 1.0,
+          "detail": "scale-normalized curvature-derivative smoothness"
+        },
+        {
+          "name": "nib_directional_width_coupling_r",
+          "status": "pass",
+          "observed": 0.6638,
+          "expected_range": [
+            0.15,
+            1.0
+          ],
+          "score": 1.0,
+          "detail": "correlation with profile nib axis -82.0 deg"
+        },
+        {
+          "name": "width_contrast_ratio",
+          "status": "pass",
+          "observed": 3.2225,
+          "expected_range": [
+            1.2,
+            6.0735
+          ],
+          "score": 1.0,
+          "detail": "p95/p10 dynamic width contrast"
+        },
+        {
+          "name": "terminal_tip_ratio",
+          "status": "pass",
+          "observed": 0.1995,
+          "expected_range": [
+            0.05,
+            0.85
+          ],
+          "score": 1.0,
+          "detail": "entry/exit taper relative to peak width"
+        }
+      ]
+    },
+    {
+      "name": "transfer_02_arch_crest",
+      "description": "Novel symmetrical C-arch ornamental crest with continuous coil and opposing plume fans.",
+      "stroke_count": 13,
+      "conformance_score": 1.0,
+      "passed": true,
+      "nib_angle_est_deg": -80.0,
+      "nib_r": 0.2951,
+      "contrast_ratio": 4.7558,
+      "checks": [
+        {
+          "name": "kinematic_envelope_inlier_rate",
+          "status": "pass",
+          "observed": 0.9231,
+          "expected_range": [
+            0.7,
+            1.0
+          ],
+          "score": 1.0,
+          "detail": "median Mahalanobis=0.86 vs q95=2.20"
+        },
+        {
+          "name": "log_mvc_energy",
+          "status": "pass",
+          "observed": 0.8162,
+          "expected_range": [
+            0.0,
+            5.0308
+          ],
+          "score": 1.0,
+          "detail": "scale-normalized curvature-derivative smoothness"
+        },
+        {
+          "name": "nib_directional_width_coupling_r",
+          "status": "pass",
+          "observed": 0.3187,
+          "expected_range": [
+            0.15,
+            1.0
+          ],
+          "score": 1.0,
+          "detail": "correlation with profile nib axis -82.0 deg"
+        },
+        {
+          "name": "width_contrast_ratio",
+          "status": "pass",
+          "observed": 3.4325,
+          "expected_range": [
+            1.2,
+            6.0735
+          ],
+          "score": 1.0,
+          "detail": "p95/p10 dynamic width contrast"
+        },
+        {
+          "name": "terminal_tip_ratio",
+          "status": "pass",
+          "observed": 0.1834,
+          "expected_range": [
+            0.05,
+            0.85
+          ],
+          "score": 1.0,
+          "detail": "entry/exit taper relative to peak width"
+        }
+      ]
+    },
+    {
+      "name": "transfer_03_spiral_medallion",
+      "description": "Novel medallion cartouche pairing a 5-ring nested whorl, crescent loop collar, and radiating fan.",
+      "stroke_count": 21,
+      "conformance_score": 1.0,
+      "passed": true,
+      "nib_angle_est_deg": -84.0,
+      "nib_r": 0.7473,
+      "contrast_ratio": 5.641,
+      "checks": [
+        {
+          "name": "kinematic_envelope_inlier_rate",
+          "status": "pass",
+          "observed": 1.0,
+          "expected_range": [
+            0.7,
+            1.0
+          ],
+          "score": 1.0,
+          "detail": "median Mahalanobis=1.73 vs q95=2.20"
+        },
+        {
+          "name": "log_mvc_energy",
+          "status": "pass",
+          "observed": 3.812,
+          "expected_range": [
+            0.0,
+            5.0308
+          ],
+          "score": 1.0,
+          "detail": "scale-normalized curvature-derivative smoothness"
+        },
+        {
+          "name": "nib_directional_width_coupling_r",
+          "status": "pass",
+          "observed": 0.7277,
+          "expected_range": [
+            0.15,
+            1.0
+          ],
+          "score": 1.0,
+          "detail": "correlation with profile nib axis -82.0 deg"
+        },
+        {
+          "name": "width_contrast_ratio",
+          "status": "pass",
+          "observed": 3.1782,
+          "expected_range": [
+            1.2,
+            6.0735
+          ],
+          "score": 1.0,
+          "detail": "p95/p10 dynamic width contrast"
+        },
+        {
+          "name": "terminal_tip_ratio",
+          "status": "pass",
+          "observed": 0.1599,
+          "expected_range": [
+            0.05,
+            0.85
+          ],
+          "score": 1.0,
+          "detail": "entry/exit taper relative to peak width"
+        }
+      ]
+    },
+    {
+      "name": "transfer_04_wave_cadence",
+      "description": "Novel multi-inflection calligraphic wave cadence with 12 profile-constrained loops.",
+      "stroke_count": 13,
+      "conformance_score": 1.0,
+      "passed": true,
+      "nib_angle_est_deg": -84.5,
+      "nib_r": 0.842,
+      "contrast_ratio": 3.369,
+      "checks": [
+        {
+          "name": "kinematic_envelope_inlier_rate",
+          "status": "pass",
+          "observed": 1.0,
+          "expected_range": [
+            0.7,
+            1.0
+          ],
+          "score": 1.0,
+          "detail": "median Mahalanobis=1.74 vs q95=2.20"
+        },
+        {
+          "name": "log_mvc_energy",
+          "status": "pass",
+          "observed": 3.9122,
+          "expected_range": [
+            0.0,
+            5.0308
+          ],
+          "score": 1.0,
+          "detail": "scale-normalized curvature-derivative smoothness"
+        },
+        {
+          "name": "nib_directional_width_coupling_r",
+          "status": "pass",
+          "observed": 0.8258,
+          "expected_range": [
+            0.15,
+            1.0
+          ],
+          "score": 1.0,
+          "detail": "correlation with profile nib axis -82.0 deg"
+        },
+        {
+          "name": "width_contrast_ratio",
+          "status": "pass",
+          "observed": 3.017,
+          "expected_range": [
+            1.2,
+            6.0735
+          ],
+          "score": 1.0,
+          "detail": "p95/p10 dynamic width contrast"
+        },
+        {
+          "name": "terminal_tip_ratio",
+          "status": "pass",
+          "observed": 0.168,
+          "expected_range": [
+            0.05,
+            0.85
+          ],
+          "score": 1.0,
+          "detail": "entry/exit taper relative to peak width"
+        }
+      ]
+    },
+    {
+      "name": "transfer_05_botanical_spray",
+      "description": "Novel diagonal botanical plume spray combining paired counter-angled fans, stem sweep, and spiral base.",
+      "stroke_count": 15,
+      "conformance_score": 1.0,
+      "passed": true,
+      "nib_angle_est_deg": -88.5,
+      "nib_r": 0.6264,
+      "contrast_ratio": 4.4163,
+      "checks": [
+        {
+          "name": "kinematic_envelope_inlier_rate",
+          "status": "pass",
+          "observed": 0.9333,
+          "expected_range": [
+            0.7,
+            1.0
+          ],
+          "score": 1.0,
+          "detail": "median Mahalanobis=0.86 vs q95=2.20"
+        },
+        {
+          "name": "log_mvc_energy",
+          "status": "pass",
+          "observed": 0.8163,
+          "expected_range": [
+            0.0,
+            5.0308
+          ],
+          "score": 1.0,
+          "detail": "scale-normalized curvature-derivative smoothness"
+        },
+        {
+          "name": "nib_directional_width_coupling_r",
+          "status": "pass",
+          "observed": 0.5867,
+          "expected_range": [
+            0.15,
+            1.0
+          ],
+          "score": 1.0,
+          "detail": "correlation with profile nib axis -82.0 deg"
+        },
+        {
+          "name": "width_contrast_ratio",
+          "status": "pass",
+          "observed": 2.8516,
+          "expected_range": [
+            1.2,
+            6.0735
+          ],
+          "score": 1.0,
+          "detail": "p95/p10 dynamic width contrast"
+        },
+        {
+          "name": "terminal_tip_ratio",
+          "status": "pass",
+          "observed": 0.2276,
+          "expected_range": [
+            0.05,
+            0.85
+          ],
+          "score": 1.0,
+          "detail": "entry/exit taper relative to peak width"
+        }
+      ]
+    },
+    {
+      "name": "transfer_06_spiral_scroll",
+      "description": "Novel volute spiral scroll combining shrinking spiral carrier, tapered loop train, and nested center whorl.",
+      "stroke_count": 13,
+      "conformance_score": 1.0,
+      "passed": true,
+      "nib_angle_est_deg": -83.5,
+      "nib_r": 0.8266,
+      "contrast_ratio": 3.8574,
+      "checks": [
+        {
+          "name": "kinematic_envelope_inlier_rate",
+          "status": "pass",
+          "observed": 1.0,
+          "expected_range": [
+            0.7,
+            1.0
+          ],
+          "score": 1.0,
+          "detail": "median Mahalanobis=1.74 vs q95=2.20"
+        },
+        {
+          "name": "log_mvc_energy",
+          "status": "pass",
+          "observed": 3.9117,
+          "expected_range": [
+            0.0,
+            5.0308
+          ],
+          "score": 1.0,
+          "detail": "scale-normalized curvature-derivative smoothness"
+        },
+        {
+          "name": "nib_directional_width_coupling_r",
+          "status": "pass",
+          "observed": 0.8181,
+          "expected_range": [
+            0.15,
+            1.0
+          ],
+          "score": 1.0,
+          "detail": "correlation with profile nib axis -82.0 deg"
+        },
+        {
+          "name": "width_contrast_ratio",
+          "status": "pass",
+          "observed": 2.996,
+          "expected_range": [
+            1.2,
+            6.0735
+          ],
+          "score": 1.0,
+          "detail": "p95/p10 dynamic width contrast"
+        },
+        {
+          "name": "terminal_tip_ratio",
+          "status": "pass",
+          "observed": 0.1433,
+          "expected_range": [
+            0.05,
+            0.85
+          ],
+          "score": 1.0,
+          "detail": "entry/exit taper relative to peak width"
+        }
+      ]
+    }
+  ],
+  "parametric_variations": [
+    {
+      "label": "count=5, sweep=1.0, rot=0",
+      "loop_count": 5,
+      "sweep_scale": 1.0,
+      "rotation_deg": 0.0,
+      "conformance_score": 1.0,
+      "passed": true,
+      "nib_r": 0.8267,
+      "contrast_ratio": 3.0705
+    },
+    {
+      "label": "count=9, sweep=1.0, rot=0",
+      "loop_count": 9,
+      "sweep_scale": 1.0,
+      "rotation_deg": 0.0,
+      "conformance_score": 1.0,
+      "passed": true,
+      "nib_r": 0.8727,
+      "contrast_ratio": 3.7195
+    },
+    {
+      "label": "count=13, sweep=1.0, rot=0",
+      "loop_count": 13,
+      "sweep_scale": 1.0,
+      "rotation_deg": 0.0,
+      "conformance_score": 1.0,
+      "passed": true,
+      "nib_r": 0.8781,
+      "contrast_ratio": 3.7642
+    },
+    {
+      "label": "count=8, sweep=0.78, rot=0",
+      "loop_count": 8,
+      "sweep_scale": 0.78,
+      "rotation_deg": 0.0,
+      "conformance_score": 1.0,
+      "passed": true,
+      "nib_r": 0.8624,
+      "contrast_ratio": 3.7192
+    },
+    {
+      "label": "count=8, sweep=1.00, rot=0",
+      "loop_count": 8,
+      "sweep_scale": 1.0,
+      "rotation_deg": 0.0,
+      "conformance_score": 1.0,
+      "passed": true,
+      "nib_r": 0.8624,
+      "contrast_ratio": 3.5985
+    },
+    {
+      "label": "count=8, sweep=1.24, rot=0",
+      "loop_count": 8,
+      "sweep_scale": 1.24,
+      "rotation_deg": 0.0,
+      "conformance_score": 1.0,
+      "passed": true,
+      "nib_r": 0.8624,
+      "contrast_ratio": 3.507
+    },
+    {
+      "label": "count=8, sweep=1.0, rot=-24",
+      "loop_count": 8,
+      "sweep_scale": 1.0,
+      "rotation_deg": -24.0,
+      "conformance_score": 1.0,
+      "passed": true,
+      "nib_r": 0.859,
+      "contrast_ratio": 3.9238
+    },
+    {
+      "label": "count=8, sweep=1.0, rot=0",
+      "loop_count": 8,
+      "sweep_scale": 1.0,
+      "rotation_deg": 0.0,
+      "conformance_score": 1.0,
+      "passed": true,
+      "nib_r": 0.8624,
+      "contrast_ratio": 3.5985
+    },
+    {
+      "label": "count=8, sweep=1.0, rot=+24",
+      "loop_count": 8,
+      "sweep_scale": 1.0,
+      "rotation_deg": 24.0,
+      "conformance_score": 1.0,
+      "passed": true,
+      "nib_r": 0.8497,
+      "contrast_ratio": 4.2208
+    }
+  ],
+  "all_novel_passed": true,
+  "mean_novel_conformance": 1.0,
+  "mean_variation_conformance": 1.0
+}

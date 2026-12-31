@@ -1,0 +1,96 @@
+{
+  "schema_version": "deplume.corpus_qc_audit.v1",
+  "description": "Manual visual QC inspection of all 18 recovered corpus motifs prior to quantitative constraint extraction and StyleProfile fitting. Low-resolution (736px source) motifs were upgraded from 1x to 2x bicubic hybrid recovery after initial visual QC caught hairline loop fragmentation; dense crosshatch lattice remains explicitly flagged and excluded from clean trajectory evidence.",
+  "audits": [
+    {
+      "motif_id": "d1896_whorl_breast",
+      "qc_status": "accepted",
+      "qc_notes": "Crisp 2000px scan (sIoU=0.831, BD=0.45px). Unbroken 902.6-deg continuous nested breast spiral recovered cleanly with asymmetric swells; only 2/37 crossings ambiguous."
+    },
+    {
+      "motif_id": "d1896_loops_wing_outer",
+      "qc_status": "accepted",
+      "qc_notes": "Clean ascending diagonal loop train (sIoU=0.845, BD=0.56px). Clear oval eccentricity, pitch, and taper; reverse-page bleed-through cleanly suppressed by min_floor=0.11."
+    },
+    {
+      "motif_id": "d1896_loops_wing_inner",
+      "qc_status": "accepted",
+      "qc_notes": "Held-out vertical-curved loop train recovered cleanly (sIoU=0.740, BD=0.49px); 4/29 crossings flagged ambiguous at tight loop overlaps."
+    },
+    {
+      "motif_id": "d1896_fan_tail",
+      "qc_status": "accepted",
+      "qc_notes": "High-fidelity radiating tail fan (sIoU=0.870, BD=0.56px). Full heavy-to-hairline swells and whip terminals intact; only 2/22 crossings ambiguous."
+    },
+    {
+      "motif_id": "d1896_sweeps_wing_top",
+      "qc_status": "accepted",
+      "qc_notes": "Best fidelity in corpus (sIoU=0.895, IoU05=0.903, BD=0.49px). Twin bold upper-wing sweeps disentangled cleanly from crossing hairline oval with 0/9 ambiguous crossings."
+    },
+    {
+      "motif_id": "d1896_interconn_left_plume",
+      "qc_status": "accepted",
+      "qc_notes": "Clean left plume interconnection and framing arcs (sIoU=0.839, BD=0.54px); 1/16 crossings ambiguous."
+    },
+    {
+      "motif_id": "dbird_fan_lower",
+      "qc_status": "accepted",
+      "qc_notes": "Clean recovery of iconic Dennis lower curved feather fan (sIoU=0.669, IoU05=0.782, BD=0.78px). Thick tapering arches intact; 6/20 crossings flagged where thin return hairlines graze."
+    },
+    {
+      "motif_id": "dbird_fan_upper",
+      "qc_status": "accepted_with_flags",
+      "qc_notes": "Held-out upper sweeping fan well recovered on main shaded plumes (IoU05=0.685, BD=1.38px); decorative stippled/dotted scroll arcs naturally segment into short marks (filtered by min_stroke_len_px)."
+    },
+    {
+      "motif_id": "dbird_sweeps_body",
+      "qc_status": "accepted_with_flags",
+      "qc_notes": "Held-out bold body/back sweeping curves cleanly recovered (IoU05=0.731, BD=0.94px); minor left-side stippled curl fragments excluded by length threshold."
+    },
+    {
+      "motif_id": "dbird_terminals_right",
+      "qc_status": "accepted_with_flags",
+      "qc_notes": "Primary sweeping terminals and whip tips cleanly recovered (IoU05=0.624, BD=1.09px); feathered barbule hatching along diagonal quill produces 8/41 ambiguous micro-crossings."
+    },
+    {
+      "motif_id": "eagle_loops_right_wing",
+      "qc_status": "accepted_with_flags",
+      "qc_notes": "Upgraded to hybrid_2x after 1x visual QC caught hairline breaks (sIoU 0.520->0.631, BD 0.92->0.70px). Larger loops and wing sweep intact; smallest ~10px tip loops retain partial gaps and 10/58 ambiguous crossings."
+    },
+    {
+      "motif_id": "eagle_loops_left_wing",
+      "qc_status": "accepted_with_flags",
+      "qc_notes": "Upgraded to hybrid_2x (sIoU 0.519->0.617, BD 1.17->0.80px). Curved loop progression clearly resolved; minor breaks in tightest overlap arches and 5/59 ambiguous crossings."
+    },
+    {
+      "motif_id": "eagle_whorl_breast",
+      "qc_status": "accepted",
+      "qc_notes": "Held-out cross-specimen breast whorl upgraded to hybrid_2x (sIoU 0.520->0.615, BD 1.04->0.56px). Concentric shaded oval rings cleanly reconstructed."
+    },
+    {
+      "motif_id": "eagle_fan_tail",
+      "qc_status": "accepted",
+      "qc_notes": "Upgraded to hybrid_2x (sIoU 0.574->0.651, BD 0.84->0.72px). Sweeping tail plumes and outer bounding curves recovered with only 2/23 ambiguous crossings."
+    },
+    {
+      "motif_id": "eagle_sweep_left_spine",
+      "qc_status": "accepted",
+      "qc_notes": "Upgraded to hybrid_2x (sIoU 0.600->0.665, BD 0.89->0.68px). Primary tapered left-wing sweep and secondary parallel arc cleanly preserved."
+    },
+    {
+      "motif_id": "swan_whorl_breast",
+      "qc_status": "accepted",
+      "qc_notes": "Upgraded to hybrid_2x (sIoU 0.557->0.677, BD 1.50->0.61px). Faint ruled paper lines fully suppressed; nested breast spiral rings cleanly recovered."
+    },
+    {
+      "motif_id": "swan_fan_right_wing",
+      "qc_status": "accepted",
+      "qc_notes": "Held-out cross-specimen wing fan upgraded to hybrid_2x (sIoU 0.773->0.811, BD 0.70->0.53px). Graded plumes and outer concentric hairline sweeps recovered cleanly."
+    },
+    {
+      "motif_id": "swan_interconn_neck_body",
+      "qc_status": "excluded_ambiguous",
+      "qc_notes": "Explicitly excluded from quantitative evidence after visual QC: dense cross-hatched diamond body lattice yields 126 crossings (20 ambiguous) and fragmented micro-segments even at 2x (sIoU=0.593). Retained as a documented high-ambiguity negative case."
+    }
+  ]
+}

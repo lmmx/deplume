@@ -1,0 +1,300 @@
+{
+  "profile_id": "offhand_ornamental_intrinsic_v2",
+  "equal_scale_5_8_11": {
+    "variants": [
+      {
+        "n_loops": 5,
+        "canvas": [
+          355,
+          205
+        ],
+        "export_bounds": {
+          "spine": {
+            "n_cubics": 88,
+            "pos_max_px": 0.0385,
+            "pos_p95_px": 0.0246,
+            "tan_max_deg": 0.674,
+            "tan_p95_deg": 0.276,
+            "kappa_p95_err": 0.00319
+          },
+          "left_edge": {
+            "n_cubics": 100,
+            "pos_max_px": 0.0567,
+            "pos_p95_px": 0.039,
+            "tan_max_deg": 0.875,
+            "tan_p95_deg": 0.37,
+            "kappa_p95_err": 0.00595
+          },
+          "right_edge": {
+            "n_cubics": 95,
+            "pos_max_px": 0.0524,
+            "pos_p95_px": 0.0276,
+            "tan_max_deg": 1.495,
+            "tan_p95_deg": 0.331,
+            "kappa_p95_err": 0.0053
+          }
+        }
+      },
+      {
+        "n_loops": 8,
+        "canvas": [
+          502,
+          270
+        ],
+        "export_bounds": {
+          "spine": {
+            "n_cubics": 130,
+            "pos_max_px": 0.051,
+            "pos_p95_px": 0.0332,
+            "tan_max_deg": 0.634,
+            "tan_p95_deg": 0.39,
+            "kappa_p95_err": 0.00364
+          },
+          "left_edge": {
+            "n_cubics": 159,
+            "pos_max_px": 0.0627,
+            "pos_p95_px": 0.0338,
+            "tan_max_deg": 1.244,
+            "tan_p95_deg": 0.424,
+            "kappa_p95_err": 0.00638
+          },
+          "right_edge": {
+            "n_cubics": 155,
+            "pos_max_px": 0.0747,
+            "pos_p95_px": 0.0345,
+            "tan_max_deg": 2.093,
+            "tan_p95_deg": 0.376,
+            "kappa_p95_err": 0.0056
+          }
+        }
+      },
+      {
+        "n_loops": 11,
+        "canvas": [
+          709,
+          211
+        ],
+        "export_bounds": {
+          "spine": {
+            "n_cubics": 187,
+            "pos_max_px": 0.0561,
+            "pos_p95_px": 0.0336,
+            "tan_max_deg": 0.581,
+            "tan_p95_deg": 0.318,
+            "kappa_p95_err": 0.00324
+          },
+          "left_edge": {
+            "n_cubics": 218,
+            "pos_max_px": 0.0669,
+            "pos_p95_px": 0.0319,
+            "tan_max_deg": 1.629,
+            "tan_p95_deg": 0.459,
+            "kappa_p95_err": 0.00669
+          },
+          "right_edge": {
+            "n_cubics": 221,
+            "pos_max_px": 0.0721,
+            "pos_p95_px": 0.0311,
+            "tan_max_deg": 1.965,
+            "tan_p95_deg": 0.375,
+            "kappa_p95_err": 0.00665
+          }
+        }
+      }
+    ]
+  },
+  "shapes": [
+    {
+      "id": "arched_botanical_loops_10",
+      "n_strokes": 1,
+      "first_class_intrinsic": true,
+      "editable": true,
+      "export_bounds_stroke0": {
+        "spine": {
+          "n_cubics": 170,
+          "pos_max_px": 0.057,
+          "pos_p95_px": 0.0271,
+          "tan_max_deg": 0.663,
+          "tan_p95_deg": 0.312,
+          "kappa_p95_err": 0.00321
+        },
+        "left_edge": {
+          "n_cubics": 195,
+          "pos_max_px": 0.0946,
+          "pos_p95_px": 0.0844,
+          "tan_max_deg": 1.785,
+          "tan_p95_deg": 0.511,
+          "kappa_p95_err": 0.0071
+        },
+        "right_edge": {
+          "n_cubics": 195,
+          "pos_max_px": 0.0748,
+          "pos_p95_px": 0.0275,
+          "tan_max_deg": 2.202,
+          "tan_p95_deg": 0.33,
+          "kappa_p95_err": 0.00595
+        }
+      }
+    },
+    {
+      "id": "s_curved_ribbon_loops_12",
+      "n_strokes": 1,
+      "first_class_intrinsic": true,
+      "editable": true,
+      "export_bounds_stroke0": {
+        "spine": {
+          "n_cubics": 201,
+          "pos_max_px": 0.0562,
+          "pos_p95_px": 0.022,
+          "tan_max_deg": 0.797,
+          "tan_p95_deg": 0.37,
+          "kappa_p95_err": 0.00453
+        },
+        "left_edge": {
+          "n_cubics": 236,
+          "pos_max_px": 0.0609,
+          "pos_p95_px": 0.0501,
+          "tan_max_deg": 1.613,
+          "tan_p95_deg": 0.497,
+          "kappa_p95_err": 0.00901
+        },
+        "right_edge": {
+          "n_cubics": 238,
+          "pos_max_px": 0.0508,
+          "pos_p95_px": 0.0222,
+          "tan_max_deg": 1.922,
+          "tan_p95_deg": 0.373,
+          "kappa_p95_err": 0.00939
+        }
+      }
+    },
+    {
+      "id": "double_cartouche_whorls",
+      "n_strokes": 3,
+      "first_class_intrinsic": true,
+      "editable": true,
+      "export_bounds_stroke0": {
+        "spine": {
+          "n_cubics": 49,
+          "pos_max_px": 0.0775,
+          "pos_p95_px": 0.0675,
+          "tan_max_deg": 2.451,
+          "tan_p95_deg": 0.27,
+          "kappa_p95_err": 0.00178
+        },
+        "left_edge": {
+          "n_cubics": 49,
+          "pos_max_px": 0.0807,
+          "pos_p95_px": 0.0634,
+          "tan_max_deg": 2.357,
+          "tan_p95_deg": 0.267,
+          "kappa_p95_err": 0.00149
+        },
+        "right_edge": {
+          "n_cubics": 49,
+          "pos_max_px": 0.0791,
+          "pos_p95_px": 0.0748,
+          "tan_max_deg": 2.572,
+          "tan_p95_deg": 0.3,
+          "kappa_p95_err": 0.00146
+        }
+      }
+    },
+    {
+      "id": "radial_heraldic_crest_fan",
+      "n_strokes": 11,
+      "first_class_intrinsic": true,
+      "editable": true,
+      "export_bounds_stroke0": {
+        "spine": {
+          "n_cubics": 3,
+          "pos_max_px": 0.0776,
+          "pos_p95_px": 0.0712,
+          "tan_max_deg": 0.115,
+          "tan_p95_deg": 0.106,
+          "kappa_p95_err": 0.00014
+        },
+        "left_edge": {
+          "n_cubics": 8,
+          "pos_max_px": 0.0295,
+          "pos_p95_px": 0.0183,
+          "tan_max_deg": 0.369,
+          "tan_p95_deg": 0.231,
+          "kappa_p95_err": 0.00184
+        },
+        "right_edge": {
+          "n_cubics": 9,
+          "pos_max_px": 0.0346,
+          "pos_p95_px": 0.0313,
+          "tan_max_deg": 0.374,
+          "tan_p95_deg": 0.183,
+          "kappa_p95_err": 0.0021
+        }
+      }
+    },
+    {
+      "id": "ornamental_flourish_divider",
+      "n_strokes": 3,
+      "first_class_intrinsic": true,
+      "editable": true,
+      "export_bounds_stroke0": {
+        "spine": {
+          "n_cubics": 52,
+          "pos_max_px": 0.0688,
+          "pos_p95_px": 0.0479,
+          "tan_max_deg": 3.693,
+          "tan_p95_deg": 0.31,
+          "kappa_p95_err": 0.00267
+        },
+        "left_edge": {
+          "n_cubics": 52,
+          "pos_max_px": 0.0727,
+          "pos_p95_px": 0.0417,
+          "tan_max_deg": 3.422,
+          "tan_p95_deg": 0.295,
+          "kappa_p95_err": 0.00206
+        },
+        "right_edge": {
+          "n_cubics": 52,
+          "pos_max_px": 0.0683,
+          "pos_p95_px": 0.0509,
+          "tan_max_deg": 3.998,
+          "tan_p95_deg": 0.334,
+          "kappa_p95_err": 0.0025
+        }
+      }
+    },
+    {
+      "id": "kidney_inflected_medallion_4t",
+      "n_strokes": 1,
+      "first_class_intrinsic": true,
+      "editable": true,
+      "export_bounds_stroke0": {
+        "spine": {
+          "n_cubics": 63,
+          "pos_max_px": 0.1118,
+          "pos_p95_px": 0.1021,
+          "tan_max_deg": 1.196,
+          "tan_p95_deg": 0.23,
+          "kappa_p95_err": 0.00068
+        },
+        "left_edge": {
+          "n_cubics": 63,
+          "pos_max_px": 0.1099,
+          "pos_p95_px": 0.1025,
+          "tan_max_deg": 1.065,
+          "tan_p95_deg": 0.211,
+          "kappa_p95_err": 0.00071
+        },
+        "right_edge": {
+          "n_cubics": 64,
+          "pos_max_px": 0.1022,
+          "pos_p95_px": 0.0949,
+          "tan_max_deg": 1.307,
+          "tan_p95_deg": 0.219,
+          "kappa_p95_err": 0.00066
+        }
+      }
+    }
+  ]
+}

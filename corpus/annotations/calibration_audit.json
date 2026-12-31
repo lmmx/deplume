@@ -1,0 +1,138 @@
+{
+  "schema_version": "deplume.calibration_audit.v1",
+  "description": "Explicit separation of recovery integrity errors (excluded from calibration) from intact trajectories used for procedural modeling.",
+  "n_total": 16,
+  "n_eligible_train": 8,
+  "n_eligible_heldout": 5,
+  "n_excluded_recovery": 3,
+  "motifs": [
+    {
+      "motif_id": "d1896_whorl_breast",
+      "motif_kind": "nested_whorl",
+      "split": "train",
+      "recovery_status": "intact_single_stroke",
+      "calibration_eligible": true,
+      "notes": "Unbroken 2.65-turn continuous spiral (s005, 1632px)."
+    },
+    {
+      "motif_id": "swan_whorl_breast",
+      "motif_kind": "nested_whorl",
+      "split": "train",
+      "recovery_status": "intact_single_stroke",
+      "calibration_eligible": true,
+      "notes": "Unbroken 2.79-turn continuous spiral with top kidney inflection (s011, 559px)."
+    },
+    {
+      "motif_id": "eagle_whorl_breast",
+      "motif_kind": "nested_whorl",
+      "split": "held_out",
+      "recovery_status": "intact_single_stroke",
+      "calibration_eligible": true,
+      "notes": "Held-out cross-specimen unbroken 3.67-turn spiral (s024, 675px)."
+    },
+    {
+      "motif_id": "d1896_loops_wing_outer",
+      "motif_kind": "loop_train",
+      "split": "train",
+      "recovery_status": "intact_verified_chain",
+      "calibration_eligible": true,
+      "notes": "Unambiguous 12-segment unbroken chain forming 8 complete loops (max bridge 7.5px)."
+    },
+    {
+      "motif_id": "eagle_loops_left_wing",
+      "motif_kind": "loop_train",
+      "split": "train",
+      "recovery_status": "fragmented_recovery",
+      "calibration_eligible": false,
+      "notes": "EXCLUDED (extraction error): low-res 736px source, missing bottom halves of first 3 loops, 13 disconnected arcs."
+    },
+    {
+      "motif_id": "eagle_loops_right_wing",
+      "motif_kind": "loop_train",
+      "split": "train",
+      "recovery_status": "fragmented_recovery",
+      "calibration_eligible": false,
+      "notes": "EXCLUDED (extraction error): low-res 736px source, fractured left loops and broken bridges across 13 fragments."
+    },
+    {
+      "motif_id": "d1896_loops_wing_inner",
+      "motif_kind": "loop_train",
+      "split": "held_out",
+      "recovery_status": "ambiguous_crossing",
+      "calibration_eligible": false,
+      "notes": "EXCLUDED (extraction/topology ambiguity): two interwoven loop columns with 11-84px fragment gaps."
+    },
+    {
+      "motif_id": "d1896_fan_tail",
+      "motif_kind": "feather_fan",
+      "split": "train",
+      "recovery_status": "intact_multi_stroke",
+      "calibration_eligible": true,
+      "notes": "7 intact radiating tail plumes with shared root arc."
+    },
+    {
+      "motif_id": "dbird_fan_lower",
+      "motif_kind": "feather_fan",
+      "split": "train",
+      "recovery_status": "intact_multi_stroke",
+      "calibration_eligible": true,
+      "notes": "10 intact graded concave-down J-hook plumes."
+    },
+    {
+      "motif_id": "eagle_fan_tail",
+      "motif_kind": "feather_fan",
+      "split": "train",
+      "recovery_status": "intact_multi_stroke",
+      "calibration_eligible": true,
+      "notes": "8 intact radiating eagle tail plumes."
+    },
+    {
+      "motif_id": "dbird_fan_upper",
+      "motif_kind": "feather_fan",
+      "split": "held_out",
+      "recovery_status": "intact_multi_stroke",
+      "calibration_eligible": true,
+      "notes": "Held-out 8 tightly clustered rising Dennis plumes."
+    },
+    {
+      "motif_id": "swan_fan_right_wing",
+      "motif_kind": "feather_fan",
+      "split": "held_out",
+      "recovery_status": "intact_multi_stroke",
+      "calibration_eligible": true,
+      "notes": "Held-out cross-specimen 8 concave-upward swan plumes."
+    },
+    {
+      "motif_id": "swan_fan_lower_tail",
+      "motif_kind": "feather_fan",
+      "split": "held_out",
+      "recovery_status": "intact_multi_stroke",
+      "calibration_eligible": true,
+      "notes": "Held-out cross-specimen 7 concave-downward swan plumes."
+    },
+    {
+      "motif_id": "d1896_sweeps_wing_top",
+      "motif_kind": "sweep",
+      "split": "train",
+      "recovery_status": "intact_multi_stroke",
+      "calibration_eligible": true,
+      "notes": "2 bold overarching wing sweeps."
+    },
+    {
+      "motif_id": "eagle_sweep_left_spine",
+      "motif_kind": "sweep",
+      "split": "train",
+      "recovery_status": "intact_multi_stroke",
+      "calibration_eligible": true,
+      "notes": "2 tapered left-wing sweeps."
+    },
+    {
+      "motif_id": "dbird_sweeps_body",
+      "motif_kind": "sweep",
+      "split": "held_out",
+      "recovery_status": "intact_multi_stroke",
+      "calibration_eligible": true,
+      "notes": "Held-out 5 body, back, and looping breast sweeps."
+    }
+  ]
+}

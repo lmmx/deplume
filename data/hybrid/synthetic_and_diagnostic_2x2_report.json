@@ -1,0 +1,5374 @@
+{
+  "synthetic_7specimen_comparison": {
+    "continuous_crossing_curves": {
+      "skeleton_native": {
+        "silhouette": {
+          "iou_05": 0.9104,
+          "soft_iou": 0.9071,
+          "norm_xor": 0.0953,
+          "bd_mean_px": 0.365,
+          "bd_p95_px": 0.885
+        },
+        "trajectory": {
+          "gt_strokes": 3,
+          "recovered_strokes": 3,
+          "matched_strokes": 3,
+          "missed_gt_strokes": 0,
+          "spurious_rec_strokes": 0,
+          "false_merge_count": 0,
+          "false_merge_rate": 0.0,
+          "fragmentation_ratio": 1.0,
+          "intact_stroke_recall": 1.0,
+          "spine_chamfer_mean_px": 1.409,
+          "spine_chamfer_p95_px": 3.788,
+          "matched_stroke_mean_px": 1.427,
+          "curvature_mae_inv_px": 0.00023,
+          "gt_coverage_3px": 0.9883
+        },
+        "width_recovery": {
+          "overall_mae_px": 0.233,
+          "overall_rel_err": 0.0602,
+          "asym_half_width_mae_px": 0.18,
+          "unoccluded_mae_px": 0.228,
+          "crossing_occluded_mae_px": 0.27,
+          "crossing_occluded_rel_err": 0.0455
+        },
+        "crossings": {
+          "gt_crossings": 3,
+          "detected_crossings": 3,
+          "ambiguous_crossings": 0,
+          "mean_entropy": 0.0332,
+          "pairing_accuracy_top1": 1.0
+        },
+        "loops": {
+          "gt_loops": 0,
+          "recovered_loops": 0,
+          "loop_survival_rate": 1.0,
+          "loop_center_mae_px": NaN,
+          "loop_radius_mae_px": NaN
+        },
+        "cusp_count": 0
+      },
+      "contour_first": {
+        "silhouette": {
+          "iou_05": 0.9526,
+          "soft_iou": 0.9519,
+          "norm_xor": 0.0496,
+          "bd_mean_px": 0.303,
+          "bd_p95_px": 0.431
+        },
+        "trajectory": {
+          "gt_strokes": 3,
+          "recovered_strokes": 3,
+          "matched_strokes": 3,
+          "missed_gt_strokes": 0,
+          "spurious_rec_strokes": 0,
+          "false_merge_count": 0,
+          "false_merge_rate": 0.0,
+          "fragmentation_ratio": 1.0,
+          "intact_stroke_recall": 1.0,
+          "spine_chamfer_mean_px": 1.329,
+          "spine_chamfer_p95_px": 3.674,
+          "matched_stroke_mean_px": 1.347,
+          "curvature_mae_inv_px": 0.00018,
+          "gt_coverage_3px": 0.9825
+        },
+        "width_recovery": {
+          "overall_mae_px": 0.274,
+          "overall_rel_err": 0.0624,
+          "asym_half_width_mae_px": 0.137,
+          "unoccluded_mae_px": 0.271,
+          "crossing_occluded_mae_px": 0.29,
+          "crossing_occluded_rel_err": 0.0489
+        },
+        "crossings": {
+          "gt_crossings": 3,
+          "detected_crossings": 3,
+          "ambiguous_crossings": 0,
+          "mean_entropy": 0.0123,
+          "pairing_accuracy_top1": 1.0
+        },
+        "loops": {
+          "gt_loops": 0,
+          "recovered_loops": 0,
+          "loop_survival_rate": 1.0,
+          "loop_center_mae_px": NaN,
+          "loop_radius_mae_px": NaN
+        },
+        "cusp_count": 0
+      },
+      "hybrid": {
+        "silhouette": {
+          "iou_05": 0.9506,
+          "soft_iou": 0.9497,
+          "norm_xor": 0.0517,
+          "bd_mean_px": 0.276,
+          "bd_p95_px": 0.412
+        },
+        "trajectory": {
+          "gt_strokes": 3,
+          "recovered_strokes": 3,
+          "matched_strokes": 3,
+          "missed_gt_strokes": 0,
+          "spurious_rec_strokes": 0,
+          "false_merge_count": 0,
+          "false_merge_rate": 0.0,
+          "fragmentation_ratio": 1.0,
+          "intact_stroke_recall": 1.0,
+          "spine_chamfer_mean_px": 1.307,
+          "spine_chamfer_p95_px": 3.726,
+          "matched_stroke_mean_px": 1.327,
+          "curvature_mae_inv_px": 0.00037,
+          "gt_coverage_3px": 0.9883
+        },
+        "width_recovery": {
+          "overall_mae_px": 0.269,
+          "overall_rel_err": 0.065,
+          "asym_half_width_mae_px": 0.159,
+          "unoccluded_mae_px": 0.266,
+          "crossing_occluded_mae_px": 0.291,
+          "crossing_occluded_rel_err": 0.0496
+        },
+        "crossings": {
+          "gt_crossings": 3,
+          "detected_crossings": 6,
+          "ambiguous_crossings": 0,
+          "mean_entropy": 0.0867,
+          "pairing_accuracy_top1": 1.0
+        },
+        "loops": {
+          "gt_loops": 0,
+          "recovered_loops": 0,
+          "loop_survival_rate": 1.0,
+          "loop_center_mae_px": NaN,
+          "loop_radius_mae_px": NaN
+        },
+        "regime_stats": {
+          "boundary_ribbon_count": 11,
+          "ridge_span_count": 1,
+          "unified_span_count": 12,
+          "recovered_stroke_count": 3,
+          "multi_regime_stroke_count": 1,
+          "regime_switch_count": 1,
+          "opposed_boundary_fraction": 0.9916,
+          "transition_fraction": 0.0015,
+          "subpixel_ridge_fraction": 0.0069
+        },
+        "cusp_count": 0
+      }
+    },
+    "broad_nib_asymmetric_crossing": {
+      "skeleton_native": {
+        "silhouette": {
+          "iou_05": 0.9062,
+          "soft_iou": 0.9012,
+          "norm_xor": 0.1003,
+          "bd_mean_px": 0.391,
+          "bd_p95_px": 0.786
+        },
+        "trajectory": {
+          "gt_strokes": 2,
+          "recovered_strokes": 2,
+          "matched_strokes": 2,
+          "missed_gt_strokes": 0,
+          "spurious_rec_strokes": 0,
+          "false_merge_count": 0,
+          "false_merge_rate": 0.0,
+          "fragmentation_ratio": 1.0,
+          "intact_stroke_recall": 1.0,
+          "spine_chamfer_mean_px": 1.682,
+          "spine_chamfer_p95_px": 3.744,
+          "matched_stroke_mean_px": 1.847,
+          "curvature_mae_inv_px": 0.0007,
+          "gt_coverage_3px": 0.9789
+        },
+        "width_recovery": {
+          "overall_mae_px": 0.27,
+          "overall_rel_err": 0.0793,
+          "asym_half_width_mae_px": 0.823,
+          "unoccluded_mae_px": 0.274,
+          "crossing_occluded_mae_px": 0.237,
+          "crossing_occluded_rel_err": 0.0758
+        },
+        "crossings": {
+          "gt_crossings": 2,
+          "detected_crossings": 2,
+          "ambiguous_crossings": 0,
+          "mean_entropy": 0.045,
+          "pairing_accuracy_top1": 1.0
+        },
+        "loops": {
+          "gt_loops": 0,
+          "recovered_loops": 0,
+          "loop_survival_rate": 1.0,
+          "loop_center_mae_px": NaN,
+          "loop_radius_mae_px": NaN
+        },
+        "cusp_count": 0
+      },
+      "contour_first": {
+        "silhouette": {
+          "iou_05": 0.9171,
+          "soft_iou": 0.9167,
+          "norm_xor": 0.0883,
+          "bd_mean_px": 0.312,
+          "bd_p95_px": 0.611
+        },
+        "trajectory": {
+          "gt_strokes": 2,
+          "recovered_strokes": 2,
+          "matched_strokes": 2,
+          "missed_gt_strokes": 0,
+          "spurious_rec_strokes": 0,
+          "false_merge_count": 0,
+          "false_merge_rate": 0.0,
+          "fragmentation_ratio": 1.0,
+          "intact_stroke_recall": 1.0,
+          "spine_chamfer_mean_px": 1.616,
+          "spine_chamfer_p95_px": 3.774,
+          "matched_stroke_mean_px": 1.791,
+          "curvature_mae_inv_px": 0.00074,
+          "gt_coverage_3px": 0.9718
+        },
+        "width_recovery": {
+          "overall_mae_px": 0.317,
+          "overall_rel_err": 0.0934,
+          "asym_half_width_mae_px": 0.88,
+          "unoccluded_mae_px": 0.321,
+          "crossing_occluded_mae_px": 0.282,
+          "crossing_occluded_rel_err": 0.0965
+        },
+        "crossings": {
+          "gt_crossings": 2,
+          "detected_crossings": 2,
+          "ambiguous_crossings": 0,
+          "mean_entropy": 0.0241,
+          "pairing_accuracy_top1": 1.0
+        },
+        "loops": {
+          "gt_loops": 0,
+          "recovered_loops": 0,
+          "loop_survival_rate": 1.0,
+          "loop_center_mae_px": NaN,
+          "loop_radius_mae_px": NaN
+        },
+        "cusp_count": 0
+      },
+      "hybrid": {
+        "silhouette": {
+          "iou_05": 0.9335,
+          "soft_iou": 0.9343,
+          "norm_xor": 0.0703,
+          "bd_mean_px": 0.337,
+          "bd_p95_px": 0.445
+        },
+        "trajectory": {
+          "gt_strokes": 2,
+          "recovered_strokes": 2,
+          "matched_strokes": 2,
+          "missed_gt_strokes": 0,
+          "spurious_rec_strokes": 0,
+          "false_merge_count": 0,
+          "false_merge_rate": 0.0,
+          "fragmentation_ratio": 1.0,
+          "intact_stroke_recall": 1.0,
+          "spine_chamfer_mean_px": 1.616,
+          "spine_chamfer_p95_px": 3.774,
+          "matched_stroke_mean_px": 1.791,
+          "curvature_mae_inv_px": 0.00074,
+          "gt_coverage_3px": 0.9718
+        },
+        "width_recovery": {
+          "overall_mae_px": 0.324,
+          "overall_rel_err": 0.0959,
+          "asym_half_width_mae_px": 0.924,
+          "unoccluded_mae_px": 0.325,
+          "crossing_occluded_mae_px": 0.311,
+          "crossing_occluded_rel_err": 0.1023
+        },
+        "crossings": {
+          "gt_crossings": 2,
+          "detected_crossings": 2,
+          "ambiguous_crossings": 0,
+          "mean_entropy": 0.0241,
+          "pairing_accuracy_top1": 1.0
+        },
+        "loops": {
+          "gt_loops": 0,
+          "recovered_loops": 0,
+          "loop_survival_rate": 1.0,
+          "loop_center_mae_px": NaN,
+          "loop_radius_mae_px": NaN
+        },
+        "regime_stats": {
+          "boundary_ribbon_count": 6,
+          "ridge_span_count": 0,
+          "unified_span_count": 6,
+          "recovered_stroke_count": 2,
+          "multi_regime_stroke_count": 0,
+          "regime_switch_count": 0,
+          "opposed_boundary_fraction": 1.0,
+          "transition_fraction": 0.0,
+          "subpixel_ridge_fraction": 0.0
+        },
+        "cusp_count": 0
+      }
+    },
+    "parallel_hairlines_crossing": {
+      "skeleton_native": {
+        "silhouette": {
+          "iou_05": 0.8004,
+          "soft_iou": 0.7953,
+          "norm_xor": 0.2274,
+          "bd_mean_px": 0.491,
+          "bd_p95_px": 1.049
+        },
+        "trajectory": {
+          "gt_strokes": 4,
+          "recovered_strokes": 4,
+          "matched_strokes": 4,
+          "missed_gt_strokes": 0,
+          "spurious_rec_strokes": 0,
+          "false_merge_count": 0,
+          "false_merge_rate": 0.0,
+          "fragmentation_ratio": 1.0,
+          "intact_stroke_recall": 1.0,
+          "spine_chamfer_mean_px": 1.527,
+          "spine_chamfer_p95_px": 3.279,
+          "matched_stroke_mean_px": 1.536,
+          "curvature_mae_inv_px": 0.00067,
+          "gt_coverage_3px": 0.9649
+        },
+        "width_recovery": {
+          "overall_mae_px": 0.201,
+          "overall_rel_err": 0.103,
+          "asym_half_width_mae_px": 0.264,
+          "unoccluded_mae_px": 0.2,
+          "crossing_occluded_mae_px": 0.209,
+          "crossing_occluded_rel_err": 0.0627
+        },
+        "crossings": {
+          "gt_crossings": 2,
+          "detected_crossings": 1,
+          "ambiguous_crossings": 1,
+          "mean_entropy": 0.5816,
+          "pairing_accuracy_top1": 1.0
+        },
+        "loops": {
+          "gt_loops": 0,
+          "recovered_loops": 0,
+          "loop_survival_rate": 1.0,
+          "loop_center_mae_px": NaN,
+          "loop_radius_mae_px": NaN
+        },
+        "cusp_count": 0
+      },
+      "contour_first": {
+        "silhouette": {
+          "iou_05": 0.9215,
+          "soft_iou": 0.9173,
+          "norm_xor": 0.0841,
+          "bd_mean_px": 0.293,
+          "bd_p95_px": 0.456
+        },
+        "trajectory": {
+          "gt_strokes": 4,
+          "recovered_strokes": 4,
+          "matched_strokes": 4,
+          "missed_gt_strokes": 0,
+          "spurious_rec_strokes": 0,
+          "false_merge_count": 0,
+          "false_merge_rate": 0.0,
+          "fragmentation_ratio": 1.0,
+          "intact_stroke_recall": 1.0,
+          "spine_chamfer_mean_px": 1.592,
+          "spine_chamfer_p95_px": 3.249,
+          "matched_stroke_mean_px": 1.611,
+          "curvature_mae_inv_px": 8e-05,
+          "gt_coverage_3px": 0.9474
+        },
+        "width_recovery": {
+          "overall_mae_px": 0.258,
+          "overall_rel_err": 0.1166,
+          "asym_half_width_mae_px": 0.156,
+          "unoccluded_mae_px": 0.262,
+          "crossing_occluded_mae_px": 0.206,
+          "crossing_occluded_rel_err": 0.086
+        },
+        "crossings": {
+          "gt_crossings": 2,
+          "detected_crossings": 1,
+          "ambiguous_crossings": 0,
+          "mean_entropy": 0.0215,
+          "pairing_accuracy_top1": 1.0
+        },
+        "loops": {
+          "gt_loops": 0,
+          "recovered_loops": 0,
+          "loop_survival_rate": 1.0,
+          "loop_center_mae_px": NaN,
+          "loop_radius_mae_px": NaN
+        },
+        "cusp_count": 0
+      },
+      "hybrid": {
+        "silhouette": {
+          "iou_05": 0.762,
+          "soft_iou": 0.765,
+          "norm_xor": 0.2841,
+          "bd_mean_px": 0.865,
+          "bd_p95_px": 4.126
+        },
+        "trajectory": {
+          "gt_strokes": 4,
+          "recovered_strokes": 4,
+          "matched_strokes": 4,
+          "missed_gt_strokes": 0,
+          "spurious_rec_strokes": 0,
+          "false_merge_count": 0,
+          "false_merge_rate": 0.0,
+          "fragmentation_ratio": 1.0,
+          "intact_stroke_recall": 0.5,
+          "spine_chamfer_mean_px": 2.203,
+          "spine_chamfer_p95_px": 5.648,
+          "matched_stroke_mean_px": 2.339,
+          "curvature_mae_inv_px": 0.00096,
+          "gt_coverage_3px": 0.8289
+        },
+        "width_recovery": {
+          "overall_mae_px": 0.361,
+          "overall_rel_err": 0.1753,
+          "asym_half_width_mae_px": 0.267,
+          "unoccluded_mae_px": 0.375,
+          "crossing_occluded_mae_px": 0.187,
+          "crossing_occluded_rel_err": 0.0789
+        },
+        "crossings": {
+          "gt_crossings": 2,
+          "detected_crossings": 3,
+          "ambiguous_crossings": 0,
+          "mean_entropy": 0.0623,
+          "pairing_accuracy_top1": 1.0
+        },
+        "loops": {
+          "gt_loops": 0,
+          "recovered_loops": 0,
+          "loop_survival_rate": 1.0,
+          "loop_center_mae_px": NaN,
+          "loop_radius_mae_px": NaN
+        },
+        "regime_stats": {
+          "boundary_ribbon_count": 13,
+          "ridge_span_count": 0,
+          "unified_span_count": 13,
+          "recovered_stroke_count": 4,
+          "multi_regime_stroke_count": 0,
+          "regime_switch_count": 0,
+          "opposed_boundary_fraction": 1.0,
+          "transition_fraction": 0.0,
+          "subpixel_ridge_fraction": 0.0
+        },
+        "cusp_count": 0
+      }
+    },
+    "abrupt_cusp_and_crossing": {
+      "skeleton_native": {
+        "silhouette": {
+          "iou_05": 0.7779,
+          "soft_iou": 0.7722,
+          "norm_xor": 0.2569,
+          "bd_mean_px": 0.566,
+          "bd_p95_px": 1.188
+        },
+        "trajectory": {
+          "gt_strokes": 2,
+          "recovered_strokes": 2,
+          "matched_strokes": 2,
+          "missed_gt_strokes": 0,
+          "spurious_rec_strokes": 0,
+          "false_merge_count": 0,
+          "false_merge_rate": 0.0,
+          "fragmentation_ratio": 1.0,
+          "intact_stroke_recall": 1.0,
+          "spine_chamfer_mean_px": 1.472,
+          "spine_chamfer_p95_px": 3.292,
+          "matched_stroke_mean_px": 1.453,
+          "curvature_mae_inv_px": 0.00349,
+          "gt_coverage_3px": 0.9706
+        },
+        "width_recovery": {
+          "overall_mae_px": 0.186,
+          "overall_rel_err": 0.0659,
+          "asym_half_width_mae_px": 0.177,
+          "unoccluded_mae_px": 0.178,
+          "crossing_occluded_mae_px": 0.258,
+          "crossing_occluded_rel_err": 0.0663
+        },
+        "crossings": {
+          "gt_crossings": 2,
+          "detected_crossings": 2,
+          "ambiguous_crossings": 0,
+          "mean_entropy": 0.0314,
+          "pairing_accuracy_top1": 1.0
+        },
+        "loops": {
+          "gt_loops": 0,
+          "recovered_loops": 0,
+          "loop_survival_rate": 1.0,
+          "loop_center_mae_px": NaN,
+          "loop_radius_mae_px": NaN
+        },
+        "cusp_count": 0
+      },
+      "contour_first": {
+        "silhouette": {
+          "iou_05": 0.9208,
+          "soft_iou": 0.9187,
+          "norm_xor": 0.085,
+          "bd_mean_px": 0.341,
+          "bd_p95_px": 0.449
+        },
+        "trajectory": {
+          "gt_strokes": 2,
+          "recovered_strokes": 2,
+          "matched_strokes": 2,
+          "missed_gt_strokes": 0,
+          "spurious_rec_strokes": 0,
+          "false_merge_count": 0,
+          "false_merge_rate": 0.0,
+          "fragmentation_ratio": 1.0,
+          "intact_stroke_recall": 1.0,
+          "spine_chamfer_mean_px": 1.244,
+          "spine_chamfer_p95_px": 3.069,
+          "matched_stroke_mean_px": 1.251,
+          "curvature_mae_inv_px": 0.00308,
+          "gt_coverage_3px": 0.9706
+        },
+        "width_recovery": {
+          "overall_mae_px": 0.224,
+          "overall_rel_err": 0.0733,
+          "asym_half_width_mae_px": 0.126,
+          "unoccluded_mae_px": 0.221,
+          "crossing_occluded_mae_px": 0.246,
+          "crossing_occluded_rel_err": 0.0617
+        },
+        "crossings": {
+          "gt_crossings": 2,
+          "detected_crossings": 2,
+          "ambiguous_crossings": 0,
+          "mean_entropy": 0.0135,
+          "pairing_accuracy_top1": 1.0
+        },
+        "loops": {
+          "gt_loops": 0,
+          "recovered_loops": 0,
+          "loop_survival_rate": 1.0,
+          "loop_center_mae_px": NaN,
+          "loop_radius_mae_px": NaN
+        },
+        "cusp_count": 1
+      },
+      "hybrid": {
+        "silhouette": {
+          "iou_05": 0.8588,
+          "soft_iou": 0.8505,
+          "norm_xor": 0.1611,
+          "bd_mean_px": 0.399,
+          "bd_p95_px": 1.211
+        },
+        "trajectory": {
+          "gt_strokes": 2,
+          "recovered_strokes": 2,
+          "matched_strokes": 2,
+          "missed_gt_strokes": 0,
+          "spurious_rec_strokes": 0,
+          "false_merge_count": 0,
+          "false_merge_rate": 0.0,
+          "fragmentation_ratio": 1.0,
+          "intact_stroke_recall": 1.0,
+          "spine_chamfer_mean_px": 1.293,
+          "spine_chamfer_p95_px": 3.229,
+          "matched_stroke_mean_px": 1.272,
+          "curvature_mae_inv_px": 0.00357,
+          "gt_coverage_3px": 0.9353
+        },
+        "width_recovery": {
+          "overall_mae_px": 0.426,
+          "overall_rel_err": 0.1617,
+          "asym_half_width_mae_px": 0.293,
+          "unoccluded_mae_px": 0.446,
+          "crossing_occluded_mae_px": 0.248,
+          "crossing_occluded_rel_err": 0.0631
+        },
+        "crossings": {
+          "gt_crossings": 2,
+          "detected_crossings": 4,
+          "ambiguous_crossings": 0,
+          "mean_entropy": 0.0228,
+          "pairing_accuracy_top1": 1.0
+        },
+        "loops": {
+          "gt_loops": 0,
+          "recovered_loops": 0,
+          "loop_survival_rate": 1.0,
+          "loop_center_mae_px": NaN,
+          "loop_radius_mae_px": NaN
+        },
+        "regime_stats": {
+          "boundary_ribbon_count": 8,
+          "ridge_span_count": 2,
+          "unified_span_count": 10,
+          "recovered_stroke_count": 2,
+          "multi_regime_stroke_count": 2,
+          "regime_switch_count": 3,
+          "opposed_boundary_fraction": 0.9743,
+          "transition_fraction": 0.0043,
+          "subpixel_ridge_fraction": 0.0214
+        },
+        "cusp_count": 1
+      }
+    },
+    "unequal_widths_grazing": {
+      "skeleton_native": {
+        "silhouette": {
+          "iou_05": 0.7856,
+          "soft_iou": 0.785,
+          "norm_xor": 0.2441,
+          "bd_mean_px": 0.842,
+          "bd_p95_px": 4.391
+        },
+        "trajectory": {
+          "gt_strokes": 3,
+          "recovered_strokes": 3,
+          "matched_strokes": 3,
+          "missed_gt_strokes": 0,
+          "spurious_rec_strokes": 0,
+          "false_merge_count": 0,
+          "false_merge_rate": 0.0,
+          "fragmentation_ratio": 1.0,
+          "intact_stroke_recall": 1.0,
+          "spine_chamfer_mean_px": 1.596,
+          "spine_chamfer_p95_px": 3.681,
+          "matched_stroke_mean_px": 1.614,
+          "curvature_mae_inv_px": 0.00119,
+          "gt_coverage_3px": 0.883
+        },
+        "width_recovery": {
+          "overall_mae_px": 0.28,
+          "overall_rel_err": 0.1046,
+          "asym_half_width_mae_px": 0.191,
+          "unoccluded_mae_px": 0.281,
+          "crossing_occluded_mae_px": 0.27,
+          "crossing_occluded_rel_err": 0.0927
+        },
+        "crossings": {
+          "gt_crossings": 3,
+          "detected_crossings": 3,
+          "ambiguous_crossings": 0,
+          "mean_entropy": 0.0318,
+          "pairing_accuracy_top1": 1.0
+        },
+        "loops": {
+          "gt_loops": 0,
+          "recovered_loops": 0,
+          "loop_survival_rate": 1.0,
+          "loop_center_mae_px": NaN,
+          "loop_radius_mae_px": NaN
+        },
+        "cusp_count": 0
+      },
+      "contour_first": {
+        "silhouette": {
+          "iou_05": 0.9579,
+          "soft_iou": 0.9585,
+          "norm_xor": 0.0438,
+          "bd_mean_px": 0.291,
+          "bd_p95_px": 0.402
+        },
+        "trajectory": {
+          "gt_strokes": 3,
+          "recovered_strokes": 3,
+          "matched_strokes": 3,
+          "missed_gt_strokes": 0,
+          "spurious_rec_strokes": 0,
+          "false_merge_count": 0,
+          "false_merge_rate": 0.0,
+          "fragmentation_ratio": 1.0,
+          "intact_stroke_recall": 1.0,
+          "spine_chamfer_mean_px": 1.397,
+          "spine_chamfer_p95_px": 3.222,
+          "matched_stroke_mean_px": 1.408,
+          "curvature_mae_inv_px": 0.00015,
+          "gt_coverage_3px": 0.9708
+        },
+        "width_recovery": {
+          "overall_mae_px": 0.272,
+          "overall_rel_err": 0.1119,
+          "asym_half_width_mae_px": 0.139,
+          "unoccluded_mae_px": 0.267,
+          "crossing_occluded_mae_px": 0.314,
+          "crossing_occluded_rel_err": 0.1249
+        },
+        "crossings": {
+          "gt_crossings": 3,
+          "detected_crossings": 3,
+          "ambiguous_crossings": 0,
+          "mean_entropy": 0.0139,
+          "pairing_accuracy_top1": 1.0
+        },
+        "loops": {
+          "gt_loops": 0,
+          "recovered_loops": 0,
+          "loop_survival_rate": 1.0,
+          "loop_center_mae_px": NaN,
+          "loop_radius_mae_px": NaN
+        },
+        "cusp_count": 0
+      },
+      "hybrid": {
+        "silhouette": {
+          "iou_05": 0.9606,
+          "soft_iou": 0.9623,
+          "norm_xor": 0.0408,
+          "bd_mean_px": 0.251,
+          "bd_p95_px": 0.373
+        },
+        "trajectory": {
+          "gt_strokes": 3,
+          "recovered_strokes": 3,
+          "matched_strokes": 3,
+          "missed_gt_strokes": 0,
+          "spurious_rec_strokes": 0,
+          "false_merge_count": 0,
+          "false_merge_rate": 0.0,
+          "fragmentation_ratio": 1.0,
+          "intact_stroke_recall": 1.0,
+          "spine_chamfer_mean_px": 1.352,
+          "spine_chamfer_p95_px": 3.137,
+          "matched_stroke_mean_px": 1.369,
+          "curvature_mae_inv_px": 0.00012,
+          "gt_coverage_3px": 0.9649
+        },
+        "width_recovery": {
+          "overall_mae_px": 0.279,
+          "overall_rel_err": 0.1149,
+          "asym_half_width_mae_px": 0.162,
+          "unoccluded_mae_px": 0.274,
+          "crossing_occluded_mae_px": 0.316,
+          "crossing_occluded_rel_err": 0.1153
+        },
+        "crossings": {
+          "gt_crossings": 3,
+          "detected_crossings": 2,
+          "ambiguous_crossings": 0,
+          "mean_entropy": 0.0166,
+          "pairing_accuracy_top1": 1.0
+        },
+        "loops": {
+          "gt_loops": 0,
+          "recovered_loops": 0,
+          "loop_survival_rate": 1.0,
+          "loop_center_mae_px": NaN,
+          "loop_radius_mae_px": NaN
+        },
+        "regime_stats": {
+          "boundary_ribbon_count": 12,
+          "ridge_span_count": 1,
+          "unified_span_count": 13,
+          "recovered_stroke_count": 3,
+          "multi_regime_stroke_count": 1,
+          "regime_switch_count": 1,
+          "opposed_boundary_fraction": 0.9859,
+          "transition_fraction": 0.002,
+          "subpixel_ridge_fraction": 0.0121
+        },
+        "cusp_count": 0
+      }
+    },
+    "thick_crosses_hairline": {
+      "skeleton_native": {
+        "silhouette": {
+          "iou_05": 0.8806,
+          "soft_iou": 0.8803,
+          "norm_xor": 0.1292,
+          "bd_mean_px": 0.689,
+          "bd_p95_px": 1.418
+        },
+        "trajectory": {
+          "gt_strokes": 2,
+          "recovered_strokes": 2,
+          "matched_strokes": 2,
+          "missed_gt_strokes": 0,
+          "spurious_rec_strokes": 0,
+          "false_merge_count": 0,
+          "false_merge_rate": 0.0,
+          "fragmentation_ratio": 1.0,
+          "intact_stroke_recall": 1.0,
+          "spine_chamfer_mean_px": 1.406,
+          "spine_chamfer_p95_px": 2.837,
+          "matched_stroke_mean_px": 1.406,
+          "curvature_mae_inv_px": 0.00066,
+          "gt_coverage_3px": 0.9115
+        },
+        "width_recovery": {
+          "overall_mae_px": 0.267,
+          "overall_rel_err": 0.0743,
+          "asym_half_width_mae_px": 0.198,
+          "unoccluded_mae_px": 0.277,
+          "crossing_occluded_mae_px": 0.159,
+          "crossing_occluded_rel_err": 0.055
+        },
+        "crossings": {
+          "gt_crossings": 2,
+          "detected_crossings": 2,
+          "ambiguous_crossings": 0,
+          "mean_entropy": 0.0387,
+          "pairing_accuracy_top1": 1.0
+        },
+        "loops": {
+          "gt_loops": 0,
+          "recovered_loops": 0,
+          "loop_survival_rate": 1.0,
+          "loop_center_mae_px": NaN,
+          "loop_radius_mae_px": NaN
+        },
+        "cusp_count": 0
+      },
+      "contour_first": {
+        "silhouette": {
+          "iou_05": 0.9584,
+          "soft_iou": 0.956,
+          "norm_xor": 0.0432,
+          "bd_mean_px": 0.368,
+          "bd_p95_px": 0.413
+        },
+        "trajectory": {
+          "gt_strokes": 2,
+          "recovered_strokes": 2,
+          "matched_strokes": 2,
+          "missed_gt_strokes": 0,
+          "spurious_rec_strokes": 0,
+          "false_merge_count": 0,
+          "false_merge_rate": 0.0,
+          "fragmentation_ratio": 1.0,
+          "intact_stroke_recall": 1.0,
+          "spine_chamfer_mean_px": 1.155,
+          "spine_chamfer_p95_px": 2.739,
+          "matched_stroke_mean_px": 1.142,
+          "curvature_mae_inv_px": 0.0002,
+          "gt_coverage_3px": 0.9602
+        },
+        "width_recovery": {
+          "overall_mae_px": 0.255,
+          "overall_rel_err": 0.0994,
+          "asym_half_width_mae_px": 0.131,
+          "unoccluded_mae_px": 0.259,
+          "crossing_occluded_mae_px": 0.21,
+          "crossing_occluded_rel_err": 0.0826
+        },
+        "crossings": {
+          "gt_crossings": 2,
+          "detected_crossings": 2,
+          "ambiguous_crossings": 0,
+          "mean_entropy": 0.0224,
+          "pairing_accuracy_top1": 1.0
+        },
+        "loops": {
+          "gt_loops": 0,
+          "recovered_loops": 0,
+          "loop_survival_rate": 1.0,
+          "loop_center_mae_px": NaN,
+          "loop_radius_mae_px": NaN
+        },
+        "cusp_count": 0
+      },
+      "hybrid": {
+        "silhouette": {
+          "iou_05": 0.9542,
+          "soft_iou": 0.9531,
+          "norm_xor": 0.0479,
+          "bd_mean_px": 0.253,
+          "bd_p95_px": 0.427
+        },
+        "trajectory": {
+          "gt_strokes": 2,
+          "recovered_strokes": 2,
+          "matched_strokes": 2,
+          "missed_gt_strokes": 0,
+          "spurious_rec_strokes": 0,
+          "false_merge_count": 0,
+          "false_merge_rate": 0.0,
+          "fragmentation_ratio": 1.0,
+          "intact_stroke_recall": 1.0,
+          "spine_chamfer_mean_px": 1.033,
+          "spine_chamfer_p95_px": 2.702,
+          "matched_stroke_mean_px": 1.028,
+          "curvature_mae_inv_px": 0.00042,
+          "gt_coverage_3px": 1.0
+        },
+        "width_recovery": {
+          "overall_mae_px": 0.274,
+          "overall_rel_err": 0.1262,
+          "asym_half_width_mae_px": 0.162,
+          "unoccluded_mae_px": 0.281,
+          "crossing_occluded_mae_px": 0.188,
+          "crossing_occluded_rel_err": 0.0741
+        },
+        "crossings": {
+          "gt_crossings": 2,
+          "detected_crossings": 3,
+          "ambiguous_crossings": 0,
+          "mean_entropy": 0.0301,
+          "pairing_accuracy_top1": 1.0
+        },
+        "loops": {
+          "gt_loops": 0,
+          "recovered_loops": 0,
+          "loop_survival_rate": 1.0,
+          "loop_center_mae_px": NaN,
+          "loop_radius_mae_px": NaN
+        },
+        "regime_stats": {
+          "boundary_ribbon_count": 9,
+          "ridge_span_count": 4,
+          "unified_span_count": 12,
+          "recovered_stroke_count": 2,
+          "multi_regime_stroke_count": 2,
+          "regime_switch_count": 7,
+          "opposed_boundary_fraction": 0.9569,
+          "transition_fraction": 0.0064,
+          "subpixel_ridge_fraction": 0.0367
+        },
+        "cusp_count": 0
+      }
+    },
+    "faded_hairline_transition": {
+      "skeleton_native": {
+        "silhouette": {
+          "iou_05": 0.71,
+          "soft_iou": 0.713,
+          "norm_xor": 0.29,
+          "bd_mean_px": 28.685,
+          "bd_p95_px": 124.449
+        },
+        "trajectory": {
+          "gt_strokes": 2,
+          "recovered_strokes": 1,
+          "matched_strokes": 1,
+          "missed_gt_strokes": 1,
+          "spurious_rec_strokes": 0,
+          "false_merge_count": 0,
+          "false_merge_rate": 0.0,
+          "fragmentation_ratio": 0.5,
+          "intact_stroke_recall": 0.5,
+          "spine_chamfer_mean_px": 20.639,
+          "spine_chamfer_p95_px": 127.661,
+          "matched_stroke_mean_px": 2.398,
+          "curvature_mae_inv_px": 0.00014,
+          "gt_coverage_3px": 0.4381
+        },
+        "width_recovery": {
+          "overall_mae_px": 1.787,
+          "overall_rel_err": 0.1997,
+          "asym_half_width_mae_px": 0.894,
+          "unoccluded_mae_px": 1.78,
+          "crossing_occluded_mae_px": 1.851,
+          "crossing_occluded_rel_err": 0.2193
+        },
+        "crossings": {
+          "gt_crossings": 2,
+          "detected_crossings": 0,
+          "ambiguous_crossings": 0,
+          "mean_entropy": 0.0,
+          "pairing_accuracy_top1": 0.0
+        },
+        "loops": {
+          "gt_loops": 0,
+          "recovered_loops": 0,
+          "loop_survival_rate": 1.0,
+          "loop_center_mae_px": NaN,
+          "loop_radius_mae_px": NaN
+        },
+        "cusp_count": 0
+      },
+      "contour_first": {
+        "silhouette": {
+          "iou_05": 0.6745,
+          "soft_iou": 0.6771,
+          "norm_xor": 0.3255,
+          "bd_mean_px": 30.056,
+          "bd_p95_px": 125.299
+        },
+        "trajectory": {
+          "gt_strokes": 2,
+          "recovered_strokes": 1,
+          "matched_strokes": 1,
+          "missed_gt_strokes": 1,
+          "spurious_rec_strokes": 0,
+          "false_merge_count": 0,
+          "false_merge_rate": 0.0,
+          "fragmentation_ratio": 0.5,
+          "intact_stroke_recall": 0.5,
+          "spine_chamfer_mean_px": 21.082,
+          "spine_chamfer_p95_px": 120.662,
+          "matched_stroke_mean_px": 3.188,
+          "curvature_mae_inv_px": 0.00057,
+          "gt_coverage_3px": 0.4248
+        },
+        "width_recovery": {
+          "overall_mae_px": 2.28,
+          "overall_rel_err": 0.2278,
+          "asym_half_width_mae_px": 1.14,
+          "unoccluded_mae_px": 2.316,
+          "crossing_occluded_mae_px": 1.975,
+          "crossing_occluded_rel_err": 0.2169
+        },
+        "crossings": {
+          "gt_crossings": 2,
+          "detected_crossings": 0,
+          "ambiguous_crossings": 0,
+          "mean_entropy": 0.0,
+          "pairing_accuracy_top1": 0.0
+        },
+        "loops": {
+          "gt_loops": 0,
+          "recovered_loops": 0,
+          "loop_survival_rate": 1.0,
+          "loop_center_mae_px": NaN,
+          "loop_radius_mae_px": NaN
+        },
+        "cusp_count": 0
+      },
+      "hybrid": {
+        "silhouette": {
+          "iou_05": 0.7703,
+          "soft_iou": 0.7669,
+          "norm_xor": 0.2371,
+          "bd_mean_px": 0.755,
+          "bd_p95_px": 1.403
+        },
+        "trajectory": {
+          "gt_strokes": 2,
+          "recovered_strokes": 2,
+          "matched_strokes": 2,
+          "missed_gt_strokes": 0,
+          "spurious_rec_strokes": 0,
+          "false_merge_count": 0,
+          "false_merge_rate": 0.0,
+          "fragmentation_ratio": 1.0,
+          "intact_stroke_recall": 1.0,
+          "spine_chamfer_mean_px": 1.125,
+          "spine_chamfer_p95_px": 2.719,
+          "matched_stroke_mean_px": 1.103,
+          "curvature_mae_inv_px": 0.00032,
+          "gt_coverage_3px": 1.0
+        },
+        "width_recovery": {
+          "overall_mae_px": 1.132,
+          "overall_rel_err": 0.1725,
+          "asym_half_width_mae_px": 0.568,
+          "unoccluded_mae_px": 1.093,
+          "crossing_occluded_mae_px": 1.59,
+          "crossing_occluded_rel_err": 0.2438
+        },
+        "crossings": {
+          "gt_crossings": 2,
+          "detected_crossings": 1,
+          "ambiguous_crossings": 0,
+          "mean_entropy": 0.074,
+          "pairing_accuracy_top1": 1.0
+        },
+        "loops": {
+          "gt_loops": 0,
+          "recovered_loops": 0,
+          "loop_survival_rate": 1.0,
+          "loop_center_mae_px": NaN,
+          "loop_radius_mae_px": NaN
+        },
+        "regime_stats": {
+          "boundary_ribbon_count": 3,
+          "ridge_span_count": 5,
+          "unified_span_count": 5,
+          "recovered_stroke_count": 2,
+          "multi_regime_stroke_count": 1,
+          "regime_switch_count": 2,
+          "opposed_boundary_fraction": 0.4117,
+          "transition_fraction": 0.0031,
+          "subpixel_ridge_fraction": 0.5852
+        },
+        "cusp_count": 0
+      }
+    }
+  },
+  "editability_verification": {
+    "faded_multi_regime_thick_x_hairline": {
+      "hairline_spine_drift_px": 0.0,
+      "hairline_width_drift_px": 0.0,
+      "thick_mean_displacement_px": 26.077,
+      "independent_edit_passed": true
+    },
+    "broad_nib_knot_asym_partner_drift_px": 0.0
+  },
+  "diagnostic_F2_2x2_ablation": {
+    "skeleton_native": {
+      "v1": {
+        "k_hypotheses": 5,
+        "top1": {
+          "hypothesis_index": 0,
+          "hypothesis_id": "hyp_0_procedural_oval",
+          "strategy": "procedural_oval_loop",
+          "probability": 0.4634,
+          "cost_total": 18.294,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 9,
+          "matched_stub_count": 8,
+          "stub_precision": 0.8889,
+          "stub_recall": 1.0,
+          "stub_f1": 0.9412,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 4,
+          "correct_continuation_count": 1,
+          "crossing_confusion_count": 2,
+          "continuation_precision": 0.25,
+          "continuation_recall": 0.25,
+          "continuation_f1": 0.25,
+          "continuation_topology_acc": 0.25,
+          "pairing_count": 4,
+          "gt_stroke_coverage": 0.5635,
+          "missed_stroke_coverage": 0.4365,
+          "covered_gt_continuation_count": 1,
+          "covered_gt_continuation_frac": 0.25,
+          "masked_iou": 0.1282,
+          "masked_soft_iou": 0.1302,
+          "masked_bd_mean_px": 4.975,
+          "masked_spine_chamfer_px": 5.739,
+          "masked_spine_p95_px": 15.62,
+          "masked_width_mae_px": 1.123,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 0,
+          "region_entropy": 0.704,
+          "ambiguous_stub_count": 6,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_001",
+              "stroke_id": "s009_k0",
+              "point": [
+                146.85,
+                74.54
+              ],
+              "top_assignment": "stub_004",
+              "top_probability": 0.661,
+              "candidates": [
+                {
+                  "partner": "stub_004",
+                  "probability": 0.661
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.339
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_002",
+              "stroke_id": "s009_k1",
+              "point": [
+                148.63,
+                74.42
+              ],
+              "top_assignment": "stub_008",
+              "top_probability": 0.863,
+              "candidates": [
+                {
+                  "partner": "stub_008",
+                  "probability": 0.863
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.137
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_003",
+              "stroke_id": "s003",
+              "point": [
+                184.75,
+                90.75
+              ],
+              "top_assignment": "stub_006",
+              "top_probability": 0.8013,
+              "candidates": [
+                {
+                  "partner": "stub_006",
+                  "probability": 0.8013
+                },
+                {
+                  "partner": "stub_008",
+                  "probability": 0.137
+                },
+                {
+                  "partner": "stub_005",
+                  "probability": 0.0618
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_004",
+              "stroke_id": "s014",
+              "point": [
+                185.25,
+                96.75
+              ],
+              "top_assignment": "stub_001",
+              "top_probability": 0.661,
+              "candidates": [
+                {
+                  "partner": "stub_001",
+                  "probability": 0.661
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.3138
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.0252
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_006",
+              "stroke_id": "s020",
+              "point": [
+                137.75,
+                177.75
+              ],
+              "top_assignment": "stub_003",
+              "top_probability": 0.8013,
+              "candidates": [
+                {
+                  "partner": "stub_003",
+                  "probability": 0.8013
+                },
+                {
+                  "partner": "stub_002",
+                  "probability": 0.137
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.0366
+                },
+                {
+                  "partner": "stub_004",
+                  "probability": 0.0252
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_008",
+              "stroke_id": "s023_k1",
+              "point": [
+                69.15,
+                126.35
+              ],
+              "top_assignment": "stub_002",
+              "top_probability": 0.863,
+              "candidates": [
+                {
+                  "partner": "stub_002",
+                  "probability": 0.863
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.137
+                }
+              ]
+            }
+          ]
+        },
+        "oracle_best_of_k": {
+          "hypothesis_index": 4,
+          "hypothesis_id": "hyp_alt_fresh_2_mid_left_V_junction_r3",
+          "strategy": "alt_pairing",
+          "probability": 0.034,
+          "cost_total": 22.0807,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 9,
+          "matched_stub_count": 8,
+          "stub_precision": 0.8889,
+          "stub_recall": 1.0,
+          "stub_f1": 0.9412,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 3,
+          "correct_continuation_count": 3,
+          "crossing_confusion_count": 0,
+          "continuation_precision": 1.0,
+          "continuation_recall": 0.75,
+          "continuation_f1": 0.8571,
+          "continuation_topology_acc": 0.8571,
+          "pairing_count": 3,
+          "gt_stroke_coverage": 0.8426,
+          "missed_stroke_coverage": 0.1574,
+          "covered_gt_continuation_count": 3,
+          "covered_gt_continuation_frac": 0.75,
+          "masked_iou": 0.3461,
+          "masked_soft_iou": 0.3472,
+          "masked_bd_mean_px": 2.983,
+          "masked_spine_chamfer_px": 3.007,
+          "masked_spine_p95_px": 10.77,
+          "masked_width_mae_px": 1.077,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 0,
+          "region_entropy": 0.704,
+          "ambiguous_stub_count": 6,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_001",
+              "stroke_id": "s009_k0",
+              "point": [
+                146.85,
+                74.54
+              ],
+              "top_assignment": "stub_004",
+              "top_probability": 0.661,
+              "candidates": [
+                {
+                  "partner": "stub_004",
+                  "probability": 0.661
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.339
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_002",
+              "stroke_id": "s009_k1",
+              "point": [
+                148.63,
+                74.42
+              ],
+              "top_assignment": "stub_008",
+              "top_probability": 0.863,
+              "candidates": [
+                {
+                  "partner": "stub_008",
+                  "probability": 0.863
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.137
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_003",
+              "stroke_id": "s003",
+              "point": [
+                184.75,
+                90.75
+              ],
+              "top_assignment": "stub_006",
+              "top_probability": 0.8013,
+              "candidates": [
+                {
+                  "partner": "stub_006",
+                  "probability": 0.8013
+                },
+                {
+                  "partner": "stub_008",
+                  "probability": 0.137
+                },
+                {
+                  "partner": "stub_005",
+                  "probability": 0.0618
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_004",
+              "stroke_id": "s014",
+              "point": [
+                185.25,
+                96.75
+              ],
+              "top_assignment": "stub_001",
+              "top_probability": 0.661,
+              "candidates": [
+                {
+                  "partner": "stub_001",
+                  "probability": 0.661
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.3138
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.0252
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_006",
+              "stroke_id": "s020",
+              "point": [
+                137.75,
+                177.75
+              ],
+              "top_assignment": "stub_003",
+              "top_probability": 0.8013,
+              "candidates": [
+                {
+                  "partner": "stub_003",
+                  "probability": 0.8013
+                },
+                {
+                  "partner": "stub_002",
+                  "probability": 0.137
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.0366
+                },
+                {
+                  "partner": "stub_004",
+                  "probability": 0.0252
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_008",
+              "stroke_id": "s023_k1",
+              "point": [
+                69.15,
+                126.35
+              ],
+              "top_assignment": "stub_002",
+              "top_probability": 0.863,
+              "candidates": [
+                {
+                  "partner": "stub_002",
+                  "probability": 0.863
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.137
+                }
+              ]
+            }
+          ]
+        },
+        "spline_baseline": {
+          "hypothesis_index": 1,
+          "hypothesis_id": "hyp_spline_baseline",
+          "strategy": "spline_extrapolation",
+          "probability": 0.2491,
+          "cost_total": 19.194,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 9,
+          "matched_stub_count": 8,
+          "stub_precision": 0.8889,
+          "stub_recall": 1.0,
+          "stub_f1": 0.9412,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 4,
+          "correct_continuation_count": 1,
+          "crossing_confusion_count": 2,
+          "continuation_precision": 0.25,
+          "continuation_recall": 0.25,
+          "continuation_f1": 0.25,
+          "continuation_topology_acc": 0.25,
+          "pairing_count": 4,
+          "gt_stroke_coverage": 0.5635,
+          "missed_stroke_coverage": 0.4365,
+          "covered_gt_continuation_count": 1,
+          "covered_gt_continuation_frac": 0.25,
+          "masked_iou": 0.1282,
+          "masked_soft_iou": 0.1302,
+          "masked_bd_mean_px": 4.975,
+          "masked_spine_chamfer_px": 5.739,
+          "masked_spine_p95_px": 15.62,
+          "masked_width_mae_px": 1.123,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 0,
+          "region_entropy": 0.704,
+          "ambiguous_stub_count": 6,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_001",
+              "stroke_id": "s009_k0",
+              "point": [
+                146.85,
+                74.54
+              ],
+              "top_assignment": "stub_004",
+              "top_probability": 0.661,
+              "candidates": [
+                {
+                  "partner": "stub_004",
+                  "probability": 0.661
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.339
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_002",
+              "stroke_id": "s009_k1",
+              "point": [
+                148.63,
+                74.42
+              ],
+              "top_assignment": "stub_008",
+              "top_probability": 0.863,
+              "candidates": [
+                {
+                  "partner": "stub_008",
+                  "probability": 0.863
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.137
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_003",
+              "stroke_id": "s003",
+              "point": [
+                184.75,
+                90.75
+              ],
+              "top_assignment": "stub_006",
+              "top_probability": 0.8013,
+              "candidates": [
+                {
+                  "partner": "stub_006",
+                  "probability": 0.8013
+                },
+                {
+                  "partner": "stub_008",
+                  "probability": 0.137
+                },
+                {
+                  "partner": "stub_005",
+                  "probability": 0.0618
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_004",
+              "stroke_id": "s014",
+              "point": [
+                185.25,
+                96.75
+              ],
+              "top_assignment": "stub_001",
+              "top_probability": 0.661,
+              "candidates": [
+                {
+                  "partner": "stub_001",
+                  "probability": 0.661
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.3138
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.0252
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_006",
+              "stroke_id": "s020",
+              "point": [
+                137.75,
+                177.75
+              ],
+              "top_assignment": "stub_003",
+              "top_probability": 0.8013,
+              "candidates": [
+                {
+                  "partner": "stub_003",
+                  "probability": 0.8013
+                },
+                {
+                  "partner": "stub_002",
+                  "probability": 0.137
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.0366
+                },
+                {
+                  "partner": "stub_004",
+                  "probability": 0.0252
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_008",
+              "stroke_id": "s023_k1",
+              "point": [
+                69.15,
+                126.35
+              ],
+              "top_assignment": "stub_002",
+              "top_probability": 0.863,
+              "candidates": [
+                {
+                  "partner": "stub_002",
+                  "probability": 0.863
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.137
+                }
+              ]
+            }
+          ]
+        },
+        "oracle_gap": {
+          "continuation_f1_gain": 0.6071,
+          "missed_coverage_reduction": 0.2791,
+          "oracle_rank": 4
+        }
+      },
+      "joint": {
+        "k_hypotheses": 5,
+        "top1": {
+          "hypothesis_index": 0,
+          "hypothesis_id": "hyp_0_procedural_oval",
+          "strategy": "procedural_oval_loop",
+          "probability": 0.5517,
+          "cost_total": 22.5682,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 9,
+          "matched_stub_count": 8,
+          "stub_precision": 0.8889,
+          "stub_recall": 1.0,
+          "stub_f1": 0.9412,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 3,
+          "correct_continuation_count": 3,
+          "crossing_confusion_count": 0,
+          "continuation_precision": 1.0,
+          "continuation_recall": 0.75,
+          "continuation_f1": 0.8571,
+          "continuation_topology_acc": 0.8571,
+          "pairing_count": 3,
+          "gt_stroke_coverage": 0.8426,
+          "missed_stroke_coverage": 0.1574,
+          "covered_gt_continuation_count": 3,
+          "covered_gt_continuation_frac": 0.75,
+          "masked_iou": 0.3461,
+          "masked_soft_iou": 0.3472,
+          "masked_bd_mean_px": 2.983,
+          "masked_spine_chamfer_px": 3.007,
+          "masked_spine_p95_px": 10.77,
+          "masked_width_mae_px": 1.077,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 0,
+          "region_entropy": 0.828,
+          "ambiguous_stub_count": 4,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_002",
+              "stroke_id": "s009_k1",
+              "point": [
+                148.63,
+                74.42
+              ],
+              "top_assignment": "stub_008",
+              "top_probability": 0.3757,
+              "candidates": [
+                {
+                  "partner": "stub_008",
+                  "probability": 0.3757
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.327
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.2973
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_003",
+              "stroke_id": "s003",
+              "point": [
+                184.75,
+                90.75
+              ],
+              "top_assignment": "stub_008",
+              "top_probability": 0.6184,
+              "candidates": [
+                {
+                  "partner": "stub_008",
+                  "probability": 0.6184
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.2155
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.1093
+                },
+                {
+                  "partner": "stub_005",
+                  "probability": 0.0569
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_006",
+              "stroke_id": "s020",
+              "point": [
+                137.75,
+                177.75
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.4516,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.4516
+                },
+                {
+                  "partner": "stub_002",
+                  "probability": 0.327
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.2155
+                },
+                {
+                  "partner": "stub_008",
+                  "probability": 0.0059
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_008",
+              "stroke_id": "s023_k1",
+              "point": [
+                69.15,
+                126.35
+              ],
+              "top_assignment": "stub_003",
+              "top_probability": 0.6184,
+              "candidates": [
+                {
+                  "partner": "stub_003",
+                  "probability": 0.6184
+                },
+                {
+                  "partner": "stub_002",
+                  "probability": 0.3757
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.0059
+                }
+              ]
+            }
+          ]
+        },
+        "oracle_best_of_k": {
+          "hypothesis_index": 0,
+          "hypothesis_id": "hyp_0_procedural_oval",
+          "strategy": "procedural_oval_loop",
+          "probability": 0.5517,
+          "cost_total": 22.5682,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 9,
+          "matched_stub_count": 8,
+          "stub_precision": 0.8889,
+          "stub_recall": 1.0,
+          "stub_f1": 0.9412,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 3,
+          "correct_continuation_count": 3,
+          "crossing_confusion_count": 0,
+          "continuation_precision": 1.0,
+          "continuation_recall": 0.75,
+          "continuation_f1": 0.8571,
+          "continuation_topology_acc": 0.8571,
+          "pairing_count": 3,
+          "gt_stroke_coverage": 0.8426,
+          "missed_stroke_coverage": 0.1574,
+          "covered_gt_continuation_count": 3,
+          "covered_gt_continuation_frac": 0.75,
+          "masked_iou": 0.3461,
+          "masked_soft_iou": 0.3472,
+          "masked_bd_mean_px": 2.983,
+          "masked_spine_chamfer_px": 3.007,
+          "masked_spine_p95_px": 10.77,
+          "masked_width_mae_px": 1.077,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 0,
+          "region_entropy": 0.828,
+          "ambiguous_stub_count": 4,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_002",
+              "stroke_id": "s009_k1",
+              "point": [
+                148.63,
+                74.42
+              ],
+              "top_assignment": "stub_008",
+              "top_probability": 0.3757,
+              "candidates": [
+                {
+                  "partner": "stub_008",
+                  "probability": 0.3757
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.327
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.2973
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_003",
+              "stroke_id": "s003",
+              "point": [
+                184.75,
+                90.75
+              ],
+              "top_assignment": "stub_008",
+              "top_probability": 0.6184,
+              "candidates": [
+                {
+                  "partner": "stub_008",
+                  "probability": 0.6184
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.2155
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.1093
+                },
+                {
+                  "partner": "stub_005",
+                  "probability": 0.0569
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_006",
+              "stroke_id": "s020",
+              "point": [
+                137.75,
+                177.75
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.4516,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.4516
+                },
+                {
+                  "partner": "stub_002",
+                  "probability": 0.327
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.2155
+                },
+                {
+                  "partner": "stub_008",
+                  "probability": 0.0059
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_008",
+              "stroke_id": "s023_k1",
+              "point": [
+                69.15,
+                126.35
+              ],
+              "top_assignment": "stub_003",
+              "top_probability": 0.6184,
+              "candidates": [
+                {
+                  "partner": "stub_003",
+                  "probability": 0.6184
+                },
+                {
+                  "partner": "stub_002",
+                  "probability": 0.3757
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.0059
+                }
+              ]
+            }
+          ]
+        },
+        "spline_baseline": {
+          "hypothesis_index": 4,
+          "hypothesis_id": "hyp_spline_baseline",
+          "strategy": "spline_extrapolation",
+          "probability": 0.0244,
+          "cost_total": 27.0909,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 9,
+          "matched_stub_count": 8,
+          "stub_precision": 0.8889,
+          "stub_recall": 1.0,
+          "stub_f1": 0.9412,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 4,
+          "correct_continuation_count": 1,
+          "crossing_confusion_count": 2,
+          "continuation_precision": 0.25,
+          "continuation_recall": 0.25,
+          "continuation_f1": 0.25,
+          "continuation_topology_acc": 0.25,
+          "pairing_count": 4,
+          "gt_stroke_coverage": 0.5635,
+          "missed_stroke_coverage": 0.4365,
+          "covered_gt_continuation_count": 1,
+          "covered_gt_continuation_frac": 0.25,
+          "masked_iou": 0.1282,
+          "masked_soft_iou": 0.1302,
+          "masked_bd_mean_px": 4.975,
+          "masked_spine_chamfer_px": 5.739,
+          "masked_spine_p95_px": 15.62,
+          "masked_width_mae_px": 1.123,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 0,
+          "region_entropy": 0.828,
+          "ambiguous_stub_count": 4,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_002",
+              "stroke_id": "s009_k1",
+              "point": [
+                148.63,
+                74.42
+              ],
+              "top_assignment": "stub_008",
+              "top_probability": 0.3757,
+              "candidates": [
+                {
+                  "partner": "stub_008",
+                  "probability": 0.3757
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.327
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.2973
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_003",
+              "stroke_id": "s003",
+              "point": [
+                184.75,
+                90.75
+              ],
+              "top_assignment": "stub_008",
+              "top_probability": 0.6184,
+              "candidates": [
+                {
+                  "partner": "stub_008",
+                  "probability": 0.6184
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.2155
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.1093
+                },
+                {
+                  "partner": "stub_005",
+                  "probability": 0.0569
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_006",
+              "stroke_id": "s020",
+              "point": [
+                137.75,
+                177.75
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.4516,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.4516
+                },
+                {
+                  "partner": "stub_002",
+                  "probability": 0.327
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.2155
+                },
+                {
+                  "partner": "stub_008",
+                  "probability": 0.0059
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_008",
+              "stroke_id": "s023_k1",
+              "point": [
+                69.15,
+                126.35
+              ],
+              "top_assignment": "stub_003",
+              "top_probability": 0.6184,
+              "candidates": [
+                {
+                  "partner": "stub_003",
+                  "probability": 0.6184
+                },
+                {
+                  "partner": "stub_002",
+                  "probability": 0.3757
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.0059
+                }
+              ]
+            }
+          ]
+        },
+        "oracle_gap": {
+          "continuation_f1_gain": 0.0,
+          "missed_coverage_reduction": 0.0,
+          "oracle_rank": 0
+        }
+      }
+    },
+    "contour_first": {
+      "v1": {
+        "k_hypotheses": 5,
+        "top1": {
+          "hypothesis_index": 0,
+          "hypothesis_id": "hyp_0_procedural_oval",
+          "strategy": "procedural_oval_loop",
+          "probability": 0.4892,
+          "cost_total": 18.0409,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 7,
+          "matched_stub_count": 6,
+          "stub_precision": 0.8571,
+          "stub_recall": 0.75,
+          "stub_f1": 0.8,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 3,
+          "correct_continuation_count": 0,
+          "crossing_confusion_count": 1,
+          "continuation_precision": 0.0,
+          "continuation_recall": 0.0,
+          "continuation_f1": 0.0,
+          "continuation_topology_acc": 0.0,
+          "pairing_count": 3,
+          "gt_stroke_coverage": 0.4518,
+          "missed_stroke_coverage": 0.5482,
+          "covered_gt_continuation_count": 0,
+          "covered_gt_continuation_frac": 0.0,
+          "masked_iou": 0.1156,
+          "masked_soft_iou": 0.1153,
+          "masked_bd_mean_px": 6.545,
+          "masked_spine_chamfer_px": 7.865,
+          "masked_spine_p95_px": 18.363,
+          "masked_width_mae_px": 1.482,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 1,
+          "loop_count_abs_err": 1,
+          "region_entropy": 0.8478,
+          "ambiguous_stub_count": 5,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_000",
+              "stroke_id": "s006",
+              "point": [
+                103.1,
+                67.97
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.4104,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.4104
+                },
+                {
+                  "partner": "stub_004",
+                  "probability": 0.2892
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.2515
+                },
+                {
+                  "partner": "stub_005",
+                  "probability": 0.0489
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_001",
+              "stroke_id": "s012",
+              "point": [
+                185.72,
+                89.47
+              ],
+              "top_assignment": "stub_004",
+              "top_probability": 0.573,
+              "candidates": [
+                {
+                  "partner": "stub_004",
+                  "probability": 0.573
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.427
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_003",
+              "stroke_id": "s010",
+              "point": [
+                186.07,
+                169.2
+              ],
+              "top_assignment": "stub_006",
+              "top_probability": 0.4593,
+              "candidates": [
+                {
+                  "partner": "stub_006",
+                  "probability": 0.4593
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.2892
+                },
+                {
+                  "partner": "stub_000",
+                  "probability": 0.2515
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_004",
+              "stroke_id": "s016",
+              "point": [
+                135.02,
+                181.49
+              ],
+              "top_assignment": "stub_001",
+              "top_probability": 0.573,
+              "candidates": [
+                {
+                  "partner": "stub_001",
+                  "probability": 0.573
+                },
+                {
+                  "partner": "stub_000",
+                  "probability": 0.2892
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.1378
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_006",
+              "stroke_id": "s001",
+              "point": [
+                70.81,
+                127.63
+              ],
+              "top_assignment": "stub_003",
+              "top_probability": 0.4593,
+              "candidates": [
+                {
+                  "partner": "stub_003",
+                  "probability": 0.4593
+                },
+                {
+                  "partner": "stub_001",
+                  "probability": 0.427
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.1137
+                }
+              ]
+            }
+          ]
+        },
+        "oracle_best_of_k": {
+          "hypothesis_index": 2,
+          "hypothesis_id": "hyp_alt_fresh_2_mid_left_V_junction_r2",
+          "strategy": "alt_pairing",
+          "probability": 0.134,
+          "cost_total": 19.9189,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 7,
+          "matched_stub_count": 6,
+          "stub_precision": 0.8571,
+          "stub_recall": 0.75,
+          "stub_f1": 0.8,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 3,
+          "correct_continuation_count": 1,
+          "crossing_confusion_count": 0,
+          "continuation_precision": 0.3333,
+          "continuation_recall": 0.25,
+          "continuation_f1": 0.2857,
+          "continuation_topology_acc": 0.2857,
+          "pairing_count": 3,
+          "gt_stroke_coverage": 0.6244,
+          "missed_stroke_coverage": 0.3756,
+          "covered_gt_continuation_count": 1,
+          "covered_gt_continuation_frac": 0.25,
+          "masked_iou": 0.2168,
+          "masked_soft_iou": 0.2113,
+          "masked_bd_mean_px": 5.198,
+          "masked_spine_chamfer_px": 5.799,
+          "masked_spine_p95_px": 18.078,
+          "masked_width_mae_px": 1.661,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 2,
+          "loop_count_abs_err": 2,
+          "region_entropy": 0.8478,
+          "ambiguous_stub_count": 5,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_000",
+              "stroke_id": "s006",
+              "point": [
+                103.1,
+                67.97
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.4104,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.4104
+                },
+                {
+                  "partner": "stub_004",
+                  "probability": 0.2892
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.2515
+                },
+                {
+                  "partner": "stub_005",
+                  "probability": 0.0489
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_001",
+              "stroke_id": "s012",
+              "point": [
+                185.72,
+                89.47
+              ],
+              "top_assignment": "stub_004",
+              "top_probability": 0.573,
+              "candidates": [
+                {
+                  "partner": "stub_004",
+                  "probability": 0.573
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.427
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_003",
+              "stroke_id": "s010",
+              "point": [
+                186.07,
+                169.2
+              ],
+              "top_assignment": "stub_006",
+              "top_probability": 0.4593,
+              "candidates": [
+                {
+                  "partner": "stub_006",
+                  "probability": 0.4593
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.2892
+                },
+                {
+                  "partner": "stub_000",
+                  "probability": 0.2515
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_004",
+              "stroke_id": "s016",
+              "point": [
+                135.02,
+                181.49
+              ],
+              "top_assignment": "stub_001",
+              "top_probability": 0.573,
+              "candidates": [
+                {
+                  "partner": "stub_001",
+                  "probability": 0.573
+                },
+                {
+                  "partner": "stub_000",
+                  "probability": 0.2892
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.1378
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_006",
+              "stroke_id": "s001",
+              "point": [
+                70.81,
+                127.63
+              ],
+              "top_assignment": "stub_003",
+              "top_probability": 0.4593,
+              "candidates": [
+                {
+                  "partner": "stub_003",
+                  "probability": 0.4593
+                },
+                {
+                  "partner": "stub_001",
+                  "probability": 0.427
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.1137
+                }
+              ]
+            }
+          ]
+        },
+        "spline_baseline": {
+          "hypothesis_index": 4,
+          "hypothesis_id": "hyp_spline_baseline",
+          "strategy": "spline_extrapolation",
+          "probability": 0.0337,
+          "cost_total": 21.9187,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 7,
+          "matched_stub_count": 6,
+          "stub_precision": 0.8571,
+          "stub_recall": 0.75,
+          "stub_f1": 0.8,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 3,
+          "correct_continuation_count": 0,
+          "crossing_confusion_count": 1,
+          "continuation_precision": 0.0,
+          "continuation_recall": 0.0,
+          "continuation_f1": 0.0,
+          "continuation_topology_acc": 0.0,
+          "pairing_count": 3,
+          "gt_stroke_coverage": 0.4112,
+          "missed_stroke_coverage": 0.5888,
+          "covered_gt_continuation_count": 0,
+          "covered_gt_continuation_frac": 0.0,
+          "masked_iou": 0.1193,
+          "masked_soft_iou": 0.1172,
+          "masked_bd_mean_px": 6.289,
+          "masked_spine_chamfer_px": 7.676,
+          "masked_spine_p95_px": 17.72,
+          "masked_width_mae_px": 1.236,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 0,
+          "region_entropy": 0.8478,
+          "ambiguous_stub_count": 5,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_000",
+              "stroke_id": "s006",
+              "point": [
+                103.1,
+                67.97
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.4104,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.4104
+                },
+                {
+                  "partner": "stub_004",
+                  "probability": 0.2892
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.2515
+                },
+                {
+                  "partner": "stub_005",
+                  "probability": 0.0489
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_001",
+              "stroke_id": "s012",
+              "point": [
+                185.72,
+                89.47
+              ],
+              "top_assignment": "stub_004",
+              "top_probability": 0.573,
+              "candidates": [
+                {
+                  "partner": "stub_004",
+                  "probability": 0.573
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.427
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_003",
+              "stroke_id": "s010",
+              "point": [
+                186.07,
+                169.2
+              ],
+              "top_assignment": "stub_006",
+              "top_probability": 0.4593,
+              "candidates": [
+                {
+                  "partner": "stub_006",
+                  "probability": 0.4593
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.2892
+                },
+                {
+                  "partner": "stub_000",
+                  "probability": 0.2515
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_004",
+              "stroke_id": "s016",
+              "point": [
+                135.02,
+                181.49
+              ],
+              "top_assignment": "stub_001",
+              "top_probability": 0.573,
+              "candidates": [
+                {
+                  "partner": "stub_001",
+                  "probability": 0.573
+                },
+                {
+                  "partner": "stub_000",
+                  "probability": 0.2892
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.1378
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_006",
+              "stroke_id": "s001",
+              "point": [
+                70.81,
+                127.63
+              ],
+              "top_assignment": "stub_003",
+              "top_probability": 0.4593,
+              "candidates": [
+                {
+                  "partner": "stub_003",
+                  "probability": 0.4593
+                },
+                {
+                  "partner": "stub_001",
+                  "probability": 0.427
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.1137
+                }
+              ]
+            }
+          ]
+        },
+        "oracle_gap": {
+          "continuation_f1_gain": 0.2857,
+          "missed_coverage_reduction": 0.1726,
+          "oracle_rank": 2
+        }
+      },
+      "joint": {
+        "k_hypotheses": 5,
+        "top1": {
+          "hypothesis_index": 0,
+          "hypothesis_id": "hyp_0_procedural_oval",
+          "strategy": "procedural_oval_loop",
+          "probability": 0.6552,
+          "cost_total": 19.549,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 7,
+          "matched_stub_count": 6,
+          "stub_precision": 0.8571,
+          "stub_recall": 0.75,
+          "stub_f1": 0.8,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 3,
+          "correct_continuation_count": 1,
+          "crossing_confusion_count": 0,
+          "continuation_precision": 0.3333,
+          "continuation_recall": 0.25,
+          "continuation_f1": 0.2857,
+          "continuation_topology_acc": 0.2857,
+          "pairing_count": 3,
+          "gt_stroke_coverage": 0.6091,
+          "missed_stroke_coverage": 0.3909,
+          "covered_gt_continuation_count": 1,
+          "covered_gt_continuation_frac": 0.25,
+          "masked_iou": 0.2175,
+          "masked_soft_iou": 0.2142,
+          "masked_bd_mean_px": 5.019,
+          "masked_spine_chamfer_px": 5.755,
+          "masked_spine_p95_px": 18.028,
+          "masked_width_mae_px": 1.341,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 2,
+          "loop_count_abs_err": 2,
+          "region_entropy": 0.9735,
+          "ambiguous_stub_count": 5,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_000",
+              "stroke_id": "s006",
+              "point": [
+                103.1,
+                67.97
+              ],
+              "top_assignment": "stub_004",
+              "top_probability": 0.3971,
+              "candidates": [
+                {
+                  "partner": "stub_004",
+                  "probability": 0.3971
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.3724
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.2306
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_002",
+              "stroke_id": "s009",
+              "point": [
+                185.56,
+                96.48
+              ],
+              "top_assignment": "stub_005",
+              "top_probability": 0.6039,
+              "candidates": [
+                {
+                  "partner": "stub_005",
+                  "probability": 0.6039
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.3961
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_003",
+              "stroke_id": "s010",
+              "point": [
+                186.07,
+                169.2
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.7694,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.7694
+                },
+                {
+                  "partner": "stub_000",
+                  "probability": 0.2306
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_004",
+              "stroke_id": "s016",
+              "point": [
+                135.02,
+                181.49
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.6029,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.6029
+                },
+                {
+                  "partner": "stub_000",
+                  "probability": 0.3971
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_005",
+              "stroke_id": "s000",
+              "point": [
+                67.81,
+                155.9
+              ],
+              "top_assignment": "stub_002",
+              "top_probability": 0.6039,
+              "candidates": [
+                {
+                  "partner": "stub_002",
+                  "probability": 0.6039
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.3961
+                }
+              ]
+            }
+          ]
+        },
+        "oracle_best_of_k": {
+          "hypothesis_index": 3,
+          "hypothesis_id": "hyp_alt_fresh_2_mid_left_V_junction_r3",
+          "strategy": "alt_pairing",
+          "probability": 0.0427,
+          "cost_total": 23.5094,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 7,
+          "matched_stub_count": 6,
+          "stub_precision": 0.8571,
+          "stub_recall": 0.75,
+          "stub_f1": 0.8,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 1,
+          "correct_continuation_count": 1,
+          "crossing_confusion_count": 0,
+          "continuation_precision": 1.0,
+          "continuation_recall": 0.25,
+          "continuation_f1": 0.4,
+          "continuation_topology_acc": 0.4,
+          "pairing_count": 1,
+          "gt_stroke_coverage": 0.5711,
+          "missed_stroke_coverage": 0.4289,
+          "covered_gt_continuation_count": 1,
+          "covered_gt_continuation_frac": 0.25,
+          "masked_iou": 0.2951,
+          "masked_soft_iou": 0.2756,
+          "masked_bd_mean_px": 5.448,
+          "masked_spine_chamfer_px": 5.078,
+          "masked_spine_p95_px": 20.179,
+          "masked_width_mae_px": 1.32,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 0,
+          "region_entropy": 0.9735,
+          "ambiguous_stub_count": 5,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_000",
+              "stroke_id": "s006",
+              "point": [
+                103.1,
+                67.97
+              ],
+              "top_assignment": "stub_004",
+              "top_probability": 0.3971,
+              "candidates": [
+                {
+                  "partner": "stub_004",
+                  "probability": 0.3971
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.3724
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.2306
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_002",
+              "stroke_id": "s009",
+              "point": [
+                185.56,
+                96.48
+              ],
+              "top_assignment": "stub_005",
+              "top_probability": 0.6039,
+              "candidates": [
+                {
+                  "partner": "stub_005",
+                  "probability": 0.6039
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.3961
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_003",
+              "stroke_id": "s010",
+              "point": [
+                186.07,
+                169.2
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.7694,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.7694
+                },
+                {
+                  "partner": "stub_000",
+                  "probability": 0.2306
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_004",
+              "stroke_id": "s016",
+              "point": [
+                135.02,
+                181.49
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.6029,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.6029
+                },
+                {
+                  "partner": "stub_000",
+                  "probability": 0.3971
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_005",
+              "stroke_id": "s000",
+              "point": [
+                67.81,
+                155.9
+              ],
+              "top_assignment": "stub_002",
+              "top_probability": 0.6039,
+              "candidates": [
+                {
+                  "partner": "stub_002",
+                  "probability": 0.6039
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.3961
+                }
+              ]
+            }
+          ]
+        },
+        "spline_baseline": {
+          "hypothesis_index": 4,
+          "hypothesis_id": "hyp_spline_baseline",
+          "strategy": "spline_extrapolation",
+          "probability": 0.0003,
+          "cost_total": 30.7354,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 7,
+          "matched_stub_count": 6,
+          "stub_precision": 0.8571,
+          "stub_recall": 0.75,
+          "stub_f1": 0.8,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 3,
+          "correct_continuation_count": 0,
+          "crossing_confusion_count": 1,
+          "continuation_precision": 0.0,
+          "continuation_recall": 0.0,
+          "continuation_f1": 0.0,
+          "continuation_topology_acc": 0.0,
+          "pairing_count": 3,
+          "gt_stroke_coverage": 0.4112,
+          "missed_stroke_coverage": 0.5888,
+          "covered_gt_continuation_count": 0,
+          "covered_gt_continuation_frac": 0.0,
+          "masked_iou": 0.1193,
+          "masked_soft_iou": 0.1172,
+          "masked_bd_mean_px": 6.289,
+          "masked_spine_chamfer_px": 7.676,
+          "masked_spine_p95_px": 17.72,
+          "masked_width_mae_px": 1.236,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 0,
+          "region_entropy": 0.9735,
+          "ambiguous_stub_count": 5,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_000",
+              "stroke_id": "s006",
+              "point": [
+                103.1,
+                67.97
+              ],
+              "top_assignment": "stub_004",
+              "top_probability": 0.3971,
+              "candidates": [
+                {
+                  "partner": "stub_004",
+                  "probability": 0.3971
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.3724
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.2306
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_002",
+              "stroke_id": "s009",
+              "point": [
+                185.56,
+                96.48
+              ],
+              "top_assignment": "stub_005",
+              "top_probability": 0.6039,
+              "candidates": [
+                {
+                  "partner": "stub_005",
+                  "probability": 0.6039
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.3961
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_003",
+              "stroke_id": "s010",
+              "point": [
+                186.07,
+                169.2
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.7694,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.7694
+                },
+                {
+                  "partner": "stub_000",
+                  "probability": 0.2306
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_004",
+              "stroke_id": "s016",
+              "point": [
+                135.02,
+                181.49
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.6029,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.6029
+                },
+                {
+                  "partner": "stub_000",
+                  "probability": 0.3971
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_005",
+              "stroke_id": "s000",
+              "point": [
+                67.81,
+                155.9
+              ],
+              "top_assignment": "stub_002",
+              "top_probability": 0.6039,
+              "candidates": [
+                {
+                  "partner": "stub_002",
+                  "probability": 0.6039
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.3961
+                }
+              ]
+            }
+          ]
+        },
+        "oracle_gap": {
+          "continuation_f1_gain": 0.1143,
+          "missed_coverage_reduction": -0.038,
+          "oracle_rank": 3
+        }
+      }
+    },
+    "hybrid": {
+      "v1": {
+        "k_hypotheses": 5,
+        "top1": {
+          "hypothesis_index": 0,
+          "hypothesis_id": "hyp_0_procedural_oval",
+          "strategy": "procedural_oval_loop",
+          "probability": 0.3998,
+          "cost_total": 18.6073,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 9,
+          "matched_stub_count": 8,
+          "stub_precision": 0.8889,
+          "stub_recall": 1.0,
+          "stub_f1": 0.9412,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 4,
+          "correct_continuation_count": 1,
+          "crossing_confusion_count": 2,
+          "continuation_precision": 0.25,
+          "continuation_recall": 0.25,
+          "continuation_f1": 0.25,
+          "continuation_topology_acc": 0.25,
+          "pairing_count": 4,
+          "gt_stroke_coverage": 0.5863,
+          "missed_stroke_coverage": 0.4137,
+          "covered_gt_continuation_count": 1,
+          "covered_gt_continuation_frac": 0.25,
+          "masked_iou": 0.1634,
+          "masked_soft_iou": 0.164,
+          "masked_bd_mean_px": 4.268,
+          "masked_spine_chamfer_px": 5.622,
+          "masked_spine_p95_px": 15.63,
+          "masked_width_mae_px": 1.485,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 1,
+          "loop_count_abs_err": 1,
+          "region_entropy": 0.9354,
+          "ambiguous_stub_count": 7,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_000",
+              "stroke_id": "s007",
+              "point": [
+                93.25,
+                71.39
+              ],
+              "top_assignment": "stub_007",
+              "top_probability": 0.6577,
+              "candidates": [
+                {
+                  "partner": "stub_007",
+                  "probability": 0.6577
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.3423
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_001",
+              "stroke_id": "s008",
+              "point": [
+                155.09,
+                68.64
+              ],
+              "top_assignment": "stub_008",
+              "top_probability": 0.7571,
+              "candidates": [
+                {
+                  "partner": "stub_008",
+                  "probability": 0.7571
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.1548
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.088
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_003",
+              "stroke_id": "s010",
+              "point": [
+                185.56,
+                96.48
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.4695,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.4695
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.4108
+                },
+                {
+                  "partner": "stub_007",
+                  "probability": 0.1198
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_004",
+              "stroke_id": "s012",
+              "point": [
+                186.07,
+                169.2
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.7571,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.7571
+                },
+                {
+                  "partner": "stub_008",
+                  "probability": 0.2429
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_006",
+              "stroke_id": "s000",
+              "point": [
+                67.81,
+                155.9
+              ],
+              "top_assignment": "stub_003",
+              "top_probability": 0.4108,
+              "candidates": [
+                {
+                  "partner": "stub_003",
+                  "probability": 0.4108
+                },
+                {
+                  "partner": "stub_000",
+                  "probability": 0.3423
+                },
+                {
+                  "partner": "stub_001",
+                  "probability": 0.1548
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.0921
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_007",
+              "stroke_id": "s024",
+              "point": [
+                71.31,
+                132.99
+              ],
+              "top_assignment": "stub_000",
+              "top_probability": 0.6577,
+              "candidates": [
+                {
+                  "partner": "stub_000",
+                  "probability": 0.6577
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.2226
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.1198
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_008",
+              "stroke_id": "s001",
+              "point": [
+                70.81,
+                127.63
+              ],
+              "top_assignment": "stub_001",
+              "top_probability": 0.7571,
+              "candidates": [
+                {
+                  "partner": "stub_001",
+                  "probability": 0.7571
+                },
+                {
+                  "partner": "stub_004",
+                  "probability": 0.2429
+                }
+              ]
+            }
+          ]
+        },
+        "oracle_best_of_k": {
+          "hypothesis_index": 0,
+          "hypothesis_id": "hyp_0_procedural_oval",
+          "strategy": "procedural_oval_loop",
+          "probability": 0.3998,
+          "cost_total": 18.6073,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 9,
+          "matched_stub_count": 8,
+          "stub_precision": 0.8889,
+          "stub_recall": 1.0,
+          "stub_f1": 0.9412,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 4,
+          "correct_continuation_count": 1,
+          "crossing_confusion_count": 2,
+          "continuation_precision": 0.25,
+          "continuation_recall": 0.25,
+          "continuation_f1": 0.25,
+          "continuation_topology_acc": 0.25,
+          "pairing_count": 4,
+          "gt_stroke_coverage": 0.5863,
+          "missed_stroke_coverage": 0.4137,
+          "covered_gt_continuation_count": 1,
+          "covered_gt_continuation_frac": 0.25,
+          "masked_iou": 0.1634,
+          "masked_soft_iou": 0.164,
+          "masked_bd_mean_px": 4.268,
+          "masked_spine_chamfer_px": 5.622,
+          "masked_spine_p95_px": 15.63,
+          "masked_width_mae_px": 1.485,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 1,
+          "loop_count_abs_err": 1,
+          "region_entropy": 0.9354,
+          "ambiguous_stub_count": 7,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_000",
+              "stroke_id": "s007",
+              "point": [
+                93.25,
+                71.39
+              ],
+              "top_assignment": "stub_007",
+              "top_probability": 0.6577,
+              "candidates": [
+                {
+                  "partner": "stub_007",
+                  "probability": 0.6577
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.3423
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_001",
+              "stroke_id": "s008",
+              "point": [
+                155.09,
+                68.64
+              ],
+              "top_assignment": "stub_008",
+              "top_probability": 0.7571,
+              "candidates": [
+                {
+                  "partner": "stub_008",
+                  "probability": 0.7571
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.1548
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.088
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_003",
+              "stroke_id": "s010",
+              "point": [
+                185.56,
+                96.48
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.4695,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.4695
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.4108
+                },
+                {
+                  "partner": "stub_007",
+                  "probability": 0.1198
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_004",
+              "stroke_id": "s012",
+              "point": [
+                186.07,
+                169.2
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.7571,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.7571
+                },
+                {
+                  "partner": "stub_008",
+                  "probability": 0.2429
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_006",
+              "stroke_id": "s000",
+              "point": [
+                67.81,
+                155.9
+              ],
+              "top_assignment": "stub_003",
+              "top_probability": 0.4108,
+              "candidates": [
+                {
+                  "partner": "stub_003",
+                  "probability": 0.4108
+                },
+                {
+                  "partner": "stub_000",
+                  "probability": 0.3423
+                },
+                {
+                  "partner": "stub_001",
+                  "probability": 0.1548
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.0921
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_007",
+              "stroke_id": "s024",
+              "point": [
+                71.31,
+                132.99
+              ],
+              "top_assignment": "stub_000",
+              "top_probability": 0.6577,
+              "candidates": [
+                {
+                  "partner": "stub_000",
+                  "probability": 0.6577
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.2226
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.1198
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_008",
+              "stroke_id": "s001",
+              "point": [
+                70.81,
+                127.63
+              ],
+              "top_assignment": "stub_001",
+              "top_probability": 0.7571,
+              "candidates": [
+                {
+                  "partner": "stub_001",
+                  "probability": 0.7571
+                },
+                {
+                  "partner": "stub_004",
+                  "probability": 0.2429
+                }
+              ]
+            }
+          ]
+        },
+        "spline_baseline": {
+          "hypothesis_index": 4,
+          "hypothesis_id": "hyp_spline_baseline",
+          "strategy": "spline_extrapolation",
+          "probability": 0.1057,
+          "cost_total": 20.5359,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 9,
+          "matched_stub_count": 8,
+          "stub_precision": 0.8889,
+          "stub_recall": 1.0,
+          "stub_f1": 0.9412,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 4,
+          "correct_continuation_count": 1,
+          "crossing_confusion_count": 1,
+          "continuation_precision": 0.25,
+          "continuation_recall": 0.25,
+          "continuation_f1": 0.25,
+          "continuation_topology_acc": 0.25,
+          "pairing_count": 4,
+          "gt_stroke_coverage": 0.566,
+          "missed_stroke_coverage": 0.434,
+          "covered_gt_continuation_count": 1,
+          "covered_gt_continuation_frac": 0.25,
+          "masked_iou": 0.144,
+          "masked_soft_iou": 0.141,
+          "masked_bd_mean_px": 4.756,
+          "masked_spine_chamfer_px": 6.22,
+          "masked_spine_p95_px": 16.971,
+          "masked_width_mae_px": 1.654,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 0,
+          "region_entropy": 0.9354,
+          "ambiguous_stub_count": 7,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_000",
+              "stroke_id": "s007",
+              "point": [
+                93.25,
+                71.39
+              ],
+              "top_assignment": "stub_007",
+              "top_probability": 0.6577,
+              "candidates": [
+                {
+                  "partner": "stub_007",
+                  "probability": 0.6577
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.3423
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_001",
+              "stroke_id": "s008",
+              "point": [
+                155.09,
+                68.64
+              ],
+              "top_assignment": "stub_008",
+              "top_probability": 0.7571,
+              "candidates": [
+                {
+                  "partner": "stub_008",
+                  "probability": 0.7571
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.1548
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.088
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_003",
+              "stroke_id": "s010",
+              "point": [
+                185.56,
+                96.48
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.4695,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.4695
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.4108
+                },
+                {
+                  "partner": "stub_007",
+                  "probability": 0.1198
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_004",
+              "stroke_id": "s012",
+              "point": [
+                186.07,
+                169.2
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.7571,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.7571
+                },
+                {
+                  "partner": "stub_008",
+                  "probability": 0.2429
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_006",
+              "stroke_id": "s000",
+              "point": [
+                67.81,
+                155.9
+              ],
+              "top_assignment": "stub_003",
+              "top_probability": 0.4108,
+              "candidates": [
+                {
+                  "partner": "stub_003",
+                  "probability": 0.4108
+                },
+                {
+                  "partner": "stub_000",
+                  "probability": 0.3423
+                },
+                {
+                  "partner": "stub_001",
+                  "probability": 0.1548
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.0921
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_007",
+              "stroke_id": "s024",
+              "point": [
+                71.31,
+                132.99
+              ],
+              "top_assignment": "stub_000",
+              "top_probability": 0.6577,
+              "candidates": [
+                {
+                  "partner": "stub_000",
+                  "probability": 0.6577
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.2226
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.1198
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_008",
+              "stroke_id": "s001",
+              "point": [
+                70.81,
+                127.63
+              ],
+              "top_assignment": "stub_001",
+              "top_probability": 0.7571,
+              "candidates": [
+                {
+                  "partner": "stub_001",
+                  "probability": 0.7571
+                },
+                {
+                  "partner": "stub_004",
+                  "probability": 0.2429
+                }
+              ]
+            }
+          ]
+        },
+        "oracle_gap": {
+          "continuation_f1_gain": 0.0,
+          "missed_coverage_reduction": 0.0,
+          "oracle_rank": 0
+        }
+      },
+      "joint": {
+        "k_hypotheses": 5,
+        "top1": {
+          "hypothesis_index": 0,
+          "hypothesis_id": "hyp_0_procedural_oval",
+          "strategy": "procedural_oval_loop",
+          "probability": 0.4188,
+          "cost_total": 20.4411,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 9,
+          "matched_stub_count": 8,
+          "stub_precision": 0.8889,
+          "stub_recall": 1.0,
+          "stub_f1": 0.9412,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 3,
+          "correct_continuation_count": 2,
+          "crossing_confusion_count": 0,
+          "continuation_precision": 0.6667,
+          "continuation_recall": 0.5,
+          "continuation_f1": 0.5714,
+          "continuation_topology_acc": 0.5714,
+          "pairing_count": 3,
+          "gt_stroke_coverage": 0.7259,
+          "missed_stroke_coverage": 0.2741,
+          "covered_gt_continuation_count": 2,
+          "covered_gt_continuation_frac": 0.5,
+          "masked_iou": 0.2813,
+          "masked_soft_iou": 0.2708,
+          "masked_bd_mean_px": 3.496,
+          "masked_spine_chamfer_px": 3.912,
+          "masked_spine_p95_px": 16.424,
+          "masked_width_mae_px": 1.647,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 0,
+          "region_entropy": 0.8689,
+          "ambiguous_stub_count": 9,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_000",
+              "stroke_id": "s007",
+              "point": [
+                93.25,
+                71.39
+              ],
+              "top_assignment": "stub_007",
+              "top_probability": 0.7111,
+              "candidates": [
+                {
+                  "partner": "stub_007",
+                  "probability": 0.7111
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.2889
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_001",
+              "stroke_id": "s008",
+              "point": [
+                155.09,
+                68.64
+              ],
+              "top_assignment": "stub_006",
+              "top_probability": 0.4577,
+              "candidates": [
+                {
+                  "partner": "stub_006",
+                  "probability": 0.4577
+                },
+                {
+                  "partner": "stub_004",
+                  "probability": 0.3258
+                },
+                {
+                  "partner": "stub_008",
+                  "probability": 0.2165
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_002",
+              "stroke_id": "s015",
+              "point": [
+                185.72,
+                89.47
+              ],
+              "top_assignment": "stub_008",
+              "top_probability": 0.7835,
+              "candidates": [
+                {
+                  "partner": "stub_008",
+                  "probability": 0.7835
+                },
+                {
+                  "partner": "stub_005",
+                  "probability": 0.2165
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_003",
+              "stroke_id": "s010",
+              "point": [
+                185.56,
+                96.48
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.6538,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.6538
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.2534
+                },
+                {
+                  "partner": "stub_007",
+                  "probability": 0.0928
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_004",
+              "stroke_id": "s012",
+              "point": [
+                186.07,
+                169.2
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.6742,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.6742
+                },
+                {
+                  "partner": "stub_001",
+                  "probability": 0.3258
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_005",
+              "stroke_id": "s023",
+              "point": [
+                135.02,
+                181.49
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.7835,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.7835
+                },
+                {
+                  "partner": "stub_002",
+                  "probability": 0.2165
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_006",
+              "stroke_id": "s000",
+              "point": [
+                67.81,
+                155.9
+              ],
+              "top_assignment": "stub_001",
+              "top_probability": 0.4577,
+              "candidates": [
+                {
+                  "partner": "stub_001",
+                  "probability": 0.4577
+                },
+                {
+                  "partner": "stub_000",
+                  "probability": 0.2889
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.2534
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_007",
+              "stroke_id": "s024",
+              "point": [
+                71.31,
+                132.99
+              ],
+              "top_assignment": "stub_000",
+              "top_probability": 0.7111,
+              "candidates": [
+                {
+                  "partner": "stub_000",
+                  "probability": 0.7111
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.1961
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.0928
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_008",
+              "stroke_id": "s001",
+              "point": [
+                70.81,
+                127.63
+              ],
+              "top_assignment": "stub_002",
+              "top_probability": 0.7835,
+              "candidates": [
+                {
+                  "partner": "stub_002",
+                  "probability": 0.7835
+                },
+                {
+                  "partner": "stub_001",
+                  "probability": 0.2165
+                }
+              ]
+            }
+          ]
+        },
+        "oracle_best_of_k": {
+          "hypothesis_index": 0,
+          "hypothesis_id": "hyp_0_procedural_oval",
+          "strategy": "procedural_oval_loop",
+          "probability": 0.4188,
+          "cost_total": 20.4411,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 9,
+          "matched_stub_count": 8,
+          "stub_precision": 0.8889,
+          "stub_recall": 1.0,
+          "stub_f1": 0.9412,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 3,
+          "correct_continuation_count": 2,
+          "crossing_confusion_count": 0,
+          "continuation_precision": 0.6667,
+          "continuation_recall": 0.5,
+          "continuation_f1": 0.5714,
+          "continuation_topology_acc": 0.5714,
+          "pairing_count": 3,
+          "gt_stroke_coverage": 0.7259,
+          "missed_stroke_coverage": 0.2741,
+          "covered_gt_continuation_count": 2,
+          "covered_gt_continuation_frac": 0.5,
+          "masked_iou": 0.2813,
+          "masked_soft_iou": 0.2708,
+          "masked_bd_mean_px": 3.496,
+          "masked_spine_chamfer_px": 3.912,
+          "masked_spine_p95_px": 16.424,
+          "masked_width_mae_px": 1.647,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 0,
+          "region_entropy": 0.8689,
+          "ambiguous_stub_count": 9,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_000",
+              "stroke_id": "s007",
+              "point": [
+                93.25,
+                71.39
+              ],
+              "top_assignment": "stub_007",
+              "top_probability": 0.7111,
+              "candidates": [
+                {
+                  "partner": "stub_007",
+                  "probability": 0.7111
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.2889
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_001",
+              "stroke_id": "s008",
+              "point": [
+                155.09,
+                68.64
+              ],
+              "top_assignment": "stub_006",
+              "top_probability": 0.4577,
+              "candidates": [
+                {
+                  "partner": "stub_006",
+                  "probability": 0.4577
+                },
+                {
+                  "partner": "stub_004",
+                  "probability": 0.3258
+                },
+                {
+                  "partner": "stub_008",
+                  "probability": 0.2165
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_002",
+              "stroke_id": "s015",
+              "point": [
+                185.72,
+                89.47
+              ],
+              "top_assignment": "stub_008",
+              "top_probability": 0.7835,
+              "candidates": [
+                {
+                  "partner": "stub_008",
+                  "probability": 0.7835
+                },
+                {
+                  "partner": "stub_005",
+                  "probability": 0.2165
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_003",
+              "stroke_id": "s010",
+              "point": [
+                185.56,
+                96.48
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.6538,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.6538
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.2534
+                },
+                {
+                  "partner": "stub_007",
+                  "probability": 0.0928
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_004",
+              "stroke_id": "s012",
+              "point": [
+                186.07,
+                169.2
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.6742,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.6742
+                },
+                {
+                  "partner": "stub_001",
+                  "probability": 0.3258
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_005",
+              "stroke_id": "s023",
+              "point": [
+                135.02,
+                181.49
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.7835,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.7835
+                },
+                {
+                  "partner": "stub_002",
+                  "probability": 0.2165
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_006",
+              "stroke_id": "s000",
+              "point": [
+                67.81,
+                155.9
+              ],
+              "top_assignment": "stub_001",
+              "top_probability": 0.4577,
+              "candidates": [
+                {
+                  "partner": "stub_001",
+                  "probability": 0.4577
+                },
+                {
+                  "partner": "stub_000",
+                  "probability": 0.2889
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.2534
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_007",
+              "stroke_id": "s024",
+              "point": [
+                71.31,
+                132.99
+              ],
+              "top_assignment": "stub_000",
+              "top_probability": 0.7111,
+              "candidates": [
+                {
+                  "partner": "stub_000",
+                  "probability": 0.7111
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.1961
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.0928
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_008",
+              "stroke_id": "s001",
+              "point": [
+                70.81,
+                127.63
+              ],
+              "top_assignment": "stub_002",
+              "top_probability": 0.7835,
+              "candidates": [
+                {
+                  "partner": "stub_002",
+                  "probability": 0.7835
+                },
+                {
+                  "partner": "stub_001",
+                  "probability": 0.2165
+                }
+              ]
+            }
+          ]
+        },
+        "spline_baseline": {
+          "hypothesis_index": 4,
+          "hypothesis_id": "hyp_spline_baseline",
+          "strategy": "spline_extrapolation",
+          "probability": 0.0148,
+          "cost_total": 25.2861,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 9,
+          "matched_stub_count": 8,
+          "stub_precision": 0.8889,
+          "stub_recall": 1.0,
+          "stub_f1": 0.9412,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 4,
+          "correct_continuation_count": 1,
+          "crossing_confusion_count": 1,
+          "continuation_precision": 0.25,
+          "continuation_recall": 0.25,
+          "continuation_f1": 0.25,
+          "continuation_topology_acc": 0.25,
+          "pairing_count": 4,
+          "gt_stroke_coverage": 0.566,
+          "missed_stroke_coverage": 0.434,
+          "covered_gt_continuation_count": 1,
+          "covered_gt_continuation_frac": 0.25,
+          "masked_iou": 0.144,
+          "masked_soft_iou": 0.141,
+          "masked_bd_mean_px": 4.756,
+          "masked_spine_chamfer_px": 6.22,
+          "masked_spine_p95_px": 16.971,
+          "masked_width_mae_px": 1.654,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 0,
+          "region_entropy": 0.8689,
+          "ambiguous_stub_count": 9,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_000",
+              "stroke_id": "s007",
+              "point": [
+                93.25,
+                71.39
+              ],
+              "top_assignment": "stub_007",
+              "top_probability": 0.7111,
+              "candidates": [
+                {
+                  "partner": "stub_007",
+                  "probability": 0.7111
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.2889
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_001",
+              "stroke_id": "s008",
+              "point": [
+                155.09,
+                68.64
+              ],
+              "top_assignment": "stub_006",
+              "top_probability": 0.4577,
+              "candidates": [
+                {
+                  "partner": "stub_006",
+                  "probability": 0.4577
+                },
+                {
+                  "partner": "stub_004",
+                  "probability": 0.3258
+                },
+                {
+                  "partner": "stub_008",
+                  "probability": 0.2165
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_002",
+              "stroke_id": "s015",
+              "point": [
+                185.72,
+                89.47
+              ],
+              "top_assignment": "stub_008",
+              "top_probability": 0.7835,
+              "candidates": [
+                {
+                  "partner": "stub_008",
+                  "probability": 0.7835
+                },
+                {
+                  "partner": "stub_005",
+                  "probability": 0.2165
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_003",
+              "stroke_id": "s010",
+              "point": [
+                185.56,
+                96.48
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.6538,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.6538
+                },
+                {
+                  "partner": "stub_006",
+                  "probability": 0.2534
+                },
+                {
+                  "partner": "stub_007",
+                  "probability": 0.0928
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_004",
+              "stroke_id": "s012",
+              "point": [
+                186.07,
+                169.2
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.6742,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.6742
+                },
+                {
+                  "partner": "stub_001",
+                  "probability": 0.3258
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_005",
+              "stroke_id": "s023",
+              "point": [
+                135.02,
+                181.49
+              ],
+              "top_assignment": "UNPAIRED",
+              "top_probability": 0.7835,
+              "candidates": [
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.7835
+                },
+                {
+                  "partner": "stub_002",
+                  "probability": 0.2165
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_006",
+              "stroke_id": "s000",
+              "point": [
+                67.81,
+                155.9
+              ],
+              "top_assignment": "stub_001",
+              "top_probability": 0.4577,
+              "candidates": [
+                {
+                  "partner": "stub_001",
+                  "probability": 0.4577
+                },
+                {
+                  "partner": "stub_000",
+                  "probability": 0.2889
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.2534
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_007",
+              "stroke_id": "s024",
+              "point": [
+                71.31,
+                132.99
+              ],
+              "top_assignment": "stub_000",
+              "top_probability": 0.7111,
+              "candidates": [
+                {
+                  "partner": "stub_000",
+                  "probability": 0.7111
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.1961
+                },
+                {
+                  "partner": "stub_003",
+                  "probability": 0.0928
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "stub_008",
+              "stroke_id": "s001",
+              "point": [
+                70.81,
+                127.63
+              ],
+              "top_assignment": "stub_002",
+              "top_probability": 0.7835,
+              "candidates": [
+                {
+                  "partner": "stub_002",
+                  "probability": 0.7835
+                },
+                {
+                  "partner": "stub_001",
+                  "probability": 0.2165
+                }
+              ]
+            }
+          ]
+        },
+        "oracle_gap": {
+          "continuation_f1_gain": 0.0,
+          "missed_coverage_reduction": 0.0,
+          "oracle_rank": 0
+        }
+      }
+    },
+    "oracle_stubs": {
+      "v1": {
+        "k_hypotheses": 5,
+        "top1": {
+          "hypothesis_index": 0,
+          "hypothesis_id": "hyp_0_procedural_oval",
+          "strategy": "procedural_oval_loop",
+          "probability": 0.6811,
+          "cost_total": 7.507,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 8,
+          "matched_stub_count": 8,
+          "stub_precision": 1.0,
+          "stub_recall": 1.0,
+          "stub_f1": 1.0,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 4,
+          "correct_continuation_count": 4,
+          "crossing_confusion_count": 0,
+          "continuation_precision": 1.0,
+          "continuation_recall": 1.0,
+          "continuation_f1": 1.0,
+          "continuation_topology_acc": 1.0,
+          "pairing_count": 4,
+          "gt_stroke_coverage": 0.9239,
+          "missed_stroke_coverage": 0.0761,
+          "covered_gt_continuation_count": 3,
+          "covered_gt_continuation_frac": 0.75,
+          "masked_iou": 0.4275,
+          "masked_soft_iou": 0.4214,
+          "masked_bd_mean_px": 1.952,
+          "masked_spine_chamfer_px": 1.808,
+          "masked_spine_p95_px": 6.651,
+          "masked_width_mae_px": 1.234,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 0,
+          "region_entropy": 0.6384,
+          "ambiguous_stub_count": 4,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_000",
+              "stroke_id": "s000",
+              "point": [
+                184.0,
+                99.31
+              ],
+              "top_assignment": "ora_001",
+              "top_probability": 0.6825,
+              "candidates": [
+                {
+                  "partner": "ora_001",
+                  "probability": 0.6825
+                },
+                {
+                  "partner": "ora_005",
+                  "probability": 0.2467
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.0559
+                },
+                {
+                  "partner": "ora_007",
+                  "probability": 0.0149
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_001",
+              "stroke_id": "s000",
+              "point": [
+                184.0,
+                171.09
+              ],
+              "top_assignment": "ora_000",
+              "top_probability": 0.6825,
+              "candidates": [
+                {
+                  "partner": "ora_000",
+                  "probability": 0.6825
+                },
+                {
+                  "partner": "ora_004",
+                  "probability": 0.2157
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.0559
+                },
+                {
+                  "partner": "ora_006",
+                  "probability": 0.0459
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_004",
+              "stroke_id": "s003",
+              "point": [
+                151.95,
+                73.0
+              ],
+              "top_assignment": "ora_005",
+              "top_probability": 0.6856,
+              "candidates": [
+                {
+                  "partner": "ora_005",
+                  "probability": 0.6856
+                },
+                {
+                  "partner": "ora_001",
+                  "probability": 0.2157
+                },
+                {
+                  "partner": "ora_007",
+                  "probability": 0.0988
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_005",
+              "stroke_id": "s003",
+              "point": [
+                136.93,
+                177.0
+              ],
+              "top_assignment": "ora_004",
+              "top_probability": 0.6856,
+              "candidates": [
+                {
+                  "partner": "ora_004",
+                  "probability": 0.6856
+                },
+                {
+                  "partner": "ora_000",
+                  "probability": 0.2467
+                },
+                {
+                  "partner": "ora_006",
+                  "probability": 0.0678
+                }
+              ]
+            }
+          ]
+        },
+        "oracle_best_of_k": {
+          "hypothesis_index": 0,
+          "hypothesis_id": "hyp_0_procedural_oval",
+          "strategy": "procedural_oval_loop",
+          "probability": 0.6811,
+          "cost_total": 7.507,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 8,
+          "matched_stub_count": 8,
+          "stub_precision": 1.0,
+          "stub_recall": 1.0,
+          "stub_f1": 1.0,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 4,
+          "correct_continuation_count": 4,
+          "crossing_confusion_count": 0,
+          "continuation_precision": 1.0,
+          "continuation_recall": 1.0,
+          "continuation_f1": 1.0,
+          "continuation_topology_acc": 1.0,
+          "pairing_count": 4,
+          "gt_stroke_coverage": 0.9239,
+          "missed_stroke_coverage": 0.0761,
+          "covered_gt_continuation_count": 3,
+          "covered_gt_continuation_frac": 0.75,
+          "masked_iou": 0.4275,
+          "masked_soft_iou": 0.4214,
+          "masked_bd_mean_px": 1.952,
+          "masked_spine_chamfer_px": 1.808,
+          "masked_spine_p95_px": 6.651,
+          "masked_width_mae_px": 1.234,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 0,
+          "region_entropy": 0.6384,
+          "ambiguous_stub_count": 4,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_000",
+              "stroke_id": "s000",
+              "point": [
+                184.0,
+                99.31
+              ],
+              "top_assignment": "ora_001",
+              "top_probability": 0.6825,
+              "candidates": [
+                {
+                  "partner": "ora_001",
+                  "probability": 0.6825
+                },
+                {
+                  "partner": "ora_005",
+                  "probability": 0.2467
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.0559
+                },
+                {
+                  "partner": "ora_007",
+                  "probability": 0.0149
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_001",
+              "stroke_id": "s000",
+              "point": [
+                184.0,
+                171.09
+              ],
+              "top_assignment": "ora_000",
+              "top_probability": 0.6825,
+              "candidates": [
+                {
+                  "partner": "ora_000",
+                  "probability": 0.6825
+                },
+                {
+                  "partner": "ora_004",
+                  "probability": 0.2157
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.0559
+                },
+                {
+                  "partner": "ora_006",
+                  "probability": 0.0459
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_004",
+              "stroke_id": "s003",
+              "point": [
+                151.95,
+                73.0
+              ],
+              "top_assignment": "ora_005",
+              "top_probability": 0.6856,
+              "candidates": [
+                {
+                  "partner": "ora_005",
+                  "probability": 0.6856
+                },
+                {
+                  "partner": "ora_001",
+                  "probability": 0.2157
+                },
+                {
+                  "partner": "ora_007",
+                  "probability": 0.0988
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_005",
+              "stroke_id": "s003",
+              "point": [
+                136.93,
+                177.0
+              ],
+              "top_assignment": "ora_004",
+              "top_probability": 0.6856,
+              "candidates": [
+                {
+                  "partner": "ora_004",
+                  "probability": 0.6856
+                },
+                {
+                  "partner": "ora_000",
+                  "probability": 0.2467
+                },
+                {
+                  "partner": "ora_006",
+                  "probability": 0.0678
+                }
+              ]
+            }
+          ]
+        },
+        "spline_baseline": {
+          "hypothesis_index": 4,
+          "hypothesis_id": "hyp_spline_baseline",
+          "strategy": "spline_extrapolation",
+          "probability": 0.0078,
+          "cost_total": 13.9872,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 8,
+          "matched_stub_count": 8,
+          "stub_precision": 1.0,
+          "stub_recall": 1.0,
+          "stub_f1": 1.0,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 4,
+          "correct_continuation_count": 1,
+          "crossing_confusion_count": 1,
+          "continuation_precision": 0.25,
+          "continuation_recall": 0.25,
+          "continuation_f1": 0.25,
+          "continuation_topology_acc": 0.25,
+          "pairing_count": 4,
+          "gt_stroke_coverage": 0.802,
+          "missed_stroke_coverage": 0.198,
+          "covered_gt_continuation_count": 3,
+          "covered_gt_continuation_frac": 0.75,
+          "masked_iou": 0.3788,
+          "masked_soft_iou": 0.3695,
+          "masked_bd_mean_px": 2.819,
+          "masked_spine_chamfer_px": 3.004,
+          "masked_spine_p95_px": 12.159,
+          "masked_width_mae_px": 1.297,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 1,
+          "loop_count_abs_err": 1,
+          "region_entropy": 0.6384,
+          "ambiguous_stub_count": 4,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_000",
+              "stroke_id": "s000",
+              "point": [
+                184.0,
+                99.31
+              ],
+              "top_assignment": "ora_001",
+              "top_probability": 0.6825,
+              "candidates": [
+                {
+                  "partner": "ora_001",
+                  "probability": 0.6825
+                },
+                {
+                  "partner": "ora_005",
+                  "probability": 0.2467
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.0559
+                },
+                {
+                  "partner": "ora_007",
+                  "probability": 0.0149
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_001",
+              "stroke_id": "s000",
+              "point": [
+                184.0,
+                171.09
+              ],
+              "top_assignment": "ora_000",
+              "top_probability": 0.6825,
+              "candidates": [
+                {
+                  "partner": "ora_000",
+                  "probability": 0.6825
+                },
+                {
+                  "partner": "ora_004",
+                  "probability": 0.2157
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.0559
+                },
+                {
+                  "partner": "ora_006",
+                  "probability": 0.0459
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_004",
+              "stroke_id": "s003",
+              "point": [
+                151.95,
+                73.0
+              ],
+              "top_assignment": "ora_005",
+              "top_probability": 0.6856,
+              "candidates": [
+                {
+                  "partner": "ora_005",
+                  "probability": 0.6856
+                },
+                {
+                  "partner": "ora_001",
+                  "probability": 0.2157
+                },
+                {
+                  "partner": "ora_007",
+                  "probability": 0.0988
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_005",
+              "stroke_id": "s003",
+              "point": [
+                136.93,
+                177.0
+              ],
+              "top_assignment": "ora_004",
+              "top_probability": 0.6856,
+              "candidates": [
+                {
+                  "partner": "ora_004",
+                  "probability": 0.6856
+                },
+                {
+                  "partner": "ora_000",
+                  "probability": 0.2467
+                },
+                {
+                  "partner": "ora_006",
+                  "probability": 0.0678
+                }
+              ]
+            }
+          ]
+        },
+        "oracle_gap": {
+          "continuation_f1_gain": 0.0,
+          "missed_coverage_reduction": 0.0,
+          "oracle_rank": 0
+        }
+      },
+      "joint": {
+        "k_hypotheses": 5,
+        "top1": {
+          "hypothesis_index": 0,
+          "hypothesis_id": "hyp_0_procedural_oval",
+          "strategy": "procedural_oval_loop",
+          "probability": 0.7811,
+          "cost_total": 6.5427,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 8,
+          "matched_stub_count": 8,
+          "stub_precision": 1.0,
+          "stub_recall": 1.0,
+          "stub_f1": 1.0,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 4,
+          "correct_continuation_count": 4,
+          "crossing_confusion_count": 0,
+          "continuation_precision": 1.0,
+          "continuation_recall": 1.0,
+          "continuation_f1": 1.0,
+          "continuation_topology_acc": 1.0,
+          "pairing_count": 4,
+          "gt_stroke_coverage": 0.9239,
+          "missed_stroke_coverage": 0.0761,
+          "covered_gt_continuation_count": 3,
+          "covered_gt_continuation_frac": 0.75,
+          "masked_iou": 0.4275,
+          "masked_soft_iou": 0.4214,
+          "masked_bd_mean_px": 1.952,
+          "masked_spine_chamfer_px": 1.808,
+          "masked_spine_p95_px": 6.651,
+          "masked_width_mae_px": 1.234,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 0,
+          "region_entropy": 0.7029,
+          "ambiguous_stub_count": 4,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_000",
+              "stroke_id": "s000",
+              "point": [
+                184.0,
+                99.31
+              ],
+              "top_assignment": "ora_001",
+              "top_probability": 0.5834,
+              "candidates": [
+                {
+                  "partner": "ora_001",
+                  "probability": 0.5834
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.2501
+                },
+                {
+                  "partner": "ora_005",
+                  "probability": 0.1665
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_001",
+              "stroke_id": "s000",
+              "point": [
+                184.0,
+                171.09
+              ],
+              "top_assignment": "ora_000",
+              "top_probability": 0.5834,
+              "candidates": [
+                {
+                  "partner": "ora_000",
+                  "probability": 0.5834
+                },
+                {
+                  "partner": "ora_004",
+                  "probability": 0.2919
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.1091
+                },
+                {
+                  "partner": "ora_007",
+                  "probability": 0.0156
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_004",
+              "stroke_id": "s003",
+              "point": [
+                151.95,
+                73.0
+              ],
+              "top_assignment": "ora_005",
+              "top_probability": 0.7081,
+              "candidates": [
+                {
+                  "partner": "ora_005",
+                  "probability": 0.7081
+                },
+                {
+                  "partner": "ora_001",
+                  "probability": 0.2919
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_005",
+              "stroke_id": "s003",
+              "point": [
+                136.93,
+                177.0
+              ],
+              "top_assignment": "ora_004",
+              "top_probability": 0.7081,
+              "candidates": [
+                {
+                  "partner": "ora_004",
+                  "probability": 0.7081
+                },
+                {
+                  "partner": "ora_000",
+                  "probability": 0.1665
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.0838
+                },
+                {
+                  "partner": "ora_007",
+                  "probability": 0.0417
+                }
+              ]
+            }
+          ]
+        },
+        "oracle_best_of_k": {
+          "hypothesis_index": 0,
+          "hypothesis_id": "hyp_0_procedural_oval",
+          "strategy": "procedural_oval_loop",
+          "probability": 0.7811,
+          "cost_total": 6.5427,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 8,
+          "matched_stub_count": 8,
+          "stub_precision": 1.0,
+          "stub_recall": 1.0,
+          "stub_f1": 1.0,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 4,
+          "correct_continuation_count": 4,
+          "crossing_confusion_count": 0,
+          "continuation_precision": 1.0,
+          "continuation_recall": 1.0,
+          "continuation_f1": 1.0,
+          "continuation_topology_acc": 1.0,
+          "pairing_count": 4,
+          "gt_stroke_coverage": 0.9239,
+          "missed_stroke_coverage": 0.0761,
+          "covered_gt_continuation_count": 3,
+          "covered_gt_continuation_frac": 0.75,
+          "masked_iou": 0.4275,
+          "masked_soft_iou": 0.4214,
+          "masked_bd_mean_px": 1.952,
+          "masked_spine_chamfer_px": 1.808,
+          "masked_spine_p95_px": 6.651,
+          "masked_width_mae_px": 1.234,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 0,
+          "loop_count_abs_err": 0,
+          "region_entropy": 0.7029,
+          "ambiguous_stub_count": 4,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_000",
+              "stroke_id": "s000",
+              "point": [
+                184.0,
+                99.31
+              ],
+              "top_assignment": "ora_001",
+              "top_probability": 0.5834,
+              "candidates": [
+                {
+                  "partner": "ora_001",
+                  "probability": 0.5834
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.2501
+                },
+                {
+                  "partner": "ora_005",
+                  "probability": 0.1665
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_001",
+              "stroke_id": "s000",
+              "point": [
+                184.0,
+                171.09
+              ],
+              "top_assignment": "ora_000",
+              "top_probability": 0.5834,
+              "candidates": [
+                {
+                  "partner": "ora_000",
+                  "probability": 0.5834
+                },
+                {
+                  "partner": "ora_004",
+                  "probability": 0.2919
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.1091
+                },
+                {
+                  "partner": "ora_007",
+                  "probability": 0.0156
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_004",
+              "stroke_id": "s003",
+              "point": [
+                151.95,
+                73.0
+              ],
+              "top_assignment": "ora_005",
+              "top_probability": 0.7081,
+              "candidates": [
+                {
+                  "partner": "ora_005",
+                  "probability": 0.7081
+                },
+                {
+                  "partner": "ora_001",
+                  "probability": 0.2919
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_005",
+              "stroke_id": "s003",
+              "point": [
+                136.93,
+                177.0
+              ],
+              "top_assignment": "ora_004",
+              "top_probability": 0.7081,
+              "candidates": [
+                {
+                  "partner": "ora_004",
+                  "probability": 0.7081
+                },
+                {
+                  "partner": "ora_000",
+                  "probability": 0.1665
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.0838
+                },
+                {
+                  "partner": "ora_007",
+                  "probability": 0.0417
+                }
+              ]
+            }
+          ]
+        },
+        "spline_baseline": {
+          "hypothesis_index": 4,
+          "hypothesis_id": "hyp_spline_baseline",
+          "strategy": "spline_extrapolation",
+          "probability": 0.0033,
+          "cost_total": 14.4851,
+          "region_id": "fresh_2_mid_left_V_junction",
+          "gt_topology_source": "local_crossing_resolved_raster_gt",
+          "gt_stub_count": 8,
+          "pred_stub_count": 8,
+          "matched_stub_count": 8,
+          "stub_precision": 1.0,
+          "stub_recall": 1.0,
+          "stub_f1": 1.0,
+          "gt_continuation_count": 4,
+          "pred_continuation_count": 4,
+          "correct_continuation_count": 1,
+          "crossing_confusion_count": 1,
+          "continuation_precision": 0.25,
+          "continuation_recall": 0.25,
+          "continuation_f1": 0.25,
+          "continuation_topology_acc": 0.25,
+          "pairing_count": 4,
+          "gt_stroke_coverage": 0.802,
+          "missed_stroke_coverage": 0.198,
+          "covered_gt_continuation_count": 3,
+          "covered_gt_continuation_frac": 0.75,
+          "masked_iou": 0.3788,
+          "masked_soft_iou": 0.3695,
+          "masked_bd_mean_px": 2.819,
+          "masked_spine_chamfer_px": 3.004,
+          "masked_spine_p95_px": 12.159,
+          "masked_width_mae_px": 1.297,
+          "gt_loops_in_mask": 0,
+          "pred_loops_in_mask": 1,
+          "loop_count_abs_err": 1,
+          "region_entropy": 0.7029,
+          "ambiguous_stub_count": 4,
+          "ambiguous_stubs": [
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_000",
+              "stroke_id": "s000",
+              "point": [
+                184.0,
+                99.31
+              ],
+              "top_assignment": "ora_001",
+              "top_probability": 0.5834,
+              "candidates": [
+                {
+                  "partner": "ora_001",
+                  "probability": 0.5834
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.2501
+                },
+                {
+                  "partner": "ora_005",
+                  "probability": 0.1665
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_001",
+              "stroke_id": "s000",
+              "point": [
+                184.0,
+                171.09
+              ],
+              "top_assignment": "ora_000",
+              "top_probability": 0.5834,
+              "candidates": [
+                {
+                  "partner": "ora_000",
+                  "probability": 0.5834
+                },
+                {
+                  "partner": "ora_004",
+                  "probability": 0.2919
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.1091
+                },
+                {
+                  "partner": "ora_007",
+                  "probability": 0.0156
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_004",
+              "stroke_id": "s003",
+              "point": [
+                151.95,
+                73.0
+              ],
+              "top_assignment": "ora_005",
+              "top_probability": 0.7081,
+              "candidates": [
+                {
+                  "partner": "ora_005",
+                  "probability": 0.7081
+                },
+                {
+                  "partner": "ora_001",
+                  "probability": 0.2919
+                }
+              ]
+            },
+            {
+              "region_id": "fresh_2_mid_left_V_junction",
+              "stub_id": "ora_005",
+              "stroke_id": "s003",
+              "point": [
+                136.93,
+                177.0
+              ],
+              "top_assignment": "ora_004",
+              "top_probability": 0.7081,
+              "candidates": [
+                {
+                  "partner": "ora_004",
+                  "probability": 0.7081
+                },
+                {
+                  "partner": "ora_000",
+                  "probability": 0.1665
+                },
+                {
+                  "partner": "UNPAIRED",
+                  "probability": 0.0838
+                },
+                {
+                  "partner": "ora_007",
+                  "probability": 0.0417
+                }
+              ]
+            }
+          ]
+        },
+        "oracle_gap": {
+          "continuation_f1_gain": 0.0,
+          "missed_coverage_reduction": 0.0,
+          "oracle_rank": 0
+        }
+      }
+    }
+  }
+}

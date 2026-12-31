@@ -1,0 +1,87 @@
+{
+  "profile_id": "offhand_ornamental_intrinsic_v2",
+  "palettes": {
+    "light": {
+      "bg": "#FAF7F0",
+      "ink": "#141316"
+    },
+    "orange_dark": {
+      "bg": "#0B0A0D",
+      "ink": "#F26A1B"
+    }
+  },
+  "compositions": {
+    "deplume_01_feathered_p": {
+      "n_strokes": 20,
+      "canvas": [
+        906.9,
+        438.3
+      ],
+      "all_first_class_intrinsic": true,
+      "editable": true,
+      "worst_spine_pos_max_px": 0.0586,
+      "worst_spine_tan_max_deg": 0.25,
+      "worst_edge_pos_max_px": 0.068
+    },
+    "deplume_02_unravelling_feather": {
+      "n_strokes": 27,
+      "canvas": [
+        1140.5,
+        419.4
+      ],
+      "all_first_class_intrinsic": true,
+      "editable": true,
+      "worst_spine_pos_max_px": 0.0641,
+      "worst_spine_tan_max_deg": 0.28,
+      "worst_edge_pos_max_px": 0.0684
+    },
+    "deplume_03_counter_feather": {
+      "n_strokes": 19,
+      "canvas": [
+        940.0,
+        412.4
+      ],
+      "all_first_class_intrinsic": true,
+      "editable": true,
+      "worst_spine_pos_max_px": 0.0682,
+      "worst_spine_tan_max_deg": 0.39,
+      "worst_edge_pos_max_px": 0.0735
+    },
+    "deplume_04_penmans_signature": {
+      "n_strokes": 23,
+      "canvas": [
+        1157.8,
+        591.4
+      ],
+      "all_first_class_intrinsic": true,
+      "editable": true,
+      "worst_spine_pos_max_px": 0.0614,
+      "worst_spine_tan_max_deg": 0.287,
+      "worst_edge_pos_max_px": 0.0776
+    },
+    "deplume_05_mark_feathered_p": {
+      "n_strokes": 8,
+      "canvas": [
+        416.2,
+        416.5
+      ],
+      "all_first_class_intrinsic": true,
+      "editable": true,
+      "worst_spine_pos_max_px": 0.0586,
+      "worst_spine_tan_max_deg": 0.209,
+      "worst_edge_pos_max_px": 0.049
+    },
+    "deplume_06_mark_counter_p": {
+      "n_strokes": 7,
+      "canvas": [
+        308.8,
+        330.5
+      ],
+      "all_first_class_intrinsic": true,
+      "editable": true,
+      "worst_spine_pos_max_px": 0.0682,
+      "worst_spine_tan_max_deg": 0.209,
+      "worst_edge_pos_max_px": 0.0581
+    }
+  }
+}

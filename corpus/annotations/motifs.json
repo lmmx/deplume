@@ -1,0 +1,168 @@
+{
+  "schema_version": "deplume.corpus_motifs.v1",
+  "description": "Representative ornamental penmanship motifs selected across all four historical source images, with a pre-registered 12-train / 6-held-out split covering loop trains, nested whorls, feather fans, sweeps, terminals, and interconnections.",
+  "motifs": [
+    {
+      "motif_id": "d1896_whorl_breast",
+      "specimen_id": "dennis_1896_swan_flourish",
+      "motif_kind": "nested_whorl",
+      "split": "train",
+      "bbox_xyxy": [840, 580, 1290, 955],
+      "preprocess": {"min_floor": 0.11, "noise_sigma_mult": 3.8, "bg_window": 45},
+      "notes": "4-ring nested oval breast whorl with heavy lower-arc swells and gentle right/upward center drift."
+    },
+    {
+      "motif_id": "d1896_loops_wing_outer",
+      "specimen_id": "dennis_1896_swan_flourish",
+      "motif_kind": "loop_train",
+      "split": "train",
+      "bbox_xyxy": [1280, 340, 1650, 660],
+      "preprocess": {"min_floor": 0.11, "noise_sigma_mult": 3.8, "bg_window": 45},
+      "notes": "Ascending diagonal tapered elliptical loop train along outer right wing."
+    },
+    {
+      "motif_id": "d1896_loops_wing_inner",
+      "specimen_id": "dennis_1896_swan_flourish",
+      "motif_kind": "loop_train",
+      "split": "held_out",
+      "bbox_xyxy": [1080, 440, 1340, 740],
+      "preprocess": {"min_floor": 0.11, "noise_sigma_mult": 3.8, "bg_window": 45},
+      "notes": "Held-out cascading vertical-curved inner wing loop train."
+    },
+    {
+      "motif_id": "d1896_fan_tail",
+      "specimen_id": "dennis_1896_swan_flourish",
+      "motif_kind": "feather_fan",
+      "split": "train",
+      "bbox_xyxy": [1220, 590, 1870, 920],
+      "preprocess": {"min_floor": 0.11, "noise_sigma_mult": 3.8, "bg_window": 45},
+      "notes": "Radiating horizontal feather-plume tail fan with strong mid-stroke swell and fine whip tips."
+    },
+    {
+      "motif_id": "d1896_sweeps_wing_top",
+      "specimen_id": "dennis_1896_swan_flourish",
+      "motif_kind": "sweep",
+      "split": "train",
+      "bbox_xyxy": [1120, 175, 1810, 400],
+      "preprocess": {"min_floor": 0.11, "noise_sigma_mult": 3.8, "bg_window": 45},
+      "notes": "Twin bold overarching upper-wing S-sweeps with dramatic hairline-to-shade transitions."
+    },
+    {
+      "motif_id": "d1896_interconn_left_plume",
+      "specimen_id": "dennis_1896_swan_flourish",
+      "motif_kind": "interconnection",
+      "split": "train",
+      "bbox_xyxy": [220, 290, 760, 860],
+      "preprocess": {"min_floor": 0.11, "noise_sigma_mult": 3.8, "bg_window": 45},
+      "notes": "Curved left foliate spray interconnecting into outer framing sweep and tapered arc terminals."
+    },
+    {
+      "motif_id": "dbird_fan_lower",
+      "specimen_id": "dennis_bird_plume_fan",
+      "motif_kind": "feather_fan",
+      "split": "train",
+      "bbox_xyxy": [160, 535, 845, 735],
+      "preprocess": {"min_floor": 0.065, "noise_sigma_mult": 3.2, "bg_window": 35},
+      "notes": "Iconic Dennis lower curved feather-plume fan with thick asymmetric arches and looping return hairlines."
+    },
+    {
+      "motif_id": "dbird_fan_upper",
+      "specimen_id": "dennis_bird_plume_fan",
+      "motif_kind": "feather_fan",
+      "split": "held_out",
+      "bbox_xyxy": [340, 45, 750, 385],
+      "preprocess": {"min_floor": 0.065, "noise_sigma_mult": 3.2, "bg_window": 35},
+      "notes": "Held-out upper sweeping arched feather fan curving opposite to lower fan."
+    },
+    {
+      "motif_id": "dbird_sweeps_body",
+      "specimen_id": "dennis_bird_plume_fan",
+      "motif_kind": "sweep",
+      "split": "held_out",
+      "bbox_xyxy": [130, 305, 760, 540],
+      "preprocess": {"min_floor": 0.065, "noise_sigma_mult": 3.2, "bg_window": 35},
+      "notes": "Held-out bold tapered body/back sweeping curves and nested inner breast arcs."
+    },
+    {
+      "motif_id": "dbird_terminals_right",
+      "specimen_id": "dennis_bird_plume_fan",
+      "motif_kind": "terminal",
+      "split": "train",
+      "bbox_xyxy": [690, 95, 1020, 470],
+      "preprocess": {"min_floor": 0.065, "noise_sigma_mult": 3.2, "bg_window": 35},
+      "notes": "Upper-right radiating plume terminals and elongated whip-tip tapers."
+    },
+    {
+      "motif_id": "eagle_loops_right_wing",
+      "specimen_id": "eagle_e_pluribus_unum",
+      "motif_kind": "loop_train",
+      "split": "train",
+      "bbox_xyxy": [360, 85, 645, 225],
+      "preprocess": {"min_floor": 0.065, "noise_sigma_mult": 3.2, "bg_window": 31},
+      "notes": "Long tapered elliptical loop train beneath the eagle's right wing sweep."
+    },
+    {
+      "motif_id": "eagle_loops_left_wing",
+      "specimen_id": "eagle_e_pluribus_unum",
+      "motif_kind": "loop_train",
+      "split": "train",
+      "bbox_xyxy": [95, 115, 360, 260],
+      "preprocess": {"min_floor": 0.065, "noise_sigma_mult": 3.2, "bg_window": 31},
+      "notes": "Curved rising loop train along the eagle's raised left wing."
+    },
+    {
+      "motif_id": "eagle_whorl_breast",
+      "specimen_id": "eagle_e_pluribus_unum",
+      "motif_kind": "nested_whorl",
+      "split": "held_out",
+      "bbox_xyxy": [265, 195, 455, 325],
+      "preprocess": {"min_floor": 0.065, "noise_sigma_mult": 3.2, "bg_window": 31},
+      "notes": "Held-out cross-specimen central nested oval breast whorl from eagle."
+    },
+    {
+      "motif_id": "eagle_fan_tail",
+      "specimen_id": "eagle_e_pluribus_unum",
+      "motif_kind": "feather_fan",
+      "split": "train",
+      "bbox_xyxy": [440, 195, 725, 340],
+      "preprocess": {"min_floor": 0.065, "noise_sigma_mult": 3.2, "bg_window": 31},
+      "notes": "Radiating curved eagle tail feather fan with enclosing outer hairline sweep."
+    },
+    {
+      "motif_id": "eagle_sweep_left_spine",
+      "specimen_id": "eagle_e_pluribus_unum",
+      "motif_kind": "sweep",
+      "split": "train",
+      "bbox_xyxy": [5, 25, 235, 275],
+      "preprocess": {"min_floor": 0.065, "noise_sigma_mult": 3.2, "bg_window": 31},
+      "notes": "Primary left-wing tapered sweep with heavy asymmetric swell and fine terminal."
+    },
+    {
+      "motif_id": "swan_whorl_breast",
+      "specimen_id": "swan_lattice_whorl",
+      "motif_kind": "nested_whorl",
+      "split": "train",
+      "bbox_xyxy": [315, 210, 505, 330],
+      "preprocess": {"min_floor": 0.12, "noise_sigma_mult": 4.0, "bg_window": 31},
+      "notes": "Central nested oval breast whorl on ruled cream paper."
+    },
+    {
+      "motif_id": "swan_fan_right_wing",
+      "specimen_id": "swan_lattice_whorl",
+      "motif_kind": "feather_fan",
+      "split": "held_out",
+      "bbox_xyxy": [465, 125, 720, 375],
+      "preprocess": {"min_floor": 0.12, "noise_sigma_mult": 4.0, "bg_window": 31},
+      "notes": "Held-out cross-specimen right-wing graded feather fan with outer concentric hairline arcs."
+    },
+    {
+      "motif_id": "swan_interconn_neck_body",
+      "specimen_id": "swan_lattice_whorl",
+      "motif_kind": "interconnection",
+      "split": "held_out",
+      "bbox_xyxy": [235, 175, 495, 410],
+      "preprocess": {"min_floor": 0.12, "noise_sigma_mult": 4.0, "bg_window": 31},
+      "notes": "Held-out scalloped loop border and cross-hatched body lattice interconnecting into breast whorl."
+    }
+  ]
+}

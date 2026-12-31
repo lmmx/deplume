@@ -1,0 +1,1757 @@
+{
+  "schema_version": "deplume.v1",
+  "name": "swan_fan_right_wing_profile_regenerated",
+  "description": "Regenerated with StyleProfile 'offhand_ornamental_v1' (feather_fan)",
+  "canvas": {
+    "width": 255.0,
+    "height": 250.0,
+    "units": "px",
+    "background": "#faf8f4",
+    "ink_color": "#161519"
+  },
+  "pens": [
+    {
+      "id": "profile_flex",
+      "kind": "pointed_flex",
+      "hairline_width": 2.018,
+      "max_width": 4.267,
+      "nib_angle_deg": 10.5,
+      "directional_strength": 0.401,
+      "asymmetry": 0.057,
+      "vertical_width": 12.0,
+      "contrast": 0.25
+    }
+  ],
+  "strokes": [
+    {
+      "id": "prof_fan_00",
+      "group": "feathers",
+      "pen_id": "profile_flex",
+      "knots": [
+        {
+          "x": 21.902491040964403,
+          "y": 74.90524246390824,
+          "pressure": 0.05,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 45.24043196371476,
+          "y": 61.609664332630494,
+          "pressure": 0.6271387056871006,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 71.96254680982257,
+          "y": 26.090664834810493,
+          "pressure": 0.37491987839989716,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 92.43553065531482,
+          "y": -10.351669376249772,
+          "pressure": 0.02,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.3629,
+          "wr": 0.3662
+        },
+        {
+          "u": 0.03704,
+          "wl": 0.5063,
+          "wr": 0.5109
+        },
+        {
+          "u": 0.07407,
+          "wl": 0.5818,
+          "wr": 0.5871
+        },
+        {
+          "u": 0.11111,
+          "wl": 0.6366,
+          "wr": 0.6424
+        },
+        {
+          "u": 0.14815,
+          "wl": 0.6862,
+          "wr": 0.6925
+        },
+        {
+          "u": 0.18519,
+          "wl": 0.7118,
+          "wr": 0.7183
+        },
+        {
+          "u": 0.22222,
+          "wl": 0.7345,
+          "wr": 0.7412
+        },
+        {
+          "u": 0.25926,
+          "wl": 0.7284,
+          "wr": 0.734
+        },
+        {
+          "u": 0.2963,
+          "wl": 0.7265,
+          "wr": 0.7309
+        },
+        {
+          "u": 0.33333,
+          "wl": 0.701,
+          "wr": 0.7036
+        },
+        {
+          "u": 0.37037,
+          "wl": 0.6846,
+          "wr": 0.6859
+        },
+        {
+          "u": 0.40741,
+          "wl": 0.6521,
+          "wr": 0.6517
+        },
+        {
+          "u": 0.44444,
+          "wl": 0.6301,
+          "wr": 0.6287
+        },
+        {
+          "u": 0.48148,
+          "wl": 0.5996,
+          "wr": 0.5968
+        },
+        {
+          "u": 0.51852,
+          "wl": 0.5781,
+          "wr": 0.5744
+        },
+        {
+          "u": 0.55556,
+          "wl": 0.5538,
+          "wr": 0.549
+        },
+        {
+          "u": 0.59259,
+          "wl": 0.5358,
+          "wr": 0.5303
+        },
+        {
+          "u": 0.62963,
+          "wl": 0.5181,
+          "wr": 0.5118
+        },
+        {
+          "u": 0.66667,
+          "wl": 0.5025,
+          "wr": 0.4961
+        },
+        {
+          "u": 0.7037,
+          "wl": 0.4851,
+          "wr": 0.479
+        },
+        {
+          "u": 0.74074,
+          "wl": 0.4682,
+          "wr": 0.4623
+        },
+        {
+          "u": 0.77778,
+          "wl": 0.4512,
+          "wr": 0.4455
+        },
+        {
+          "u": 0.81481,
+          "wl": 0.4356,
+          "wr": 0.4301
+        },
+        {
+          "u": 0.85185,
+          "wl": 0.4208,
+          "wr": 0.4155
+        },
+        {
+          "u": 0.88889,
+          "wl": 0.4077,
+          "wr": 0.4025
+        },
+        {
+          "u": 0.92593,
+          "wl": 0.3955,
+          "wr": 0.3905
+        },
+        {
+          "u": 0.96296,
+          "wl": 0.3841,
+          "wr": 0.3792
+        },
+        {
+          "u": 1.0,
+          "wl": 0.3668,
+          "wr": 0.3622
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.277,
+        "taper_fraction": 0.079,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.277,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": "prof_fan",
+      "rule_index": 0,
+      "metadata": {
+        "styled_by_profile": "offhand_ornamental_v1"
+      }
+    },
+    {
+      "id": "prof_fan_01",
+      "group": "feathers",
+      "pen_id": "profile_flex",
+      "knots": [
+        {
+          "x": 32.91101345175686,
+          "y": 92.99120367586293,
+          "pressure": 0.05,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 57.78524672076998,
+          "y": 83.40038073563512,
+          "pressure": 0.6969694753527906,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 89.27356323231324,
+          "y": 52.500498314992875,
+          "pressure": 0.41666653417829874,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 114.76568383177428,
+          "y": 19.76858465789959,
+          "pressure": 0.02,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.3615,
+          "wr": 0.3648
+        },
+        {
+          "u": 0.03704,
+          "wl": 0.5444,
+          "wr": 0.5494
+        },
+        {
+          "u": 0.07407,
+          "wl": 0.6468,
+          "wr": 0.6527
+        },
+        {
+          "u": 0.11111,
+          "wl": 0.7292,
+          "wr": 0.7359
+        },
+        {
+          "u": 0.14815,
+          "wl": 0.8068,
+          "wr": 0.8141
+        },
+        {
+          "u": 0.18519,
+          "wl": 0.8596,
+          "wr": 0.8674
+        },
+        {
+          "u": 0.22222,
+          "wl": 0.9081,
+          "wr": 0.9163
+        },
+        {
+          "u": 0.25926,
+          "wl": 0.9226,
+          "wr": 0.9296
+        },
+        {
+          "u": 0.2963,
+          "wl": 0.9386,
+          "wr": 0.9443
+        },
+        {
+          "u": 0.33333,
+          "wl": 0.923,
+          "wr": 0.9265
+        },
+        {
+          "u": 0.37037,
+          "wl": 0.9142,
+          "wr": 0.916
+        },
+        {
+          "u": 0.40741,
+          "wl": 0.8807,
+          "wr": 0.8803
+        },
+        {
+          "u": 0.44444,
+          "wl": 0.8565,
+          "wr": 0.8546
+        },
+        {
+          "u": 0.48148,
+          "wl": 0.8169,
+          "wr": 0.8131
+        },
+        {
+          "u": 0.51852,
+          "wl": 0.786,
+          "wr": 0.781
+        },
+        {
+          "u": 0.55556,
+          "wl": 0.748,
+          "wr": 0.7415
+        },
+        {
+          "u": 0.59259,
+          "wl": 0.7163,
+          "wr": 0.7089
+        },
+        {
+          "u": 0.62963,
+          "wl": 0.6832,
+          "wr": 0.6748
+        },
+        {
+          "u": 0.66667,
+          "wl": 0.6516,
+          "wr": 0.6433
+        },
+        {
+          "u": 0.7037,
+          "wl": 0.6166,
+          "wr": 0.6088
+        },
+        {
+          "u": 0.74074,
+          "wl": 0.5817,
+          "wr": 0.5743
+        },
+        {
+          "u": 0.77778,
+          "wl": 0.5466,
+          "wr": 0.5397
+        },
+        {
+          "u": 0.81481,
+          "wl": 0.5137,
+          "wr": 0.5072
+        },
+        {
+          "u": 0.85185,
+          "wl": 0.4826,
+          "wr": 0.4765
+        },
+        {
+          "u": 0.88889,
+          "wl": 0.4545,
+          "wr": 0.4488
+        },
+        {
+          "u": 0.92593,
+          "wl": 0.4284,
+          "wr": 0.423
+        },
+        {
+          "u": 0.96296,
+          "wl": 0.4035,
+          "wr": 0.3984
+        },
+        {
+          "u": 1.0,
+          "wl": 0.3654,
+          "wr": 0.3608
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.276,
+        "taper_fraction": 0.079,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.276,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": "prof_fan",
+      "rule_index": 1,
+      "metadata": {
+        "styled_by_profile": "offhand_ornamental_v1"
+      }
+    },
+    {
+      "id": "prof_fan_02",
+      "group": "feathers",
+      "pen_id": "profile_flex",
+      "knots": [
+        {
+          "x": 40.7402284227341,
+          "y": 112.66327572007242,
+          "pressure": 0.05,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 66.57185754475412,
+          "y": 106.936318893767,
+          "pressure": 0.7429596729990742,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 102.05144140126797,
+          "y": 81.27736910711778,
+          "pressure": 0.4441606740755335,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 131.91801134247274,
+          "y": 52.93220568072474,
+          "pressure": 0.02,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.3601,
+          "wr": 0.3634
+        },
+        {
+          "u": 0.03704,
+          "wl": 0.5734,
+          "wr": 0.5786
+        },
+        {
+          "u": 0.07407,
+          "wl": 0.699,
+          "wr": 0.7054
+        },
+        {
+          "u": 0.11111,
+          "wl": 0.8085,
+          "wr": 0.8159
+        },
+        {
+          "u": 0.14815,
+          "wl": 0.9144,
+          "wr": 0.9228
+        },
+        {
+          "u": 0.18519,
+          "wl": 0.9987,
+          "wr": 1.0078
+        },
+        {
+          "u": 0.22222,
+          "wl": 1.0776,
+          "wr": 1.0873
+        },
+        {
+          "u": 0.25926,
+          "wl": 1.1216,
+          "wr": 1.1302
+        },
+        {
+          "u": 0.2963,
+          "wl": 1.1633,
+          "wr": 1.1703
+        },
+        {
+          "u": 0.33333,
+          "wl": 1.1679,
+          "wr": 1.1723
+        },
+        {
+          "u": 0.37037,
+          "wl": 1.1746,
+          "wr": 1.1768
+        },
+        {
+          "u": 0.40741,
+          "wl": 1.1489,
+          "wr": 1.1483
+        },
+        {
+          "u": 0.44444,
+          "wl": 1.1281,
+          "wr": 1.1255
+        },
+        {
+          "u": 0.48148,
+          "wl": 1.0845,
+          "wr": 1.0795
+        },
+        {
+          "u": 0.51852,
+          "wl": 1.0463,
+          "wr": 1.0396
+        },
+        {
+          "u": 0.55556,
+          "wl": 0.9954,
+          "wr": 0.9868
+        },
+        {
+          "u": 0.59259,
+          "wl": 0.9486,
+          "wr": 0.9388
+        },
+        {
+          "u": 0.62963,
+          "wl": 0.8971,
+          "wr": 0.8862
+        },
+        {
+          "u": 0.66667,
+          "wl": 0.8454,
+          "wr": 0.8347
+        },
+        {
+          "u": 0.7037,
+          "wl": 0.7881,
+          "wr": 0.7781
+        },
+        {
+          "u": 0.74074,
+          "wl": 0.7302,
+          "wr": 0.7209
+        },
+        {
+          "u": 0.77778,
+          "wl": 0.6719,
+          "wr": 0.6634
+        },
+        {
+          "u": 0.81481,
+          "wl": 0.6168,
+          "wr": 0.609
+        },
+        {
+          "u": 0.85185,
+          "wl": 0.5646,
+          "wr": 0.5575
+        },
+        {
+          "u": 0.88889,
+          "wl": 0.517,
+          "wr": 0.5104
+        },
+        {
+          "u": 0.92593,
+          "wl": 0.4726,
+          "wr": 0.4666
+        },
+        {
+          "u": 0.96296,
+          "wl": 0.4298,
+          "wr": 0.4244
+        },
+        {
+          "u": 1.0,
+          "wl": 0.364,
+          "wr": 0.3594
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.275,
+        "taper_fraction": 0.079,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.275,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": "prof_fan",
+      "rule_index": 2,
+      "metadata": {
+        "styled_by_profile": "offhand_ornamental_v1"
+      }
+    },
+    {
+      "id": "prof_fan_03",
+      "group": "feathers",
+      "pen_id": "profile_flex",
+      "knots": [
+        {
+          "x": 45.17268789995063,
+          "y": 133.36692339636954,
+          "pressure": 0.05,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 71.36993397727554,
+          "y": 131.5737756304503,
+          "pressure": 0.7590000000000001,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 109.98772905607737,
+          "y": 111.65057448806344,
+          "pressure": 0.4537500000000001,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 143.4953893009199,
+          "y": 88.25986668707147,
+          "pressure": 0.02,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.3587,
+          "wr": 0.362
+        },
+        {
+          "u": 0.03704,
+          "wl": 0.5867,
+          "wr": 0.592
+        },
+        {
+          "u": 0.07407,
+          "wl": 0.7273,
+          "wr": 0.7339
+        },
+        {
+          "u": 0.11111,
+          "wl": 0.8581,
+          "wr": 0.8659
+        },
+        {
+          "u": 0.14815,
+          "wl": 0.9875,
+          "wr": 0.9965
+        },
+        {
+          "u": 0.18519,
+          "wl": 1.1018,
+          "wr": 1.1118
+        },
+        {
+          "u": 0.22222,
+          "wl": 1.2106,
+          "wr": 1.2215
+        },
+        {
+          "u": 0.25926,
+          "wl": 1.2881,
+          "wr": 1.298
+        },
+        {
+          "u": 0.2963,
+          "wl": 1.3593,
+          "wr": 1.3675
+        },
+        {
+          "u": 0.33333,
+          "wl": 1.3918,
+          "wr": 1.397
+        },
+        {
+          "u": 0.37037,
+          "wl": 1.4199,
+          "wr": 1.4227
+        },
+        {
+          "u": 0.40741,
+          "wl": 1.4105,
+          "wr": 1.4098
+        },
+        {
+          "u": 0.44444,
+          "wl": 1.399,
+          "wr": 1.3958
+        },
+        {
+          "u": 0.48148,
+          "wl": 1.3581,
+          "wr": 1.3518
+        },
+        {
+          "u": 0.51852,
+          "wl": 1.3164,
+          "wr": 1.308
+        },
+        {
+          "u": 0.55556,
+          "wl": 1.2561,
+          "wr": 1.2453
+        },
+        {
+          "u": 0.59259,
+          "wl": 1.1953,
+          "wr": 1.183
+        },
+        {
+          "u": 0.62963,
+          "wl": 1.1259,
+          "wr": 1.1121
+        },
+        {
+          "u": 0.66667,
+          "wl": 1.0531,
+          "wr": 1.0398
+        },
+        {
+          "u": 0.7037,
+          "wl": 0.9725,
+          "wr": 0.9602
+        },
+        {
+          "u": 0.74074,
+          "wl": 0.8902,
+          "wr": 0.879
+        },
+        {
+          "u": 0.77778,
+          "wl": 0.8075,
+          "wr": 0.7973
+        },
+        {
+          "u": 0.81481,
+          "wl": 0.7286,
+          "wr": 0.7194
+        },
+        {
+          "u": 0.85185,
+          "wl": 0.6538,
+          "wr": 0.6455
+        },
+        {
+          "u": 0.88889,
+          "wl": 0.5851,
+          "wr": 0.5777
+        },
+        {
+          "u": 0.92593,
+          "wl": 0.5209,
+          "wr": 0.5143
+        },
+        {
+          "u": 0.96296,
+          "wl": 0.4588,
+          "wr": 0.453
+        },
+        {
+          "u": 1.0,
+          "wl": 0.3626,
+          "wr": 0.358
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.274,
+        "taper_fraction": 0.079,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.274,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": "prof_fan",
+      "rule_index": 3,
+      "metadata": {
+        "styled_by_profile": "offhand_ornamental_v1"
+      }
+    },
+    {
+      "id": "prof_fan_04",
+      "group": "feathers",
+      "pen_id": "profile_flex",
+      "knots": [
+        {
+          "x": 46.10075639023934,
+          "y": 154.51951060010134,
+          "pressure": 0.05,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 72.07250877196113,
+          "y": 156.64068803014777,
+          "pressure": 0.7429596729990742,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 112.91775287428064,
+          "y": 142.81176031567787,
+          "pressure": 0.4441606740755335,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 149.26234255056303,
+          "y": 124.82337973387754,
+          "pressure": 0.02,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.3584,
+          "wr": 0.3616
+        },
+        {
+          "u": 0.03704,
+          "wl": 0.5829,
+          "wr": 0.5882
+        },
+        {
+          "u": 0.07407,
+          "wl": 0.7275,
+          "wr": 0.7341
+        },
+        {
+          "u": 0.11111,
+          "wl": 0.8699,
+          "wr": 0.8778
+        },
+        {
+          "u": 0.14815,
+          "wl": 1.0135,
+          "wr": 1.0228
+        },
+        {
+          "u": 0.18519,
+          "wl": 1.1509,
+          "wr": 1.1614
+        },
+        {
+          "u": 0.22222,
+          "wl": 1.2835,
+          "wr": 1.2951
+        },
+        {
+          "u": 0.25926,
+          "wl": 1.3925,
+          "wr": 1.4032
+        },
+        {
+          "u": 0.2963,
+          "wl": 1.4915,
+          "wr": 1.5005
+        },
+        {
+          "u": 0.33333,
+          "wl": 1.5547,
+          "wr": 1.5605
+        },
+        {
+          "u": 0.37037,
+          "wl": 1.6063,
+          "wr": 1.6094
+        },
+        {
+          "u": 0.40741,
+          "wl": 1.6189,
+          "wr": 1.6181
+        },
+        {
+          "u": 0.44444,
+          "wl": 1.6209,
+          "wr": 1.6172
+        },
+        {
+          "u": 0.48148,
+          "wl": 1.5891,
+          "wr": 1.5817
+        },
+        {
+          "u": 0.51852,
+          "wl": 1.5485,
+          "wr": 1.5387
+        },
+        {
+          "u": 0.55556,
+          "wl": 1.4842,
+          "wr": 1.4714
+        },
+        {
+          "u": 0.59259,
+          "wl": 1.4132,
+          "wr": 1.3987
+        },
+        {
+          "u": 0.62963,
+          "wl": 1.3293,
+          "wr": 1.313
+        },
+        {
+          "u": 0.66667,
+          "wl": 1.2383,
+          "wr": 1.2227
+        },
+        {
+          "u": 0.7037,
+          "wl": 1.1376,
+          "wr": 1.1232
+        },
+        {
+          "u": 0.74074,
+          "wl": 1.034,
+          "wr": 1.0209
+        },
+        {
+          "u": 0.77778,
+          "wl": 0.9298,
+          "wr": 0.918
+        },
+        {
+          "u": 0.81481,
+          "wl": 0.8298,
+          "wr": 0.8193
+        },
+        {
+          "u": 0.85185,
+          "wl": 0.735,
+          "wr": 0.7257
+        },
+        {
+          "u": 0.88889,
+          "wl": 0.6475,
+          "wr": 0.6393
+        },
+        {
+          "u": 0.92593,
+          "wl": 0.5656,
+          "wr": 0.5585
+        },
+        {
+          "u": 0.96296,
+          "wl": 0.486,
+          "wr": 0.4799
+        },
+        {
+          "u": 1.0,
+          "wl": 0.3623,
+          "wr": 0.3577
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.274,
+        "taper_fraction": 0.079,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.274,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": "prof_fan",
+      "rule_index": 4,
+      "metadata": {
+        "styled_by_profile": "offhand_ornamental_v1"
+      }
+    },
+    {
+      "id": "prof_fan_05",
+      "group": "feathers",
+      "pen_id": "profile_flex",
+      "knots": [
+        {
+          "x": 43.504510981202614,
+          "y": 175.53289658187038,
+          "pressure": 0.05,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 68.67366436539061,
+          "y": 181.46126221447082,
+          "pressure": 0.6969694753527907,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 110.79931531874311,
+          "y": 173.94277782286727,
+          "pressure": 0.4166665341782988,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 149.12508628651383,
+          "y": 161.67643550001912,
+          "pressure": 0.02,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.3584,
+          "wr": 0.3616
+        },
+        {
+          "u": 0.03704,
+          "wl": 0.5618,
+          "wr": 0.5669
+        },
+        {
+          "u": 0.07407,
+          "wl": 0.6986,
+          "wr": 0.705
+        },
+        {
+          "u": 0.11111,
+          "wl": 0.8405,
+          "wr": 0.8481
+        },
+        {
+          "u": 0.14815,
+          "wl": 0.9863,
+          "wr": 0.9953
+        },
+        {
+          "u": 0.18519,
+          "wl": 1.1352,
+          "wr": 1.1456
+        },
+        {
+          "u": 0.22222,
+          "wl": 1.2807,
+          "wr": 1.2923
+        },
+        {
+          "u": 0.25926,
+          "wl": 1.4128,
+          "wr": 1.4237
+        },
+        {
+          "u": 0.2963,
+          "wl": 1.5324,
+          "wr": 1.5416
+        },
+        {
+          "u": 0.33333,
+          "wl": 1.6228,
+          "wr": 1.6288
+        },
+        {
+          "u": 0.37037,
+          "wl": 1.6954,
+          "wr": 1.6987
+        },
+        {
+          "u": 0.40741,
+          "wl": 1.7312,
+          "wr": 1.7303
+        },
+        {
+          "u": 0.44444,
+          "wl": 1.7484,
+          "wr": 1.7444
+        },
+        {
+          "u": 0.48148,
+          "wl": 1.7301,
+          "wr": 1.7221
+        },
+        {
+          "u": 0.51852,
+          "wl": 1.6951,
+          "wr": 1.6843
+        },
+        {
+          "u": 0.55556,
+          "wl": 1.6329,
+          "wr": 1.6188
+        },
+        {
+          "u": 0.59259,
+          "wl": 1.5575,
+          "wr": 1.5415
+        },
+        {
+          "u": 0.62963,
+          "wl": 1.4656,
+          "wr": 1.4477
+        },
+        {
+          "u": 0.66667,
+          "wl": 1.363,
+          "wr": 1.3458
+        },
+        {
+          "u": 0.7037,
+          "wl": 1.2494,
+          "wr": 1.2336
+        },
+        {
+          "u": 0.74074,
+          "wl": 1.1318,
+          "wr": 1.1175
+        },
+        {
+          "u": 0.77778,
+          "wl": 1.0134,
+          "wr": 1.0006
+        },
+        {
+          "u": 0.81481,
+          "wl": 0.8994,
+          "wr": 0.888
+        },
+        {
+          "u": 0.85185,
+          "wl": 0.7912,
+          "wr": 0.7811
+        },
+        {
+          "u": 0.88889,
+          "wl": 0.6908,
+          "wr": 0.6821
+        },
+        {
+          "u": 0.92593,
+          "wl": 0.5969,
+          "wr": 0.5894
+        },
+        {
+          "u": 0.96296,
+          "wl": 0.5053,
+          "wr": 0.4989
+        },
+        {
+          "u": 1.0,
+          "wl": 0.3623,
+          "wr": 0.3577
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.274,
+        "taper_fraction": 0.079,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.274,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": "prof_fan",
+      "rule_index": 5,
+      "metadata": {
+        "styled_by_profile": "offhand_ornamental_v1"
+      }
+    },
+    {
+      "id": "prof_fan_06",
+      "group": "feathers",
+      "pen_id": "profile_flex",
+      "knots": [
+        {
+          "x": 37.45026525806721,
+          "y": 195.82228003017852,
+          "pressure": 0.05,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 61.26654233671105,
+          "y": 205.36678023237408,
+          "pressure": 0.6271387056871006,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 103.71121154977328,
+          "y": 204.2298102489587,
+          "pressure": 0.37491987839989716,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        },
+        {
+          "x": 143.13093040382117,
+          "y": 197.87176096715257,
+          "pressure": 0.02,
+          "wl": null,
+          "wr": null,
+          "point_type": "smooth",
+          "in_angle_deg": null,
+          "out_angle_deg": null,
+          "tension_in": 1.0,
+          "tension_out": 1.0
+        }
+      ],
+      "closed": false,
+      "width_profile": [
+        {
+          "u": 0.0,
+          "wl": 0.3584,
+          "wr": 0.3616
+        },
+        {
+          "u": 0.03704,
+          "wl": 0.5278,
+          "wr": 0.5326
+        },
+        {
+          "u": 0.07407,
+          "wl": 0.6469,
+          "wr": 0.6528
+        },
+        {
+          "u": 0.11111,
+          "wl": 0.7768,
+          "wr": 0.7839
+        },
+        {
+          "u": 0.14815,
+          "wl": 0.9129,
+          "wr": 0.9212
+        },
+        {
+          "u": 0.18519,
+          "wl": 1.0599,
+          "wr": 1.0696
+        },
+        {
+          "u": 0.22222,
+          "wl": 1.2054,
+          "wr": 1.2162
+        },
+        {
+          "u": 0.25926,
+          "wl": 1.3481,
+          "wr": 1.3584
+        },
+        {
+          "u": 0.2963,
+          "wl": 1.4772,
+          "wr": 1.4861
+        },
+        {
+          "u": 0.33333,
+          "wl": 1.586,
+          "wr": 1.5919
+        },
+        {
+          "u": 0.37037,
+          "wl": 1.673,
+          "wr": 1.6762
+        },
+        {
+          "u": 0.40741,
+          "wl": 1.7285,
+          "wr": 1.7277
+        },
+        {
+          "u": 0.44444,
+          "wl": 1.7593,
+          "wr": 1.7552
+        },
+        {
+          "u": 0.48148,
+          "wl": 1.7562,
+          "wr": 1.7481
+        },
+        {
+          "u": 0.51852,
+          "wl": 1.7298,
+          "wr": 1.7188
+        },
+        {
+          "u": 0.55556,
+          "wl": 1.6751,
+          "wr": 1.6607
+        },
+        {
+          "u": 0.59259,
+          "wl": 1.6018,
+          "wr": 1.5853
+        },
+        {
+          "u": 0.62963,
+          "wl": 1.5097,
+          "wr": 1.4913
+        },
+        {
+          "u": 0.66667,
+          "wl": 1.4042,
+          "wr": 1.3864
+        },
+        {
+          "u": 0.7037,
+          "wl": 1.2871,
+          "wr": 1.2708
+        },
+        {
+          "u": 0.74074,
+          "wl": 1.1654,
+          "wr": 1.1506
+        },
+        {
+          "u": 0.77778,
+          "wl": 1.0428,
+          "wr": 1.0296
+        },
+        {
+          "u": 0.81481,
+          "wl": 0.9242,
+          "wr": 0.9125
+        },
+        {
+          "u": 0.85185,
+          "wl": 0.8116,
+          "wr": 0.8013
+        },
+        {
+          "u": 0.88889,
+          "wl": 0.7069,
+          "wr": 0.6979
+        },
+        {
+          "u": 0.92593,
+          "wl": 0.6087,
+          "wr": 0.601
+        },
+        {
+          "u": 0.96296,
+          "wl": 0.5126,
+          "wr": 0.5061
+        },
+        {
+          "u": 1.0,
+          "wl": 0.3623,
+          "wr": 0.3577
+        }
+      ],
+      "start_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.274,
+        "taper_fraction": 0.079,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "end_terminal": {
+        "kind": "taper",
+        "tip_radius": 0.274,
+        "taper_fraction": 0.08,
+        "cx": 0.0,
+        "cy": 0.0,
+        "rx": 10.0,
+        "ry": 10.0,
+        "angle_deg": 0.0,
+        "phi_l_deg": null,
+        "phi_r_deg": null,
+        "neck_t_l": 0.42,
+        "neck_t_r": 0.42,
+        "bulb_t_l": 0.42,
+        "bulb_t_r": 0.42
+      },
+      "width_scale": 1.0,
+      "z_order": 0,
+      "rule_id": "prof_fan",
+      "rule_index": 6,
+      "metadata": {
+        "styled_by_profile": "offhand_ornamental_v1"
+      }
+    }
+  ],
+  "rules": [],
+  "crossings": [],
+  "missing_regions": [],
+  "boundary_stubs": [],
+  "completion_hypotheses": [],
+  "selected_completion": null,
+  "protected_groups": [],
+  "metadata": {
+    "source_motif": "swan_fan_right_wing",
+    "motif_kind": "feather_fan",
+    "style_profile": "offhand_ornamental_v1",
+    "procedural_rules": [
+      {
+        "id": "prof_fan",
+        "kind": "feather_fan",
+        "group": "feathers",
+        "pen_id": "profile_flex",
+        "anchor_knots": [
+          {
+            "x": 20.32,
+            "y": 72.78,
+            "pressure": 0.35,
+            "wl": null,
+            "wr": null,
+            "point_type": "smooth",
+            "in_angle_deg": null,
+            "out_angle_deg": null,
+            "tension_in": 1.0,
+            "tension_out": 1.0
+          },
+          {
+            "x": 43.7,
+            "y": 124.39,
+            "pressure": 0.35,
+            "wl": null,
+            "wr": null,
+            "point_type": "smooth",
+            "in_angle_deg": null,
+            "out_angle_deg": null,
+            "tension_in": 1.0,
+            "tension_out": 1.0
+          },
+          {
+            "x": 36.46,
+            "y": 198.28,
+            "pressure": 0.35,
+            "wl": null,
+            "wr": null,
+            "point_type": "smooth",
+            "in_angle_deg": null,
+            "out_angle_deg": null,
+            "tension_in": 1.0,
+            "tension_out": 1.0
+          }
+        ],
+        "count": 7,
+        "spacing": 1.0,
+        "length_start": 110.64,
+        "length_end": 105.69,
+        "angle_start_deg": -49.59,
+        "angle_end_deg": 1.92,
+        "arch_start": 11.16,
+        "arch_end": 10.66,
+        "pressure": 0.75,
+        "pressure_pos": 0.317,
+        "sweep_scale": 1.0,
+        "rotation_deg": 0.0,
+        "z_order": 0
+      }
+    ]
+  }
+}

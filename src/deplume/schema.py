@@ -80,16 +80,106 @@ class TerminalSpec(BaseModel):
     bulb_t_r: float = 0.42
 
 
+class IntrinsicSpineSpec(BaseModel):
+    """First-class editable intrinsic signed-curvature-vs-arclength stroke spine.
+
+    Preserves exact curvature, tangent evolution, and arclength parameterization all the way
+    through editing and curvature-aware SVG/raster export without lossy point-only Hobby refits.
+    """
+
+    kind: Literal["bspline_kappa", "compact_whorl", "compact_loop_train"] = "bspline_kappa"
+    x0: float = 0.0
+    y0: float = 0.0
+    theta0_rad: float = 0.0
+    length: float = 200.0
+    scale: float = 1.0
+    sample_density_per_turn: int = 160
+
+    # --- bspline_kappa fields ---
+    degree: int = 3
+    curvature_scale: float | None = None  # None = linear kappa; >0 = k0 * sinh(eta)
+    interior_knots: list[float] = Field(default_factory=list)
+    coeffs: list[float] = Field(default_factory=list)
+
+    # --- compact_whorl fields ---
+    handedness: int = -1
+    a0: float = 1.8
+    a1: float = 1.2
+    a2: float = 0.0
+    amp1_0: float = 0.0
+    amp1_1: float = 0.0
+    phi1: float = 0.0
+    amp2_0: float = 0.45
+    amp2_1: float = 0.0
+    phi2: float = 0.0
+    omega2: float = 0.0
+    inf_bias: float = 0.0
+    u_inf: float = 0.15
+
+    # --- compact_loop_train fields ---
+    n_loops: float = 8.0
+    phase_offset: float = 0.0
+    wave_kind: Literal["von_mises", "fourier_log"] = "von_mises"
+    # Wobble-free 2-peak wrapped von Mises per-loop waveform (exact 2*pi normalized)
+    vm_base: float = 0.04
+    vm_c_r: float = 1.0
+    vm_beta_r: float = 8.0
+    vm_phi_r: float = 0.0
+    vm_c_l: float = 1.0
+    vm_beta_l: float = 8.0
+    vm_phi_l: float = 3.14159265
+    vm_c_arch: float = 0.12
+    vm_beta_arch: float = 1.8
+    vm_phi_arch: float = 1.5707963
+    # Legacy fourier_log waveform coefficients
+    wave_cos: list[float] = Field(default_factory=list)
+    wave_sin: list[float] = Field(default_factory=list)
+    bridge_offset: float = 0.0
+    # Smooth progression across the loop sequence
+    scale_poly: list[float] = Field(default_factory=lambda: [0.0, 0.0, 0.0])
+    carrier_kappa: list[float] = Field(default_factory=lambda: [0.0, 0.0, 0.0])
+    entry_frac: float = 0.25
+    exit_frac: float = 0.25
+
+
+class ContinuousWidthSpec(BaseModel):
+    """First-class continuous analytic variable-width specification evaluated directly along u.
+
+    Eliminates coarse global width-sample caps (such as 96-sample resampling on multi-loop strokes).
+    """
+
+    regime: Literal["cyclic_nib", "open_envelope", "hairline"] = "cyclic_nib"
+    w_hair: float = 1.2
+    theta_shade_deg: float = 0.0
+    nib_exponent: float = 2.4
+    env_coeffs: list[float] = Field(default_factory=lambda: [6.0])
+    kappa_release: float = 0.0
+    kappa_release_pow: float = 2.0
+    asym_base: float = 0.0
+    asym_kappa_slope: float = 0.0
+    # Asymmetric swell bias in [-0.45, 0.45]: shifts swell outward (+) or inward (-) relative to spine
+    asym_swell_bias: float = 0.0
+    # Open pressure envelope extras
+    u_peak: float = 0.42
+    sig_l: float = 0.24
+    sig_r: float = 0.26
+    env_power: float = 1.8
+    dir_blend: float = 0.35
+
+
 class StrokeSpec(BaseModel):
     id: str
     group: str = "default"
     pen_id: str = "default"
-    knots: list[KnotSpec]
+    knots: list[KnotSpec] = Field(default_factory=list)
     closed: bool = False
     width_profile: list[WidthSample] = Field(default_factory=list)
+    intrinsic_spine: IntrinsicSpineSpec | None = None
+    continuous_width: ContinuousWidthSpec | None = None
     start_terminal: TerminalSpec = Field(default_factory=TerminalSpec)
     end_terminal: TerminalSpec = Field(default_factory=TerminalSpec)
     width_scale: float = 1.0
+    polarity: Literal["ink", "cutout"] = "ink"
     z_order: int = 0
     rule_id: str | None = None
     rule_index: int | None = None
@@ -296,6 +386,7 @@ class CompletionHypothesis(BaseModel):
     strategy: Literal[
         "spline_extrapolation",
         "procedural_oval_loop",
+        "macro_oval_sweep",
         "procedural_coil_continuation",
         "scroll_closure",
         "alt_pairing",

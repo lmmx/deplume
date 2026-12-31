@@ -1,0 +1,150 @@
+{
+  "schema_version": "deplume.isolated_motifs.v1",
+  "description": "Visually verified stroke-ID isolation of intact target motifs from corpus/recoveries/ so each procedural family is fitted and evaluated against geometrically corresponding complete trajectories in the exact native coordinate frame.",
+  "isolated_motifs": [
+    {
+      "motif_id": "d1896_whorl_breast",
+      "source_recovery": "d1896_whorl_breast",
+      "specimen_id": "dennis_1896_swan_flourish",
+      "motif_kind": "nested_whorl",
+      "split": "train",
+      "stroke_ids": ["s005"],
+      "notes": "Complete unbroken 2.53-turn continuous breast spiral (s005, 1632 px, -910 deg) with heavy lower-arc swells and hairline top returns."
+    },
+    {
+      "motif_id": "swan_whorl_breast",
+      "source_recovery": "swan_whorl_breast",
+      "specimen_id": "swan_lattice_whorl",
+      "motif_kind": "nested_whorl",
+      "split": "train",
+      "stroke_ids": ["s011"],
+      "notes": "Complete unbroken 2.55-turn continuous breast spiral (s011, 559 px, +918 deg) with heavy upper-arc swells."
+    },
+    {
+      "motif_id": "eagle_whorl_breast",
+      "source_recovery": "eagle_whorl_breast",
+      "specimen_id": "eagle_e_pluribus_unum",
+      "motif_kind": "nested_whorl",
+      "split": "held_out",
+      "stroke_ids": ["s024"],
+      "notes": "Held-out cross-specimen unbroken 3.26-turn continuous breast spiral (s024, 675 px, -1174 deg)."
+    },
+    {
+      "motif_id": "d1896_loops_wing_outer",
+      "source_recovery": "d1896_loops_wing_outer",
+      "specimen_id": "dennis_1896_swan_flourish",
+      "motif_kind": "loop_train",
+      "split": "train",
+      "stroke_ids": ["s004", "s005", "s006", "s007", "s008", "s009", "s010", "s011", "s012", "s013", "s014", "s015"],
+      "notes": "Complete 7-loop ascending diagonal outer wing loop train with shaded top arches and thin rising return hairlines."
+    },
+    {
+      "motif_id": "eagle_loops_left_wing",
+      "source_recovery": "eagle_loops_left_wing",
+      "specimen_id": "eagle_e_pluribus_unum",
+      "motif_kind": "loop_train",
+      "split": "train",
+      "stroke_ids": ["s050", "s055", "s007", "s025", "s033", "s047", "s031", "s037", "s026", "s028", "s022", "s019", "s016"],
+      "notes": "Curved left-wing ascending loop train of transverse ovals along a U-shaped carrier."
+    },
+    {
+      "motif_id": "eagle_loops_right_wing",
+      "source_recovery": "eagle_loops_right_wing",
+      "specimen_id": "eagle_e_pluribus_unum",
+      "motif_kind": "loop_train",
+      "split": "train",
+      "stroke_ids": ["s015", "s014", "s023", "s022", "s021", "s026", "s018", "s017", "s009", "s013", "s012", "s011", "s060"],
+      "notes": "Tapered upper-right wing cascading loop train beneath the main wing sweep."
+    },
+    {
+      "motif_id": "d1896_loops_wing_inner",
+      "source_recovery": "d1896_loops_wing_inner",
+      "specimen_id": "dennis_1896_swan_flourish",
+      "motif_kind": "loop_train",
+      "split": "held_out",
+      "stroke_ids": ["s012", "s013", "s009", "s014", "s004", "s008"],
+      "notes": "Held-out primary vertical-curved inner wing loop column (isolated from the secondary right column)."
+    },
+    {
+      "motif_id": "d1896_fan_tail",
+      "source_recovery": "d1896_fan_tail",
+      "specimen_id": "dennis_1896_swan_flourish",
+      "motif_kind": "feather_fan",
+      "split": "train",
+      "stroke_ids": ["s009", "s016", "s012", "s023", "s025", "s026", "s028"],
+      "notes": "7 primary radiating tail feathers with shared left-arc origin, gentle upward tip curvature, and dramatic mid-stroke swells."
+    },
+    {
+      "motif_id": "dbird_fan_lower",
+      "source_recovery": "dbird_fan_lower",
+      "specimen_id": "dennis_bird_plume_fan",
+      "motif_kind": "feather_fan",
+      "split": "train",
+      "stroke_ids": ["s020", "s032", "s019", "s018", "s030", "s016", "s015", "s034", "s017", "s021"],
+      "notes": "Iconic Dennis lower curved plume fan: graded concave-downward J-arched feathers emerging along a smooth curved spine."
+    },
+    {
+      "motif_id": "eagle_fan_tail",
+      "source_recovery": "eagle_fan_tail",
+      "specimen_id": "eagle_e_pluribus_unum",
+      "motif_kind": "feather_fan",
+      "split": "train",
+      "stroke_ids": ["s012", "s014", "s022", "s021", "s020", "s028", "s029", "s035"],
+      "notes": "8 radiating curved eagle tail feathers arching progressively downward from the breast edge."
+    },
+    {
+      "motif_id": "dbird_fan_upper",
+      "source_recovery": "dbird_fan_upper",
+      "specimen_id": "dennis_bird_plume_fan",
+      "motif_kind": "feather_fan",
+      "split": "held_out",
+      "stroke_ids": ["s037", "s020", "s030", "s023", "s018", "s013", "s007", "s002"],
+      "notes": "Held-out Dennis upper sweeping fan: 8 tightly clustered rising plumes curling strongly counter-clockwise to the left."
+    },
+    {
+      "motif_id": "swan_fan_right_wing",
+      "source_recovery": "swan_fan_right_wing",
+      "specimen_id": "swan_lattice_whorl",
+      "motif_kind": "feather_fan",
+      "split": "held_out",
+      "stroke_ids": ["s005", "s006", "s007", "s012", "s020", "s021", "s024", "s026"],
+      "notes": "Held-out cross-specimen swan upper-right wing fan (8 concave-upward graded plumes, isolated from lower opposite-curving fan)."
+    },
+    {
+      "motif_id": "swan_fan_lower_tail",
+      "source_recovery": "swan_fan_right_wing",
+      "specimen_id": "swan_lattice_whorl",
+      "motif_kind": "feather_fan",
+      "split": "held_out",
+      "stroke_ids": ["s017", "s016", "s025", "s027", "s028", "s039", "s040"],
+      "notes": "Held-out cross-specimen swan lower tail fan (7 concave-downward graded plumes isolated from same wing crop)."
+    },
+    {
+      "motif_id": "d1896_sweeps_wing_top",
+      "source_recovery": "d1896_sweeps_wing_top",
+      "specimen_id": "dennis_1896_swan_flourish",
+      "motif_kind": "sweep",
+      "split": "train",
+      "stroke_ids": ["s001", "s000"],
+      "notes": "Twin bold overarching upper-wing S-sweeps with clean hairline-to-shade transitions."
+    },
+    {
+      "motif_id": "eagle_sweep_left_spine",
+      "source_recovery": "eagle_sweep_left_spine",
+      "specimen_id": "eagle_e_pluribus_unum",
+      "motif_kind": "sweep",
+      "split": "train",
+      "stroke_ids": ["s003", "s032"],
+      "notes": "Primary tapered left-wing sweeps."
+    },
+    {
+      "motif_id": "dbird_sweeps_body",
+      "source_recovery": "dbird_sweeps_body",
+      "specimen_id": "dennis_bird_plume_fan",
+      "motif_kind": "sweep",
+      "split": "held_out",
+      "stroke_ids": ["s026", "s017", "s004", "s030", "s085"],
+      "notes": "Held-out Dennis bird primary body, back, and inner breast sweeps (isolated from background stippling and hatching)."
+    }
+  ]
+}
