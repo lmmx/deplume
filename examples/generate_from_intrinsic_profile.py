@@ -96,7 +96,7 @@ def main() -> None:
         asym_swell_bias=round(float(wm.get("asym_swell_bias", 0.35)), 5),
     )
 
-    pen = PenSpec(id="default", kind="pointed_flex", min_width=0.35, max_width=16.0, nib_angle_deg=55.0)
+    pen = PenSpec(id="default", kind="pointed_flex", hairline_width=0.35, max_width=16.0, nib_angle_deg=55.0)
     doc = compact_loop_train_to_document(
         params,
         CanvasSpec(width=W, height=H, background="#FAF7F0", ink_color="#141414"),
